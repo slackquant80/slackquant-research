@@ -642,7 +642,7 @@ def main() -> int:
         "60/40 SPY/IEF",
         "For historical research results, including the seven-strategy extension",
         "ADAA Foundation Research page",
-        "IntegratedPortfolioMap components={version.components}",
+        "IntegratedPortfolioMap components={version.integrated ? version.components : undefined}",
         "Seven constituent strategies.",
         "Before release, ADAA refreshes its",
         "market and FX inputs",
@@ -805,8 +805,8 @@ def main() -> int:
                 raise RuntimeError(f"built PDS recent-month chart missing token: {token}")
 
     print("PLATFORM_FULL_REAUDIT_PASS")
-    print("Research=8 Systems=6 Methods=26 / exact registry sets=PASS")
-    print("External/new-tab policy=PASS; duplicate-arrow scan=PASS")
+    print(f"Research={len(expected_research_slugs)} Systems=6 Methods=26 / exact registry sets=PASS")
+    print("External/new-tab source contract=PASS; rendered arrow scan is in browser QA")
 
     for stale in [
         "public/methods/80_DATA_RESEARCH_DESIGN/QM021_POINT_IN_TIME_DYNAMIC_UNIVERSE",

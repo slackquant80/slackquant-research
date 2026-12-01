@@ -298,7 +298,9 @@ def main() -> int:
         "the PDS dashboard shows the current decision",
         "/systems/pds/dashboard/",
         "/resources/systems/pds/PDS_System_Documentation_v1.5.pdf",
-        "System Documentation ↗",
+        "Previous System Documentation (v1.5) ↗",
+        'href="#system-documentation"',
+        'id="system-documentation"',
     ]:
         require(pds, tok, "PDS platform page")
 

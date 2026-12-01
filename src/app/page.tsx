@@ -6,6 +6,7 @@ import { quantumLabs } from "@/data/quantum";
 import { site } from "@/data/site";
 import { canonicalStrategyRoute, getRelatedSystem, systemItems } from "@/data/systems";
 import { methodsRootHref } from "@/lib/methodsHref";
+import { IntegratedPortfolioMap } from "@/components/IntegratedPortfolioMap";
 import { getPublishedCoreVersion } from "@/lib/liveSystemEvidence";
 
 export const metadata: Metadata = {
@@ -68,7 +69,8 @@ export default function HomePage() {
           <div className="kicker">Investment philosophy</div>
           <h2>Diversify the decisions, not just the assets.</h2>
           <p className="hero-copy">ADAA combines complementary allocation strategies in pursuit of competitive long-term returns and disciplined risk management. Diversifying decisions about what to own, when to take risk and how much to allocate reduces reliance on any one approach remaining successful.</p>
-          <div className="system-role-grid">
+          <IntegratedPortfolioMap compact components={version.integrated ? version.components : undefined} />
+          <div className="system-role-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))" }}>
             <div className="system-role-card"><div className="kicker">Multi-asset investing</div><h3>ADAA</h3><p>{version.integrated ? "Seven constituent strategies form one integrated USD portfolio. PDS monitors the resulting portfolios and applies risk and currency controls." : "A decision-diversified portfolio architecture. The current implementation is described on the ADAA System page."}</p><Link className="btn soft" href="/systems/adaa/">Explore ADAA</Link></div>
             <div className="system-role-card"><div className="kicker">Equity investing</div><h3>Equity Alpha</h3><p>A separate global equity strategy designed to generate benchmark-relative excess returns.</p><Link className="btn soft" href="/systems/equity-alpha/">Explore Equity Alpha</Link></div>
           </div>
@@ -99,7 +101,7 @@ export default function HomePage() {
                   </Link>
                   {investmentFeatured.links.ssrn ? (
                     <a
-                      className="btn soft ext"
+                      className="btn soft"
                       href={investmentFeatured.links.ssrn}
                       target="_blank"
                       rel="noopener noreferrer"

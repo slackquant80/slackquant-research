@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSystem } from "@/data/systems";
 import { MethodsUsed } from "@/components/MethodsUsed";
-import { IntegratedPortfolioMap } from "@/components/IntegratedPortfolioMap";
+import { IntegratedPortfolioMap, publishedDesignComponents } from "@/components/IntegratedPortfolioMap";
 import { LivePerformanceChart } from "@/components/LivePerformanceChart";
 import { LiveMonthlyReturnsChart } from "@/components/LiveMonthlyReturnsChart";
 import { getLiveSystemEvidence, getPublishedCoreVersion, assertAdaaCoreEvidence } from "@/lib/liveSystemEvidence";
@@ -27,6 +27,7 @@ export default function AdaaSystemPage() {
   const version = getPublishedCoreVersion();
   assertAdaaCoreEvidence(version, liveEvidence);
   const integrated = version.integrated;
+  const designComponents = version.integrated ? version.components : publishedDesignComponents;
   const dashboardHref = item.links.publicDashboard ?? item.links.liveDashboard;
   const dashboardIsFirstPartyApp = Boolean(item.links.publicDashboard);
 
@@ -57,7 +58,7 @@ export default function AdaaSystemPage() {
               </Link>
             ) : null}
             {item.links.ssrn ? (
-              <a className="btn soft ext" href={item.links.ssrn} target="_blank" rel="noopener noreferrer">
+              <a className="btn soft" href={item.links.ssrn} target="_blank" rel="noopener noreferrer">
                 Working Paper (SSRN) ↗
               </a>
             ) : null}
@@ -71,7 +72,7 @@ export default function AdaaSystemPage() {
           <a href="#overview">System Role</a>
           <a href="#operating-state">Operating States</a>
           <a href="#architecture">Strategy Architecture</a>
-          {integrated ? <a href="#components">Strategy Components</a> : null}
+          <a href="#components">Strategy Components</a>
           <a href="#empirical-evidence">Empirical Evidence</a>
           <a href="#evidence">Research & Public Artifacts</a>
           <a href="#methods">Quantitative Methods</a>
@@ -131,7 +132,7 @@ export default function AdaaSystemPage() {
           <section className="prose-section" id="architecture">
             <div className="kicker">Portfolio architecture</div>
             <h2>Diversify the decision process before diversifying the portfolio</h2>
-            {version.integrated ? <IntegratedPortfolioMap components={version.components} /> : null}
+            <IntegratedPortfolioMap components={version.integrated ? version.components : undefined} />
             <p className="body-copy">
               ADAA treats allocation rules as decision engines with different jobs rather than interchangeable signals to
               average. Complementary perspectives respond at different speeds, emphasize different forms of cross-asset
@@ -156,7 +157,7 @@ export default function AdaaSystemPage() {
               </div>
             </div>
             <div className="evidence-note">
-              The portfolio is built around complementary investment decisions. The current strategy mix is described below;
+              The portfolio is built around complementary investment decisions. The seven-strategy design is described below;
               the research page documents the underlying design and historical evidence.
             </div>
             <div className="system-operating-list adaa-pds-relationship">
@@ -164,20 +165,20 @@ export default function AdaaSystemPage() {
             </div>
           </section>
 
-          {version.integrated ? <section className="prose-section" id="components">
+          <section className="prose-section" id="components">
             <div className="kicker">Constituent decision engines</div>
             <h2>Complementary strategies, one integrated portfolio</h2>
-            <p className="body-copy">The current portfolio combines published-rule adaptations and independent SlackQuant strategies in pursuit of competitive long-term returns and disciplined risk management. The faster momentum rules vary their selection and defensive decisions; LAA retains most of its strategic allocation, TFAA introduces risk-based sizing, and MVAR seeks return through forecast-ranked selection. PDS applies portfolio-level controls to the resulting single USD Core.</p>
-            <div className="evidence-note">Seven constituent strategies. The descriptions below explain their investment roles; individual strategy allocations are not disclosed.</div>
+            <p className="body-copy">The seven-strategy design combines published-rule adaptations and independent SlackQuant strategies in pursuit of competitive long-term returns and disciplined risk management. The faster momentum rules vary their selection and defensive decisions; LAA retains most of its strategic allocation, TFAA introduces risk-based sizing, and MVAR seeks return through forecast-ranked selection. PDS applies portfolio-level controls to the resulting single USD Core.</p>
+            <div className="evidence-note">Seven constituent strategies. The descriptions below explain their investment roles; individual strategy allocations are not disclosed. {!integrated ? "The operating dashboard still displays the previous portfolio definition." : ""}</div>
             <div className="system-role-grid adaa-architecture-grid">
-              {version.components.map(c => <div className="system-role-card" key={c.id}>
+              {designComponents.map(c => <div className="system-role-card" key={c.id}>
                 <div className="kicker">{c.origin}</div><h3>{c.id === "RAMA" ? "TFAA · Threefold Asset Allocation" : c.id === "F2R" ? "MVAR · Multi-View Asset Rotation" : c.id + (c.name === c.id ? "" : " · " + c.name)}</h3>
                 <p>{c.role}</p>
                 {c.system_url ? <Link className="btn soft" href={c.id === "RAMA" ? "/systems/tfaa/" : c.id === "F2R" ? "/systems/mvar/" : c.system_url}>System &amp; research</Link> : <Link className="btn soft" href="/research/adaa/">Research lineage</Link>}
               </div>)}
             </div>
-            <div className="boundary-note"><b>Monitoring:</b> the ADAA dashboard reports aggregate holdings and completed USD returns. MVAR and TFAA have separate performance records; those results should not be interpreted as their contributions to ADAA.</div>
-          </section> : null}
+            <div className="boundary-note"><b>Monitoring:</b> {integrated ? "The ADAA dashboard reports aggregate holdings and completed USD returns." : "The current dashboard reports the previous portfolio definition. For the seven-strategy historical comparison, see the revised ADAA research."} MVAR and TFAA have separate performance records; those results should not be interpreted as their contributions to ADAA.</div>
+          </section>
 
           <section className="prose-section" id="empirical-evidence">
             <div className="kicker">{integrated ? "Current portfolio evidence" : "Live operational evidence"}</div>

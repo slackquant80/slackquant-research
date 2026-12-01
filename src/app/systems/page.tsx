@@ -60,7 +60,7 @@ export default function SystemsPage() {
             </p>
           </div>
 
-          {version.integrated ? <IntegratedPortfolioMap components={version.components} /> : null}
+          <IntegratedPortfolioMap components={version.integrated ? version.components : undefined} />
           <div className="systems-layer-stack">
             {systemLayerDefinitions.map((layer) => {
               const families = systemGroupDefinitions.filter((group) => layer.groupKeys.includes(group.key));
