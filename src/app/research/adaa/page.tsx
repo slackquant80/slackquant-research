@@ -5,12 +5,13 @@ import { ArtifactLink } from "@/components/ArtifactLink";
 import { CitationBox } from "@/components/CitationBox";
 import { EvidenceFigure } from "@/components/EvidenceFigure";
 import { MethodsUsed } from "@/components/MethodsUsed";
+import { DecisionDiversificationDiagram } from "@/components/InvestmentDecisionDiagrams";
 import { ResearchPaperHero } from "@/components/ResearchPaperHero";
 import { getResearch } from "@/data/research";
 import { adaaPublishedEvidence } from "@/data/systemEvidence";
 
 export const metadata: Metadata = {
-  title: "ADAA",
+  title: "ADAA | Autonomous Dynamic Asset Allocation",
   description: "Research on decision diversification and robust strategy combination in dynamic asset allocation, with public evidence and replication links.",
   alternates: { canonical: "/research/adaa/" },
 };
@@ -29,7 +30,8 @@ export default function AdaaPage() {
           <a href="#overview">Overview</a>
           <a href="#question">Research Question</a>
           <a href="#findings">Key Findings</a>
-          <a href="#evidence">Selected Evidence</a>
+          <a href="#extension">Current Research Evidence</a>
+          <a href="#evidence">Original-Study Evidence</a>
           <a href="#method">Methodology</a>
           <a href="#methods">Quantitative Methods</a>
           <a href="#repro">Reproducibility</a>
@@ -39,13 +41,14 @@ export default function AdaaPage() {
 
         <div>
           <section className="prose-section" id="overview">
-            <h2>Overview</h2>
+            <h2>ADAA · Decision Diversification</h2>
             <p className="lede">
-              ADAA treats strategy selection as a source of uncertainty rather
-              than assuming that one allocation rule can be identified as best
-              in advance. Historical performance and risk still matter; decision
-              diversification asks an additional question: do the strategies
-              worth holding actually make different portfolio decisions?
+              Autonomous Dynamic Asset Allocation (ADAA) is a portfolio design
+              framework, not a single trading rule. It treats strategy selection as
+              a source of uncertainty rather than assuming that one allocation rule
+              can be identified as best in advance. Historical performance and risk
+              still matter: do the strategies worth holding actually make different
+              portfolio decisions?
             </p>
             <p className="body-copy">
               The framework compares several dynamic allocation sleeves by what
@@ -54,6 +57,25 @@ export default function AdaaPage() {
               in decision behavior and to evaluate whether combining those
               differences can reduce dependence on a single rule.
             </p>
+            <div className="system-role-grid">
+              <div className="system-role-card">
+                <div className="kicker">Foundation Research</div>
+                <h3>ADAA · Portfolio architecture</h3>
+                <p>Decision diversification, robust allocation across complementary strategies, and disciplined systematic responses under strategy uncertainty.</p>
+                <Link className="btn soft" href="/systems/adaa/">Explore the ADAA System</Link>
+              </div>
+              <div className="system-role-card">
+                <div className="kicker">Strategy Research</div>
+                <h3>TFAA and MVAR</h3>
+                <p><Link href="/research/tfaa/">TFAA</Link> introduces risk-based position sizing; <Link href="/research/mvar/">MVAR</Link> introduces forecast-ranked asset selection. Their standalone historical results do not establish their incremental contribution to ADAA.</p>
+              </div>
+              <div className="system-role-card">
+                <div className="kicker">Portfolio operation</div>
+                <h3>PDS · Portfolio Decision System</h3>
+                <p>Portfolio-level monitoring, Adaptive risk control and currency management are separate from the allocation-framework research.</p>
+                <Link className="btn soft" href="/systems/pds/">View PDS</Link>
+              </div>
+            </div>
           </section>
 
           <section className="prose-section" id="question">
@@ -72,11 +94,31 @@ export default function AdaaPage() {
             </div>
           </section>
 
+          <section className="prose-section" id="extension">
+            <h2>Current Research Evidence · Seven-Strategy Extension</h2>
+            <p>
+              The 29-page revision dated 30 November 2026 extends the original five-rule study to HAA, BAA, ADM, FAA, LAA, TFAA and MVAR. The comparison covers 110 monthly holding periods (May 2017–June 2026), net of 25 basis points per dollar bought or sold.
+            </p>
+            <div className="metrics">
+              <div className="metric"><div className="value">20.27%</div><div className="label">HAA–TFAA mean target distance</div></div>
+              <div className="metric"><div className="value">0.91</div><div className="label">HAA–TFAA monthly return correlation</div></div>
+              <div className="metric"><div className="value">11.81%</div><div className="label">Illustrative seven-rule annualized return</div></div>
+              <div className="metric"><div className="value">−13.71%</div><div className="label">Illustrative seven-rule daily maximum drawdown</div></div>
+            </div>
+            <p>
+              Omitting MVAR lowers annualized return to 10.91% and reduces drawdown depth to 12.97%. At matched estimated risk, forecast-ranked selection improves annualized return by 0.14–0.19 percentage points against twelve-month momentum and 0.24–0.33 points against multiple-horizon momentum, but deepens drawdowns. The family-conditioned momentum control outperforms MVAR on both measures, but uses MVAR's own family allocations. The comparison illustrates trade-offs, not an independent out-of-sample advantage.
+            </p>
+            <div className="evidence-note">
+              Source: November 2026 working-paper revision, Section 10 and Tables 3A–3C. The illustrative portfolio uses 25% LAA and equal tactical weights; it is not the current operational allocation. The original-study archive does not cover this extension.
+            </div>
+            <p><a href={item.links.replication} target="_blank" rel="noopener noreferrer">Download extension evidence</a> · <Link href="/research/tfaa/">Read TFAA</Link> · <Link href="/research/mvar/">Read MVAR</Link> · <Link href="/systems/adaa/">Current ADAA system</Link></p>
+          </section>
+
           <section className="prose-section" id="evidence">
-            <h2>Selected Evidence</h2>
+            <h2>Original-Study Evidence</h2>
             <p>
               Selected summary statistics from the historical simulation
-              reported in Public Working Paper {item.publicVersion}. SSRN {item.ssrnId}.
+              reported in the original five-strategy study (v1.34, SSRN {item.ssrnId}).
             </p>
             <div className="metrics">
               {adaaPublishedEvidence.metrics.map(([value, label]) => (
@@ -87,8 +129,8 @@ export default function AdaaPage() {
               ))}
             </div>
             <div className="evidence-note">
-              These statistics and figures are tied to the cited public paper version. The live
-              system is a separate, current implementation and may change over time.
+              These statistics and figures describe the original research sample, not the current
+              strategy mix or its performance. See the ADAA System for the current implementation.
             </div>
 
             {item.selectedEvidence?.length ? (
@@ -96,7 +138,7 @@ export default function AdaaPage() {
                 <div className="selected-exhibits-head">
                   <div className="section-title">Selected Exhibits</div>
                   <p>
-                    Three paper-aligned figures summarize the central evidence.
+                    Three figures from the original five-strategy study summarize its evidence.
                     Click any figure to inspect the full-resolution public
                     research image.
                   </p>
@@ -115,7 +157,7 @@ export default function AdaaPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Explore the full ADAA Research Dashboard &#8599;
+                    Explore the original-study research dashboard &#8599;
                   </a>
                 ) : null}
               </div>
@@ -124,6 +166,7 @@ export default function AdaaPage() {
 
           <section className="prose-section" id="method">
             <h2>Methodology</h2>
+            <DecisionDiversificationDiagram />
             <div className="method-grid">
               <div className="method-card">
                 <div className="num">01 · WHAT</div>
@@ -157,9 +200,7 @@ export default function AdaaPage() {
           <section className="prose-section" id="repro">
             <h2>Reproducibility</h2>
             <p>
-              Public code and reproducibility materials are maintained in the
-              project repository. Additional replication or archival links
-              appear here when they are part of the public research release.
+              The public repository preserves versioned research materials. The current companion provides derived evidence for the seven-strategy extension, not full replication of the operating strategies or forecasting rules. For the original five-strategy study, use its <a href="https://github.com/slackquant80/adaa-decision-diversification/releases/tag/v1.1.4" target="_blank" rel="noopener noreferrer">original replication package (v1.1.4)</a> and <a href="https://doi.org/10.5281/zenodo.22006841" target="_blank" rel="noopener noreferrer">original Zenodo archive</a>.
             </p>
             <div className="repro-links">
               {item.links.github ? (
@@ -180,10 +221,9 @@ export default function AdaaPage() {
               {item.links.replication ? (
                 <div className="artifact">
                   <div className="type">Replication</div>
-                  <h3>Replication Package</h3>
+                  <h3>Research Evidence Companion</h3>
                   <p>
-                    Latest tagged public package: v1.1.4. The repository is
-                    synchronized to the current v1.34 paper.
+                    Current seven-strategy derived evidence and verification script.
                   </p>
                   <a
                     href={item.links.replication}
@@ -198,14 +238,14 @@ export default function AdaaPage() {
               {item.links.archivalRelease ? (
                 <div className="artifact">
                   <div className="type">Archival record</div>
-                  <h3>Release / DOI</h3>
-                  <p>Archived public replication release with persistent DOI.</p>
+                  <h3>Zenodo Archive</h3>
+                  <p>Latest research repository source snapshot, distinct from the downloadable evidence ZIP.</p>
                   <a
                     href={item.links.archivalRelease}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Open DOI &#8599;
+                    Open Zenodo &#8599;
                   </a>
                 </div>
               ) : null}
@@ -216,45 +256,31 @@ export default function AdaaPage() {
             <h2>Research and Implementation</h2>
             <p>
               This page is the Investment Research record aligned with the cited paper. The separate
-              <Link href="/systems/adaa/"> ADAA System page</Link> covers current operation and links
+              <Link href="/systems/adaa/"> ADAA System page</Link> explains the combined portfolio and the complementary roles of <Link href="/systems/tfaa/">TFAA</Link> and <Link href="/systems/mvar/">MVAR</Link>, and links
               back to this versioned research evidence.
             </p>
 
             <div className="boundary-note">
               <b>Research vs. operational system:</b> the findings on this page remain tied to
-              Public Working Paper {item.publicVersion}. For the public system, source data are refreshed
-              before deployment, the canonical 19-ETF snapshot is validated and bundled, and the public
-              session consumes that validated bundle rather than acting as the source-data refresh authority.
+              the November 2026 revision and explicitly labeled original-study evidence. The current seven-strategy implementation and its validated data are updated independently of the paper.
               <Link href="/systems/adaa/"> Open the ADAA System →</Link>
             </div>
 
             <div className="dual">
               <div className="dual-card">
                 <div className="kicker">Public research evidence</div>
-                <h3>ADAA Research Dashboard</h3>
+                <h3>ADAA Research Evidence</h3>
                 <p>
-                  Paper-aligned, versioned research evidence, selected figures,
-                  and links to the corresponding public research materials.
+                  The current working paper and seven-strategy evidence are presented on this page. The original research dashboard is retained as a historical archive.
                 </p>
-                {item.links.researchDashboard ? (
-                  <ArtifactLink
-                    href={item.links.researchDashboard}
-                    primary
-                    external
-                  >
-                    Open Research Dashboard
-                  </ArtifactLink>
-                ) : null}
+                <ArtifactLink href="#extension" primary>View Current Research Evidence</ArtifactLink>
               </div>
 
               <div className="dual-card operational">
                 <div className="kicker">Implementation</div>
                 <h3>ADAA Dashboard</h3>
                 <p>
-                  Current public implementation and portfolio-monitoring views. Source data
-                  are refreshed and the canonical 19-ETF snapshot is validated before deployment;
-                  public sessions consume the validated bundled snapshot and remain separate from
-                  the versioned research record.
+                  Current portfolio-monitoring views for the validated operating snapshot. Portfolio returns and targets remain separate from the historical research evidence.
                 </p>
                 {item.links.operationalDashboard ? (
                   <ArtifactLink
@@ -270,7 +296,7 @@ export default function AdaaPage() {
 
             <div className="boundary-note">
               <b>Version note:</b> research results on this page correspond to
-              the cited public paper version; operational releases may change independently.
+              the original study or the November 2026 extension as labeled; operational releases may change independently.
             </div>
           </section>
 

@@ -81,7 +81,7 @@ export default function EquityAlphaSystemPage() {
         <article>
           <section className="prose-section" id="overview">
             <div className="kicker">Global equity alpha</div>
-            <h2>Three independent decision layers, one unified portfolio</h2>
+            <h2>Three distinct decision layers, one unified portfolio</h2>
             <p className="lede">
               Equity Alpha is a benchmark-aware global equity ETF strategy built from three decision layers: ML ETF Selection, Regional Momentum Allocation, and Selective Alpha. Their ETF-level targets are merged into one final portfolio before turnover, transaction costs, and performance are calculated.
             </p>
@@ -107,13 +107,13 @@ export default function EquityAlphaSystemPage() {
               </div>
               <div className="system-role-card">
                 <div className="kicker">02 · Regional Momentum Allocation</div>
-                <h3>Independent geographic allocation</h3>
-                <p>A separate regional process contributes an independent geographic allocation signal alongside the primary ETF-selection engine.</p>
+                <h3>Regional allocation</h3>
+                <p>A separate regional process contributes geographic allocation decisions alongside the primary ETF-selection engine.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">03 · Selective Alpha</div>
                 <h3>Targeted Theme / Sector / Style sleeve</h3>
-                <p>A smaller independent path adds focused Theme, Sector, and Style exposures alongside the primary ML engine.</p>
+                <p>A smaller selective path adds focused Theme, Sector, and Style exposures alongside the primary ML engine.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">04 · Unified Final Portfolio</div>
@@ -251,8 +251,8 @@ export default function EquityAlphaSystemPage() {
             <div className="kicker">Investment Research Series</div>
             <h2>Published Research and Model Evidence</h2>
             <p className="body-copy">
-              The published working paper, <em>What Do Additional Models Add to a Global
-              Equity Portfolio?</em>, evaluates Primary selection, Regional allocation,
+              The working paper, <em>Global Equity Alpha: A Multi-Engine Approach to ETF
+              Portfolio Construction</em>, evaluates Primary selection, Regional allocation,
               and Selective Alpha together under common ACWI-relative accounting.
               Its reconstructed research window ends on 31 August 2026; the operating
               results and portfolio states shown above follow a separately refreshed
@@ -261,15 +261,15 @@ export default function EquityAlphaSystemPage() {
             <div className="repro-links documentation-artifacts">
               <Link className="artifact artifact-primary" href="/research/equity-alpha/">
                 <span className="artifact-kicker">PUBLISHED WORKING PAPER</span>
-                <strong>Equity Alpha Research</strong>
-                <small>Research question, historical evidence, architecture, and citation.</small>
+                <strong>Global Equity Alpha</strong>
+                <small>Strategy design, historical evidence, portfolio architecture, and citation.</small>
                 <span className="artifact-action">Read Research →</span>
               </Link>
               {item.links.ssrn ? (
                 <a className="artifact" href={item.links.ssrn} target="_blank" rel="noopener noreferrer">
                   <span className="artifact-kicker">SSRN 7622538</span>
                   <strong>Published Paper Record</strong>
-                  <small>October 2026 author record and original paper.</small>
+                  <small>Working paper record and strategy research.</small>
                   <span className="artifact-action">Open SSRN ↗</span>
                 </a>
               ) : null}

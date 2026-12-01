@@ -185,6 +185,7 @@ class ReleaseSafety(unittest.TestCase):
                 return {"number":80,"head":{"sha":"2"*40},"base":{"sha":main}}
             raise AssertionError("unexpected request: "+path)
         with patch.object(mod,"source_inputs",return_value=source),\
+             patch.object(mod,"_check_paired_core",return_value={"architecture":"isolated stage fixture"}),\
              patch.object(mod,"open_pulls",return_value=[]),\
              patch.object(mod,"gh",side_effect=fake_gh):
             result,_,created=mod.stage(args)
@@ -225,6 +226,7 @@ class ReleaseSafety(unittest.TestCase):
                 return {"number":100,"head":{"sha":"2"*40},"base":{"sha":main}}
             raise AssertionError("Unexpected request "+path)
         with patch.object(mod,"source_inputs",return_value=source),\
+             patch.object(mod,"_check_paired_core",return_value={"architecture":"isolated stage fixture"}),\
              patch.object(mod,"pinned_public_file",return_value=raw),\
              patch.object(mod,"open_pulls",return_value=[]),\
              patch.object(mod,"gh",side_effect=fake_gh):
@@ -240,11 +242,20 @@ class ReleaseSafety(unittest.TestCase):
                 {mod.F2R_TARGET:expected},{"f2r":{"review":19,
                 "source_main":"b"*40,"blob":expected}})
         with patch.object(mod,"source_inputs",return_value=source),\
+             patch.object(mod,"_check_paired_core",return_value={"architecture":"isolated stage fixture"}),\
              patch.object(mod,"pinned_public_file",return_value=raw),\
              patch.object(mod,"open_pulls",return_value=[]),\
              patch.object(mod,"gh",return_value={"sha":"0"*40}):
             with self.assertRaisesRegex(mod.Hold,
                     "F2R_PLATFORM_GIT_BLOB_IMPORT_PARITY_HOLD"):
+                mod.stage(SimpleNamespace(stage=True))
+
+    def test_missing_pair_receipts_blocks_before_staging_writes(self):
+        source=("a"*40,{}, {mod.F2R_TARGET:"b"*40}, {"platform_main":"a"*40})
+        with patch.object(mod,"source_inputs",return_value=source),\
+             patch.object(mod,"gh",side_effect=AssertionError("no writes")),\
+             patch.object(mod,"open_pulls",side_effect=AssertionError("no PR census")):
+            with self.assertRaisesRegex(mod.Hold,"PAIRED_CORE_ADMISSION_HOLD"):
                 mod.stage(SimpleNamespace(stage=True))
 
     def test_no_delta_has_no_pr_no_actions_no_deploy(self):

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { SystemCard } from "@/components/SystemCard";
+import { IntegratedPortfolioMap } from "@/components/IntegratedPortfolioMap";
 import { systemGroupDefinitions, systemItems, systemLayerDefinitions } from "@/data/systems";
 import { pdsCanonicalSummary } from "@/data/pdsCanonicalSummary";
-import { getLiveSystemEvidence } from "@/lib/liveSystemEvidence";
+import { getLiveSystemEvidence, getPublishedCoreVersion } from "@/lib/liveSystemEvidence";
 import { getEquityAlphaEvidence } from "@/lib/equityAlphaEvidence";
 import { getRamaEvidence } from "@/lib/ramaEvidence";
 
@@ -27,6 +28,7 @@ function formatPdsPublicDate(isoDate: string) {
 export default function SystemsPage() {
   // Only a published-data cutoff is release-bound; descriptions and layouts remain static.
   // Every system owns its own clock: a refresh never re-dates another system.
+  const version = getPublishedCoreVersion();
   const publishedThrough: Record<string, string> = {
     adaa: getLiveSystemEvidence("adaa").completedThrough,
     f2r: getLiveSystemEvidence("f2r").completedThrough,
@@ -58,6 +60,7 @@ export default function SystemsPage() {
             </p>
           </div>
 
+          {version.integrated ? <IntegratedPortfolioMap components={version.components} /> : null}
           <div className="systems-layer-stack">
             {systemLayerDefinitions.map((layer) => {
               const families = systemGroupDefinitions.filter((group) => layer.groupKeys.includes(group.key));
@@ -69,7 +72,7 @@ export default function SystemsPage() {
                   <div className="systems-layer-head">
                     <div className="kicker">{layer.kicker}</div>
                     <h2>{layer.title}</h2>
-                    <p>{layer.description}</p>
+                    <p>{version.integrated && layer.key === "portfolio-operating" ? "PDS monitors the integrated ADAA USD Core and applies portfolio-level Adaptive risk control and currency management." : version.integrated && layer.key === "portfolio-architecture" ? "ADAA combines seven complementary allocation strategies into the USD Core, including independent SlackQuant strategies MVAR and TFAA." : layer.description}</p>
                   </div>
 
                   <div className="systems-family-stack">
@@ -114,7 +117,7 @@ export default function SystemsPage() {
           </div>
 
           <p className="systems-rollout-note">
-            These roles are not performance rankings or a claim that every strategy is currently used in ADAA or PDS. Multi-Asset Strategies and Equity Alpha Strategies are peer investment domains; the Stress Lab supports analysis across portfolios.
+            {version.integrated ? "MVAR and TFAA are constituents of ADAA and retain their standalone systems. Equity Alpha and the Stress Lab have separate investment and analytical roles." : "These roles are not performance rankings or a claim that every strategy is currently used in ADAA or PDS. Multi-Asset Strategies and Equity Alpha Strategies are peer investment domains; the Stress Lab supports analysis across portfolios."}
           </p>
         </div>
       </section>

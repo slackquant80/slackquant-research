@@ -117,8 +117,7 @@ export type PdsPublicSnapshot = {
   latestReleasedSignalPeriod: string;
   sourceProgramVersion: string;
   sourceRs03Version: string;
-  publicComponentIdentity: "ADAA + F2R";
-  latestStrategyWeights: PdsPublicStrategyWeight | null;
+  publicComponentIdentity: "ADAA + F2R" | "ADAA";
   latestAssetTargets: PdsPublicAssetTarget[];
   recentMonthlyReturns: PdsPublicMonthlyReturn[];
   corePerformance: PdsPublicPerformancePoint[];

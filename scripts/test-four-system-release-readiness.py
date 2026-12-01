@@ -54,12 +54,16 @@ class FullSnapshotNoChangeTests(unittest.TestCase):
         paths={gate.REQUIRED["PDS"]:"a"*40,
                gate.REQUIRED["F2R"]:"b"*40,
                gate.REQUIRED["EquityAlpha"]:"c"*40,
-               mark:"d"*40}
+               mark:"d"*40, gate.F2R_PUBLIC_EVIDENCE:"e"*40}
         raw={
             "a"*40:json.dumps({"status":"PDS_SLACKQUANT_PUBLIC_BINDING_PASS",
                                 "public_as_of_date":"2026-11-11"}).encode(),
             "d"*40:json.dumps({"status":"PASS","official_mark_through":"2026-11-10"}).encode(),
-            "b"*40:json.dumps({"schema_version":"2.0",
+            "e"*40:json.dumps({"schema":"SLACKQUANT_LIVE_EVIDENCE_V1","system":"F2R",
+                "sourceAuthority":"F2R source-owned current-model operator state · completed history only",
+                "completedThrough":"2026-10-30","supportEnd":"2026-10-30"}).encode(),
+            "b"*40:json.dumps({"schema_version":"2.0","system":{"short_name":"F2R"},
+                 "completed_performance":{"support_end":"2026-10-30","as_of_date":"2026-10-30"},
                  "live_state":{"official":{"holdings":[
                      {"asset":x,"target_weight":.25} for x in ("EWY","QQQ","SPY","DBC")]},
                      "current_mtd":{"available":True,"as_of_date":"2026-11-10"},

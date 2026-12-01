@@ -35,11 +35,16 @@ export default function ResearchPage() {
               <div className="kicker">Research stream 01</div>
               <h2 id="investment-research-heading">Investment Research Series</h2>
               <p>
-                Practitioner-oriented research on systematic investing, asset allocation, robustness, and portfolio decision design. Foundation Research develops principles, Empirical Research evaluates investment questions, and Strategy Research develops and tests independent investment strategies.
+                Practitioner-oriented research on systematic investing, asset allocation, robustness, and portfolio decision design. Foundation Research develops investment principles and portfolio architectures, Empirical Research evaluates investment questions, and Strategy Research develops and tests independent investment strategies.
+              </p>
+              <p>
+                The multi-asset research program is organized around <Link href="/research/adaa/">Autonomous Dynamic Asset Allocation (ADAA)</Link> and its principle of decision diversification:
+                individual allocation strategies can be evaluated on their own merits, while ADAA combines complementary decisions in pursuit of long-term investment performance.
+                <Link href="/systems/adaa/"> Explore the current ADAA system</Link>. Equity Alpha addresses a separate equity-investment objective.
               </p>
             </div>
             {([
-              ["foundation", "Foundation Research", "Principles and persistent properties of investment strategies."],
+              ["foundation", "Foundation Research", "Investment principles, persistent market properties, and portfolio design frameworks."],
               ["empirical", "Empirical Research", "Evidence on investment decisions, robustness, and economic trade-offs."],
               ["strategy", "Strategy Research", "Independent investment strategies, their rules, and historical evaluation."],
             ] as const).map(([track, title, description]) => {

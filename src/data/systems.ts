@@ -45,7 +45,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Operational dashboard",
     shortSummary:
-      "SlackQuant's multi-strategy portfolio operating system. PDS Core combines independently maintained strategy providers, PDS Adaptive adds a bounded hybrid risk-control layer that combines an RL signal with independent volatility confirmation, and Dynamic FX applies a separately managed investor-level currency overlay. The public dashboard shows the current operating state while machine-specific infrastructure remains internal.",
+      "PDS brings together portfolio allocation, risk management and currency exposure. Adaptive combines a reinforcement-learning signal with a separate volatility check to adjust portfolio risk. Dynamic FX manages currency exposure. The dashboard shows target weights, risk and currency decisions, and performance.",
     role: "Portfolio Integration, Risk Control, and Monitoring",
     methodsKey: "pds-system",
     links: {
@@ -62,7 +62,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Monthly decision cycle",
     shortSummary:
-      "ADAA selects and combines complementary allocation rules under strategy uncertainty. Its current multi-asset implementation diversifies decision horizons, opportunity views, defensive responses, and persistence. The strategy pool can evolve when evidence supports a change. Official decisions, current drift, and provisional preview states are shown separately.",
+      "ADAA is SlackQuant’s multi-asset portfolio architecture for long-term return and risk management. It combines complementary allocation decisions to reduce dependence on a single investment rule. Its current multi-asset implementation diversifies decision horizons, opportunity views, defensive responses, and persistence. The strategy pool can evolve when evidence supports a change. Effective targets, current drift and next decisions are shown separately; the System page identifies the current portfolio definition.",
     role: "Decision-Diversified Portfolio Architecture",
     ssrnId: "7251518",
     evidenceLabel: "Public Working Paper",
@@ -73,51 +73,51 @@ export const systemItems: SystemItem[] = [
       relatedResearch: "/research/adaa/",
       researchDashboard: "https://slackquant80.github.io/adaa-slackquant/",
       replicationRepository: "https://github.com/slackquant80/adaa-decision-diversification",
-      replication: "https://github.com/slackquant80/adaa-decision-diversification/releases/tag/v1.1.4",
-      archivalRelease: "https://doi.org/10.5281/zenodo.22006841",
+      replication: "https://github.com/slackquant80/adaa-decision-diversification/releases/tag/v1.2.0",
+      archivalRelease: "https://zenodo.org/records/24677470",
     },
   },
   {
     slug: "f2r",
-    title: "Forecast-to-Rank Allocation (F2R)",
-    subtitle: "Machine-Learning Cross-Asset Portfolio Strategy",
+    title: "Multi-View Asset Rotation (MVAR)",
+    subtitle: "A Forecast-Based Multi-Asset Investment Strategy",
     category: "Multi-Asset Strategy",
     systemGroup: "portfolio-strategy",
     prominence: "standard",
     status: "Public live",
     dateLabel: "Monthly decision cycle",
     shortSummary:
-      "Forecast-to-Rank Allocation (F2R) is a live cross-asset strategy combining conventional supervised machine learning with Chronos-2. Forecasts from different models are converted into a common rank-based ordering before the monthly portfolio is formed. The public site explains the model families and decision architecture, while low-level construction parameters remain private.",
+      "Multi-View Asset Rotation (MVAR) is a systematic multi-asset strategy combining conventional machine-learning forecasts and a time-series foundation model. Their views enter a common cross-asset ranking. MVAR offers a return-seeking complement to momentum selection within the broader ADAA framework.",
     role: "Forecast-Ranked Multi-Asset Portfolio Strategy",
     methodsKey: "f2r-system",
-    ssrnId: "7460378",
-    evidenceLabel: "Public Working Paper",
+    ssrnId: "7770281",
+    evidenceLabel: "Working Paper",
     links: {
-      ssrn: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7460378",
-      publicDashboard: "/systems/f2r/dashboard/",
+      ssrn: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7770281",
+      publicDashboard: "/systems/mvar/dashboard/",
       deploymentRepository: "https://github.com/slackquant80/f2r-forecast-to-rank-allocation",
-      relatedResearch: "/research/second-opinion-portfolio/",
+      relatedResearch: "/research/mvar/",
     },
   },
 
   {
     slug: "rama",
-    title: "Risk-Aware Momentum Allocation (RAMA)",
+    title: "Threefold Asset Allocation (TFAA)",
     subtitle: "Momentum Selection and Constrained Minimum-Variance Allocation",
     category: "Multi-Asset Strategy",
     systemGroup: "portfolio-strategy",
     prominence: "standard",
     status: "Public live",
     dateLabel: "Monthly decision cycle",
-    shortSummary: "Risk-Aware Momentum Allocation (RAMA) is a monthly multi-asset strategy that separates market exposure, asset selection, and portfolio sizing. TIP momentum determines offensive or defensive exposure, relative momentum ranks eligible ETFs, and constrained minimum-variance allocation determines offensive weights. The public dashboard reports effective targets, current drift, provisional decisions, and model portfolio performance.",
-    role: "Risk-Aware Multi-Asset Portfolio Strategy",
+    shortSummary: "Threefold Asset Allocation (TFAA) is a monthly multi-asset strategy that separates market exposure, asset selection, and portfolio sizing. TIP momentum determines offensive or defensive exposure, relative momentum ranks eligible ETFs, and constrained minimum-variance allocation determines offensive weights. The strategy contributes a distinct sizing decision to the broader ADAA framework. Its dashboard reports the standalone model portfolio.",
+    role: "Three-Stage Momentum and Risk Allocation",
     methodsKey: "rama-system",
     ssrnId: "7757240",
     evidenceLabel: "Working Paper",
     links: {
       ssrn: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7757240",
-      relatedResearch: "/research/rama/",
-      publicDashboard: "/systems/rama/dashboard/",
+      relatedResearch: "/research/tfaa/",
+      publicDashboard: "/systems/tfaa/dashboard/",
     },
   },
   {
@@ -130,7 +130,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Monthly decision cycle",
     shortSummary:
-      "A three-layer global equity strategy combining ML-based ETF selection, independent regional momentum allocation, and a selective Theme / Sector / Style path. ETF-level decisions are merged into one final portfolio and evaluated against ACWI with daily-first performance and explicit active-risk measures.",
+      "A three-layer global equity strategy combining ML-based ETF selection, a distinct regional momentum allocation process, and a selective Theme / Sector / Style path. ETF-level decisions are merged into one final portfolio and evaluated against ACWI with daily-first performance and explicit active-risk measures.",
     role: "Benchmark-Aware Global Equity ETF Portfolio",
     methodsKey: "equity-alpha-system",
     ssrnId: "7622538",
@@ -222,7 +222,7 @@ export const systemLayerDefinitions: Array<{
     kicker: "Portfolio operating layer",
     title: "Portfolio Operations",
     description:
-      "The portfolio operating layer integrates admitted portfolio providers, governs portfolio-level risk and currency controls, and monitors the resulting portfolio. The current PDS Core combines ADAA and F2R.",
+      "PDS manages the portfolio allocation, risk and currency exposure. The system overview explains the current Core composition.",
     groupKeys: ["portfolio-decision"],
   },
   {
@@ -251,12 +251,24 @@ export const systemLayerDefinitions: Array<{
   },
 ];
 
+// Public route names are separate from stable strategy identifiers.
+export function canonicalStrategyRoute(href: string): string {
+  const routes: Record<string, string> = {
+    "/systems/rama/dashboard/": "/systems/tfaa/dashboard/",
+    "/systems/f2r/dashboard/": "/systems/mvar/dashboard/",
+    "/systems/rama/": "/systems/tfaa/",
+    "/systems/f2r/": "/systems/mvar/",
+    "/research/rama/": "/research/tfaa/",
+  };
+  return routes[href] ?? href;
+}
+
 export function getSystem(slug: string) {
   return systemItems.find((item) => item.slug === slug);
 }
 
 export function getRelatedSystem(researchSlug: string) {
-  return systemItems.find((item) => item.links.relatedResearch === `/research/${researchSlug}/`);
+  return systemItems.find((item) => item.links.relatedResearch === canonicalStrategyRoute(`/research/${researchSlug}/`));
 }
 
 export function getFirstPartyDashboardPaths() {

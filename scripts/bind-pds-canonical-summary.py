@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -272,8 +273,46 @@ def cumulative_path(data: dict[str, Any]) -> list[dict[str, Any]]:
     return out
 
 
-def build_summary(data: dict[str, Any]) -> dict[str, Any]:
+
+
+def core_provider_binding(data: dict[str, Any], receipt: dict[str, Any] | None, clock: dict[str, str]) -> dict[str, Any]:
+    """Bind version to source-owned HTML and independent public binding receipt."""
+    meta = data.get("meta") or {}
+    receipt = receipt or {}
+    key = "portfolio_version_lineage"
+    if key not in meta and key not in receipt:
+        if receipt and receipt.get("active_core_public_identity") != "ADAA + F2R":
+            raise RuntimeError("PDS_LEGACY_PROVIDER_IDENTITY_HOLD")
+        return {"coreProviders": ["ADAA", "F2R"]}
+    line = meta.get(key)
+    if not isinstance(line, dict) or line != receipt.get(key):
+        raise RuntimeError("PDS_SUMMARY_LINEAGE_HOLD")
+    if (receipt.get("status") != "PDS_SLACKQUANT_PUBLIC_BINDING_PASS"
+        or receipt.get("active_core_public_identity") != "ADAA"
+        or line.get("contract") != "SLACKQUANT_SHARED_CORE_LINEAGE_V2"
+        or line.get("architecture") != "ADAA_INTEGRATED_USD_V2"
+        or not isinstance(line.get("version_id"), str)
+        or not re.fullmatch(r"[a-zA-Z0-9_.-]{1,80}", line["version_id"])
+        or not isinstance(line.get("shared_view_sha256"), str)
+        or not re.fullmatch(r"[a-f0-9]{64}", line["shared_view_sha256"])
+        or type(line.get("separate_f2r_capital")) not in (int, float)
+        or line["separate_f2r_capital"] != 0
+        or line.get("adaa_fx_applied") is not False
+        or line.get("decision_state") not in ("OFFICIAL", "TARGET_READY")):
+        raise RuntimeError("PDS_SUMMARY_VERSION_HOLD")
+    if (clock["officialSignal"] != line.get("signal_period")
+        or clock["markThrough"] != line.get("market_through")
+        or clock["executionClose"] != line.get("effective_execution_close")
+        or clock["completedThrough"][:7] != line.get("completed_holding_month_cutoff")
+        or receipt.get("completed_holding_month_cutoff") != line.get("completed_holding_month_cutoff")):
+        raise RuntimeError("PDS_SUMMARY_CLOCK_HOLD")
+    return {"coreProviders": ["ADAA"], "coreVersionId": line["version_id"],
+            "coreSharedViewSha256": line["shared_view_sha256"]}
+
+
+def build_summary(data: dict[str, Any], receipt: dict[str, Any] | None = None) -> dict[str, Any]:
     clock = canonical_clock(data)
+    provider_binding = core_provider_binding(data, receipt, clock)
     adaptive = data["adaptive"]
     adaptive_op = adaptive["operational_summary"][0]
     adaptive_current_available, adaptive_state, adaptive_risk_budget = adaptive_current_binding(adaptive_op)
@@ -300,7 +339,7 @@ def build_summary(data: dict[str, Any]) -> dict[str, Any]:
         "executionClose": clock["executionClose"],
         "markThrough": clock["markThrough"],
         "completedThrough": clock["completedThrough"],
-        "coreProviders": ["ADAA", "F2R"],
+        **provider_binding,
         "adaptiveState": adaptive_state,
         "adaptiveRiskBudget": adaptive_risk_budget,
         "previewAvailable": preview is not None,
@@ -334,7 +373,7 @@ def render_ts(summary: dict[str, Any]) -> str:
   coreWealth: number;
 }};
 
-export type PdsCanonicalPerformanceRow = {{\n  label: string;\n  supportStart: string;\n  supportEnd: string;\n  cumulativeReturn: number;\n  cagr: number;\n  annVol: number;\n  sharpe: number;\n  mdd: number;\n  calmar: number;\n}};\n\nexport type PdsCanonicalSummary = {{\n  contract: "PDS_CANONICAL_PLATFORM_SUMMARY_V1";\n  generatedAt: string;\n  systemAsOfKst: string;\n  officialSignal: string;\n  holdingMonth: string;\n  executionClose: string;\n  markThrough: string;\n  completedThrough: string;\n  coreProviders: string[];\n  adaptiveState: string | null;\n  adaptiveRiskBudget: number | null;\n  previewAvailable: boolean;\n  previewSignal: string | null;\n  previewHolding: string | null;\n  previewThrough: string | null;\n  adaptivePreviewAvailable: boolean;\n  adaptivePreviewState: string | null;\n  adaptivePreviewRiskBudget: number | null;\n  officialFxHedge: number;\n  officialFxZscore: number;\n  previewFxAvailable: boolean;\n  previewFxHedge: number | null;\n  previewFxZscore: number | null;\n  recentMonthlyReturns: PdsCanonicalMonthlyReturnRow[];\n  cumulativePath: PdsCanonicalCumulativeRow[];\n  performance: PdsCanonicalPerformanceRow[];\n}};\n\n// Generated from the current PDS public dashboard.\n// PREVIEW_UNAVAILABLE_IS_VALID_AT_MONTH_END: empty Preview arrays bind as explicit null state.
+export type PdsCanonicalPerformanceRow = {{\n  label: string;\n  supportStart: string;\n  supportEnd: string;\n  cumulativeReturn: number;\n  cagr: number;\n  annVol: number;\n  sharpe: number;\n  mdd: number;\n  calmar: number;\n}};\n\nexport type PdsCanonicalSummary = {{\n  contract: "PDS_CANONICAL_PLATFORM_SUMMARY_V1";\n  generatedAt: string;\n  systemAsOfKst: string;\n  officialSignal: string;\n  holdingMonth: string;\n  executionClose: string;\n  markThrough: string;\n  completedThrough: string;\n  coreProviders: string[];\n  coreVersionId?: string;\n  coreSharedViewSha256?: string;\n  adaptiveState: string | null;\n  adaptiveRiskBudget: number | null;\n  previewAvailable: boolean;\n  previewSignal: string | null;\n  previewHolding: string | null;\n  previewThrough: string | null;\n  adaptivePreviewAvailable: boolean;\n  adaptivePreviewState: string | null;\n  adaptivePreviewRiskBudget: number | null;\n  officialFxHedge: number;\n  officialFxZscore: number;\n  previewFxAvailable: boolean;\n  previewFxHedge: number | null;\n  previewFxZscore: number | null;\n  recentMonthlyReturns: PdsCanonicalMonthlyReturnRow[];\n  cumulativePath: PdsCanonicalCumulativeRow[];\n  performance: PdsCanonicalPerformanceRow[];\n}};\n\n// Generated from the current PDS public dashboard.\n// PREVIEW_UNAVAILABLE_IS_VALID_AT_MONTH_END: empty Preview arrays bind as explicit null state.
 // MONTH_END_UNAVAILABLE_IS_VALID: current Adaptive/Preview states bind as explicit nulls until their execution clocks open.\n// Do not hand-edit numerical values; refresh through the PDS publication workflow.\nexport const pdsCanonicalSummary: PdsCanonicalSummary = {payload} as PdsCanonicalSummary;\n'''
 
 
@@ -342,12 +381,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--html", type=Path, required=True)
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--binding-receipt", type=Path)
     args = ap.parse_args()
     html = args.html.resolve()
     if not html.is_file():
         raise SystemExit(f"canonical PDS public dashboard not found: {html}")
     data = extract_payload(html.read_text(encoding="utf-8-sig"))
-    summary = build_summary(data)
+    receipt = json.loads(args.binding_receipt.read_text(encoding="utf-8-sig")) if args.binding_receipt else None
+    summary = build_summary(data, receipt)
     out = args.output.resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render_ts(summary), encoding="utf-8", newline="\n")

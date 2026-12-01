@@ -13,11 +13,14 @@ import re
 import subprocess
 import sys
 import time
+from paired_core_admission import (admit as admit_paired_core, f2r_ready_market_floor,
+                                   f2r_completed_evidence, check_f2r_evidence_transition)
 
 HOST="slackquant80/slackquant-research"
 F2R="slackquant80/f2r-forecast-to-rank-allocation"
 F2R_SOURCE="src/dashboard/public_data/f2r_public_state.json"
 F2R_TARGET="public/data/systems/f2r/public_state.json"
+F2R_EVIDENCE="public/data/systems/f2r/live_evidence.json"
 RAMA_TARGET="public/assets/systems/rama/index.html"
 RAMA_RECEIVER="scripts/sync-rama-public-candidate.py"
 EQUITY="public/dashboards/equity-alpha/"
@@ -136,19 +139,38 @@ def pinned_public_file(repo, path, commit):
     return data
 
 
+def f2r_rollover_evidence(raw, prior_state, prior_evidence):
+    """Preserve existing same-completed-close evidence; advance only as a pair."""
+    try:
+        data=json.loads(raw)
+        previous=json.loads(prior_state)
+        evidence=json.loads(prior_evidence)
+        old_cut=previous["completed_performance"]["support_end"]
+        new_cut=data["completed_performance"]["support_end"]
+        if evidence["completedThrough"]!=old_cut:
+            raise ValueError("F2R_PRIOR_EVIDENCE_CLOCK")
+        if new_cut==old_cut:
+            return prior_evidence
+        payload=f2r_completed_evidence(data,evidence)
+        return (json.dumps(payload,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
+    except (KeyError,ValueError,TypeError,UnicodeError) as exc:
+        raise Hold("F2R_COMPLETED_EVIDENCE_HOLD: "+str(exc)) from exc
+
+
 def validated_f2r_bytes(raw, platform_main):
     """Run the canonical sync-f2r-static-state.py --check and --write offline.
     Temp directory only. Retain source exact bytes for Pages postdeploy parity.
     """
     script="scripts/sync-f2r-static-state.py"
     state=F2R_TARGET
-    evidence="public/data/systems/f2r/live_evidence.json"
+    evidence=F2R_EVIDENCE
     with tempfile.TemporaryDirectory(prefix="sq_f2r_release_") as work:
         root=Path(work)
         for name in (script,state,evidence):
             target=root/name
             target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(pinned_public_file(HOST,name,platform_main))
+        (root/evidence).write_bytes(f2r_rollover_evidence(raw,(root/state).read_bytes(),(root/evidence).read_bytes()))
         approved=root/"source-approved-f2r-public-state.json"
         approved.write_bytes(raw)
         for action in ("--check","--write"):
@@ -205,15 +227,18 @@ def assert_common_market_clock(pds_tree, eq_tree, f2r_bytes):
             raise Hold("EQUITY_PUBLIC_BENCHMARK_INVALID")
         mtd=f2r["live_state"]["current_mtd"]
         preview=f2r["live_state"]["preview"]
-        if not mtd.get("available") or not preview.get("available"):
+        if mtd.get("available") is preview.get("available") is False:
+            f2r_clocks={"F2R_COMPLETED": f2r_ready_market_floor(f2r)}
+        elif mtd.get("available") and preview.get("available"):
+            f2r_clocks={"F2R_MTD":mtd["as_of_date"],"F2R_PREVIEW":preview["market_cutoff_date"]}
+        else:
             raise Hold("F2R_CURRENT_OR_PREVIEW_NOT_AVAILABLE")
         # PDS public_as_of_date is the KST PUBLICATION DATE (2026-11-11),
         # NOT the last completed NYSE close. Its immutable source-owned
         # dashboard receipt official_mark_through is the MARKET CLOCK (11-10).
         clocks={"PDS":pds_mark["official_mark_through"],
                 "PDS_PUBLIC_AS_OF":pds["public_as_of_date"],
-                "F2R_MTD":mtd["as_of_date"],
-                "F2R_PREVIEW":preview["market_cutoff_date"],
+                **f2r_clocks,
                 "EQUITY":equity["meta"]["marketDataThrough"]}
         for name, value in clocks.items():
             if not isinstance(value,str) or not re.fullmatch(
@@ -222,7 +247,7 @@ def assert_common_market_clock(pds_tree, eq_tree, f2r_bytes):
         floor=clocks["PDS"]
         if clocks["PDS_PUBLIC_AS_OF"] < floor:
             raise Hold("PDS_PUBLICATION_DATE_PRECEDES_SOURCE_MARK")
-        for name in ("F2R_MTD","F2R_PREVIEW","EQUITY"):
+        for name in (*f2r_clocks,"EQUITY"):
             if clocks[name]<floor:
                 raise Hold("PUBLIC_SOURCE_STALE_"+name+"_BELOW_PDS_"+floor)
     except (KeyError,ValueError,UnicodeError,TypeError) as exc:
@@ -292,7 +317,8 @@ def _accepted_review_paths(kind, changed):
                                   "src/data/pds")) for x in changed))
     if kind=="adaa":
         return ADAA_SNAPSHOT in changed and all(
-            x.startswith("public/assets/systems/adaa/") for x in changed)
+            x.startswith("public/assets/systems/adaa/") or
+            x=="public/data/systems/adaa/live_evidence.json" for x in changed)
     if kind=="equity":
         return EQUITY_OVERLAY in changed and set(changed).issubset(EQUITY_PATHS)
     return False
@@ -316,11 +342,34 @@ def _review_public_snapshot(kind, pr, current):
         raise Hold("SOURCE_REVIEW_FILE_LIST_TRUNCATED")
     paths={f["filename"] for f in modified
            if f.get("status") in ("modified","added")}
-    if len(paths)!=len(modified) or not _accepted_review_paths(kind,paths):
+    if len(paths)!=len(modified):
         return None
+    # A source-owned paired PR carries both systems in one immutable head.
+    # Validate the entire union before partitioning for the existing selector.
+    paired=_review_kind(pr.get("title",""))==("pds","adaa")
+    if paired:
+        ap={x for x in paths if x.startswith("public/assets/systems/adaa/") or
+            x=="public/data/systems/adaa/live_evidence.json"}
+        pp=paths-ap
+        if (kind not in ("pds","adaa") or
+            not _accepted_review_paths("pds",pp) or not _accepted_review_paths("adaa",ap)):
+            return None
+        all_paths=paths
+        paths=pp if kind=="pds" else ap
+    else:
+        if not _accepted_review_paths(kind,paths):
+            return None
+        all_paths=paths
     proposed=tree(HOST,pr["head"]["sha"])
-    if any(x not in proposed for x in paths):
+    if any(x not in proposed for x in all_paths):
         raise Hold("SOURCE_REVIEW_DELETED_BLOB_HOLD")
+    if paired:
+        # Reuse the exact existing V2 gate, not a new admission decision.
+        import paired_core_admission as pair_gate
+        merged={**current,**{x:proposed[x] for x in all_paths}}
+        state=pair_gate.read_state(merged,lambda blob:pinned_git_blob_bytes(HOST,blob))
+        if state.get("lineage") is None or state["lineage"].get("contract")!="SLACKQUANT_SHARED_CORE_LINEAGE_V2":
+            raise Hold("SOURCE_PAIRED_V2_LINEAGE_REQUIRED")
     desired={x:proposed[x] for x in paths}
     delta={x:v for x,v in desired.items() if current.get(x)!=v}
     if not delta:
@@ -435,6 +484,8 @@ def f2r_market_floor(raw):
         live=state["live_state"]
         mtd=live["current_mtd"]
         preview=live["preview"]
+        if mtd["available"] is preview["available"] is False:
+            return f2r_ready_market_floor(state)
         dates=(mtd["as_of_date"],preview["market_cutoff_date"])
         if not mtd["available"] or not preview["available"]:
             return ""
@@ -614,7 +665,7 @@ def choose_current_inputs(args):
         raw=pinned_public_file(HOST,F2R_TARGET,main)
     clocks=assert_common_market_clock(merged_pds,merged_eq,raw)
     if expected:
-        for key in ("PDS","F2R_MTD","F2R_PREVIEW","EQUITY"):
+        for key in ("PDS",*(("F2R_COMPLETED",) if "F2R_COMPLETED" in clocks else ("F2R_MTD","F2R_PREVIEW")),"EQUITY"):
             if clocks[key]<expected:
                 raise Hold("CANDIDATE_BELOW_OPERATOR_REQUIRED_CLOSE_"+key+
                            ": required="+expected+" observed="+clocks[key])
@@ -626,6 +677,17 @@ def choose_current_inputs(args):
     changed={**pds,**adaa,**eq}
     if source_blob!=main_tree[F2R_TARGET]:
         changed[F2R_TARGET]=source_blob
+        prior_state=pinned_public_file(HOST,F2R_TARGET,main)
+        if json.loads(prior_state)["completed_performance"]["support_end"]!=state["completed_performance"]["support_end"]:
+            if F2R_EVIDENCE not in main_tree:
+                raise Hold("F2R_PRIOR_EVIDENCE_MISSING")
+            prior_evidence=pinned_public_file(HOST,F2R_EVIDENCE,main)
+            evidence=f2r_rollover_evidence(raw,prior_state,prior_evidence)
+            blob=hashlib.sha1(b"blob "+str(len(evidence)).encode()+b"\x00"+evidence).hexdigest()
+            if blob==main_tree[F2R_EVIDENCE]:
+                raise Hold("F2R_ROLLOVER_EVIDENCE_UNCHANGED")
+            changed[F2R_EVIDENCE]=blob
+            identity["f2r"]["completed_evidence_blob"]=blob
     return main,main_tree,changed,identity
 
 
@@ -693,8 +755,24 @@ def source_inputs(args):
     return selected,main_tree,updates,identity
 
 
+def _check_paired_core(main_tree, updates):
+    # Source-owned receipts must describe one admitted portfolio version.
+    # A candidate overlay cannot activate its own admission policy.
+    cache = {}
+    def read_blob(sha):
+        if sha not in cache:
+            cache[sha] = pinned_git_blob_bytes(HOST, sha)
+        return cache[sha]
+    try:
+        return admit_paired_core(main_tree, updates, read_blob)
+    except (ValueError, KeyError, TypeError, UnicodeError) as exc:
+        raise Hold('PAIRED_CORE_ADMISSION_HOLD: '+str(exc)) from exc
+
+
 def stage(args):
     main,main_tree,updates,identity=source_inputs(args)
+    if updates:
+        _check_paired_core(main_tree, updates)
     if not updates:
         # Explicit no-op: no PR, no new Actions and no Pages deployment.
         return None,identity,False
@@ -709,11 +787,11 @@ def stage(args):
             MARKER not in (combined.get("body") or "") or
             json.dumps(identity,sort_keys=True) not in (combined.get("body") or "")):
             raise Hold("EXISTING_COMBINED_REVIEW_BASE_OR_PROVENANCE_HOLD")
-        if "rama" in identity:
+        if "rama" in identity or F2R_EVIDENCE in updates:
             reviewed=tree(HOST,combined["head"]["sha"])
             actual={k:v for k,v in reviewed.items() if main_tree.get(k)!=v}
             if actual!=updates or set(main_tree)-set(reviewed):
-                raise Hold("RAMA_EXISTING_COMBINED_REVIEW_TREE_HOLD")
+                raise Hold("RAMA_EXISTING_COMBINED_REVIEW_TREE_HOLD" if "rama" in identity else "F2R_EXISTING_COMBINED_REVIEW_TREE_HOLD")
         return combined,identity,False
     if not args.stage:
         raise Hold("SOURCE_READY_NO_NEW_PR_REQUESTED")
@@ -737,6 +815,16 @@ def stage(args):
             "encoding":"base64"})
         if imported.get("sha")!=expected:
             raise Hold("F2R_PLATFORM_GIT_BLOB_IMPORT_PARITY_HOLD")
+    if F2R_EVIDENCE in updates:
+        if F2R_TARGET not in updates or identity.get("f2r",{}).get("completed_evidence_blob")!=updates[F2R_EVIDENCE]:
+            raise Hold("F2R_ATOMIC_COMPLETED_EVIDENCE_HOLD")
+        evidence=f2r_rollover_evidence(approved,pinned_public_file(HOST,F2R_TARGET,main),pinned_public_file(HOST,F2R_EVIDENCE,main))
+        expected=hashlib.sha1(b"blob "+str(len(evidence)).encode()+b"\x00"+evidence).hexdigest()
+        if expected!=updates[F2R_EVIDENCE]:
+            raise Hold("F2R_COMPLETED_EVIDENCE_BYTES_CHANGED")
+        imported=gh(f"repos/{HOST}/git/blobs","POST",{"content":base64.b64encode(evidence).decode("ascii"),"encoding":"base64"})
+        if imported.get("sha")!=expected:
+            raise Hold("F2R_COMPLETED_EVIDENCE_IMPORT_PARITY_HOLD")
     if RAMA_TARGET in updates:
         raw,rama=validated_rama_bytes(args,main,getattr(args,"expected_market_close","") or "")
         if rama!=identity.get("rama") or rama["blob"]!=updates[RAMA_TARGET]:
@@ -888,6 +976,20 @@ def publish(args,combined):
             break
         time.sleep(15)
     else: raise Hold("RELEASE_CI_UNCONFIRMED_NO_MERGE")
+    # Recheck the exact approved head against the current main tree immediately
+    # before publication, including existing combined review reuse.
+    if gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"] != main:
+        raise Hold('PAIRED_CORE_RELEASE_BASE_CHANGED')
+    base_tree = tree(HOST, main)
+    proposed_tree = tree(HOST, head)
+    if set(base_tree) - set(proposed_tree):
+        raise Hold('PAIRED_CORE_RELEASE_TREE_DELETIONS')
+    _check_paired_core(base_tree, {k:v for k,v in proposed_tree.items() if base_tree.get(k)!=v})
+    try:
+        check_f2r_evidence_transition(base_tree, proposed_tree,
+            lambda sha:pinned_git_blob_bytes(HOST,sha))
+    except (KeyError,ValueError,TypeError,UnicodeError) as exc:
+        raise Hold('F2R_PREMERGE_EVIDENCE_HOLD: '+str(exc)) from exc
     merged=gh(f"repos/{HOST}/pulls/{combined['number']}/merge","PUT",
               {"sha":head,"merge_method":"squash",
                "commit_title":"Publish approved four-system Pages release"})

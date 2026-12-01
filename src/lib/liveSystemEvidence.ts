@@ -53,3 +53,93 @@ export function getLiveSystemEvidence(system: "adaa" | "f2r"): LiveSystemEvidenc
   }
   return payload;
 }
+
+
+type CoreLineage = {
+  contract: string; architecture: string; version_id: string;
+  market_through: string; signal_period: string; completed_holding_month_cutoff: string;
+  shared_view_sha256: string; separate_f2r_capital: number; adaa_fx_applied: boolean;
+  decision_state: string; effective_execution_close: string;
+};
+
+export type CoreComponent = { id: string; name: string; origin: string; role: string; system_url: string | null };
+type CoreComponentRoster = { version_id: string; shared_view_sha256: string; entries: CoreComponent[] };
+
+type CoreReceipt = {
+  status?: string; active_core_public_identity?: string; artifact?: string;
+  validation_status?: string; contract_id?: string; official_mark_through?: string;
+  market_data_through?: string; official_signal_period?: string; official_signal_month?: string;
+  completed_holding_month_cutoff?: string; portfolio_version_lineage?: CoreLineage;
+  component_roster?: CoreComponentRoster;
+};
+
+export type PublishedCoreVersion = { integrated: false } | { integrated: true; lineage: CoreLineage; components: CoreComponent[] };
+
+function requireCore(ok: unknown, reason: string): asserts ok {
+  if (!ok) throw new Error(reason);
+}
+
+function stable(value: unknown): string {
+  if (Array.isArray(value)) return "[" + value.map(stable).join(",") + "]";
+  if (value && typeof value === "object") {
+    const obj = value as Record<string, unknown>;
+    return "{" + Object.keys(obj).sort().map(k => JSON.stringify(k) + ":" + stable(obj[k])).join(",") + "}";
+  }
+  return JSON.stringify(value) ?? "undefined";
+}
+
+export function resolvePublishedCoreVersion(binding: CoreReceipt, mark: CoreReceipt, meta: CoreReceipt): PublishedCoreVersion {
+  requireCore(binding.status === "PDS_SLACKQUANT_PUBLIC_BINDING_PASS" && mark.status === "PASS" && meta.validation_status === "PASS_RAW_PARITY", "CORE_PUBLIC_RECEIPT_STATUS");
+  const lines = [binding, mark, meta].map(x => x.portfolio_version_lineage);
+  if ([binding, mark, meta].every(x => !Object.prototype.hasOwnProperty.call(x, "portfolio_version_lineage"))) {
+    requireCore(binding.active_core_public_identity === "ADAA + F2R" && mark.artifact === "PDS_PUBLIC_CANONICAL_MIRROR_V1" && meta.contract_id === "ADAA_VIEW_SNAPSHOT_V1_0", "CORE_LEGACY_IDENTITY");
+    requireCore(meta.component_roster === undefined, "CORE_LEGACY_COMPONENT_ROSTER");
+    return { integrated: false };
+  }
+  const line = lines[0];
+  requireCore(line && lines.every(x => x && stable(x) === stable(line)), "CORE_PUBLIC_LINEAGE_MISMATCH");
+  requireCore(line.contract === "SLACKQUANT_SHARED_CORE_LINEAGE_V2" && line.architecture === "ADAA_INTEGRATED_USD_V2" && /^[a-zA-Z0-9_.-]{1,80}$/.test(line.version_id) && /^[a-f0-9]{64}$/.test(line.shared_view_sha256), "CORE_PUBLIC_VERSION");
+  requireCore(binding.active_core_public_identity === "ADAA" && meta.contract_id === "ADAA_VIEW_SNAPSHOT_V2_0" && line.separate_f2r_capital === 0 && line.adaa_fx_applied === false, "CORE_PUBLIC_ARCHITECTURE");
+  requireCore(mark.official_mark_through === line.market_through && meta.market_data_through === line.market_through && mark.official_signal_period === line.signal_period && meta.official_signal_month === line.signal_period && binding.completed_holding_month_cutoff === line.completed_holding_month_cutoff, "CORE_PUBLIC_CLOCK");
+  requireCore(line.decision_state === "OFFICIAL" || line.decision_state === "TARGET_READY", "CORE_PUBLIC_DECISION");
+  const roster = meta.component_roster;
+  requireCore(roster && roster.version_id === line.version_id && roster.shared_view_sha256 === line.shared_view_sha256 && Array.isArray(roster.entries), "CORE_COMPONENT_BINDING");
+  const ids = ["HAA","BAA","ADM","FAA","LAA","RAMA","F2R"];
+  requireCore(stable(roster.entries.map(x => x.id)) === stable(ids), "CORE_COMPONENT_SET");
+  requireCore(roster.entries.every(x => stable(Object.keys(x).sort()) === stable(["id","name","origin","role","system_url"]) && typeof x.name === "string" && x.name.length > 0 && typeof x.role === "string" && x.role.length > 0 && x.origin === (x.id === "RAMA" || x.id === "F2R" ? "Independent SlackQuant research" : "Published-rule adaptation") && x.system_url === (x.id === "RAMA" ? "/systems/rama/" : x.id === "F2R" ? "/systems/f2r/" : null)), "CORE_COMPONENT_DISCLOSURE");
+  return { integrated: true, lineage: line, components: roster.entries };
+}
+
+export function getPublishedCoreVersion(): PublishedCoreVersion {
+  const root = path.join(process.cwd(), "public");
+  const binding = JSON.parse(fs.readFileSync(path.join(root, "data/systems/pds/PDS_PUBLIC_BINDING_RECEIPT.json"), "utf8"));
+  const mark = JSON.parse(fs.readFileSync(path.join(root, "assets/systems/pds/PDS_PUBLIC_DASHBOARD_RECEIPT.json"), "utf8"));
+  const raw = fs.readFileSync(path.join(root, "assets/systems/adaa/snapshot.js"), "utf8");
+  const parsed = raw.match(/^\s*window\.ADAA_SNAPSHOT\s*=\s*(\{[\s\S]*\})\s*;\s*$/);
+  requireCore(parsed, "CORE_PUBLIC_SNAPSHOT_PARSE");
+  return resolvePublishedCoreVersion(binding, mark, JSON.parse(parsed[1]).snapshot_meta);
+}
+
+export function assertAdaaCoreEvidence(version: PublishedCoreVersion, evidence: LiveSystemEvidence): void {
+  requireCore(evidence.system === "ADAA", "ADAA_EVIDENCE_SYSTEM");
+  if (!version.integrated) {
+    requireCore(evidence.sourceAuthority === "ADAA PUBLIC_VIEW_SNAPSHOT", "ADAA_LEGACY_EVIDENCE");
+    return;
+  }
+  requireCore(evidence.sourceAuthority === "ADAA source-owned integrated USD Core · completed history only" && evidence.primaryLabel === "ADAA Core · USD", "ADAA_V2_EVIDENCE_IDENTITY");
+  requireCore(evidence.completedThrough === evidence.supportEnd && evidence.completedThrough.slice(0, 7) === version.lineage.completed_holding_month_cutoff && evidence.completedThrough <= version.lineage.market_through, "ADAA_V2_EVIDENCE_CLOCK");
+  requireCore(!evidence.benchmarkLabel && !evidence.referenceLabel && !evidence.metrics.benchmark && !evidence.metrics.reference && evidence.path.every(x => x.benchmark === undefined) && evidence.recentMonthly.every(x => x.benchmark === undefined), "ADAA_V2_EVIDENCE_SCOPE");
+}
+
+export function assertPdsCoreSummary(version: PublishedCoreVersion, state: {
+  coreProviders: string[]; coreVersionId?: string; coreSharedViewSha256?: string;
+  officialSignal: string; markThrough: string; completedThrough: string; executionClose: string;
+}): void {
+  if (!version.integrated) {
+    requireCore(stable(state.coreProviders) === stable(["ADAA", "F2R"]) && state.coreVersionId === undefined && state.coreSharedViewSha256 === undefined, "PDS_LEGACY_SUMMARY");
+    return;
+  }
+  const l = version.lineage;
+  requireCore(stable(state.coreProviders) === stable(["ADAA"]) && state.coreVersionId === l.version_id && state.coreSharedViewSha256 === l.shared_view_sha256, "PDS_V2_SUMMARY_IDENTITY");
+  requireCore(state.officialSignal === l.signal_period && state.markThrough === l.market_through && state.completedThrough.slice(0, 7) === l.completed_holding_month_cutoff && state.executionClose === l.effective_execution_close, "PDS_V2_SUMMARY_CLOCK");
+}

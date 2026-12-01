@@ -14,6 +14,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from paired_core_admission import check_f2r_completed_pair, f2r_ready_market_floor
 
 BASE = "https://research.slackquant.com"
 F2R_SOURCE = ("https://raw.githubusercontent.com/slackquant80/"
@@ -119,6 +120,11 @@ def audit(raw: dict[str, bytes], source_f2r: bytes) -> dict:
             "F2R_TOP4_OR_SCHEMA_HOLD")
     require(f2r["completed_performance"]["as_of_date"] == fe["completedThrough"],
             "F2R_PUBLIC_COMPLETED_EVIDENCE_DRIFT")
+    check_f2r_completed_pair(f2r, fe)
+    if mtd["available"] is preview["available"] is False:
+        f2r_ready_market_floor(f2r)
+    else:
+        require(mtd["available"] is preview["available"] is True, "F2R_MIXED_AVAILABILITY_HOLD")
     if mtd["available"]:
         require(mtd["as_of_date"] >= fe["completedThrough"], "F2R_MTD_STALE")
     if preview["available"]:

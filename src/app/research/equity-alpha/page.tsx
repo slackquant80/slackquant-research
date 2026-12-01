@@ -14,9 +14,9 @@ const paperMetrics = [
 ] as const;
 
 export const metadata: Metadata = {
-  title: "What Do Additional Models Add to a Global Equity Portfolio?",
+  title: "Global Equity Alpha: A Multi-Engine Approach to ETF Portfolio Construction",
   description:
-    "Published Equity Alpha research on ETF selection, regional allocation, selective tilts, and ACWI-relative portfolio outcomes. SSRN 7622538.",
+    "Strategy research on Global Equity Alpha, multi-engine ETF portfolio construction, and ACWI-relative return and risk. SSRN 7622538.",
   alternates: { canonical: "/research/equity-alpha/" },
 };
 
@@ -31,7 +31,7 @@ export default function EquityAlphaResearchPage() {
       <div className="shell detail-layout">
         <aside className="toc">
           <strong>On this page</strong>
-          <a href="#overview">Overview</a>
+          <a href="#overview">Strategy Overview</a>
           <a href="#question">Research Question</a>
           <a href="#findings">Key Findings</a>
           <a href="#evidence">Published Evidence</a>
@@ -43,12 +43,13 @@ export default function EquityAlphaResearchPage() {
 
         <div>
           <section className="prose-section" id="overview">
-            <h2>Overview</h2>
+            <h2>Strategy Overview</h2>
             <p className="lede">
-              More models do not automatically produce a better equity portfolio.
-              This research asks what regional and selective allocations contribute
-              after their positions are combined with a machine-learning ETF selection
-              engine and evaluated against ACWI.
+              Global Equity Alpha is a systematic equity ETF strategy designed to seek
+              long-term excess returns relative to ACWI. It combines primary ETF
+              selection, benchmark-aware regional allocation, and selective alpha
+              opportunities in one portfolio. The study tests what each engine adds
+              rather than assuming that more models necessarily improve results.
             </p>
             <p className="body-copy">
               The study examines one investable global equity ETF portfolio, not three
@@ -196,10 +197,10 @@ export default function EquityAlphaResearchPage() {
               </div>
             </div>
             <p className="body-copy">
-              The published configuration assigns 75% to Primary selection,
+              The historical specification tested in the paper assigns 75% to Primary selection,
               20% to Regional allocation, and 5% to Selective Alpha. These are
               capital allocations to the three components; their internal
-              ranking and portfolio weights are different quantities. ETF
+              ranking and portfolio weights are different quantities. This is a tested specification, not a claim of optimal or permanent weights. ETF
               positions are merged by ticker before the final portfolio is
               traded and evaluated.
             </p>
