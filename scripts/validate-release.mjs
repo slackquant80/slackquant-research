@@ -152,7 +152,15 @@ runPython("Platform source audit", "scripts/validate-platform-full-audit.py");
 runNpm("Typecheck", "typecheck");
 runNpm("Build static site", "build");
 
-runPython("Platform built-output audit", "scripts/validate-platform-full-audit.py", ["--require-build"]);
+// External destinations are probed once on an editorial release, not on routine
+// data-only refreshes or PR builds. Keep the canonical release entrypoint singular.
+const linkAuditMode = process.env.SLACKQUANT_LINK_AUDIT_MODE || "off";
+const changedPaths = linkAuditMode === "editorial-change"
+  ? capture("git", ["diff", "--name-only", "HEAD^", "HEAD"]).split(/\r?\n/).filter(Boolean)
+  : [];
+const editorialChange = changedPaths.some(p => /^(src\/(app|components)\/|public\/methods\/|public\/resources\/|src\/data\/(research|methods|systems)\.ts$)/.test(p));
+const probeExternal = linkAuditMode === "explicit" || (linkAuditMode === "editorial-change" && (editorialChange || changedPaths.length === 0));
+runPython("Platform built-output audit", "scripts/validate-platform-full-audit.py", ["--require-build", ...(probeExternal ? ["--probe-external"] : [])]);
 runPython("Methods UI built-output audit", "scripts/validate-methods-ui-integrity.py", ["--require-build"]);
 runPython("F2R documentation built-output audit", "scripts/validate-f2r-documentation.py", ["--require-build"]);
 runPython("Consolidated systems / methods / indexability gate", "scripts/validate-three-systems-surface.py", ["--require-build"]);
