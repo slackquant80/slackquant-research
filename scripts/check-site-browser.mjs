@@ -107,6 +107,11 @@ async function run(){
       need(map&&['HAA','BAA','ADM','FAA','LAA','TFAA','MVAR','ADAA','Portfolio Decision System'].every(x=>map.text.includes(x)),'ARCHITECTURE_MAP_MISSING_OR_INCOMPLETE');
       need(map.state==='active'||(map.state==='published-design'&&map.text.includes('previous portfolio definition')),'ARCHITECTURE_RELEASE_BOUNDARY');
       result.architectureState=map.state;
+      if(route==='/systems/pds/'){
+        const note=await c.eval('Array.from(document.querySelectorAll(".evidence-note")).map(x=>x.innerText).find(x=>x.includes("frozen controller"))||""');
+        need(map.state==='active'?note.includes('is applied to the integrated Core'):note.includes('is operating under the previous portfolio definition')&&note.includes('separate transfer assessment'),'PDS_ADAPTIVE_PARENT_WORDING_MISMATCH');
+        result.checks.push('PDS_ADAPTIVE_PARENT_WORDING_PARITY');
+      }
       result.checks.push('VISIBLE_SEVEN_STRATEGY_DESIGN');
     }
     if(route==='/systems/')for(const name of ['pds','adaa','mvar','tfaa','equity-alpha'])need(s.links.some(x=>x.includes('/systems/'+name+'/')),'SYSTEM_LINK_MISSING_'+name);

@@ -239,8 +239,7 @@ export default function PdsSystemPage() {
               </div>
             </div>
             <div className="evidence-note">
-              The frozen controller was trained under the previous Core parent definition and is currently applied to the revised
-              Core without automatic retraining. Historical prior-parent results are therefore not a current-Core Adaptive track record.
+              {integrated ? "The frozen controller was trained under the previous Core definition and is applied to the integrated Core without automatic retraining. Historical prior-parent results are therefore not a current-Core Adaptive track record." : "The frozen controller is operating under the previous portfolio definition. Applying it to the revised integrated Core requires a separate transfer assessment; the earlier Adaptive results do not establish a track record for the revised portfolio."}
               Current Adaptive state and risk budget remain visible in the public dashboard; low-level controller settings,
               seeds, and model artifacts remain internal.
             </div>
