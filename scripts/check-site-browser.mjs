@@ -153,6 +153,8 @@ async function run(){
       need(evidence,'RAMA_SYSTEM_EVIDENCE_MISSING');
       const clock=await c.eval('(()=>{const m=document.querySelector(".paper-meta")?.innerText||"";const p=document.querySelector("#empirical-evidence")?.innerText||"";return m.includes("Public live")&&m.includes("Completed through")&&p.includes("Calendar-month performance is completed through")&&p.includes("execution-to-execution holding periods through")&&p.includes("Recent Completed Monthly Returns")})()');
       need(clock,'RAMA_CALENDAR_AND_HOLDING_CLOCK_DISCLOSURE');
+      const signalCopy=await c.eval('(()=>{const op=document.querySelector("#operation")?.innerText||"";return op.includes("Effective signal:")&&!op.includes("Last completed signal:")})()');
+      need(signalCopy,'TFAA_EFFECTIVE_SIGNAL_DISTINCTION');
       result.checks.push('RAMA_SYSTEM_COMPLETED_EVIDENCE');
     }
     if(route===ramaResearch||route==='/systems/tfaa/'||route==='/systems/'){
@@ -170,6 +172,7 @@ async function run(){
     }
     if(route==='/research/mvar/'){
       need(s.h1.includes('Multi-View Asset Rotation')&&s.links.some(x=>x.includes('abstract_id=7770281'))&&s.links.some(x=>new URL(x).pathname==='/systems/mvar/')&&s.links.some(x=>new URL(x).pathname==='/systems/mvar/dashboard/'),'MVAR_RESEARCH_IDENTITY_AND_LINKS');
+      need(s.links.some(x=>new URL(x).pathname==='/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf'),'MVAR_CURRENT_DOCUMENTATION_LINK');
       result.checks.push('MVAR_RESEARCH_IDENTITY_AND_LINKS');
     }
     if(route==='/research/equity-alpha/')need(s.h1.includes('Global Equity Alpha')&&s.links.some(x=>x.includes('abstract_id=7622538')),'EQUITY_REVISED_PAPER_IDENTITY');
@@ -199,6 +202,8 @@ async function run(){
       const links=await c.eval('(()=>[...document.querySelectorAll("a[href]")].filter(a=>new URL(a.href).pathname==="/systems/mvar/dashboard/").map(a=>({target:a.target,rel:a.rel,app:a.dataset.sqDashboardApp})))()');
       need(links.length===3,'F2R_DASHBOARD_LINK_COUNT_'+links.length);
       need(links.every(a=>a.target==='_blank'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer')&&a.app==='true'),'F2R_DASHBOARD_NEW_TAB_POLICY_FAILURE_'+JSON.stringify(links));
+      const detail=await c.eval('(()=>{const m=document.querySelector(".paper-meta")?.innerText||"";const p=document.querySelector("#process")?.innerText||"";return /Completed through 20\\d{2}-\\d{2}-\\d{2}/.test(m)&&p.includes("25% target weights")&&p.includes("10 basis points")})()');
+      need(detail,'MVAR_SYSTEM_CLOCK_AND_IMPLEMENTATION_DISCLOSURE');
       result.checks.push('F2R_THREE_DASHBOARD_LINKS_NEW_TAB');
     }
     if(route.startsWith('/systems/')&&route!='/systems/'&&!route.endsWith('/dashboard/'))need(s.links.some(x=>route==='/systems/scenario-stress-lab/'?x.includes('multi-asset-scenario-stress-lab.streamlit.app'):x.includes('dashboard')),'DASHBOARD_LINK_MISSING');

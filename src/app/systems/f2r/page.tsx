@@ -41,6 +41,7 @@ export default function F2rSystemPage() {
           <div className="paper-meta">
             <span>{item.status}</span>
             <span>Monthly decision cycle</span>
+            <span>Completed through {liveEvidence.completedThrough}</span>
             <span>Conventional ML + Chronos-2 · rank-based portfolio formation</span>
           </div>
           <div className="actions">
@@ -119,7 +120,7 @@ export default function F2rSystemPage() {
               <div className="system-role-card">
                 <div className="kicker">03 · Allocate</div>
                 <h3>Translate ranks into the portfolio target</h3>
-                <p>A separate allocation rule maps the final ordering into the monthly model portfolio under a defined timing, turnover, cost, and accounting process.</p>
+                <p>The four highest-ranked ETFs receive equal 25% target weights. Signals use completed month-end data, with the new target effective at the next trading-day close and 10 basis points charged per dollar bought or sold.</p>
               </div>
             </div>
             <div className="evidence-note">
@@ -185,14 +186,14 @@ export default function F2rSystemPage() {
             <div className="kicker">Live operation</div>
             <h2>Effective decisions, ready targets and provisional previews</h2>
             <p className="body-copy">
-              The dashboard distinguishes an effective monthly target from a completed month-end target awaiting execution.
+              The investable universe comprises eleven ETFs: SPY, QQQ, IWM, EFA, EEM, VNQ, DBC, IEF, TLT, EWY and GLD. The dashboard distinguishes an effective monthly target from a completed month-end target awaiting execution.
               Intramonth Preview is provisional and can change before the signal closes. Neither an unexecuted target
               nor a Preview is included in completed performance. Research evidence remains separate from current operation.
             </p>
             <div className="repro-links documentation-artifacts">
               {dashboardHref ? (
                 <a className="artifact artifact-primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app={dashboardIsFirstPartyApp ? "true" : undefined}>
-                  <span className="artifact-kicker">LIVE SYSTEM</span>
+                  <span className="artifact-kicker">PUBLIC DASHBOARD</span>
                   <strong>MVAR Public Dashboard</strong>
                   <small>Official decision, intramonth preview, historical performance, and portfolio target history.</small>
                   <span className="artifact-action">Open Dashboard ↗</span>
