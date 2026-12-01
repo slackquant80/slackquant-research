@@ -174,7 +174,12 @@ async function run(){
       need(frame.found&&frame.ready==='complete'&&frame.chars>=300,'DASHBOARD_IFRAME_NOT_RENDERED');
       result.iframe={src:frame.src,contentChars:frame.chars};result.checks.push('IFRAME_CONTENT_RENDERED');
       if(route==='/systems/tfaa/dashboard/'){
-        need(new URL(frame.src).pathname==='/assets/systems/tfaa/index.html','RAMA_WRONG_IFRAME');
+        // The canonical TFAA page deliberately embeds the existing byte-verified asset.
+        // Storage path is not public-facing strategy branding; do not duplicate or rename the payload.
+        need(new URL(frame.src).origin===new URL(base).origin&&new URL(frame.src).pathname==='/assets/systems/rama/index.html','TFAA_WRONG_IFRAME');
+        const brand=await c.eval('(()=>{const f=document.querySelector("iframe"),d=f.contentDocument;return {frameTitle:f.title,documentTitle:d.title}})()');
+        need(brand.frameTitle==='TFAA Public Dashboard'&&brand.documentTitle==='TFAA | Portfolio Dashboard','TFAA_DASHBOARD_BRAND_'+JSON.stringify(brand));
+        result.checks.push('TFAA_CANONICAL_EMBED_AND_BRAND');
         for(const name of ['overview','performance','history','signals','method']){
           const key=JSON.stringify(name);
           const ok=await c.eval('(()=>{const d=document.querySelector("iframe").contentDocument;const b=d.querySelector("button[data-page="+ '+key+' +"]");if(!b)return false;b.click();const p=d.getElementById('+key+');return b.getAttribute("aria-selected")==="true"&&p&&!p.hidden&&p.getBoundingClientRect().width>0})()');
