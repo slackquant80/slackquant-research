@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DOC_REL = Path("public/resources/systems/f2r/F2R_System_Documentation_v2.1.pdf")
 LEGACY_DOC_REL = Path("public/resources/systems/f2r/F2R_System_Documentation_v1.0.pdf")
 DOC_SHA256 = "971337d86361071ba88ce328dbf615e8a862ea199df5cca6b87c710666849cea"
+REVISED_DOC_REL = Path("public/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf")
+REVISED_DOC_SHA256 = "fa03e82f1d0f68536b1f1570a6111e44e1ebc052e790f4df8acc1a52f9a6c1ea"
 PAGE_REL = Path("src/app/systems/f2r/page.tsx")
 METHODS_REL = Path("src/data/methods.ts")
 
@@ -35,6 +37,10 @@ def main() -> int:
     require_file(page, "F2R System page")
     require_file(methods, "Methods registry")
     require_file(doc, "F2R System Documentation v2.1 PDF")
+    revised = ROOT / REVISED_DOC_REL
+    require_file(revised, "MVAR System Documentation v3.0 PDF")
+    if revised.read_bytes()[:5] != b"%PDF-" or sha256(revised) != REVISED_DOC_SHA256:
+        raise RuntimeError("MVAR System Documentation v3.0 hash mismatch")
     if legacy_doc.exists():
         raise RuntimeError("legacy F2R System Documentation v1.0 remains publicly addressable")
 
@@ -42,6 +48,8 @@ def main() -> int:
     for token in [
         "/resources/systems/f2r/F2R_System_Documentation_v2.1.pdf",
         "Previous System Documentation (v2.1) ↗",
+        "/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf",
+        "System Documentation (v3.0) ↗",
         "Multi-View Asset Rotation (MVAR)",
         "Chronos-2",
         "Pretrained time-series model",
@@ -89,12 +97,18 @@ def main() -> int:
         require_file(built, "built F2R System Documentation v2.1 PDF")
         if built.read_bytes()[:5] != b"%PDF-" or sha256(built) != DOC_SHA256:
             raise RuntimeError("built F2R System Documentation v2.1 PDF mismatch")
+        revised_built = ROOT / "out/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf"
+        require_file(revised_built, "built MVAR System Documentation v3.0 PDF")
+        if sha256(revised_built) != REVISED_DOC_SHA256:
+            raise RuntimeError("built MVAR System Documentation v3.0 hash mismatch")
         legacy_built = ROOT / "out/resources/systems/f2r/F2R_System_Documentation_v1.0.pdf"
         if legacy_built.exists():
             raise RuntimeError("legacy built F2R System Documentation v1.0 remains")
         built_page = ROOT / "out/systems/f2r/index.html"
         require_file(built_page, "built F2R System page")
         html = built_page.read_text(encoding="utf-8-sig", errors="replace")
+        if "/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf" not in html or "System Documentation (v3.0)" not in html:
+            raise RuntimeError("built MVAR System page is missing current v3.0 documentation")
         if "/resources/systems/f2r/F2R_System_Documentation_v2.1.pdf" not in html or "System Documentation" not in html:
             raise RuntimeError("built F2R System page is missing the v2.1 documentation link")
         if "Multi-View Asset Rotation" not in html:

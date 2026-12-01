@@ -8,6 +8,8 @@ import re
 import sys
 import zipfile
 from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,6 +22,70 @@ def need(rel: str, *tokens: str) -> str:
         if token not in s:
             raise RuntimeError(f"{rel}: missing contract token: {token}")
     return s
+
+def audit_built_links(root: Path) -> None:
+    """Exhaustive static first-party destination and fragment audit."""
+    class Page(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.ids = set()
+            self.anchors = []
+            self.current = None
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if a.get("id"):
+                self.ids.add(a["id"])
+            if tag == "a":
+                if a.get("name"):
+                    self.ids.add(a["name"])
+                if a.get("href") is not None:
+                    self.current = [a["href"], a.get("class", "").split(), ""]
+                    self.anchors.append(self.current)
+
+        def handle_data(self, data):
+            if self.current is not None:
+                self.current[2] += data
+
+        def handle_endtag(self, tag):
+            if tag == "a":
+                self.current = None
+
+    origin = "https://research.slackquant.com"
+    pages = {}
+    for file in root.rglob("*.html"):
+        page = Page()
+        page.feed(file.read_text(encoding="utf-8-sig"))
+        pages[file] = page
+    urls, external, failures = set(), set(), []
+    for file, page in pages.items():
+        route = "/" + file.relative_to(root).as_posix()
+        if route.endswith("/index.html"):
+            route = route[:-10]
+        for href, classes, label in page.anchors:
+            if ("ext" in classes and "↗" in label) or "↗ ↗" in label:
+                failures.append(f"duplicate arrow: {route} {label.strip()}")
+            u = urlsplit(urljoin(origin + route, href.strip()))
+            urls.add(u.geturl())
+            if u.scheme not in ("http", "https"):
+                continue
+            if u.netloc != "research.slackquant.com":
+                external.add(u.geturl())
+                continue
+            target = root / unquote(u.path).lstrip("/")
+            candidates = [target, target / "index.html"]
+            if target.suffix == "":
+                candidates.append(target.with_suffix(".html"))
+            dest = next((f for f in candidates if f.is_file()), None)
+            if dest is None:
+                failures.append(f"missing destination: {route} -> {u.geturl()}")
+            elif u.fragment and dest in pages and unquote(u.fragment) not in pages[dest].ids:
+                failures.append(f"missing fragment: {route} -> {u.geturl()}")
+    print(f"STATIC_LINK_AUDIT pages={len(pages)} unique_links={len(urls)} external_inventory={len(external)} failures={len(failures)}")
+    print("External destinations inventoried; HTTP availability requires separate hosted checks.")
+    if failures:
+        raise RuntimeError("Built link audit:\n" + "\n".join(failures))
+
 
 def main() -> int:
     require_build = "--require-build" in sys.argv[1:]
@@ -520,6 +586,8 @@ def main() -> int:
         "f2rPublishedEvidence",
         "/resources/systems/f2r/F2R_System_Documentation_v2.1.pdf",
         "Previous System Documentation (v2.1) ↗",
+        "/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf",
+        "System Documentation (v3.0) ↗",
     )
     for forbidden in ("252-session", "C3_REX_SCORE_CHRONOS20", "C3_REX", "exact contribution weight"):
         if forbidden in f2r:
@@ -642,7 +710,7 @@ def main() -> int:
         "60/40 SPY/IEF",
         "For historical research results, including the seven-strategy extension",
         "ADAA Foundation Research page",
-        "IntegratedPortfolioMap components={version.components}",
+        "IntegratedPortfolioMap components={version.integrated ? version.components : undefined}",
         "Seven constituent strategies.",
         "Before release, ADAA refreshes its",
         "market and FX inputs",
@@ -799,14 +867,23 @@ def main() -> int:
         if not built_f2r_doc.is_file() or built_f2r_doc.read_bytes()[:5] != b"%PDF-":
             raise RuntimeError("built F2R System Documentation v2.1 PDF missing or invalid")
 
+        for rel, digest in [("/resources/systems/pds/PDS_System_Documentation_v2.0.pdf", "6c6e16a2250a0d7632b965fd5e65278424ae0e72d55b403c1a85a0b1a5cfccc8"), ("/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf", "fa03e82f1d0f68536b1f1570a6111e44e1ebc052e790f4df8acc1a52f9a6c1ea")]:
+            current_doc = ROOT / ("out" + rel)
+            if not current_doc.is_file() or hashlib.sha256(current_doc.read_bytes()).hexdigest() != digest:
+                raise RuntimeError(f"Built current system documentation missing or mismatched: {rel}")
         built_pds = (ROOT / "out/systems/pds/index.html").read_text(encoding="utf-8-sig", errors="replace")
+        if "/resources/systems/pds/PDS_System_Documentation_v2.0.pdf" not in built_pds or "System Documentation (v2.0)" not in built_pds:
+            raise RuntimeError("Current PDS v2.0 documentation link missing")
         for token in ["Recent Completed Monthly Returns", "Core + Dynamic FX", "Adaptive + Dynamic FX"]:
             if token not in built_pds:
                 raise RuntimeError(f"built PDS recent-month chart missing token: {token}")
 
+    if require_build:
+        audit_built_links(ROOT / "out")
+
     print("PLATFORM_FULL_REAUDIT_PASS")
-    print("Research=8 Systems=6 Methods=26 / exact registry sets=PASS")
-    print("External/new-tab policy=PASS; duplicate-arrow scan=PASS")
+    print(f"Research={len(expected_research_slugs)} Systems=6 Methods=26 / exact registry sets=PASS")
+    print("External/new-tab source contract=PASS; rendered arrow scan is in browser QA")
 
     for stale in [
         "public/methods/80_DATA_RESEARCH_DESIGN/QM021_POINT_IN_TIME_DYNAMIC_UNIVERSE",

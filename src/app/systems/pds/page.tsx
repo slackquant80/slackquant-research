@@ -122,7 +122,7 @@ export default function PdsSystemPage() {
   const version = getPublishedCoreVersion();
   assertPdsCoreSummary(version, state);
   const integrated = version.integrated;
-  const providerLabel = state.coreProviders.join(" + ");
+  const providerLabel = state.coreProviders.join(" + ").replace(/\bF2R\b/g, "MVAR");
   const ready = version.integrated && version.lineage.decision_state === "TARGET_READY";
 
   return (
@@ -152,11 +152,11 @@ export default function PdsSystemPage() {
             </Link>
             <a
               className="btn soft"
-              href="/resources/systems/pds/PDS_System_Documentation_v1.5.pdf"
+              href="/resources/systems/pds/PDS_System_Documentation_v2.0.pdf"
               target="_blank"
               rel="noopener noreferrer"
             >
-              {integrated ? "Previous System Documentation (v1.5) ↗" : "System Documentation ↗"}
+              System Documentation (v2.0) ↗
             </a>
           </div>
         </div>
@@ -170,6 +170,7 @@ export default function PdsSystemPage() {
           <a href="#providers">Strategy Providers</a>
           <a href="#performance">Performance</a>
           <a href="#monitoring">Operations & Public Boundary</a>
+          <a href="#system-documentation">System Documentation</a>
           <a href="#methods">Quantitative Methods</a>
         </aside>
 
@@ -248,7 +249,7 @@ export default function PdsSystemPage() {
           <section className="prose-section" id="architecture">
             <div className="kicker">Decision architecture</div>
             <h2>{integrated ? "From strategy decisions to portfolio monitoring" : "From investment strategies to one portfolio"}</h2>
-            {version.integrated ? <IntegratedPortfolioMap components={version.components} /> : null}
+            <IntegratedPortfolioMap components={version.integrated ? version.components : undefined} />
             <div className="pds-architecture-flow" aria-label="PDS decision architecture">
               {architectureStages.map(([stage, title, copy]) => (
                 <div className="pds-architecture-stage" key={title}>
@@ -298,12 +299,12 @@ export default function PdsSystemPage() {
                 <p>A cross-asset forecasting system combining conventional supervised machine learning with Chronos-2 pretrained time-series forecasting before rank-based portfolio formation.</p>
                 <Link className="btn soft" href="/systems/mvar/">View MVAR</Link>
               </div>
-              {integrated ? <div className="dual-card">
+              <div className="dual-card">
                 <div className="kicker">Independent Strategy Research</div>
                 <h3>TFAA</h3>
                 <p>Threefold Asset Allocation combines momentum-based selection with constrained minimum-variance portfolio sizing.</p>
                 <Link className="btn soft" href="/systems/tfaa/">View TFAA</Link>
-              </div> : null}
+              </div>
             </div>
           </section>
 
@@ -407,6 +408,19 @@ export default function PdsSystemPage() {
             </div>
           </section>
 
+          <section className="prose-section" id="system-documentation">
+            <div className="kicker">System documentation</div>
+            <h2>Integrated portfolio architecture and operating conventions</h2>
+            <p className="body-copy">The revised design uses ADAA as the sole USD Core allocation provider. Its seven constituent strategies include MVAR and TFAA; neither is a separate allocation on top of ADAA. Equity Alpha remains an independent investment strategy. PDS applies Adaptive risk control and the Dynamic FX overlay to the integrated Core.</p>
+            {!integrated ? <div className="boundary-note">The seven-strategy design is published. The operational dashboard and performance tables currently represent the previous portfolio definition, with market data through {state.markThrough}. They are not results of the revised integrated Core.</div> : null}
+            <div className="system-operating-list">
+              <div><strong>Portfolio views.</strong><span> Core and Adaptive are USD model portfolios. Core + Dynamic FX and Adaptive + Dynamic FX represent their currency-managed KRW implementations.</span></div>
+              <div><strong>Decision timing.</strong><span> Monthly signals use the completed common ETF close. A completed next target is distinguished from the effective portfolio until the first common trading-day execution close. Intramonth marks and previews are not completed performance.</span></div>
+              <div><strong>Risk and implementation.</strong><span> Adaptive adjusts exposure through a bounded hybrid controller; Dynamic FX manages currency exposure on its own monthly decision clock. Transaction costs are modeled at 10 basis points per side for ETF trading; the currency overlay follows its separate cost convention.</span></div>
+              <div><strong>Evidence and refresh.</strong><span> Historical reconstructions under a new portfolio definition are not a live track record before adoption. Each published release binds portfolio identity, effective target, market cutoff and completed history. See the dashboard for available dated results.</span></div>
+            </div>
+            <p className="body-copy">Related documentation: <Link href="/systems/adaa/">ADAA architecture</Link> · <Link href="/research/adaa/">ADAA Foundation Research</Link> · <Link href="/systems/mvar/">MVAR</Link> · <Link href="/systems/tfaa/">TFAA</Link>. <a href="/resources/systems/pds/PDS_System_Documentation_v1.5.pdf" target="_blank" rel="noopener noreferrer">Previous System Documentation (v1.5) ↗</a> describes the previous architecture and is retained for historical reference.</p>
+          </section>
           <MethodsUsed researchSlug={item.methodsKey ?? item.slug} context="system" />
         </article>
       </div>
