@@ -143,6 +143,19 @@ def main() -> int:
     disclosure = json.loads((export_root / "public_disclosure_state.json").read_text(encoding="utf-8"))
     identity = json.loads((export_root / "public_system_identity.json").read_text(encoding="utf-8"))
 
+    key = "portfolio_version_lineage"
+    v2 = manifest.get("contract_id") == "PDS_PUBLIC_EXPORT_CONTRACT_V4_INTEGRATED_RECIPE_PROTECTED"
+    line = manifest.get(key)
+    if v2:
+        from paired_core_admission import check_lineage_clock, ARCH
+        if not isinstance(line, dict) or line.get("contract") != "SLACKQUANT_SHARED_CORE_LINEAGE_V2" or line.get("architecture") != ARCH or disclosure.get(key) != line or identity.get(key) != line:
+            raise RuntimeError("PDS V2 export lineage mismatch")
+        check_lineage_clock(line)
+        if type(line["separate_f2r_capital"]) not in (int, float) or line["separate_f2r_capital"] != 0 or line["adaa_fx_applied"] is not False:
+            raise RuntimeError("PDS V2 duplicated capital or FX")
+    elif any(key in x for x in (manifest, disclosure, identity)):
+        raise RuntimeError("partial PDS V2 export lineage")
+    provider_identity = "ADAA" if v2 else "ADAA + F2R"
     if not str(manifest.get("status", "")).startswith("PASS_PUBLIC_SAFE_EXPORT"):
         raise RuntimeError(f"PDS exporter status is not PASS: {manifest.get('status')}")
     if manifest.get("no_private_leakage_scan") != "PASS":
@@ -155,13 +168,13 @@ def main() -> int:
         raise RuntimeError(f"unexpected public Core disclosure policy: {manifest.get('active_core_policy')}")
     if disclosure.get("current_decision_state") != "WITHHELD_BY_POLICY":
         raise RuntimeError("current PDS decision is not withheld by public disclosure policy")
-    if disclosure.get("public_component_identity") != "ADAA + F2R":
+    if disclosure.get("public_component_identity") != provider_identity:
         raise RuntimeError("unexpected public Active Core identity")
     if disclosure.get("core_performance_definition") != "CURRENT_GOVERNED_CORE__DAILY_RISK_METRICS__PROVIDER_COMPOSITION_PRIVATE":
         raise RuntimeError("public Core performance definition does not preserve recipe protection")
     active_core = identity.get("active_core") or {}
-    if active_core.get("compact_label") not in {"ADAA + F2R", "F2R + ADAA"}:
-        raise RuntimeError("PDS public identity does not bind F2R + ADAA")
+    if active_core.get("compact_label") not in ({"ADAA"} if v2 else {"ADAA + F2R", "F2R + ADAA"}):
+        raise RuntimeError("PDS public identity does not bind approved Core provider(s)")
     if active_core.get("composition_disclosure") != "RECIPE_PROTECTED":
         raise RuntimeError("PDS public identity does not protect provider composition")
 
@@ -195,7 +208,30 @@ def main() -> int:
     if abs(sum(x["targetWeight"] for x in asset_snapshot) - 1.0) > 1e-8:
         raise RuntimeError("latest public asset targets do not sum to one")
 
-    allowed_series = {"PDS_ACTIVE_CORE", "ADAA", "F2R"}
+    allowed_series = {"PDS_ACTIVE_CORE", "PDS_ADAPTIVE"} if v2 else {"PDS_ACTIVE_CORE", "ADAA", "F2R"}
+    if v2:
+        from paired_core_admission import check_v2_core_rows, check_v2_fx_rows
+        for rows, key_field in ((return_rows, "period"), (core_performance_rows, "holding_month"),
+                                (core_summary_rows, None), (core_calendar_rows, "year")):
+            check_v2_core_rows(rows, key_field, complete=True)
+        for rows, key_field in ((fx_performance_rows, "holding_month"), (fx_summary_rows, None),
+                                (fx_calendar_rows, "year")):
+            check_v2_fx_rows(rows, key_field)
+        recent_rows = read_csv(export_root / "public_recent_12m_returns.csv")
+        fields = ("holding_month", "pds_core", "pds_adaptive", "dynamic_fx_5bp",
+                  "adaptive_dynamic_fx_5bp", "dynamic_fx_layer_status")
+        if len(recent_rows) != 12 or any(set(r) != set(fields) for r in recent_rows):
+            raise RuntimeError("PDS V2 recent 12M schema/coverage")
+        maps = [{r["holding_month"]: fnum(r["net_return"]) for r in rows if r["series_id"] == sid}
+                for rows, sid in ((core_performance_rows, "PDS_ACTIVE_CORE"), (core_performance_rows, "PDS_ADAPTIVE"),
+                                  (fx_performance_rows, "DYNAMIC_COSTED"), (fx_performance_rows, "ADAPTIVE_DYNAMIC_COSTED"))]
+        periods = sorted(maps[0])[-12:][::-1]
+        if [r["holding_month"] for r in recent_rows] != periods or periods[0] != line["completed_holding_month_cutoff"]:
+            raise RuntimeError("PDS V2 recent 12M completed clock")
+        for row in recent_rows:
+            m = row["holding_month"]
+            if row["dynamic_fx_layer_status"] != "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY" or any(m not in path or abs(fnum(row[k]) - path[m]) > 1e-10 for k,path in zip(fields[1:5],maps)):
+                raise RuntimeError("PDS V2 recent 12M path parity")
     filtered_returns = [r for r in return_rows if r.get("series_id") in allowed_series]
     periods = sorted({r.get("period", "") for r in filtered_returns if r.get("period")})[-12:]
     recent = [r for r in filtered_returns if r.get("period") in periods]
@@ -271,7 +307,7 @@ def main() -> int:
         "latestReleasedSignalPeriod": latest_signal,
         "sourceProgramVersion": str(manifest.get("source_program_version", "")),
         "sourceRs03Version": str(manifest.get("source_rs03_version", "")),
-        "publicComponentIdentity": "ADAA + F2R",
+        "publicComponentIdentity": provider_identity,
         "latestAssetTargets": asset_snapshot,
         "recentMonthlyReturns": return_snapshot,
         "corePerformance": core_performance_snapshot,
@@ -292,7 +328,8 @@ def main() -> int:
         "public_as_of_date": snapshot["publicAsOfDate"],
         "latest_released_signal_period": latest_signal,
         "completed_holding_month_cutoff": snapshot["completedHoldingMonthCutoff"],
-        "active_core_public_identity": "ADAA + F2R",
+        "active_core_public_identity": provider_identity,
+        **({key: line} if v2 else {}),
         "active_core_policy": "GOVERNED_STRATEGIC_ALLOCATION__RECIPE_PROTECTED",
         "bound_files_sha256": bound_hashes,
         "authority": "PUBLIC_RESEARCH_NO_PORTFOLIO_AUTHORITY",

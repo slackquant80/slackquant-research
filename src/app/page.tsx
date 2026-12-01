@@ -4,8 +4,9 @@ import { researchItems } from "@/data/research";
 import { quantitativeMethods } from "@/data/methods";
 import { quantumLabs } from "@/data/quantum";
 import { site } from "@/data/site";
-import { getRelatedSystem, systemItems } from "@/data/systems";
+import { canonicalStrategyRoute, getRelatedSystem, systemItems } from "@/data/systems";
 import { methodsRootHref } from "@/lib/methodsHref";
+import { getPublishedCoreVersion } from "@/lib/liveSystemEvidence";
 
 export const metadata: Metadata = {
   title: "SlackQuant Research",
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const version = getPublishedCoreVersion();
   const investmentFeatured =
     researchItems.find((item) => item.stream === "investment" && item.featured) ??
     researchItems.find((item) => item.stream === "investment") ??
@@ -61,6 +63,18 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="section" aria-label="SlackQuant investment philosophy">
+        <div className="shell">
+          <div className="kicker">Investment philosophy</div>
+          <h2>Diversify the decisions, not just the assets.</h2>
+          <p className="hero-copy">ADAA combines complementary allocation strategies in pursuit of competitive long-term returns and disciplined risk management. Diversifying decisions about what to own, when to take risk and how much to allocate reduces reliance on any one approach remaining successful.</p>
+          <div className="system-role-grid">
+            <div className="system-role-card"><div className="kicker">Multi-asset investing</div><h3>ADAA</h3><p>{version.integrated ? "Seven constituent strategies form one integrated USD portfolio. PDS monitors the resulting portfolios and applies risk and currency controls." : "A decision-diversified portfolio architecture. The current implementation is described on the ADAA System page."}</p><Link className="btn soft" href="/systems/adaa/">Explore ADAA</Link></div>
+            <div className="system-role-card"><div className="kicker">Equity investing</div><h3>Equity Alpha</h3><p>A separate global equity strategy designed to generate benchmark-relative excess returns.</p><Link className="btn soft" href="/systems/equity-alpha/">Explore Equity Alpha</Link></div>
+          </div>
+        </div>
+      </section>
+
       <section className="section">
         <div className="shell">
           <div className="section-head">
@@ -80,7 +94,7 @@ export default function HomePage() {
                 ) : null}
                 <p className="feature-text">{investmentFeatured.shortSummary}</p>
                 <div className="actions">
-                  <Link className="btn primary" href={`/research/${investmentFeatured.slug}/`}>
+                  <Link className="btn primary" href={canonicalStrategyRoute(`/research/${investmentFeatured.slug}/`)}>
                     Read Research
                   </Link>
                   {investmentFeatured.links.ssrn ? (
@@ -94,7 +108,7 @@ export default function HomePage() {
                     </a>
                   ) : null}
                   {relatedFeaturedSystem ? (
-                    <Link className="btn soft" href={`/systems/${relatedFeaturedSystem.slug}/`}>
+                    <Link className="btn soft" href={canonicalStrategyRoute(`/systems/${relatedFeaturedSystem.slug}/`)}>
                       Related System
                     </Link>
                   ) : null}
@@ -136,7 +150,7 @@ export default function HomePage() {
             <>
               <article className="home-system-feature">
                 <div className="home-system-feature-copy">
-                  <div className="kicker">Portfolio operating layer · Flagship</div>
+                  <div className="kicker">Portfolio monitoring and implementation</div>
                   <h2>{featuredSystem.title}</h2>
                   <div className="home-system-feature-subtitle">{featuredSystem.subtitle}</div>
                   <p>{featuredSystem.shortSummary}</p>
@@ -166,8 +180,8 @@ export default function HomePage() {
                   </div>
                   <div>
                     <span>Architecture</span>
-                    <strong>Portfolio operating layer independent of any single provider</strong>
-                    <small>The current provider mix can change without changing the role of PDS.</small>
+                    <strong>{version.integrated ? "ADAA-based portfolio monitoring" : "Portfolio operating layer"}</strong>
+                    <small>{version.integrated ? "Integrated USD Core, Adaptive risk control and Dynamic FX." : "The current strategy allocation is described on the PDS System page."}</small>
                   </div>
                 </aside>
               </article>
@@ -175,7 +189,7 @@ export default function HomePage() {
               {supportingSystems.length ? (
                 <div className="home-system-supporting" aria-label="Supporting SlackQuant systems">
                   {supportingSystems.map((system) => (
-                    <Link className={`home-system-mini ${system.systemGroup === "equity-alpha" ? "home-system-mini-equity-alpha" : ""}`} href={`/systems/${system.slug}/`} key={system.slug}>
+                    <Link className={`home-system-mini ${system.systemGroup === "equity-alpha" ? "home-system-mini-equity-alpha" : ""}`} href={canonicalStrategyRoute(`/systems/${system.slug}/`)} key={system.slug}>
                       <div className="kicker">{system.category}</div>
                       <h3>{system.title}</h3>
                       <p>{system.role}</p>
@@ -296,7 +310,7 @@ export default function HomePage() {
           </div>
           <div className="release-list">
             {[...researchItems].reverse().map((item) => (
-              <Link className="release release-link" href={`/research/${item.slug}/`} key={item.slug}>
+              <Link className="release release-link" href={canonicalStrategyRoute(`/research/${item.slug}/`)} key={item.slug}>
                 <div className="date">{item.dateLabel}</div>
                 <div>
                   <strong>{item.title}</strong>
@@ -344,4 +358,3 @@ export default function HomePage() {
     </main>
   );
 }
-

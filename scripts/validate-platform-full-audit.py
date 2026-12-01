@@ -26,7 +26,7 @@ def main() -> int:
 
     expected_research_slugs = {
         "adaa", "protection-patience", "price-macro-decision", "beyond-average-accuracy",
-        "second-opinion-portfolio", "equity-alpha", "momentum-market-regularity", "rama"
+        "second-opinion-portfolio", "equity-alpha", "momentum-market-regularity", "rama", "mvar"
     }
     research = need(
         "src/data/research.ts",
@@ -42,17 +42,24 @@ def main() -> int:
             f"expected={sorted(expected_research_slugs)} found={research_slugs}"
         )
 
+    # MVAR standalone study has its own confirmed SSRN record, not the model-adoption study.
+    mvar = research.split('slug: "mvar"', 1)[1].split('slug: "beyond-average-accuracy"', 1)[0]
+    for token in ('investmentTrack: "strategy"', 'ssrnId: "7770281"', 'abstract_id=7770281', 'operationalDashboard: "/systems/mvar/dashboard/"'):
+        if token not in mvar: raise RuntimeError("MVAR research identity missing: " + token)
+    need("src/app/research/mvar/page.tsx", "ResearchPaperHero", "16.85", "17.01", "13.42", "12.43", "25 bp", "10 bp", "MethodsUsed", "CitationBox", "independent out-of-sample")
+    need("src/app/systems/f2r/page.tsx", "STRATEGY RESEARCH", "Multi-View Asset Rotation (MVAR)", "View Research →", "/research/second-opinion-portfolio/")
+    need("src/data/systems.ts", 'relatedResearch: "/research/mvar/"', 'ssrnId: "7770281"')
     # RAMA identity and frozen research versus operational model separation.
     rama = research.split('slug: "rama"', 1)[1].split('slug: "beyond-average-accuracy"', 1)[0]
-    for token in ('investmentTrack: "strategy"', 'ssrnId: "7757240"', 'publicVersion: "v0.20"'):
+    for token in ('investmentTrack: "strategy"', 'ssrnId: "7757240"', 'title: "Threefold Asset Allocation (TFAA)"'):
         if token not in rama: raise RuntimeError("RAMA research identity missing: " + token)
     need("src/app/research/rama/page.tsx", "ResearchPaperHero", "9.44%", "12.58%", "25 bp", "no independent out-of-sample test", "PeerRiskFigure", "Mature-period matched sizing controls", "MethodsUsed researchSlug={item.slug}")
     need("src/app/systems/rama/page.tsx", "getSystem", "36 monthly returns", "10 bp", "data-sq-dashboard-app", "getRamaEvidence()", "Completed Model Performance", "LivePerformanceChart", "LiveMonthlyReturnsChart", "Recent Completed Monthly Returns", 'MethodsUsed researchSlug="rama-system"')
     for rel in ("src/app/research/rama/page.tsx", "src/app/systems/rama/page.tsx"):
-        need(rel, 'rama-detail-layout', 'repro-links documentation-artifacts', 'RAMA Public Dashboard', 'artifact-kicker', 'artifact-action')
+        need(rel, 'rama-detail-layout', 'repro-links documentation-artifacts', 'TFAA Public Dashboard', 'artifact-kicker', 'artifact-action')
     need("src/app/globals.css", ".rama-detail-layout .body-copy + .documentation-artifacts", ".rama-detail-layout .rama-universe-table")
     need("src/lib/ramaEvidence.ts", "public/assets/systems/rama/index.html", "RAMA_PUBLIC_WORKSPACE_V1", "SLACKQUANT_LIVE_BILATERAL_10BP_PER_SIDE_V1", "calendarPerformance", "cal.monthly.slice(-12)", "holdingCompletedThrough:d.execution", "calendar month native parity")
-    need("src/data/systems.ts", 'relatedResearch: "/research/rama/"')
+    need("src/data/systems.ts", 'relatedResearch: "/research/tfaa/"')
     rama_registry = need("src/data/systems.ts").split('slug: "rama"',1)[1].split('slug: "equity-alpha"',1)[0]
     if 'status: "Public live"' not in rama_registry: raise RuntimeError("RAMA hosted service status mismatch")
     need("src/app/systems/page.tsx", "rama: getRamaEvidence().completedThrough")
@@ -102,7 +109,7 @@ def main() -> int:
         'aria-label="Published Equity Alpha component contribution comparison"',
     )
     equity_research = research.split('slug: "equity-alpha"', 1)[1].split('slug: "momentum-market-regularity"', 1)[0]
-    for required in ("7622538", "October 2026", 'status: "Public Working Paper"'):
+    for required in ("7622538", "Revised 1 December 2026", 'investmentTrack: "strategy"', 'investmentTrackLabel: "Strategy Research"', 'title: "Global Equity Alpha"', 'subtitle: "A Multi-Engine Approach to ETF Portfolio Construction"', 'status: "Public Working Paper"'):
         if required not in equity_research:
             raise RuntimeError(f"Equity Alpha published paper binding missing: {required}")
     if "github:" in equity_research or "archivalRelease:" in equity_research:
@@ -217,7 +224,7 @@ def main() -> int:
     equity_alpha = need(
         "src/app/systems/equity-alpha/page.tsx",
         "Open Dashboard ↗",
-        "Three independent decision layers, one unified portfolio",
+        "Three distinct decision layers, one unified portfolio",
         "Primary alpha engine",
         "Regional Momentum Allocation",
         "Selective Alpha",
@@ -364,17 +371,17 @@ def main() -> int:
     )
     need(
         "src/app/research/price-macro-decision/page.tsx",
-        'relatedSystem={{ href: "/systems/f2r/", label: "Related F2R System" }}',
+        'relatedSystem={{ href: "/systems/mvar/", label: "Related MVAR System" }}',
     )
     need(
         "src/app/research/second-opinion-portfolio/page.tsx",
         "<ResearchPaperHero item={item} />",
-        "10.5281/zenodo.22750810",
+        "10.5281/zenodo.23448501",
     )
     need(
         "src/data/research.ts",
         'ssrnId: "7460378"',
-        'https://doi.org/10.5281/zenodo.22750810',
+        'https://doi.org/10.5281/zenodo.23448501',
     )
     # F2R_MODEL_ADOPTION_SELECTED_EXHIBITS_GATE_V1
     need(
@@ -410,13 +417,15 @@ def main() -> int:
         "canonicalWording.pds.fxImplementationKicker",
         "canonicalWording.pds.adaptiveRiskMeta",
         "Current Active Core",
-        "ADAA + F2R",
+        "const providerLabel = state.coreProviders.join",
+        "{providerLabel}",
+        "assertPdsCoreSummary(version, state)",
         "Dynamic FX Overlay",
         "Recent Completed Monthly Returns",
         "Live Completed Performance",
         "Latest 12 completed holding months · {rows[0].holdingMonth} → {rows[rows.length - 1].holdingMonth}",
         "Adaptive history note:",
-        "The cutoff is a provenance boundary, not the end of the performance series",
+        "Subsequent observations use the same Adaptive risk-control model without retraining.",
         "the PDS dashboard shows the current decision",
         "Research review & portfolio admission",
     )
@@ -424,7 +433,7 @@ def main() -> int:
         if forbidden in pds:
             raise RuntimeError(f"PDS platform landing regression: {forbidden}")
     for required in (
-        "portfolio integration, adaptive risk control, and monitoring at the system level.",
+        "Adaptive risk control and currency exposure.",
         "the PDS dashboard shows the current decision",
     ):
         if required not in pds:
@@ -479,13 +488,13 @@ def main() -> int:
     public_dashboard = need(
         "public/assets/systems/pds/Portfolio_Decision_System_Public.html",
         "window.PDS_PUBLIC_SURFACE=true",
-        "PM Cockpit",
+        "Portfolio Decision System",
         "<h2>Adaptive</h2>",
         "<h2>Preview</h2>",
         "<h2>FX</h2>",
         "<h2>Performance</h2>",
         "<h2>Portfolio</h2>",
-        "Latest admissible FX observation",
+        "FX observation",
     )
     for forbidden in ("DELAYED PUBLIC", "_LOCAL_PRIVATE_DATA", "_LOCAL_RUNTIME", "_LOCAL_CACHE", "MACRO_FORECAST_ALLOCATION", "MFA_PRICE_ONLY", "Latest raw FX observation"):
         if forbidden.casefold() in public_dashboard.casefold():
@@ -497,19 +506,20 @@ def main() -> int:
     # F2R_CURRENT_ARCHITECTURE_GATE_V2_1
     f2r = need(
         "src/app/systems/f2r/page.tsx",
+        "Multi-View Asset Rotation (MVAR)",
         "Conventional supervised models and Chronos-2 produce distinct forecasts",
         "Heterogeneous forecasts, one common ranking process",
         "Public disclosure names the forecasting technologies and the decision architecture.",
         "Live operational evidence",
         "Live Completed Performance",
-        "Updated with each F2R release.",
+        "Updated with each MVAR release.",
         "Performance boundary:",
         "LivePerformanceChart",
         "Recent 12 completed months",
-        "Frozen research snapshot",
+        "Historical research evidence",
         "f2rPublishedEvidence",
         "/resources/systems/f2r/F2R_System_Documentation_v2.1.pdf",
-        "System Documentation ↗",
+        "Previous System Documentation (v2.1) ↗",
     )
     for forbidden in ("252-session", "C3_REX_SCORE_CHRONOS20", "C3_REX", "exact contribution weight"):
         if forbidden in f2r:
@@ -518,8 +528,8 @@ def main() -> int:
         "src/data/systemEvidence.ts",
         "112 historical signal dates · March 2017 → June 2026",
         "Research performance path · May 1, 2017 → August 3, 2026",
-        "not a live F2R performance period",
-        "current Official, Preview, and completed production performance",
+        "not the current MVAR performance record",
+        "See the MVAR dashboard for current targets and historical model returns.",
     )
     # LIVE_EVIDENCE_CANONICAL_PROVIDER_PATH_GATE_V1
     live_sync = need(
@@ -570,10 +580,24 @@ def main() -> int:
         if payload.get("schema") != "SLACKQUANT_LIVE_EVIDENCE_V1" or payload.get("system") != expected_system:
             raise RuntimeError(f"{expected_system} live evidence schema/system mismatch")
         if slug == "adaa":
-            if payload.get("primaryLabel") != "ADAA Core + Dynamic FX" or payload.get("benchmarkLabel") != "ADAA Core":
-                raise RuntimeError("ADAA live evidence must present Core + Dynamic FX as primary and ADAA Core as the direct comparison")
-            if payload.get("referenceLabel") != "60/40 SPY/IEF" or not (payload.get("metrics") or {}).get("reference"):
-                raise RuntimeError("ADAA live evidence must retain 60/40 SPY/IEF as a metrics-only secondary reference")
+            # Bind evidence identity to the actual admitted snapshot and PDS
+            # mirror, not a textual label alone. Preserve legacy checks.
+            from paired_core_admission import KEY, check_adaa_v2_snapshot
+            snap_text = need("public/assets/systems/adaa/snapshot.js")
+            match = re.fullmatch(r'\s*window\.ADAA_SNAPSHOT\s*=\s*(\{.*\})\s*;\s*', snap_text, re.S)
+            if match is None:
+                raise RuntimeError("ADAA public snapshot parse failed")
+            snap = json.loads(match.group(1))
+            line = snap["snapshot_meta"].get(KEY)
+            if line is not None or KEY in receipt:
+                if not isinstance(line, dict) or line != receipt.get(KEY):
+                    raise RuntimeError("ADAA/PDS public evidence lineage mismatch")
+                check_adaa_v2_snapshot(snap, payload, line)
+            else:
+                if payload.get("primaryLabel") != "ADAA Core + Dynamic FX" or payload.get("benchmarkLabel") != "ADAA Core":
+                    raise RuntimeError("ADAA live evidence must present Core + Dynamic FX as primary and ADAA Core as the direct comparison")
+                if payload.get("referenceLabel") != "60/40 SPY/IEF" or not (payload.get("metrics") or {}).get("reference"):
+                    raise RuntimeError("ADAA live evidence must retain 60/40 SPY/IEF as a metrics-only secondary reference")
         completed = str(payload.get("completedThrough", ""))
         support_end = str(payload.get("supportEnd", ""))
         if not completed or completed != support_end:
@@ -616,10 +640,13 @@ def main() -> int:
         "Core + Dynamic FX CAGR",
         "ADAA Core + Dynamic FX",
         "60/40 SPY/IEF",
-        "Frozen research snapshot",
-        "adaaPublishedEvidence",
-        "not the exact construction",
-        "Before release, ADAA refreshes its market and FX inputs",
+        "For historical research results, including the seven-strategy extension",
+        "ADAA Foundation Research page",
+        "IntegratedPortfolioMap components={version.components}",
+        "Seven constituent strategies.",
+        "Before release, ADAA refreshes its",
+        "market and FX inputs",
+        "market inputs",
         "The public dashboard then displays that prepared state",
         "it does not rerun the strategy or fetch source",
         "data during a public session",
@@ -649,14 +676,14 @@ def main() -> int:
         "ADAA practitioner gross CAGR",
         "Selected hybrid CAGR",
         "58 / 112",
-        "retrospective technology counterfactual",
+        "These retrospective comparisons belong to the model-adoption study",
     )
 
     need(
         "src/app/systems/pds/page.tsx",
         "PDS Core, Adaptive Risk Control, and Dynamic FX",
         "Chronos-2 pretrained time-series forecasting",
-        "ADAA and F2R are the providers currently admitted to the Active Core.",
+        "The current Core combines ADAA and MVAR.",
     )
 
     # Methods mirror.
@@ -728,6 +755,7 @@ def main() -> int:
             "out/research/equity-alpha/index.html",
             "out/research/momentum-market-regularity/index.html",
             "out/research/rama/index.html",
+            "out/research/mvar/index.html",
             "out/systems/rama/index.html",
             "out/dashboards/equity-alpha/index.html",
             "out/dashboards/equity-alpha/assets/app.js",
@@ -749,7 +777,7 @@ def main() -> int:
             if 'href="/quantum/"' not in rendered or "Quantum Lab" not in rendered:
                 raise RuntimeError(f"built Quantum Lab navigation missing: {rel}")
         if (ROOT / "src/app/systems/rama/dashboard/page.tsx").is_file():
-            dashboard_href = 'href="/systems/rama/dashboard/"'
+            dashboard_href = 'href="/systems/tfaa/dashboard/"'
             for rel in ("out/research/rama/index.html", "out/systems/rama/index.html", "out/systems/index.html"):
                 rendered = (ROOT / rel).read_text(encoding="utf-8-sig")
                 tags = re.findall(r"<a\b[^>]*>", rendered)
@@ -762,7 +790,7 @@ def main() -> int:
                 groups = re.findall(r'<div\b[^>]*class="[^"]*repro-links documentation-artifacts[^"]*"[^>]*>(.*?)</div>', rendered, re.S)
                 if not any(group.count('class="artifact-kicker"') == 2
                            and group.count('class="artifact-action"') == 2
-                           and "RAMA Public Dashboard" in group for group in groups):
+                           and "TFAA Public Dashboard" in group for group in groups):
                     raise RuntimeError(f"built RAMA documentation-card structure missing: {rel}")
             for rel in ("out/systems/rama/dashboard/index.html", "out/assets/systems/rama/index.html"):
                 if not (ROOT / rel).is_file():
@@ -798,6 +826,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
-
-

@@ -14,6 +14,7 @@ import re
 import subprocess
 import sys
 from typing import Any
+from paired_core_admission import f2r_ready_market_floor, check_f2r_completed_pair, F2R_PUBLIC_EVIDENCE
 
 REPO = "slackquant80/slackquant-research"
 REQUIRED = {
@@ -130,12 +131,14 @@ def published_blob(blob_sha: str) -> bytes:
 def candidate_clocks(tree: dict[str, str]) -> dict[str, str]:
     # These are small public artifacts, never private compute or rights receipts.
     pds_mark_path = "public/assets/systems/pds/PDS_PUBLIC_DASHBOARD_RECEIPT.json"
-    keys = [REQUIRED[x] for x in ("PDS", "F2R", "EquityAlpha")] + [pds_mark_path]
+    keys = [REQUIRED[x] for x in ("PDS", "F2R", "EquityAlpha")] + [pds_mark_path, F2R_PUBLIC_EVIDENCE]
     if not all(key in tree for key in keys):
         return {}
     pds = json.loads(published_blob(tree[REQUIRED["PDS"]]))
     pds_mark = json.loads(published_blob(tree[pds_mark_path]))
     f2r = json.loads(published_blob(tree[REQUIRED["F2R"]]))
+    evidence = json.loads(published_blob(tree[F2R_PUBLIC_EVIDENCE]))
+    check_f2r_completed_pair(f2r, evidence)
     raw = published_blob(tree[REQUIRED["EquityAlpha"]]).decode("utf-8-sig").strip()
     match = re.fullmatch(r"window\.EA_LIVE_OVERLAY\s*=\s*(\{.*\})\s*;", raw, re.S)
     if not match:
@@ -152,12 +155,19 @@ def candidate_clocks(tree: dict[str, str]) -> dict[str, str]:
         raise RuntimeError("F2R_SOURCE_OWNED_PUBLIC_CONTRACT_HOLD")
     if equity.get("meta", {}).get("benchmark") != "ACWI":
         raise RuntimeError("EQUITY_BENCHMARK_IDENTITY_HOLD")
-    # F2R: both Preview and MTD must be current; completed support may stay Oct.
+    # Preserve the open-month freshness gate. A source-qualified month-end
+    # state has no new MTD or preview; use its completed support close instead.
     live = f2r.get("live_state") or {}
     mtd, preview = live.get("current_mtd") or {}, live.get("preview") or {}
-    if not (mtd.get("available") and preview.get("available")):
+    if mtd.get("available") is preview.get("available") is False:
+        try:
+            f2r_floor = f2r_ready_market_floor(f2r)
+        except (KeyError, ValueError, TypeError) as exc:
+            raise RuntimeError("F2R_READY_SOURCE_CLOCK_HOLD: "+str(exc)) from exc
+    elif mtd.get("available") and preview.get("available"):
+        f2r_floor = min(mtd.get("as_of_date") or "", preview.get("market_cutoff_date") or "")
+    else:
         raise RuntimeError("F2R_MTD_OR_PREVIEW_UNAVAILABLE")
-    dates = [mtd.get("as_of_date") or "", preview.get("market_cutoff_date") or ""]
     # public_as_of_date tracks public KST issuance, not the US market close.
     market_close = pds_mark.get("official_mark_through") or ""
     publication_date = pds.get("public_as_of_date") or ""
@@ -165,7 +175,7 @@ def candidate_clocks(tree: dict[str, str]) -> dict[str, str]:
         raise RuntimeError("PDS_PUBLICATION_PRECEDES_MARK_HOLD")
     return {"PDS": market_close,
             "PDS_PUBLIC_AS_OF": publication_date,
-            "F2R": min(dates),
+            "F2R": f2r_floor,
             "EquityAlpha": equity.get("meta", {}).get("marketDataThrough") or ""}
 
 

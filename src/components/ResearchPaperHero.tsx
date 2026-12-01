@@ -1,6 +1,6 @@
 import { ArtifactLink } from "@/components/ArtifactLink";
 import type { ResearchItem } from "@/data/types";
-import { getRelatedSystem } from "@/data/systems";
+import { canonicalStrategyRoute, getRelatedSystem } from "@/data/systems";
 
 type RelatedSystem = {
   href: string;
@@ -19,7 +19,7 @@ export function ResearchPaperHero({
   const paperHref = item.links.ssrn ?? item.links.paper;
   const paperLabel = item.links.ssrn ? "Working Paper (SSRN)" : "Open Paper";
   const primarySystem = getRelatedSystem(item.slug);
-  const systemLink = primarySystem ? { href: `/systems/${primarySystem.slug}/`, label: "View System" } : relatedSystem;
+  const systemLink = primarySystem ? { href: canonicalStrategyRoute(`/systems/${primarySystem.slug}/`), label: "View System" } : relatedSystem;
 
   return (
     <section className="paper-hero">
@@ -31,6 +31,7 @@ export function ResearchPaperHero({
           ) : null}
         </div>
 
+        {item.slug === "adaa" ? <div className="paper-subtitle">Autonomous Dynamic Asset Allocation (ADAA)</div> : null}
         <h1 className="paper-title">{item.title}</h1>
         {item.subtitle ? (
           <div className="paper-subtitle">{item.subtitle}</div>
@@ -58,7 +59,9 @@ export function ResearchPaperHero({
             </ArtifactLink>
           ) : null}
 
-          {item.links.researchDashboard ? (
+          {item.slug === "adaa" ? (
+            <ArtifactLink href="#extension">Current Research Evidence</ArtifactLink>
+          ) : item.links.researchDashboard ? (
             <ArtifactLink href={item.links.researchDashboard} external>
               Research Dashboard
             </ArtifactLink>

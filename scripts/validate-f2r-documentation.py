@@ -41,7 +41,8 @@ def main() -> int:
     page_text = page.read_text(encoding="utf-8-sig", errors="strict")
     for token in [
         "/resources/systems/f2r/F2R_System_Documentation_v2.1.pdf",
-        "System Documentation ↗",
+        "Previous System Documentation (v2.1) ↗",
+        "Multi-View Asset Rotation (MVAR)",
         "Chronos-2",
         "Pretrained time-series model",
         "Heterogeneous forecasts, one common ranking process",
@@ -64,7 +65,7 @@ def main() -> int:
     methods_text = methods.read_text(encoding="utf-8-sig", errors="strict")
     qm002_required_tokens = (
         "QM002",
-        "F2R's conventional supervised models",
+        "MVAR's conventional supervised models",
         "Chronos-2",
         "separate inference path",
     )
@@ -96,6 +97,8 @@ def main() -> int:
         html = built_page.read_text(encoding="utf-8-sig", errors="replace")
         if "/resources/systems/f2r/F2R_System_Documentation_v2.1.pdf" not in html or "System Documentation" not in html:
             raise RuntimeError("built F2R System page is missing the v2.1 documentation link")
+        if "Multi-View Asset Rotation" not in html:
+            raise RuntimeError("built MVAR system identity missing")
         if "/resources/systems/f2r/F2R_System_Documentation_v1.0.pdf" in html:
             raise RuntimeError("built F2R System page still links retired v1.0 documentation")
 

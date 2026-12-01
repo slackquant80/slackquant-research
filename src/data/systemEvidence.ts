@@ -26,5 +26,5 @@ export const f2rPublishedEvidence = {
     ["Three-model + Chronos-2 hybrid", "17.13%", "0.987", "Selected historical research configuration"],
   ] as const,
   boundary:
-    "This is a retrospective technology counterfactual, not a live F2R performance period. The dates above belong to the frozen model-adoption study; current Official, Preview, and completed production performance are maintained separately by the live F2R release workflow. The historical hybrid configuration is research evidence and does not disclose the current protected production recipe.",
+    "These retrospective comparisons belong to the model-adoption study, not the current MVAR performance record. The study does not specify the complete MVAR investment rules. See the MVAR dashboard for current targets and historical model returns.",
 } as const;

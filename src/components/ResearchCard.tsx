@@ -1,13 +1,13 @@
 import Link from "next/link";
 import type { ResearchItem } from "@/data/types";
-import { getRelatedSystem } from "@/data/systems";
+import { canonicalStrategyRoute, getRelatedSystem } from "@/data/systems";
 
 export function ResearchCard({ item }: { item: ResearchItem }) {
   const related = getRelatedSystem(item.slug);
   return (
     <article className="research-card">
       <div className="card-kicker-row">
-        <div className="kicker">{item.streamLabel}</div>
+        <div className="kicker">{item.slug === "adaa" ? "ADAA · " : ""}{item.streamLabel}</div>
         {item.investmentTrackLabel ? (
           <span className="track-chip">{item.investmentTrackLabel}</span>
         ) : null}
@@ -25,7 +25,7 @@ export function ResearchCard({ item }: { item: ResearchItem }) {
         <span>{item.dateLabel}</span>
       </div>
       <div className="card-action-row">
-        <Link className="section-link strong-link" href={`/research/${item.slug}/`}>
+        <Link className="section-link strong-link" href={canonicalStrategyRoute(`/research/${item.slug}/`)}>
           View Research →
         </Link>
         <div className="card-artifact-links" aria-label={`${item.title} public artifacts`}>
@@ -40,11 +40,11 @@ export function ResearchCard({ item }: { item: ResearchItem }) {
             </a>
           ) : null}
           {related ? (
-            <Link href={`/systems/${related.slug}/`}>View System →</Link>
+            <Link href={canonicalStrategyRoute(`/systems/${related.slug}/`)}>View System →</Link>
           ) : null}
           {item.links.archivalRelease ? (
             <a href={item.links.archivalRelease} target="_blank" rel="noopener noreferrer">
-              Archival DOI ↗
+              {item.slug === "adaa" ? "Zenodo Archive ↗" : "Archival DOI ↗"}
             </a>
           ) : null}
         </div>

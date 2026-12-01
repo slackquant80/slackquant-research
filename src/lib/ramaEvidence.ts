@@ -99,7 +99,7 @@ export function getRamaEvidence() {
     benchmark:equal.monthly.find(q=>q.month===r.month)!.ret}));
   return {through:d.through,signal:d.signal,completedThrough,holdingCompletedThrough:d.execution,
     start:cal.daily[0][0],periods:primary.rows.length,points,recentMonthly,
-    rows:[{label:"RAMA",...cal.metrics},{label:"Matched equal weight",...equal.metrics},
+    rows:[{label:"TFAA",...cal.metrics},{label:"Matched equal weight",...equal.metrics},
       {label:"60/40 SPY / IEF",...staticRef.metrics}]};
 
 }

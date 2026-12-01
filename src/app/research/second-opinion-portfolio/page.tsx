@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CitationBox } from "@/components/CitationBox";
 import { EvidenceFigure } from "@/components/EvidenceFigure";
 import { MethodsUsed } from "@/components/MethodsUsed";
+import { StrategyDecisionDiagram, AllocationFrameworkContext } from "@/components/InvestmentDecisionDiagrams";
 import { ResearchPaperHero } from "@/components/ResearchPaperHero";
 import { getResearch } from "@/data/research";
 import { f2rPublishedEvidence } from "@/data/systemEvidence";
@@ -12,14 +13,14 @@ const designFacts = [
   ["112", "Monthly historical signal dates"],
   ["11", "U.S.-listed ETFs in the cross-asset universe"],
   ["Top-4", "Equal-target portfolio decision rule"],
-  ["v1.1", "Public replication release"],
+  ["v1.2", "Public replication release"],
 ] as const;
 
 
 export const metadata: Metadata = {
   title: "A Second Opinion for the Portfolio",
   description:
-    "Historical evidence on how Chronos-2 changes cross-asset Forecast-to-Rank portfolio decisions, forecast integration, and realized portfolio outcomes.",
+    "Historical evidence on how Chronos-2 changes cross-asset portfolio decisions based on forecast rankings, forecast integration, and realized portfolio outcomes.",
   alternates: { canonical: "/research/second-opinion-portfolio/" },
 };
 
@@ -56,8 +57,8 @@ export default function SecondOpinionPortfolioPage() {
               not win the average point-forecast error contest.
             </p>
             <p className="body-copy">
-              Chronos-2 is introduced into a matched Forecast-to-Rank Allocation (F2R)
-              research design. The asset universe, Top-4 portfolio rule, execution
+              The study introduces Chronos-2 into a matched experiment using forecast-ranked
+              asset allocation. The asset universe, Top-4 portfolio rule, execution
               clock, transaction-cost treatment, and portfolio accounting remain fixed
               while model composition and the forecast-integration interface are
               examined. The emphasis is on changed portfolio decisions and their
@@ -103,14 +104,14 @@ export default function SecondOpinionPortfolioPage() {
               <div className="selected-exhibits-head">
                 <div className="section-title">Matched Historical Portfolio Results</div>
                 <p>
-                  Net historical portfolio evidence under the common F2R portfolio,
+                  Historical net returns under the same portfolio,
                   execution, and cost framework.
                 </p>
               </div>
               <div
                 className="evidence-table-wrap"
                 role="region"
-                aria-label="F2R model-adoption historical portfolio comparison"
+                aria-label="Historical portfolio comparison across forecasting models"
                 tabIndex={0}
               >
                 <table className="evidence-table">
@@ -143,11 +144,10 @@ export default function SecondOpinionPortfolioPage() {
             </div>
 
             <div className="evidence-note">
-              <strong>Historical research configuration, not a live-production disclosure.</strong>{" "}
+              <strong>Historical model-combination setting.</strong>{" "}
               The paper&apos;s 20% Chronos-2 contribution refers to a model-combination
               setting examined in the historical research program. It is not a portfolio
-              allocation weight and should not be read as the current protected F2R
-              production recipe.
+              allocation weight or a specification of the current strategy.
             </div>
 
             <div className="evidence-note">
@@ -181,6 +181,7 @@ export default function SecondOpinionPortfolioPage() {
 
           <section className="prose-section" id="design">
             <h2>Research Design</h2>
+            <StrategyDecisionDiagram kind="forecast" historical />
             <p className="body-copy">
               The exercise uses 112 monthly historical signal dates from March 2017
               through June 2026 across 11 U.S.-listed ETFs. Forecasts are translated
@@ -217,8 +218,8 @@ export default function SecondOpinionPortfolioPage() {
               program rather than on an untouched holdout.
             </p>
             <p className="body-copy">
-              The conventional models and Chronos-2 use the same F2R-side price-data
-              domain available at each historical signal date and the same portfolio
+              The conventional models and Chronos-2 use the same price-information
+              set available at each historical signal date and the same portfolio
               implementation framework, but they are not informationally identical:
               Chronos-2 brings prior information from pretraining. The empirical
               contrasts should be read as model-adoption evidence under a controlled
@@ -232,17 +233,17 @@ export default function SecondOpinionPortfolioPage() {
           <section className="prose-section" id="repro">
             <h2>Reproducibility</h2>
             <p>
-              The public replication package starts from frozen derived research
+              The public replication package uses the study’s archived derived
               evidence. It reproduces the paper-level figures and principal numerical
               checks without rerunning Chronos-2 inference, refitting the conventional
-              forecasting models from raw market data, or exposing live F2R production
-              configuration.
+              forecasting models from raw market data, or disclosing the current strategy’s
+              model configuration.
             </p>
             <div className="repro-links">
               <div className="artifact">
                 <div className="type">Public code</div>
                 <h3>Replication Repository</h3>
-                <p>Paper-level code, frozen derived evidence, and validation checks.</p>
+                <p>Code and derived evidence for reproducing the paper’s reported results.</p>
                 <a href={item.links.github} target="_blank" rel="noopener noreferrer">
                   Open GitHub &#8599;
                 </a>
@@ -250,8 +251,8 @@ export default function SecondOpinionPortfolioPage() {
 
               <div className="artifact">
                 <div className="type">Replication</div>
-                <h3>GitHub Release v1.1</h3>
-                <p>Versioned public release bound to the archived replication record.</p>
+                <h3>GitHub Release v1.2</h3>
+                <p>The v1.2 release includes manuscript v0.16 and Figure 6, extending the frozen evidence without changing the original research results.</p>
                 <a href={item.links.replication} target="_blank" rel="noopener noreferrer">
                   Open release &#8599;
                 </a>
@@ -262,16 +263,17 @@ export default function SecondOpinionPortfolioPage() {
                 <h3>Replication DOI</h3>
                 <p>Immutable Zenodo archive for the public replication release.</p>
                 <a href={item.links.archivalRelease} target="_blank" rel="noopener noreferrer">
-                  10.5281/zenodo.22750810 &#8599;
+                  10.5281/zenodo.23448501 &#8599;
                 </a>
               </div>
             </div>
           </section>
 
+          <AllocationFrameworkContext kind="forecast" historical />
           <section className="prose-section" id="lineage">
             <h2>Research Lineage</h2>
             <p className="body-copy">
-              This paper follows an earlier F2R study that asks a different question:
+              An earlier study examines a different question:
               whether historical-vintage macro information adds decision value beyond
               price information. The present study fixes the portfolio-side price
               information domain and moves the research question to model adoption and
@@ -279,16 +281,16 @@ export default function SecondOpinionPortfolioPage() {
             </p>
             <div className="repro-links documentation-artifacts">
               <Link className="artifact" href="/research/price-macro-decision/">
-                <span className="artifact-kicker">EARLIER F2R RESEARCH</span>
+                <span className="artifact-kicker">RELATED EMPIRICAL RESEARCH</span>
                 <strong>The Decision Value of Price and Macro Information</strong>
                 <small>Information-set evidence under matched multi-asset allocation rules.</small>
                 <span className="artifact-action">View prior research →</span>
               </Link>
-              <Link className="artifact artifact-primary" href="/systems/f2r/">
+              <Link className="artifact artifact-primary" href="/systems/mvar/">
                 <span className="artifact-kicker">RELATED SYSTEM</span>
-                <strong>Forecast-to-Rank Allocation (F2R)</strong>
-                <small>Current public system design and operating boundary.</small>
-                <span className="artifact-action">View F2R System →</span>
+                <strong>Multi-View Asset Rotation (MVAR)</strong>
+                <small>Current investment approach and portfolio monitoring.</small>
+                <span className="artifact-action">View MVAR System →</span>
               </Link>
             </div>
           </section>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { SystemItem } from "@/data/systems";
+import { canonicalStrategyRoute, type SystemItem } from "@/data/systems";
 
 function evidenceLinkLabel(item: SystemItem) {
   if (item.evidenceLabel === "Public Working Paper" || item.evidenceLabel === "Working Paper") return "Working Paper (SSRN) ↗";
@@ -25,7 +25,7 @@ export function SystemCard({ item }: { item: SystemItem }) {
         <span>{item.dateLabel}</span>
       </div>
       <div className="card-action-row">
-        <Link className="section-link strong-link" href={`/systems/${item.slug}/`}>
+        <Link className="section-link strong-link" href={canonicalStrategyRoute(`/systems/${item.slug}/`)}>
           View System →
         </Link>
         <div className="card-artifact-links" aria-label={`${item.title} public artifacts`}>
