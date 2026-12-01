@@ -239,7 +239,7 @@ export default function AdaaPage() {
                 <div className="artifact">
                   <div className="type">Archival record</div>
                   <h3>Zenodo Archive</h3>
-                  <p>Latest research repository source snapshot, distinct from the downloadable evidence ZIP.</p>
+                  <p>The archived November 30 scientific revision and seven-strategy evidence, distinct from the downloadable evidence ZIP. The December 1 paper update corrected links only; the scientific results are unchanged.</p>
                   <a
                     href={item.links.archivalRelease}
                     target="_blank"
