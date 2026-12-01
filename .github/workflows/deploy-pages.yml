@@ -47,6 +47,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -67,6 +69,8 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Canonical release validation
+        env:
+          SLACKQUANT_LINK_AUDIT_MODE: ${{ github.event_name == 'push' && 'editorial-change' || 'off' }}
         run: npm run validate:release
 
       - name: Offline four-system publication audit regression
@@ -80,11 +84,6 @@ jobs:
         run: python3 scripts/test-four-system-release-readiness.py
       - name: Validate Equity standing permission and independent hosted provenance
         run: python3 scripts/test-equity-standing-policy.py
-
-      - name: External link reachability inventory (read-only, one sweep per public release)
-        if: github.event_name != 'pull_request'
-        timeout-minutes: 5
-        run: python3 scripts/validate-platform-full-audit.py --require-build --probe-external
 
       - name: Disable Jekyll processing
         if: github.event_name != 'pull_request'
