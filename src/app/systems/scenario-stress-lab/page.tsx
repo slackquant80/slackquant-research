@@ -86,7 +86,7 @@ export default function ScenarioStressLabPage() {
           <a href="#current-scope">Current Scope</a>
           <a href="#evidence-position">What the Evidence Supports</a>
           <a href="#contract">How the System Works</a>
-          <a href="#live-evidence">Dated Scenario Evidence</a>
+          <a href="#live-evidence">Live Dashboard &amp; Dated Example</a>
           <a href="#frozen-evidence">Frozen Research Snapshot</a>
           <a href="#operation">Operating Model</a>
           <a href="#boundaries">Interpretation Boundaries</a>
@@ -188,15 +188,24 @@ export default function ScenarioStressLabPage() {
           </section>
 
           <section className="prose-section" id="live-evidence">
-            <div className="kicker">Dated public snapshot · see hosted dashboard for latest run</div>
-            <h2>Published Stress Scenario Snapshot</h2>
+            <div className="kicker">Portfolio stress analysis</div>
+            <h2>Current Scenario Dashboard</h2>
             <p className="body-copy">
-              This published snapshot was synchronized through {liveEvidence.dataAsOf}
-              (Stress Lab v{liveEvidence.canonicalVersion}). It illustrates conditional
-              B1 scenarios against historical B0 resampling. Its date is explicit,
-              and it must not be presented as the latest hosted run without a fresh source-owned sync.
-              For the current operating results, open the hosted Stress Lab dashboard.
+              Open the dashboard to inspect the latest available scenario snapshot, compare conditional and historical stress,
+              and test portfolio weights on the same scenario set. The selected snapshot date is displayed in the dashboard.
             </p>
+            {item.links.liveDashboard ? (
+              <div className="actions">
+                <a className="btn primary" href={item.links.liveDashboard} target="_blank" rel="noopener noreferrer">
+                  Open Current Stress Lab Dashboard ↗
+                </a>
+              </div>
+            ) : null}
+            <details className="selected-table-block" style={{marginTop:"1.5rem"}}>
+              <summary style={{cursor:"pointer",fontWeight:600}}>Published scenario example · {liveEvidence.dataAsOf}</summary>
+              <div className="kicker">Dated public snapshot · see hosted dashboard for latest run</div>
+              <h3>Published Stress Scenario Snapshot</h3>
+              <p className="body-copy">This example (v{liveEvidence.canonicalVersion}) illustrates the comparison of conditional B1 scenarios and historical B0 resampling. It is not an automatically synchronized live feed.</p>
 
             <div className="metrics system-evidence-metrics">
               <div className="metric">
@@ -266,18 +275,10 @@ export default function ScenarioStressLabPage() {
             </div>
 
             <div className="evidence-note">
-              <strong>Dated evidence, not an automatically synchronized live feed.</strong> The hosted dashboard is the operating source of truth.{" "}
-              <strong>Interpretation boundary.</strong>{" "}
-              {liveEvidence.boundary}
+              Stress-family shares describe the generated tail scenarios, not real-world event probabilities.
+              The dashboard supports stress analysis, not market timing or automatic allocation.
             </div>
-
-            {item.links.liveDashboard ? (
-              <div className="actions">
-                <a className="btn primary" href={item.links.liveDashboard} target="_blank" rel="noopener noreferrer">
-                  Open Current Stress Lab Dashboard ↗
-                </a>
-              </div>
-            ) : null}
+            </details>
           </section>
 
           <section className="prose-section" id="frozen-evidence">

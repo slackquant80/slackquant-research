@@ -260,6 +260,10 @@ async function run(){
         const dates=await c.eval('(()=>{const f=document.querySelector("iframe"),s=f.contentWindow.ADAA_SNAPSHOT,c=s.decision_clock;return {market:c.market_data_through||s.decision_monitor.market_data_through,signal:c.official_signal_month,head:document.querySelector(".sq-publication-head").innerText}})()');
         need(dates.head.includes(dates.market)&&dates.head.includes(dates.signal),'ADAA_PUBLIC_CLOCK_PARITY');
         result.checks.push('ADAA_PUBLIC_CLOCK_PARITY');
+        const adaBook=await fetch(base+'/assets/systems/adaa/ADAA_Portfolio_Target_History.xlsx',{signal:AbortSignal.timeout(20000)});
+        const adaBytes=new Uint8Array(await adaBook.arrayBuffer());
+        need(adaBook.ok&&adaBytes.length>100&&adaBytes[0]===80&&adaBytes[1]===75,'ADAA_HISTORY_WORKBOOK_INVALID');
+        result.checks.push('ADAA_HISTORY_WORKBOOK_ZIP');
         result.operatingArchitecture=integrated?'INTEGRATED_SEVEN_STRATEGY':'PREVIOUS_PORTFOLIO_DEFINITION';
         if(!integrated)result.cutoverStatus='HOLD_NOT_ADOPTED';
         for(const name of ['monitor','overview',...(hasComponents?['components']:[]),'allocations']){
@@ -281,6 +285,13 @@ async function run(){
         need(!!design?.architectureState,'PDS_OPERATING_IDENTITY_UNKNOWN');
         result.operatingArchitecture=design.architectureState==='active'?'INTEGRATED_SEVEN_STRATEGY':'PREVIOUS_PORTFOLIO_DEFINITION';
         if(design.architectureState!=='active')result.cutoverStatus='HOLD_NOT_ADOPTED';
+        const pdsReceipt=await fetch(base+'/assets/systems/pds/PDS_PUBLIC_DASHBOARD_RECEIPT.json',{signal:AbortSignal.timeout(20000)}).then(r=>{need(r.ok,'PDS_RECEIPT_HTTP');return r.json()});
+        const pdsHead=await c.eval('document.querySelector(".sq-publication-head").innerText');
+        need(pdsHead.includes(pdsReceipt.official_mark_through)&&pdsHead.includes(pdsReceipt.official_signal_period),'PDS_PUBLIC_CLOCK_PARITY');
+        const pdsBook=await fetch(base+'/assets/systems/pds/PDS_Portfolio_History_Current_Definition.xlsx',{signal:AbortSignal.timeout(20000)});
+        const pdsBytes=new Uint8Array(await pdsBook.arrayBuffer());
+        need(pdsBook.ok&&pdsBytes.length>100&&pdsBytes[0]===80&&pdsBytes[1]===75,'PDS_HISTORY_WORKBOOK_INVALID');
+        result.checks.push('PDS_PUBLIC_CLOCK_AND_HISTORY_WORKBOOK');
         for(const [name,legacyKey] of views){
           const args=JSON.stringify([name,legacyKey]);
           const facts=await c.eval('(([name,key])=>{const d=document.querySelector("iframe").contentDocument;const find=()=>[...d.querySelectorAll("[role=tab]")].find(x=>x.innerText.trim()===name)||[...d.querySelectorAll("button[data-page]")].find(x=>x.dataset.page===key&&x.innerText.trim().replace(/^[^A-Za-z]+/,"").trim()===name);const b=find();if(!b)return {found:false};b.click();const a=find();if(!a)return {found:true,active:false};const modern=a.getAttribute("role")==="tab";const panel=modern?d.getElementById(a.getAttribute("aria-controls")):d.querySelector("main")||d.querySelector(".main")||d.body;return {found:true,active:modern?a.getAttribute("aria-selected")==="true":a.classList.contains("active"),visible:!!panel&&!panel.hidden&&panel.getClientRects().length>0,chars:(panel?.innerText||"").trim().length}})('+args+')');
@@ -297,10 +308,17 @@ async function run(){
         need(click,'F2R_TAB_NOT_FOUND_'+name);await pause(180);
         const active=await c.eval('(()=>{const b=[...document.querySelectorAll(".f2r-tabs button")].find(x=>x.textContent.trim()==='+key+');return b?.getAttribute("aria-current")==="page"})()');
         need(active,'F2R_TAB_NOT_ACTIVATED_'+name);result.checks.push('F2R_TAB_'+name+'_active');
+        if(name==='Performance'){
+          const series=await c.eval(`(()=>[...document.querySelectorAll('.f2r-chart[data-series]')].map(e=>({kind:e.dataset.series,date:e.dataset.endDate,value:Number(e.dataset.endValue),end:e.querySelector('.f2r-chart-axis span:last-child')?.textContent||''})))()`);
+          const clock=await c.eval('document.querySelector(".f2r-summary>div:nth-child(5) strong").textContent');
+          need(series.length===2&&series.every(z=>z.date===clock&&z.end.includes(z.date)&&z.end.includes(z.kind==='growth'?z.value.toFixed(2)+'×':(100*z.value).toFixed(1)+'%')),'MVAR_CHART_ENDPOINT_LABEL_PARITY');
+          result.checks.push('MVAR_CHART_ENDPOINT_LABEL_PARITY');
+        }
         if(name==='Portfolio History'){
           const v=await c.eval('(()=>({ready:document.body.innerText.includes("Month-end target ready."),row:document.querySelector("[data-target-state=TARGET_READY]")?.innerText||"",signal:document.querySelector(".f2r-summary>div strong")?.textContent||""}))()');
           if(v.ready)need(v.row.includes(v.signal)&&v.row.includes('Target ready'),'MVAR_READY_HISTORY_MISSING');
-          result.checks.push('MVAR_READY_HISTORY_PARITY');
+          const csvCheck=await c.eval(`(async()=>{let blob=null;const create=URL.createObjectURL,click=HTMLAnchorElement.prototype.click;try{URL.createObjectURL=b=>{blob=b;return 'blob:qa'};HTMLAnchorElement.prototype.click=()=>{};document.querySelector('.f2r-export').click();let csv=await blob.text(), rows=csv.trim().split(/\\r?\\n/).map(r=>r.split(',').map(x=>x.replace(/^"|"$/g,''))),head=rows.shift();let target=document.querySelector('[data-target-state=TARGET_READY]');if(!target)return {valid:rows.length>0,ready:false};let c=[...target.cells].map(x=>x.textContent),r=rows.find(x=>x[0]===c[1]&&x[1]===c[2]&&x[3]==='TARGET_READY');return {ready:true,valid:!!r&&r[2]===''&&rows.filter(x=>x[0]===c[1]&&x[1]===c[2]).length===1&&head.slice(4).filter((_,i)=>Number(r[i+4])>0).sort().join(',')===c.slice(4).sort().join(',')&&r.slice(4).every(x=>Number(x)===0||Number(x)===0.25)};}finally{URL.createObjectURL=create;HTMLAnchorElement.prototype.click=click}})()`);
+          need(csvCheck.valid,'MVAR_HISTORY_CSV_PARITY');result.checks.push('MVAR_READY_HISTORY_AND_CSV_PARITY');
         }
       }
     }
