@@ -190,6 +190,8 @@ def main() -> int:
         'id="live-evidence"',
         'Dated public snapshot · see hosted dashboard for latest run',
         'Published Stress Scenario Snapshot',
+        'Current Scenario Dashboard',
+        'Published scenario example · {liveEvidence.dataAsOf}',
         'Dated stress-family structure · B1 vs historical B0',
         'Open Current Stress Lab Dashboard ↗',
         'id="frozen-evidence"',
