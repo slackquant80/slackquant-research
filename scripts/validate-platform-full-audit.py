@@ -586,6 +586,8 @@ def main() -> int:
         "f2rPublishedEvidence",
         "/resources/systems/f2r/F2R_System_Documentation_v2.1.pdf",
         "Previous System Documentation (v2.1) ↗",
+        "/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf",
+        "System Documentation (v3.0) ↗",
     )
     for forbidden in ("252-session", "C3_REX_SCORE_CHRONOS20", "C3_REX", "exact contribution weight"):
         if forbidden in f2r:
@@ -865,7 +867,13 @@ def main() -> int:
         if not built_f2r_doc.is_file() or built_f2r_doc.read_bytes()[:5] != b"%PDF-":
             raise RuntimeError("built F2R System Documentation v2.1 PDF missing or invalid")
 
+        for rel, digest in [("/resources/systems/pds/PDS_System_Documentation_v2.0.pdf", "6c6e16a2250a0d7632b965fd5e65278424ae0e72d55b403c1a85a0b1a5cfccc8"), ("/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf", "fa03e82f1d0f68536b1f1570a6111e44e1ebc052e790f4df8acc1a52f9a6c1ea")]:
+            current_doc = ROOT / ("out" + rel)
+            if not current_doc.is_file() or hashlib.sha256(current_doc.read_bytes()).hexdigest() != digest:
+                raise RuntimeError(f"Built current system documentation missing or mismatched: {rel}")
         built_pds = (ROOT / "out/systems/pds/index.html").read_text(encoding="utf-8-sig", errors="replace")
+        if "/resources/systems/pds/PDS_System_Documentation_v2.0.pdf" not in built_pds or "System Documentation (v2.0)" not in built_pds:
+            raise RuntimeError("Current PDS v2.0 documentation link missing")
         for token in ["Recent Completed Monthly Returns", "Core + Dynamic FX", "Adaptive + Dynamic FX"]:
             if token not in built_pds:
                 raise RuntimeError(f"built PDS recent-month chart missing token: {token}")

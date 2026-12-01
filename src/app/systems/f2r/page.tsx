@@ -55,11 +55,11 @@ export default function F2rSystemPage() {
             {item.links.ssrn ? <a className="btn soft" href={item.links.ssrn} target="_blank" rel="noopener noreferrer">Working Paper (SSRN) ↗</a> : null}
             <a
               className="btn soft"
-              href="/resources/systems/f2r/F2R_System_Documentation_v2.1.pdf"
+              href="/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Previous System Documentation (v2.1) ↗
+              System Documentation (v3.0) ↗
             </a>
           </div>
         </div>
@@ -172,6 +172,7 @@ export default function F2rSystemPage() {
             <div className="research-snapshot-block">
               <div className="kicker">Historical research evidence</div>
               <h3>The model-adoption study remains a separate retrospective record</h3>
+              <p className="body-copy">Earlier technical documentation: <a href="/resources/systems/f2r/F2R_System_Documentation_v2.1.pdf" target="_blank" rel="noopener noreferrer">Previous System Documentation (v2.1) ↗</a>. The current document explains the strategy under its MVAR identity and revised portfolio relationship.</p>
               <p className="body-copy">The model-adoption study examines how Chronos-2 changes portfolio decisions. Its historical comparisons are distinct from the performance of the MVAR strategy shown above.</p>
               <div className="metrics system-metrics research-snapshot-metrics">
                 {f2rPublishedEvidence.metrics.map(([value, label]) => <div className="metric" key={label}><div className="value">{value}</div><div className="label">{label}</div></div>)}

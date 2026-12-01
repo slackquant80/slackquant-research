@@ -90,6 +90,17 @@ async function run(){
       result.checks.push('RENDERED_ARROW_PARITY');
       result.links=editorial.map(a=>({label:a.label,href:a.href}));
     }
+    if(!selftest&&['/systems/pds/','/systems/mvar/'].includes(route)){
+      const path=route==='/systems/pds/'?'/resources/systems/pds/PDS_System_Documentation_v2.0.pdf':'/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf';
+      const expected=route==='/systems/pds/'?'6c6e16a2250a0d7632b965fd5e65278424ae0e72d55b403c1a85a0b1a5cfccc8':'fa03e82f1d0f68536b1f1570a6111e44e1ebc052e790f4df8acc1a52f9a6c1ea';
+      need(s.links.some(x=>new URL(x).pathname===path),'CURRENT_SYSTEM_DOCUMENTATION_LINK_MISSING');
+      const response=await fetch(base+path,{signal:AbortSignal.timeout(15000)});
+      need(response.ok,'CURRENT_SYSTEM_DOCUMENTATION_HTTP_'+response.status);
+      const bytes=await response.arrayBuffer();
+      const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('');
+      need(hash===expected,'CURRENT_SYSTEM_DOCUMENTATION_BYTES_MISMATCH');
+      result.checks.push('CURRENT_SYSTEM_DOCUMENTATION_BYTES_PASS');
+    }
     if(route==='/')need(s.links.some(x=>x.includes('/systems/')),'HOME_SYSTEMS_LINK_MISSING');
     if(!selftest&&['/','/systems/','/systems/adaa/','/systems/pds/'].includes(route)){
       const map=await c.eval('(()=>{const f=document.querySelector("figure[data-architecture-state]");return f?{state:f.dataset.architectureState,text:f.innerText}:null})()');

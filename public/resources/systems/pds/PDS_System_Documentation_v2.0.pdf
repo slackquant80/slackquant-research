@@ -1,0 +1,445 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 30 0 R] /Count 9 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>
+endobj
+6 0 obj
+<< /Length 3275 >>
+stream
+0.07 0.34 0.39 rg 0 835 595 7 re f
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
+BT /F1 10 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 786 Tm (Portfolio Decision System  /  System Documentation v2.0) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 773 m 539 773 l S
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 748 Tm (01 / ARCHITECTURE) Tj ET
+BT /F3 22 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 724 Tm (Portfolio Decision System \(PDS\)) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 689 Tm (One portfolio, three operating layers) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 667 Tm (The Portfolio Decision System \(PDS\) is the portfolio-level operating framework for) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 649 Tm (SlackQuant multi-asset investing. The revised architecture takes its USD Core) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 631 Tm (directly from Autonomous Dynamic Asset Allocation \(ADAA\). Adaptive risk control) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 613 Tm (and Dynamic FX operate around that allocation, without changing the constituent) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 595 Tm (investment rules.) Tj ET
+0.94 0.97 0.97 rg 56 539 483 36 re f
+BT /F2 11.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 69 561 Tm (HAA / BAA / ADM / FAA / LAA / TFAA / MVAR) Tj ET
+0.07 0.34 0.39 RG 0.6 w 297 535 m 297 526 l S
+0.94 0.97 0.97 rg 56 490 483 36 re f
+BT /F2 11.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 69 512 Tm (ADAA: integrated USD allocation) Tj ET
+0.07 0.34 0.39 RG 0.6 w 297 486 m 297 477 l S
+0.94 0.97 0.97 rg 56 441 483 36 re f
+BT /F2 11.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 69 463 Tm (PDS Core and Adaptive: USD model portfolios) Tj ET
+0.07 0.34 0.39 RG 0.6 w 297 437 m 297 428 l S
+0.87 0.94 0.94 rg 56 392 483 36 re f
+BT /F2 11.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 69 414 Tm (Dynamic FX: corresponding KRW implementations) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 364 Tm (A change in portfolio definition) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 342 Tm (MVAR and TFAA are constituent strategies of the revised ADAA design, not additional) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 324 Tm (capital allocations made by PDS. Their standalone portfolios and research records) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 306 Tm (remain independently identifiable. Equity Alpha is a separate equity strategy; the) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 288 Tm (Scenario Stress Lab supports portfolio analysis.) Tj ET
+0.94 0.97 0.97 rg 56 181 483 88 re f
+0.07 0.34 0.39 rg 56 181 3 88 re f
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 252 Tm (Version 2.0 describes the revised design. The current system page and dated dashboard) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 235.5 Tm (identify the portfolio definition actually in use. This document is not proof of adoption,) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 219 Tm (execution, or a live performance history. The v1.5 document describes the earlier) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 202.5 Tm (architecture.) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (1 / 9) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 3458 >>
+stream
+0.07 0.34 0.39 rg 0 835 595 7 re f
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
+BT /F1 10 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 786 Tm (Portfolio Decision System  /  System Documentation v2.0) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 773 m 539 773 l S
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 748 Tm (02 / STRATEGY INPUTS) Tj ET
+BT /F3 22 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 724 Tm (From strategy decisions to the Core) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 689 Tm (Decision diversification) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 667 Tm (ADAA combines complementary allocation rules to diversify decisions about what to) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 649 Tm (hold, when to take risk and how much to allocate. The faster momentum rules offer) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 631 Tm (different selection and defensive responses. LAA contributes strategic persistence;) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 613 Tm (TFAA separates exposure, selection and risk-based position sizing; MVAR contributes) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 595 Tm (forecast-ranked selection.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 564 Tm (Aggregation and responsibility) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 542 Tm (The constituent targets are represented on a common ETF universe. If a_i is the) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 524 Tm (admitted allocation to strategy i and w_i is its target vector, the aggregate target is) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 506 Tm (the sum of a_i times w_i. The strategic allocations sum to one and each constituent is) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 488 Tm (normalized; the aggregate target sums to one. Individual strategy allocation) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 470 Tm (parameters are not disclosed here.) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 443 Tm (PDS consumes the admitted aggregate ADAA USD target. It does not separately add) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 425 Tm (MVAR or TFAA, rerank assets, reconstruct a missing strategy target, or charge) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 407 Tm (costs on hypothetical sleeve trades. Provider identity, dates, asset coverage, weight) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 389 Tm (consistency and the portfolio definition must agree before a target is used.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 358 Tm (Research review is not portfolio adoption) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 336 Tm (A credible strategy study does not establish that the strategy improves the combined) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 318 Tm (portfolio. Admission requires separate assessment of incremental return and risk,) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 300 Tm (decision overlap, operational feasibility and implementation costs. A research result,) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 282 Tm (provisional estimate or diagnostic replay does not itself authorize a change in the) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 264 Tm (effective portfolio.) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (2 / 9) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 3188 >>
+stream
+0.07 0.34 0.39 rg 0 835 595 7 re f
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
+BT /F1 10 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 786 Tm (Portfolio Decision System  /  System Documentation v2.0) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 773 m 539 773 l S
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 748 Tm (03 / DECISION TIMING) Tj ET
+BT /F3 22 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 724 Tm (A monthly signal is not an executed target) Tj ET
+0.94 0.97 0.97 rg 56 664 483 36 re f
+BT /F2 11.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 69 686 Tm (Completed signal-month common close) Tj ET
+0.07 0.34 0.39 RG 0.6 w 297 660 m 297 651 l S
+0.94 0.97 0.97 rg 56 615 483 36 re f
+BT /F2 11.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 69 637 Tm (Target Ready: completed next target) Tj ET
+0.07 0.34 0.39 RG 0.6 w 297 611 m 297 602 l S
+0.94 0.97 0.97 rg 56 566 483 36 re f
+BT /F2 11.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 69 588 Tm (First subsequent common trading-day close) Tj ET
+0.07 0.34 0.39 RG 0.6 w 297 562 m 297 553 l S
+0.87 0.94 0.94 rg 56 517 483 36 re f
+BT /F2 11.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 69 539 Tm (Effective target: next return interval) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 493 Tm (The old portfolio earns its close-to-close return through the execution close.) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 475 Tm (Turnover and cost are booked at that close, and the new target earns from the next) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 457 Tm (return interval. Between rebalances, holdings drift with market prices rather than) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 439 Tm (being reset to their strategic target weights each day.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 408 Tm (Portfolio states) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 386 Tm (Effective target: the currently implemented model weights. Current mark and MTD:) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 368 Tm (provisional valuation and performance of the effective book. Preview: a within-month) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 350 Tm (estimate of the next decision. Target Ready: a completed signal awaiting its) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 332 Tm (prescribed execution close. None of the prospective views is a broker fill or a) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 314 Tm (completed holding-period return.) Tj ET
+0.94 0.97 0.97 rg 56 207 483 88 re f
+0.07 0.34 0.39 rg 56 207 3 88 re f
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 278 Tm (When required source data or timing do not agree, no new decision is inferred. Retain) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 261.5 Tm (the last validated effective portfolio, report missing information as unavailable, and) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 245 Tm (reconcile the release before adoption. A historical reconstruction is not retrospective) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 228.5 Tm (execution authority.) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (3 / 9) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 3915 >>
+stream
+0.07 0.34 0.39 rg 0 835 595 7 re f
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
+BT /F1 10 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 786 Tm (Portfolio Decision System  /  System Documentation v2.0) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 773 m 539 773 l S
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 748 Tm (04 / ADAPTIVE) Tj ET
+BT /F3 22 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 724 Tm (A parallel, bounded risk-control portfolio) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 693 Tm (Adaptive starts from the same ADAA-based Core target and adjusts total risk,) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 675 Tm (rather than selecting securities. The frozen reinforcement-learning signal is combined) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 657 Tm (with independent point-in-time volatility confirmation. NORMAL uses full Core) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 639 Tm (exposure; DEFENSIVE can allocate a lower risk budget, with the residual held in BIL.) Tj ET
+0.94 0.97 0.97 rg 56 570 483 49 re f
+BT /F2 11.2 Tf 0.07 0.34 0.39 rg 1 0 0 1 68 604 Tm (w_Adaptive = rho x w_Core + \(1 - rho\) x w_BIL) Tj ET
+BT /F1 10.2 Tf 0.30 0.38 0.46 rg 1 0 0 1 68 585 Tm (0 <= rho <= 1; rho = 1 gives the Core target.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 551 Tm (Frozen policy and transfer boundary) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 529 Tm (The prior documented controller uses point-in-time market trend, breadth, risk,) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 511 Tm (dependence, provider behavior, decision disagreement and prior-policy information. The) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 493 Tm (previously documented model is a compact actor-critic with a bounded Beta action) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 475 Tm (distribution; deterministic deployment uses its mean. Training uses completed monthly) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 457 Tm (transitions and frozen pre-evaluation normalization. The risk-only PPO training) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 439 Tm (objective is transaction-cost-adjusted net log wealth; risk control comes from the) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 421 Tm (bounded action and hybrid confirmation rather than an extra reward penalty.) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 394 Tm (That controller was trained and qualified under an earlier Core definition. Use under) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 376 Tm (the integrated ADAA design requires explicit parent-transfer and state-contract) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 358 Tm (verification, not automatic retraining or an assertion that prior certification covers) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 340 Tm (the new portfolio. The earlier certified fixed-policy comparison covered 3 May 2021 to) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 322 Tm (31 August 2026 under its stated historical parent; this does not establish new-parent) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 304 Tm (performance. Diagnostic backward replays remain distinct from operating decisions.) Tj ET
+0.94 0.97 0.97 rg 56 213.5 483 71.5 re f
+0.07 0.34 0.39 rg 56 213.5 3 71.5 re f
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 268 Tm (Evidence does not establish general superiority of reinforcement learning over simpler) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 251.5 Tm (volatility controls. An Adaptive failure must not overwrite Core. Exact thresholds,) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 235 Tm (policy artifacts, feature settings and controller parameters remain protected.) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (4 / 9) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 3143 >>
+stream
+0.07 0.34 0.39 rg 0 835 595 7 re f
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
+BT /F1 10 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 786 Tm (Portfolio Decision System  /  System Documentation v2.0) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 773 m 539 773 l S
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 748 Tm (05 / CURRENCY) Tj ET
+BT /F3 22 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 724 Tm (USD and KRW portfolios) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 693 Tm (For an investor evaluating US-listed assets in KRW, movements in USD/KRW affect) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 675 Tm (portfolio returns and risk. Dynamic FX is a separate monthly currency-management) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 657 Tm (layer applied to the Core and Adaptive USD return paths. It does not change the) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 639 Tm (underlying USD asset selection or allocation.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 608 Tm (Four monitored portfolio paths) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 586 Tm (Core and Adaptive are USD model portfolios. Core + Dynamic FX and Adaptive +) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 568 Tm (Dynamic FX are their corresponding KRW implementations under the same FX decision) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 550 Tm (and cost convention. Differences between the two KRW paths reflect their underlying) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 532 Tm (USD exposures as well as the overlay accounting.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 501 Tm (FX information clock) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 479 Tm (Distinguish the newest raw FX observation, the newest admissible observation under) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 461 Tm (the common calendar and information cutoff, and the portfolio market-through date.) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 443 Tm (These dates need not coincide. Official hedge decisions and prospective hedge) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 425 Tm (estimates retain separate status. The dashboard identifies the relevant observation) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 407 Tm (and execution dates.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 376 Tm (Implementation limits) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 354 Tm (The published FX return calculation is a spot-based sensitivity proxy with an assumed) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 336 Tm (hedge-renewal cost convention. It is not realized forward or NDF hedge P&L. Forward) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 318 Tm (carry, basis, contract availability, roll timing and transaction costs can alter actual) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 300 Tm (hedging outcomes. No brokerage execution or custody claim is made.) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (5 / 9) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 3267 >>
+stream
+0.07 0.34 0.39 rg 0 835 595 7 re f
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
+BT /F1 10 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 786 Tm (Portfolio Decision System  /  System Documentation v2.0) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 773 m 539 773 l S
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 748 Tm (06 / ACCOUNTING) Tj ET
+BT /F3 22 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 724 Tm (Daily-first performance and costs) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 693 Tm (Continuous daily net returns are the performance source. Monthly, calendar-year,) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 675 Tm (year-to-date, cumulative and trailing results compound the same path. Risk is) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 657 Tm (measured from daily returns and daily wealth; annualized volatility and zero-rate) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 639 Tm (Sharpe use 252 trading days. Drawdown is measured from the running wealth peak.) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 621 Tm (Calmar divides annualized return by maximum drawdown magnitude over the stated) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 603 Tm (support.) Tj ET
+0.94 0.97 0.97 rg 56 534 483 49 re f
+BT /F2 11.2 Tf 0.07 0.34 0.39 rg 1 0 0 1 68 568 Tm (Turnover = 0.5 x sum |target - drifted pre-trade weight|) Tj ET
+BT /F1 10.2 Tf 0.30 0.38 0.46 rg 1 0 0 1 68 549 Tm (ETF trading cost = 2 x turnover x 0.001 \(10 bp per side\).) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 519 Tm (For a 25% one-way turnover, the modeled cost is 0.05% of portfolio value. A full) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 501 Tm (replacement costs 0.20%. The aggregate portfolio is rebalanced against its own) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 483 Tm (drifted book, not hypothetical constituent portfolios. Adaptive rebalances from its) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 465 Tm (own inherited book; it does not first pay for a Core rebalance. FX costs follow their) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 447 Tm (separate convention.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 416 Tm (Evidence classes and support) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 394 Tm (The current-definition reconstruction uses the revised rules over available historical) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 376 Tm (support. It is not an uninterrupted live track record. Standalone MVAR and TFAA) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 358 Tm (histories, ADAA research studies, prior PDS definitions and Adaptive evaluation) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 340 Tm (histories have different evidence purposes. Comparisons use explicitly stated support) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 322 Tm (periods; no old/new policy splice is presented as one current-definition reconstruction.) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 304 Tm (Completed holding months exclude incomplete MTD and prospective targets.) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (6 / 9) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 16 0 R >>
+endobj
+18 0 obj
+<< /Length 3087 >>
+stream
+0.07 0.34 0.39 rg 0 835 595 7 re f
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
+BT /F1 10 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 786 Tm (Portfolio Decision System  /  System Documentation v2.0) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 773 m 539 773 l S
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 748 Tm (07 / MONITORING) Tj ET
+BT /F3 22 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 724 Tm (Reading the dashboard) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 689 Tm (Core / Adaptive) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 667 Tm (Core reports the effective USD allocation, current valuation and the next decision) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 649 Tm (when available. Adaptive reports its parallel state, risk budget, holdings and history.) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 631 Tm (For the same released version, the ADAA aggregate target and PDS Core must) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 613 Tm (reconcile.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 582 Tm (Preview / FX) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 560 Tm (Preview and Target Ready show the next allocation with distinct timing and authority.) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 542 Tm (FX identifies the effective and prospective hedge state, admissible observation date) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 524 Tm (and corresponding USD/KRW paths. New-month MTD is not manufactured before the) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 506 Tm (execution and accounting interval exists.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 475 Tm (Performance / Portfolio) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 453 Tm (Performance presents the four model-portfolio paths, completed risk and return) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 435 Tm (measures, monthly and calendar results, and applicable reference comparisons.) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 417 Tm (Portfolio history distinguishes effective and prospective targets, drift and) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 399 Tm (risk-control information. The published workbook provides the applicable target) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 381 Tm (histories and their date labels.) Tj ET
+0.94 0.97 0.97 rg 56 274 483 88 re f
+0.07 0.34 0.39 rg 56 274 3 88 re f
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 345 Tm (Read the ADAA system and dashboard for constituent strategy roles and aggregate) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 328.5 Tm (asset allocation. The standalone MVAR and TFAA records are not strategy-level) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 312 Tm (return attribution to ADAA. A contribution claim requires a separately qualified) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 295.5 Tm (decomposition.) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (7 / 9) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 18 0 R >>
+endobj
+20 0 obj
+<< /Length 3280 >>
+stream
+0.07 0.34 0.39 rg 0 835 595 7 re f
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
+BT /F1 10 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 786 Tm (Portfolio Decision System  /  System Documentation v2.0) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 773 m 539 773 l S
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 748 Tm (08 / OPERATIONS) Tj ET
+BT /F3 22 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 724 Tm (Release integrity and limitations) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 693 Tm (The operating process refreshes source data, validates information timing and) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 675 Tm (portfolio identity, reconciles the current and prospective states, rebuilds the public) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 657 Tm (views, verifies the resulting figures and artifacts, and publishes the approved release.) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 639 Tm (Public pages distribute accepted operating information; they do not generate a second) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 621 Tm (investment decision stream.) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 594 Tm (ADAA and PDS require a common portfolio version and consistent effective target,) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 576 Tm (market-through date and completed history. Source-owned standalone dashboards) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 558 Tm (retain their own clocks. An unavailable source must be identified rather than silently) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 540 Tm (replaced by fabricated values. A public release is not proof of account-level execution.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 509 Tm (Public information and protected implementation) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 487 Tm (The public system explains investment roles, portfolio states, dated target weights,) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 469 Tm (risk and FX decisions, performance support and methodology. Private runtime paths,) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 451 Tm (credentials, protected controller settings, underlying strategy allocations and) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 433 Tm (brokerage-account records remain outside the public view.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 402 Tm (Risk and revision policy) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 380 Tm (Decision diversification does not eliminate common asset exposures, drawdowns or) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 362 Tm (model risk. Historical reconstructions and modeled costs do not guarantee realized) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 344 Tm (results. A material change to construction, timing, accounting, risk or currency rules) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 326 Tm (requires a new documented definition and separate adoption evidence. Preserve earlier) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 308 Tm (versions as historical records.) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (8 / 9) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 20 0 R >>
+endobj
+22 0 obj
+<< /Type /Annot /Subtype /Link /Rect [56 612 539 641] /Border [0 0 0] /A << /S /URI /URI (https://research.slackquant.com/systems/pds/) >> >>
+endobj
+23 0 obj
+<< /Type /Annot /Subtype /Link /Rect [56 578 539 607] /Border [0 0 0] /A << /S /URI /URI (https://research.slackquant.com/systems/pds/dashboard/) >> >>
+endobj
+24 0 obj
+<< /Type /Annot /Subtype /Link /Rect [56 544 539 573] /Border [0 0 0] /A << /S /URI /URI (https://research.slackquant.com/systems/adaa/) >> >>
+endobj
+25 0 obj
+<< /Type /Annot /Subtype /Link /Rect [56 510 539 539] /Border [0 0 0] /A << /S /URI /URI (https://research.slackquant.com/research/adaa/) >> >>
+endobj
+26 0 obj
+<< /Type /Annot /Subtype /Link /Rect [56 476 539 505] /Border [0 0 0] /A << /S /URI /URI (https://research.slackquant.com/systems/mvar/) >> >>
+endobj
+27 0 obj
+<< /Type /Annot /Subtype /Link /Rect [56 442 539 471] /Border [0 0 0] /A << /S /URI /URI (https://research.slackquant.com/systems/tfaa/) >> >>
+endobj
+28 0 obj
+<< /Type /Annot /Subtype /Link /Rect [56 408 539 437] /Border [0 0 0] /A << /S /URI /URI (https://research.slackquant.com/methods/) >> >>
+endobj
+29 0 obj
+<< /Length 3458 >>
+stream
+0.07 0.34 0.39 rg 0 835 595 7 re f
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
+BT /F1 10 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 786 Tm (Portfolio Decision System  /  System Documentation v2.0) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 773 m 539 773 l S
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 748 Tm (09 / RESOURCES) Tj ET
+BT /F3 22 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 724 Tm (Research, system and method references) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 693 Tm (These maintained pages identify the current public system, the scope of the research) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 675 Tm (and the available dated operating evidence. The original paper and historical archives) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 657 Tm (retain their own version-specific evidence.) Tj ET
+BT /F2 11 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 630 Tm (PDS system and current documentation) Tj ET
+BT /F1 9.5 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 615 Tm (https://research.slackquant.com/systems/pds/) Tj ET
+BT /F2 11 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 596 Tm (PDS operating dashboard) Tj ET
+BT /F1 9.5 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 581 Tm (https://research.slackquant.com/systems/pds/dashboard/) Tj ET
+BT /F2 11 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 562 Tm (ADAA system and constituent strategies) Tj ET
+BT /F1 9.5 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 547 Tm (https://research.slackquant.com/systems/adaa/) Tj ET
+BT /F2 11 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 528 Tm (ADAA Foundation Research) Tj ET
+BT /F1 9.5 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 513 Tm (https://research.slackquant.com/research/adaa/) Tj ET
+BT /F2 11 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 494 Tm (MVAR strategy system) Tj ET
+BT /F1 9.5 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 479 Tm (https://research.slackquant.com/systems/mvar/) Tj ET
+BT /F2 11 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 460 Tm (TFAA strategy system) Tj ET
+BT /F1 9.5 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 445 Tm (https://research.slackquant.com/systems/tfaa/) Tj ET
+BT /F2 11 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 426 Tm (Quantitative Methods library) Tj ET
+BT /F1 9.5 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 411 Tm (https://research.slackquant.com/methods/) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 388 Tm (Related methods) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 366 Tm (QM007 Portfolio Backtesting and Rebalancing; QM008 Drawdown, Underwater) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 348 Tm (Duration, and Recovery; QM009 Turnover, Transaction Costs, and Net Performance;) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 330 Tm (QM011 Strategy Similarity and Decision Diversification; QM013 Benchmark-Relative) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 312 Tm (Portfolio Evaluation; QM014 Information Timing, Data Vintages, and Real-Time Macro) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 294 Tm (Data; QM028 Reinforcement Learning for Adaptive Portfolio Risk Control; QM029) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 276 Tm (Dynamic Currency Hedging and FX Overlay Accounting.) Tj ET
+0.94 0.97 0.97 rg 56 218.5 483 38.5 re f
+0.07 0.34 0.39 rg 56 218.5 3 38.5 re f
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 240 Tm (System documentation for research and monitoring. Not investment advice.) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (9 / 9) Tj ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 29 0 R /Annots [22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R 28 0 R] >>
+endobj
+31 0 obj
+<< /Title (Portfolio Decision System - System Documentation v2.0) /Author (SlackQuant Research) /Subject (Integrated asset allocation, risk control and currency implementation) >>
+endobj
+xref
+0 32
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000170 00000 n 
+0000000240 00000 n 
+0000000315 00000 n 
+0000000387 00000 n 
+0000003713 00000 n 
+0000003859 00000 n 
+0000007368 00000 n 
+0000007514 00000 n 
+0000010754 00000 n 
+0000010902 00000 n 
+0000014869 00000 n 
+0000015017 00000 n 
+0000018212 00000 n 
+0000018360 00000 n 
+0000021679 00000 n 
+0000021827 00000 n 
+0000024966 00000 n 
+0000025114 00000 n 
+0000028446 00000 n 
+0000028594 00000 n 
+0000028752 00000 n 
+0000028920 00000 n 
+0000029079 00000 n 
+0000029239 00000 n 
+0000029398 00000 n 
+0000029557 00000 n 
+0000029711 00000 n 
+0000033221 00000 n 
+0000033428 00000 n 
+trailer
+<< /Size 32 /Root 1 0 R /Info 31 0 R >>
+startxref
+33624
+%%EOF
