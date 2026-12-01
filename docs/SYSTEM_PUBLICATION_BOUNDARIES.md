@@ -9,7 +9,7 @@ SlackQuant is the presentation/deployment repository. Strategy and system projec
 
 `source-owned calculation -> qualified public artifact -> bounded intake and existing release coordinator -> canonical CI -> Pages deployment -> actual hosted verification`
 
-The coordinator stages from the current platform source. ADAA/PDS paired adoption requires independent admission of the exact source and portfolio lineage; a release candidate cannot authorize its own admission. Unchanged artifacts may be reused after their required checks; source HOLD is not a release approval.
+The coordinator stages from the current platform source and the existing `npm run validate:release` gate is mandatory. ADAA/PDS paired adoption requires independent admission of the exact source and portfolio lineage; a release candidate cannot authorize its own admission. Unchanged artifacts may be reused after their required checks; source HOLD is not a release approval.
 
 Reader-facing System pages remain SlackQuant-owned source. Completed-performance evidence is supplied through dedicated public-safe data artifacts; a routine evidence refresh must never copy a project-local `page.tsx`, registry, CSS, component, or editorial template into SlackQuant.
 
