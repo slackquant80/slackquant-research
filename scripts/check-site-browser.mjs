@@ -226,6 +226,30 @@ async function run(){
         const facts=await c.eval('(()=>{const d=document.querySelector("iframe").contentDocument;return {clock:!!d.querySelector("#clock")?.innerText.trim(),paper:!!d.querySelector("#paper table"),private:/PRIVATE REVIEW|v0\\.13/.test(d.body.innerText),width:d.documentElement.scrollWidth,viewport:d.documentElement.clientWidth}})()');
         need(facts.clock&&facts.paper&&!facts.private&&facts.width<=facts.viewport+16,'RAMA_RENDER_OR_OVERFLOW_'+JSON.stringify(facts));
         result.checks.push('RAMA_CLOCK_PAPER_AND_MOBILE');
+        const dataCheck = await c.eval(`(async()=>{const f=document.querySelector("iframe"),d=f.contentDocument,w=f.contentWindow;
+          const raw=[...d.scripts].find(s=>s.textContent.startsWith("const D="))?.textContent;
+          const D=JSON.parse(raw.split("const D=")[1].split(",K=['GMV','EW','STATIC60_40']")[0]);
+          const cutoff=D.ready?.signalClose??D.signal, q=D.policies.GMV, marks=new Map(q.daily.map(r=>[r[0],r[1]]));q.currentDaily.forEach(r=>marks.set(r[0],r[1]));
+          const daily=[...marks].filter(r=>r[0]<=cutoff).sort((a,b)=>a[0].localeCompare(b[0])),month=cutoff.slice(0,7),previous=daily.filter(r=>r[0].slice(0,7)<month).at(-1);
+          d.querySelector('[data-page="overview"]').click();
+          const chart=d.querySelector('#overview-wealth .chart-focus')?.textContent||'';
+          d.querySelector('[data-page="performance"]').click();d.querySelector('#period-mode').value='calendar';d.querySelector('#period-mode').dispatchEvent(new w.Event('change'));
+          const year=[...d.querySelectorAll('#matrix tbody tr')].find(r=>r.cells[0].textContent===month.slice(0,4));
+          const expected=((daily.at(-1)[1]/previous[1]-1)*100).toFixed(2)+'%';
+          const monthly=year?.cells[Number(month.slice(5))]?.textContent||'';
+          let blob=null;const create=w.URL.createObjectURL,click=w.HTMLAnchorElement.prototype.click;
+          let dailyCsv='',returnsCsv='',historyCsv='';
+          try{w.URL.createObjectURL=b=>{blob=b;return 'blob:qa'};w.HTMLAnchorElement.prototype.click=()=>{};
+            d.getElementById('daily-export').click();dailyCsv=await blob.text();
+            d.getElementById('return-export').click();returnsCsv=await blob.text();
+            d.querySelector('[data-page="history"]').click();d.getElementById('history-export').click();historyCsv=await blob.text();
+          }finally{w.URL.createObjectURL=create;w.HTMLAnchorElement.prototype.click=click}
+          const first=d.querySelector('#weights tbody tr')?.textContent||'';
+          return {cutoff,chart,monthly,expected,dailyLast:dailyCsv.trim().split(/\\r?\\n/).at(-1),returnLast:returnsCsv.trim().split(/\\r?\\n/).at(-1),historyLast:historyCsv.trim().split(/\\r?\\n/).at(-1),ready:!!D.ready,readyDate:D.ready?.signalClose,scheduled:D.readyExecution,first};
+        })()`);
+        need(dataCheck.chart.includes(dataCheck.cutoff)&&dataCheck.monthly===dataCheck.expected&&dataCheck.dailyLast.startsWith('"'+dataCheck.cutoff+'"')&&dataCheck.returnLast.startsWith('"'+dataCheck.cutoff.slice(0,7)+'"'),'TFAA_CALENDAR_TABLE_CHART_CSV_MISMATCH '+JSON.stringify(dataCheck));
+        if(dataCheck.ready)need(dataCheck.first.includes('TARGET READY')&&dataCheck.first.includes(dataCheck.readyDate)&&dataCheck.first.includes(dataCheck.scheduled)&&dataCheck.historyLast.includes('"TARGET_READY"')&&dataCheck.historyLast.includes('"'+dataCheck.readyDate+'"'),'TFAA_READY_HISTORY_CSV_MISMATCH '+JSON.stringify(dataCheck));
+        result.checks.push('TFAA_CALENDAR_TABLE_CHART_CSV_AND_READY_PARITY');
       }
       if(route==='/systems/adaa/dashboard/'){
         const hasComponents=await c.eval('!!document.querySelector("iframe").contentDocument.querySelector("button[data-tab=components]")');
@@ -233,6 +257,9 @@ async function run(){
         const integrated=design?.architectureState==='active';
         need(!!design?.architectureState,'ADAA_OPERATING_IDENTITY_UNKNOWN');
         need(hasComponents===integrated,'ADAA_COMPONENT_TAB_VERSION_MISMATCH');
+        const dates=await c.eval('(()=>{const f=document.querySelector("iframe"),s=f.contentWindow.ADAA_SNAPSHOT,c=s.decision_clock;return {market:c.market_data_through||s.decision_monitor.market_data_through,signal:c.official_signal_month,head:document.querySelector(".sq-publication-head").innerText}})()');
+        need(dates.head.includes(dates.market)&&dates.head.includes(dates.signal),'ADAA_PUBLIC_CLOCK_PARITY');
+        result.checks.push('ADAA_PUBLIC_CLOCK_PARITY');
         result.operatingArchitecture=integrated?'INTEGRATED_SEVEN_STRATEGY':'PREVIOUS_PORTFOLIO_DEFINITION';
         if(!integrated)result.cutoverStatus='HOLD_NOT_ADOPTED';
         for(const name of ['monitor','overview',...(hasComponents?['components']:[]),'allocations']){
@@ -270,9 +297,17 @@ async function run(){
         need(click,'F2R_TAB_NOT_FOUND_'+name);await pause(180);
         const active=await c.eval('(()=>{const b=[...document.querySelectorAll(".f2r-tabs button")].find(x=>x.textContent.trim()==='+key+');return b?.getAttribute("aria-current")==="page"})()');
         need(active,'F2R_TAB_NOT_ACTIVATED_'+name);result.checks.push('F2R_TAB_'+name+'_active');
+        if(name==='Portfolio History'){
+          const v=await c.eval('(()=>({ready:document.body.innerText.includes("Month-end target ready."),row:document.querySelector("[data-target-state=TARGET_READY]")?.innerText||"",signal:document.querySelector(".f2r-summary>div strong")?.textContent||""}))()');
+          if(v.ready)need(v.row.includes(v.signal)&&v.row.includes('Target ready'),'MVAR_READY_HISTORY_MISSING');
+          result.checks.push('MVAR_READY_HISTORY_PARITY');
+        }
       }
     }
     if(route==='/dashboards/equity-alpha/'){
+      const dates=await c.eval('(()=>{const m=window.EA_LIVE_OVERLAY.meta;return {market:m.marketDataThrough,signal:m.signalMonth,holding:m.holdingMonth,head:document.querySelector("#statusSignal")?.innerText||""}})()');
+      need(dates.head.includes(dates.market)&&dates.head.includes(dates.signal)&&dates.head.includes(dates.holding),'EQUITY_PUBLIC_CLOCK_PARITY');
+      result.checks.push('EQUITY_PUBLIC_CLOCK_PARITY');
       const pages=s.buttons.filter(x=>x.page);need(pages.length>=6,'EQUITY_NAV_SECTIONS_MISSING');
       for(const item of pages){const key=JSON.stringify(item.page);
         await c.eval('document.querySelector("button[data-page="+'+key+'+"]").click()');await pause(180);
