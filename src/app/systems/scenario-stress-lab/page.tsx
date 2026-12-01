@@ -119,25 +119,28 @@ export default function ScenarioStressLabPage() {
           <section className="prose-section" id="current-scope">
             <h2>Current Scope</h2>
             <p className="body-copy">
-              The current public baseline is <strong>Stress Lab Universe v1</strong>. Its eight ETFs are
-              {universe.join(" · ")}. The dashboard provides four views: Stress Lab, Portfolio What-if,
-              Stress Dependence, and Scenario Distribution.
+              The validated universe spans equities, Treasuries, investment-grade credit, gold, commodities and real estate: {universe.join(" · ")}. Four dashboard views help investors examine different aspects of joint portfolio stress.
             </p>
             <div className="system-role-grid">
               <div className="system-role-card">
-                <div className="kicker">Current public baseline</div>
-                <h3>v1 · validated 8-ETF universe</h3>
-                <p>Eight-ETF baseline tied to the existing Stage-D evidence, Technical White Paper, and current public dashboard.</p>
+                <div className="kicker">01 · Stress Lab</div>
+                <h3>Which stress patterns matter?</h3>
+                <p>Compare the composition of the conditional scenario tail with historical resampling and examine representative joint asset moves.</p>
               </div>
               <div className="system-role-card">
-                <div className="kicker">Portfolio what-if</div>
-                <h3>Same-scenario comparison</h3>
-                <p>Baseline and candidate portfolios are revalued on the same scenario cloud so allocation effects can be interpreted separately from scenario-generation effects.</p>
+                <div className="kicker">02 · Portfolio What-if</div>
+                <h3>How could an allocation change help?</h3>
+                <p>Compare baseline and candidate weights on identical scenarios, isolating allocation effects from scenario-generation effects.</p>
               </div>
               <div className="system-role-card">
-                <div className="kicker">Use case</div>
-                <h3>Stress exploration</h3>
-                <p>The system asks how a portfolio can break under plausible joint stress structures, rather than predicting which event will happen next.</p>
+                <div className="kicker">03 · Stress Dependence</div>
+                <h3>How do assets move together?</h3>
+                <p>Examine joint dependence under modeled stress rather than relying solely on full-sample diversification statistics.</p>
+              </div>
+              <div className="system-role-card">
+                <div className="kicker">04 · Scenario Distribution</div>
+                <h3>How severe are modeled losses?</h3>
+                <p>Compare the conditional and historical portfolio return distributions and tail-loss diagnostics over the same 20-trading-day horizon.</p>
               </div>
             </div>
           </section>
@@ -275,20 +278,19 @@ export default function ScenarioStressLabPage() {
             </div>
 
             <div className="evidence-note">
-              Stress-family shares describe the generated tail scenarios, not real-world event probabilities.
-              The dashboard supports stress analysis, not market timing or automatic allocation.
+              Expected shortfall (ES 5%) is the average portfolio return in the worst 5% of modeled scenarios. Stress-family shares describe the composition of the generated tail, not real-world event probabilities. Neither is a prediction of the next market decline.
             </div>
             </details>
           </section>
 
           <section className="prose-section" id="frozen-evidence">
             <div className="kicker">Frozen research snapshot</div>
-            <h2>Published Stage-D evidence remains citable and unchanged</h2>
+            <h2>Historical evidence for stress archetypes</h2>
             <p className="body-copy">
               Stage D tests whether the adverse scenario set contains a stable and externally relevant
               representation of the joint stress pattern that subsequently occurred. Across 56 fixed
               large-drawdown origins, B1 placed more tail mass on the realized archetype and produced
-              closer representative stress geometry than B0.
+              closer representative stress geometry than B0. These results support the use of B1 to explore stress patterns, not to predict when a drawdown will occur.
             </p>
             <div className="metrics system-evidence-metrics">
               <div className="metric"><div className="value">+24.45pp</div><div className="label">B1 minus B0 realized-family share (D1)</div></div>
@@ -322,7 +324,7 @@ export default function ScenarioStressLabPage() {
             <h2>Operating Model</h2>
             <div className="system-operating-list">
               <div><strong>On-demand refresh.</strong><span> The operator refreshes when a current stress review is needed; this is not a mandatory daily forecasting service.</span></div>
-              <div><strong>QA-gated publication.</strong><span> A run is not published if data, scenario generation, QA, or release checks fail.</span></div>
+              <div><strong>Reviewed scenario releases.</strong><span> The dashboard retains the last reviewed snapshot if a new scenario run cannot be published.</span></div>
               <div><strong>Same-scenario portfolio what-if.</strong><span> Baseline and candidate portfolios are revalued on the same 5,000 B1 paths so weight effects are separated from scenario-generation effects.</span></div>
               <div><strong>Reviewed public snapshot.</strong><span> Streamlit presents the latest reviewed snapshot. Research and deployment code are maintained separately.</span></div>
             </div>
@@ -361,7 +363,7 @@ export default function ScenarioStressLabPage() {
             <div className="repro-links documentation-artifacts">
               {item.links.liveDashboard ? (
                 <a className="artifact artifact-primary" href={item.links.liveDashboard} target="_blank" rel="noopener noreferrer">
-                  <span className="artifact-kicker">LIVE</span><strong>Public Dashboard</strong>
+                  <span className="artifact-kicker">PUBLIC DASHBOARD</span><strong>Stress Lab Dashboard</strong>
                   <small>Current public interface for scenario and stress analysis</small><span className="artifact-action">Open Dashboard ↗</span>
                 </a>
               ) : null}
