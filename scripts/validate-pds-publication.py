@@ -22,7 +22,7 @@ PUBLIC_PORTFOLIO_HISTORY_XLSX = APP / "public/assets/systems/pds/PDS_Portfolio_H
 PDS_SYSTEM_DOCUMENTATION = APP / "public/resources/systems/pds/PDS_System_Documentation_v1.5.pdf"
 PDS_SYSTEM_DOCUMENTATION_SHA256 = "635c0b34badba7078cc01c3c72568aeb034665675eae2c730eef31b8fc29f2e0"
 PDS_REVISED_DOCUMENTATION = APP / "public/resources/systems/pds/PDS_System_Documentation_v2.0.pdf"
-PDS_REVISED_DOCUMENTATION_SHA256 = "6c6e16a2250a0d7632b965fd5e65278424ae0e72d55b403c1a85a0b1a5cfccc8"
+PDS_REVISED_DOCUMENTATION_SHA256 = "1197ccc555af0c8aa595115002879803b2371248aa991815e120ba300aa3e53f"
 
 
 def need(path: Path) -> str:

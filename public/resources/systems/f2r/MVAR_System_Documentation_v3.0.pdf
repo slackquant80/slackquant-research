@@ -1,9 +1,9 @@
 %PDF-1.4
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<< /Type /Catalog /Pages 2 0 R /Outlines 33 0 R /PageMode /UseNone >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 27 0 R] /Count 7 >>
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 30 0 R 32 0 R 27 0 R] /Count 9 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
@@ -53,7 +53,7 @@ BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 219 Tm (or portfolio-rule change is as
 BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 202.5 Tm (identifies the actual dated model state and portfolio definition.) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
 BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Multi-View Asset Rotation  |  v3.0  |  1 December 2026) Tj ET
-BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (1 / 7) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (1 / 9) Tj ET
 endstream
 endobj
 7 0 obj
@@ -88,7 +88,7 @@ BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 362 Tm (horizons, model settings, se
 BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 344 Tm (protected.) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
 BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Multi-View Asset Rotation  |  v3.0  |  1 December 2026) Tj ET
-BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (2 / 7) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (2 / 9) Tj ET
 endstream
 endobj
 9 0 obj
@@ -125,7 +125,7 @@ BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 310 Tm (and residual tie-breaking ru
 BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 292 Tm (methodology and limitations.) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
 BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Multi-View Asset Rotation  |  v3.0  |  1 December 2026) Tj ET
-BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (3 / 7) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (3 / 9) Tj ET
 endstream
 endobj
 11 0 obj
@@ -163,7 +163,7 @@ BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 337 Tm (completed next signal does n
 BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 319 Tm (model portfolio is not a brokerage statement.) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
 BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Multi-View Asset Rotation  |  v3.0  |  1 December 2026) Tj ET
-BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (4 / 7) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (4 / 9) Tj ET
 endstream
 endobj
 13 0 obj
@@ -201,7 +201,7 @@ BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 336.5 Tm (consequences. It is not the 
 BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 320 Tm (performance series.) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
 BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Multi-View Asset Rotation  |  v3.0  |  1 December 2026) Tj ET
-BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (5 / 7) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (5 / 9) Tj ET
 endstream
 endobj
 15 0 obj
@@ -238,7 +238,7 @@ BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 326 Tm (artifacts remain protected. 
 BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 308 Tm (validation and a new definition.) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
 BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Multi-View Asset Rotation  |  v3.0  |  1 December 2026) Tj ET
-BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (6 / 7) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (6 / 9) Tj ET
 endstream
 endobj
 17 0 obj
@@ -275,7 +275,7 @@ stream
 BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
 BT /F1 10 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 786 Tm (Multi-View Asset Rotation  /  System Documentation v3.0) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 773 m 539 773 l S
-BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 748 Tm (07 / RESOURCES) Tj ET
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 748 Tm (09 / RESOURCES) Tj ET
 BT /F3 22 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 724 Tm (Research and current model portfolio) Tj ET
 BT /F2 11 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 693 Tm (MVAR strategy system and documentation) Tj ET
 BT /F1 9.5 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 678 Tm (https://research.slackquant.com/systems/mvar/) Tj ET
@@ -302,7 +302,7 @@ BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 367 Tm (historical.) Tj ET
 BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 331 Tm (System documentation for research and monitoring. Not investment advice.) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
 BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Multi-View Asset Rotation  |  v3.0  |  1 December 2026) Tj ET
-BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (7 / 7) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (9 / 9) Tj ET
 endstream
 endobj
 27 0 obj
@@ -311,39 +311,162 @@ endobj
 28 0 obj
 << /Title (Multi-View Asset Rotation - System Documentation v3.0) /Author (SlackQuant Research) /Subject (Forecast-ranked multi-asset investment strategy) >>
 endobj
+29 0 obj
+<< /Length 3424 >>
+stream
+0.07 0.34 0.39 rg 0 835 595 7 re f
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
+BT /F1 10 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 786 Tm (Multi-View Asset Rotation  /  System Documentation v3.0) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 773 m 539 773 l S
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 748 Tm (07 / MODEL QUALIFICATION) Tj ET
+BT /F3 22 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 724 Tm (Why the rank-consensus interface is used) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 689 Tm (A common decision space) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 667 Tm (Forecast engines can produce values on different scales. The architecture converts) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 649 Tm (these outputs to cross-sectional ranking information before selection. The) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 631 Tm (conventional expert and the pretrained sequence expert therefore meet at a common) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 613 Tm (decision boundary rather than allocating directly in proportion to predicted return.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 582 Tm (Alternatives considered in the earlier technical study) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 560 Tm (The v2.1 technical documentation compared rank-consensus integration with direct) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 542 Tm (forecast-scale blending, coarse ordinal-only aggregation and blending separate final) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 524 Tm (portfolios. Rank consensus was selected for its overall balance of return,) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 506 Tm (risk-adjusted performance, turnover and stability in the qualified development) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 488 Tm (evidence.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 457 Tm (What qualification established) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 435 Tm (The earlier qualification examined headline portfolio measures, execution-delay and) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 417 Tm (cost stress, rolling windows, signal-date trend and volatility regimes, nearby) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 399 Tm (contribution settings and deterministic repeated inference. It also assessed) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 381 Tm (current-state shadow output and recovery behavior. This is development and) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 363 Tm (implementation evidence, distinct from the later matched strategy comparison.) Tj ET
+0.94 0.97 0.97 rg 56 256 483 88 re f
+0.07 0.34 0.39 rg 56 256 3 88 re f
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 327 Tm (These checks do not establish independent out-of-sample superiority. The pretrained) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 310.5 Tm (model was unavailable at many historical signal dates; pretraining coverage is not) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 294 Tm (audited. The standalone MVAR working paper and separate model-adoption study retain) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 277.5 Tm (their respective evidence and limitations.) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Multi-View Asset Rotation  |  v3.0  |  1 December 2026) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (7 / 9) Tj ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 29 0 R >>
+endobj
+31 0 obj
+<< /Length 3337 >>
+stream
+0.07 0.34 0.39 rg 0 835 595 7 re f
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
+BT /F1 10 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 786 Tm (Multi-View Asset Rotation  /  System Documentation v3.0) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 773 m 539 773 l S
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 748 Tm (08 / OPERATING STATES) Tj ET
+BT /F3 22 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 724 Tm (Current decisions and source availability) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 689 Tm (Normal operation) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 667 Tm (A new model decision requires admissible market information, the qualified supervised) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 649 Tm (forecasting path, the pinned pretrained model and consistent ranking and execution) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 631 Tm (rules. Chronological preprocessing, the known-outcome training boundary and) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 613 Tm (deterministic conflict resolution remain part of the current specification.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 582 Tm (Degraded operation and blocked decisions) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 560 Tm (The earlier technical documentation identifies a separately qualified conventional-only) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 542 Tm (recovery architecture. It is not a silent replacement for the normal model. A degraded) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 524 Tm (release requires explicit controlled authorization and labeling. A source-integrity,) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 506 Tm (timing or other validity failure blocks a new decision. A saved dashboard snapshot is) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 488 Tm (not a new model decision or evidence of newer market information.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 457 Tm (Preview and completed target) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 435 Tm (An intramonth Preview is a provisional estimate based on the latest admissible) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 417 Tm (information. A completed month-end signal can produce a next target before its) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 399 Tm (prescribed execution close. The current portfolio and its return history remain) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 381 Tm (separate from either prospective view.) Tj ET
+0.94 0.97 0.97 rg 56 274 483 88 re f
+0.07 0.34 0.39 rg 56 274 3 88 re f
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 345 Tm (Current-model historical reconstruction uses a consistent specification rather than) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 328.5 Tm (splicing prior versions into the primary path. A change to the forecast architecture,) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 312 Tm (universe, rank integration or accounting rules requires separately validated adoption.) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 295.5 Tm (Exact model parameters, weights and runtime internals remain protected.) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Multi-View Asset Rotation  |  v3.0  |  1 December 2026) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (8 / 9) Tj ET
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 31 0 R >>
+endobj
+33 0 obj
+<< /Type /Outlines /First 34 0 R /Last 42 0 R /Count 9 >>
+endobj
+34 0 obj
+<< /Title (Multi-View Asset Rotation \(MVAR\)) /Parent 33 0 R /Dest [7 0 R /Fit] /Next 35 0 R >>
+endobj
+35 0 obj
+<< /Title (Eleven ETFs and price-derived information) /Parent 33 0 R /Dest [9 0 R /Fit] /Prev 34 0 R /Next 36 0 R >>
+endobj
+36 0 obj
+<< /Title (Different models, a common ranking space) /Parent 33 0 R /Dest [11 0 R /Fit] /Prev 35 0 R /Next 37 0 R >>
+endobj
+37 0 obj
+<< /Title (Monthly implementation and cost accounting) /Parent 33 0 R /Dest [13 0 R /Fit] /Prev 36 0 R /Next 38 0 R >>
+endobj
+38 0 obj
+<< /Title (Historical performance and limitations) /Parent 33 0 R /Dest [15 0 R /Fit] /Prev 37 0 R /Next 39 0 R >>
+endobj
+39 0 obj
+<< /Title (Portfolio state and version integrity) /Parent 33 0 R /Dest [17 0 R /Fit] /Prev 38 0 R /Next 40 0 R >>
+endobj
+40 0 obj
+<< /Title (Why the rank-consensus interface is used) /Parent 33 0 R /Dest [30 0 R /Fit] /Prev 39 0 R /Next 41 0 R >>
+endobj
+41 0 obj
+<< /Title (Current decisions and source availability) /Parent 33 0 R /Dest [32 0 R /Fit] /Prev 40 0 R /Next 42 0 R >>
+endobj
+42 0 obj
+<< /Title (Research and current model portfolio) /Parent 33 0 R /Dest [27 0 R /Fit] /Prev 41 0 R >>
+endobj
 xref
-0 29
+0 43
 0000000000 65535 f 
 0000000009 00000 n 
-0000000058 00000 n 
-0000000156 00000 n 
-0000000226 00000 n 
-0000000301 00000 n 
-0000000373 00000 n 
-0000003727 00000 n 
-0000003873 00000 n 
-0000006849 00000 n 
-0000006995 00000 n 
-0000010148 00000 n 
-0000010296 00000 n 
-0000012881 00000 n 
-0000013029 00000 n 
-0000016178 00000 n 
-0000016326 00000 n 
-0000019616 00000 n 
-0000019764 00000 n 
-0000019923 00000 n 
-0000020092 00000 n 
-0000020252 00000 n 
-0000020425 00000 n 
-0000020605 00000 n 
-0000020764 00000 n 
-0000020922 00000 n 
-0000021076 00000 n 
-0000024063 00000 n 
-0000024277 00000 n 
+0000000094 00000 n 
+0000000206 00000 n 
+0000000276 00000 n 
+0000000351 00000 n 
+0000000423 00000 n 
+0000003777 00000 n 
+0000003923 00000 n 
+0000006899 00000 n 
+0000007045 00000 n 
+0000010198 00000 n 
+0000010346 00000 n 
+0000012931 00000 n 
+0000013079 00000 n 
+0000016228 00000 n 
+0000016376 00000 n 
+0000019666 00000 n 
+0000019814 00000 n 
+0000019973 00000 n 
+0000020142 00000 n 
+0000020302 00000 n 
+0000020475 00000 n 
+0000020655 00000 n 
+0000020814 00000 n 
+0000020972 00000 n 
+0000021126 00000 n 
+0000024113 00000 n 
+0000024327 00000 n 
+0000024501 00000 n 
+0000027977 00000 n 
+0000028125 00000 n 
+0000031514 00000 n 
+0000031662 00000 n 
+0000031736 00000 n 
+0000031849 00000 n 
+0000031982 00000 n 
+0000032115 00000 n 
+0000032250 00000 n 
+0000032381 00000 n 
+0000032511 00000 n 
+0000032644 00000 n 
+0000032778 00000 n 
 trailer
-<< /Size 29 /Root 1 0 R /Info 28 0 R >>
+<< /Size 43 /Root 1 0 R /Info 28 0 R >>
 startxref
-24451
+32894
 %%EOF

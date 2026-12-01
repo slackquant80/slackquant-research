@@ -92,7 +92,7 @@ async function run(){
     }
     if(!selftest&&['/systems/pds/','/systems/mvar/'].includes(route)){
       const path=route==='/systems/pds/'?'/resources/systems/pds/PDS_System_Documentation_v2.0.pdf':'/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf';
-      const expected=route==='/systems/pds/'?'6c6e16a2250a0d7632b965fd5e65278424ae0e72d55b403c1a85a0b1a5cfccc8':'fa03e82f1d0f68536b1f1570a6111e44e1ebc052e790f4df8acc1a52f9a6c1ea';
+      const expected=route==='/systems/pds/'?'1197ccc555af0c8aa595115002879803b2371248aa991815e120ba300aa3e53f':'06a1d3dc7460b3d4b46529799c7d0995fb0f8d82e1ccaffd50356b8ca488c03f';
       need(s.links.some(x=>new URL(x).pathname===path),'CURRENT_SYSTEM_DOCUMENTATION_LINK_MISSING');
       const response=await fetch(base+path,{signal:AbortSignal.timeout(15000)});
       need(response.ok,'CURRENT_SYSTEM_DOCUMENTATION_HTTP_'+response.status);

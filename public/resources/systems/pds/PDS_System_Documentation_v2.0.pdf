@@ -1,9 +1,9 @@
 %PDF-1.4
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<< /Type /Catalog /Pages 2 0 R /Outlines 36 0 R /PageMode /UseNone >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 30 0 R] /Count 9 >>
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 33 0 R 35 0 R 30 0 R] /Count 11 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>
 endobj
 6 0 obj
-<< /Length 3275 >>
+<< /Length 3276 >>
 stream
 0.07 0.34 0.39 rg 0 835 595 7 re f
 BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
@@ -53,14 +53,14 @@ BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 219 Tm (execution, or a live performan
 BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 202.5 Tm (architecture.) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
 BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
-BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (1 / 9) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (1 / 11) Tj ET
 endstream
 endobj
 7 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 3458 >>
+<< /Length 3459 >>
 stream
 0.07 0.34 0.39 rg 0 835 595 7 re f
 BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
@@ -92,14 +92,14 @@ BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 282 Tm (provisional estimate or diag
 BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 264 Tm (effective portfolio.) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
 BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
-BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (2 / 9) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (2 / 11) Tj ET
 endstream
 endobj
 9 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3188 >>
+<< /Length 3189 >>
 stream
 0.07 0.34 0.39 rg 0 835 595 7 re f
 BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
@@ -136,14 +136,14 @@ BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 245 Tm (reconcile the release before a
 BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 228.5 Tm (execution authority.) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
 BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
-BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (3 / 9) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (3 / 11) Tj ET
 endstream
 endobj
 11 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 3915 >>
+<< /Length 3916 >>
 stream
 0.07 0.34 0.39 rg 0 835 595 7 re f
 BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
@@ -179,14 +179,14 @@ BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 251.5 Tm (volatility controls. An Adap
 BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 235 Tm (policy artifacts, feature settings and controller parameters remain protected.) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
 BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
-BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (4 / 9) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (4 / 11) Tj ET
 endstream
 endobj
 13 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 3143 >>
+<< /Length 3144 >>
 stream
 0.07 0.34 0.39 rg 0 835 595 7 re f
 BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
@@ -216,14 +216,14 @@ BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 318 Tm (carry, basis, contract avail
 BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 300 Tm (hedging outcomes. No brokerage execution or custody claim is made.) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
 BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
-BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (5 / 9) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (5 / 11) Tj ET
 endstream
 endobj
 15 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 3267 >>
+<< /Length 3268 >>
 stream
 0.07 0.34 0.39 rg 0 835 595 7 re f
 BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
@@ -254,14 +254,14 @@ BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 322 Tm (periods; no old/new policy s
 BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 304 Tm (Completed holding months exclude incomplete MTD and prospective targets.) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
 BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
-BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (6 / 9) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (6 / 11) Tj ET
 endstream
 endobj
 17 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 3087 >>
+<< /Length 3088 >>
 stream
 0.07 0.34 0.39 rg 0 835 595 7 re f
 BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
@@ -293,14 +293,14 @@ BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 312 Tm (return attribution to ADAA. A 
 BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 295.5 Tm (decomposition.) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
 BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
-BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (7 / 9) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (7 / 11) Tj ET
 endstream
 endobj
 19 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 3280 >>
+<< /Length 3281 >>
 stream
 0.07 0.34 0.39 rg 0 835 595 7 re f
 BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
@@ -330,7 +330,7 @@ BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 326 Tm (requires a new documented de
 BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 308 Tm (versions as historical records.) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
 BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
-BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (8 / 9) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (8 / 11) Tj ET
 endstream
 endobj
 21 0 obj
@@ -358,13 +358,13 @@ endobj
 << /Type /Annot /Subtype /Link /Rect [56 408 539 437] /Border [0 0 0] /A << /S /URI /URI (https://research.slackquant.com/methods/) >> >>
 endobj
 29 0 obj
-<< /Length 3458 >>
+<< /Length 3460 >>
 stream
 0.07 0.34 0.39 rg 0 835 595 7 re f
 BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
 BT /F1 10 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 786 Tm (Portfolio Decision System  /  System Documentation v2.0) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 773 m 539 773 l S
-BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 748 Tm (09 / RESOURCES) Tj ET
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 748 Tm (11 / RESOURCES) Tj ET
 BT /F3 22 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 724 Tm (Research, system and method references) Tj ET
 BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 693 Tm (These maintained pages identify the current public system, the scope of the research) Tj ET
 BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 675 Tm (and the available dated operating evidence. The original paper and historical archives) Tj ET
@@ -395,7 +395,7 @@ BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 276 Tm (Dynamic Currency Hedging and
 BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 240 Tm (System documentation for research and monitoring. Not investment advice.) Tj ET
 0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
 BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
-BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (9 / 9) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (11 / 11) Tj ET
 endstream
 endobj
 30 0 obj
@@ -404,42 +404,177 @@ endobj
 31 0 obj
 << /Title (Portfolio Decision System - System Documentation v2.0) /Author (SlackQuant Research) /Subject (Integrated asset allocation, risk control and currency implementation) >>
 endobj
+32 0 obj
+<< /Length 3789 >>
+stream
+0.07 0.34 0.39 rg 0 835 595 7 re f
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
+BT /F1 10 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 786 Tm (Portfolio Decision System  /  System Documentation v2.0) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 773 m 539 773 l S
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 748 Tm (09 / RISK-CONTROL QUALIFICATION) Tj ET
+BT /F3 22 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 724 Tm (Adaptive: monthly inference and validation) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 689 Tm (The frozen policy is not retrained during a refresh) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 667 Tm (The documented controller combines deterministic inference across the frozen) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 649 Tm (risk-only PPO policies with a separate point-in-time volatility budget. Both signals) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 631 Tm (must indicate caution before the hybrid rule enters its defensive state. The policy) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 613 Tm (uses frozen normalization and previous target information; execution-day drift and) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 595 Tm (subsequent outcomes are not inputs to the signal-month decision.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 564 Tm (Monthly inference sequence) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 542 Tm (1. Construct the admissible month-end state and apply frozen standardization. 2.) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 524 Tm (Recover the previous target as policy memory and evaluate the frozen policies. 3.) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 506 Tm (Evaluate the independent volatility control. 4. Apply the hybrid rule to obtain the Core) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 488 Tm (risk budget. 5. Scale the Core target and allocate the residual to BIL. 6. Execute at the) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 470 Tm (first subsequent common trading-day close. The FX overlay is applied separately to) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 452 Tm (the USD return path.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 421 Tm (Qualification checks) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 399 Tm (Model identity and artifact integrity: verify the frozen model, input order and) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 381 Tm (normalization. Decision parity: reconcile continuous risk budgets and discrete) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 363 Tm (operating states. Portfolio parity: reconcile targets, daily returns, costs, wealth and) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 345 Tm (ending weights. Reload parity: verify deterministic inference after reloading the) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 327 Tm (frozen model.) Tj ET
+0.94 0.97 0.97 rg 56 203.5 483 104.5 re f
+0.07 0.34 0.39 rg 56 203.5 3 104.5 re f
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 291 Tm (The earlier v1.5 validation applies to its documented parent portfolio. Applying the) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 274.5 Tm (controller to the revised seven-strategy Core is a separate transfer decision. Earlier) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 258 Tm (diagnostic backward replays and cross-vintage experiments do not establish) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 241.5 Tm (independent out-of-sample superiority. A failed Adaptive branch must leave the Core) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 225 Tm (intact.) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (9 / 11) Tj ET
+endstream
+endobj
+33 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 32 0 R >>
+endobj
+34 0 obj
+<< /Length 3405 >>
+stream
+0.07 0.34 0.39 rg 0 835 595 7 re f
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 804 Tm (SLACKQUANT RESEARCH) Tj ET
+BT /F1 10 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 786 Tm (Portfolio Decision System  /  System Documentation v2.0) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 773 m 539 773 l S
+BT /F2 10 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 748 Tm (10 / WORKED EXAMPLE) Tj ET
+BT /F3 22 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 724 Tm (Interpreting weights, dates and results) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 689 Tm (Illustrative monthly allocation \(not a current signal\)) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 667 Tm (Suppose a Core target holds 60% in one ETF and 40% in another, and the Adaptive risk) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 649 Tm (budget is 75%. The corresponding Adaptive target is 45% and 30% in those ETFs, plus) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 631 Tm (25% in BIL. If the Core itself contains BIL, its scaled BIL weight is added to the) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 613 Tm (residual. The example illustrates the arithmetic only; it does not disclose the actual) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 595 Tm (risk budget or constituent mix.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 564 Tm (A monthly accounting example) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 542 Tm (Suppose the inherited book is worth 100 immediately before a day with a 1% return.) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 524 Tm (Its pre-cost wealth is 101 at the execution close. If the new target requires 25%) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 506 Tm (one-way turnover, the 10 bp per-side assumption implies 0.05% of traded-book value in) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 488 Tm (costs. The new target starts earning from the next close-to-close interval, not from) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 470 Tm (the signal close.) Tj ET
+BT /F2 13.5 Tf 0.07 0.34 0.39 rg 1 0 0 1 56 439 Tm (Four separate views of the same allocation framework) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 417 Tm (Core and Adaptive report USD portfolios. Their Dynamic FX counterparts report KRW) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 399 Tm (implementations using the common currency-management rule. Compare completed) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 381 Tm (returns over common available periods; current marks, incomplete MTD, the next) Tj ET
+BT /F1 11.8 Tf 0.10 0.17 0.25 rg 1 0 0 1 56 363 Tm (target and standalone strategy research are distinct information.) Tj ET
+0.94 0.97 0.97 rg 56 256 483 88 re f
+0.07 0.34 0.39 rg 56 256 3 88 re f
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 327 Tm (Use the portfolio history workbook for target dates, weights and applicable Adaptive) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 310.5 Tm (state. The effective portfolio, completed holding-month return and current market) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 294 Tm (mark are different objects. The FX proxy does not represent realized forward or) Tj ET
+BT /F1 11 Tf 0.10 0.17 0.25 rg 1 0 0 1 69 277.5 Tm (NDF gains and losses.) Tj ET
+0.75 0.80 0.82 RG 0.6 w 56 53 m 539 53 l S
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 56 35 Tm (Portfolio Decision System  |  v2.0  |  1 December 2026) Tj ET
+BT /F1 9 Tf 0.30 0.38 0.46 rg 1 0 0 1 505 35 Tm (10 / 11) Tj ET
+endstream
+endobj
+35 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 34 0 R >>
+endobj
+36 0 obj
+<< /Type /Outlines /First 37 0 R /Last 47 0 R /Count 11 >>
+endobj
+37 0 obj
+<< /Title (Portfolio Decision System \(PDS\)) /Parent 36 0 R /Dest [7 0 R /Fit] /Next 38 0 R >>
+endobj
+38 0 obj
+<< /Title (From strategy decisions to the Core) /Parent 36 0 R /Dest [9 0 R /Fit] /Prev 37 0 R /Next 39 0 R >>
+endobj
+39 0 obj
+<< /Title (A monthly signal is not an executed target) /Parent 36 0 R /Dest [11 0 R /Fit] /Prev 38 0 R /Next 40 0 R >>
+endobj
+40 0 obj
+<< /Title (A parallel, bounded risk-control portfolio) /Parent 36 0 R /Dest [13 0 R /Fit] /Prev 39 0 R /Next 41 0 R >>
+endobj
+41 0 obj
+<< /Title (USD and KRW portfolios) /Parent 36 0 R /Dest [15 0 R /Fit] /Prev 40 0 R /Next 42 0 R >>
+endobj
+42 0 obj
+<< /Title (Daily-first performance and costs) /Parent 36 0 R /Dest [17 0 R /Fit] /Prev 41 0 R /Next 43 0 R >>
+endobj
+43 0 obj
+<< /Title (Reading the dashboard) /Parent 36 0 R /Dest [19 0 R /Fit] /Prev 42 0 R /Next 44 0 R >>
+endobj
+44 0 obj
+<< /Title (Release integrity and limitations) /Parent 36 0 R /Dest [21 0 R /Fit] /Prev 43 0 R /Next 45 0 R >>
+endobj
+45 0 obj
+<< /Title (Adaptive: monthly inference and validation) /Parent 36 0 R /Dest [33 0 R /Fit] /Prev 44 0 R /Next 46 0 R >>
+endobj
+46 0 obj
+<< /Title (Interpreting weights, dates and results) /Parent 36 0 R /Dest [35 0 R /Fit] /Prev 45 0 R /Next 47 0 R >>
+endobj
+47 0 obj
+<< /Title (Research, system and method references) /Parent 36 0 R /Dest [30 0 R /Fit] /Prev 46 0 R >>
+endobj
 xref
-0 32
+0 48
 0000000000 65535 f 
 0000000009 00000 n 
-0000000058 00000 n 
-0000000170 00000 n 
-0000000240 00000 n 
-0000000315 00000 n 
-0000000387 00000 n 
-0000003713 00000 n 
-0000003859 00000 n 
-0000007368 00000 n 
-0000007514 00000 n 
-0000010754 00000 n 
-0000010902 00000 n 
-0000014869 00000 n 
-0000015017 00000 n 
-0000018212 00000 n 
-0000018360 00000 n 
-0000021679 00000 n 
-0000021827 00000 n 
-0000024966 00000 n 
-0000025114 00000 n 
-0000028446 00000 n 
-0000028594 00000 n 
-0000028752 00000 n 
-0000028920 00000 n 
-0000029079 00000 n 
-0000029239 00000 n 
-0000029398 00000 n 
-0000029557 00000 n 
-0000029711 00000 n 
-0000033221 00000 n 
-0000033428 00000 n 
+0000000094 00000 n 
+0000000221 00000 n 
+0000000291 00000 n 
+0000000366 00000 n 
+0000000438 00000 n 
+0000003765 00000 n 
+0000003911 00000 n 
+0000007421 00000 n 
+0000007567 00000 n 
+0000010808 00000 n 
+0000010956 00000 n 
+0000014924 00000 n 
+0000015072 00000 n 
+0000018268 00000 n 
+0000018416 00000 n 
+0000021736 00000 n 
+0000021884 00000 n 
+0000025024 00000 n 
+0000025172 00000 n 
+0000028505 00000 n 
+0000028653 00000 n 
+0000028811 00000 n 
+0000028979 00000 n 
+0000029138 00000 n 
+0000029298 00000 n 
+0000029457 00000 n 
+0000029616 00000 n 
+0000029770 00000 n 
+0000033282 00000 n 
+0000033489 00000 n 
+0000033685 00000 n 
+0000037526 00000 n 
+0000037674 00000 n 
+0000041131 00000 n 
+0000041279 00000 n 
+0000041354 00000 n 
+0000041466 00000 n 
+0000041593 00000 n 
+0000041728 00000 n 
+0000041863 00000 n 
+0000041978 00000 n 
+0000042104 00000 n 
+0000042218 00000 n 
+0000042344 00000 n 
+0000042479 00000 n 
+0000042611 00000 n 
 trailer
-<< /Size 32 /Root 1 0 R /Info 31 0 R >>
+<< /Size 48 /Root 1 0 R /Info 31 0 R >>
 startxref
-33624
+42729
 %%EOF
