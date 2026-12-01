@@ -8,6 +8,8 @@ import re
 import sys
 import zipfile
 from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,6 +22,70 @@ def need(rel: str, *tokens: str) -> str:
         if token not in s:
             raise RuntimeError(f"{rel}: missing contract token: {token}")
     return s
+
+def audit_built_links(root: Path) -> None:
+    """Exhaustive static first-party destination and fragment audit."""
+    class Page(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.ids = set()
+            self.anchors = []
+            self.current = None
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if a.get("id"):
+                self.ids.add(a["id"])
+            if tag == "a":
+                if a.get("name"):
+                    self.ids.add(a["name"])
+                if a.get("href") is not None:
+                    self.current = [a["href"], a.get("class", "").split(), ""]
+                    self.anchors.append(self.current)
+
+        def handle_data(self, data):
+            if self.current is not None:
+                self.current[2] += data
+
+        def handle_endtag(self, tag):
+            if tag == "a":
+                self.current = None
+
+    origin = "https://research.slackquant.com"
+    pages = {}
+    for file in root.rglob("*.html"):
+        page = Page()
+        page.feed(file.read_text(encoding="utf-8-sig"))
+        pages[file] = page
+    urls, external, failures = set(), set(), []
+    for file, page in pages.items():
+        route = "/" + file.relative_to(root).as_posix()
+        if route.endswith("/index.html"):
+            route = route[:-10]
+        for href, classes, label in page.anchors:
+            if ("ext" in classes and "↗" in label) or "↗ ↗" in label:
+                failures.append(f"duplicate arrow: {route} {label.strip()}")
+            u = urlsplit(urljoin(origin + route, href.strip()))
+            urls.add(u.geturl())
+            if u.scheme not in ("http", "https"):
+                continue
+            if u.netloc != "research.slackquant.com":
+                external.add(u.geturl())
+                continue
+            target = root / unquote(u.path).lstrip("/")
+            candidates = [target, target / "index.html"]
+            if target.suffix == "":
+                candidates.append(target.with_suffix(".html"))
+            dest = next((f for f in candidates if f.is_file()), None)
+            if dest is None:
+                failures.append(f"missing destination: {route} -> {u.geturl()}")
+            elif u.fragment and dest in pages and unquote(u.fragment) not in pages[dest].ids:
+                failures.append(f"missing fragment: {route} -> {u.geturl()}")
+    print(f"STATIC_LINK_AUDIT pages={len(pages)} unique_links={len(urls)} external_inventory={len(external)} failures={len(failures)}")
+    print("External destinations inventoried; HTTP availability requires separate hosted checks.")
+    if failures:
+        raise RuntimeError("Built link audit:\n" + "\n".join(failures))
+
 
 def main() -> int:
     require_build = "--require-build" in sys.argv[1:]
@@ -803,6 +869,9 @@ def main() -> int:
         for token in ["Recent Completed Monthly Returns", "Core + Dynamic FX", "Adaptive + Dynamic FX"]:
             if token not in built_pds:
                 raise RuntimeError(f"built PDS recent-month chart missing token: {token}")
+
+    if require_build:
+        audit_built_links(ROOT / "out")
 
     print("PLATFORM_FULL_REAUDIT_PASS")
     print(f"Research={len(expected_research_slugs)} Systems=6 Methods=26 / exact registry sets=PASS")

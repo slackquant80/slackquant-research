@@ -95,6 +95,7 @@ async function run(){
       const map=await c.eval('(()=>{const f=document.querySelector("figure[data-architecture-state]");return f?{state:f.dataset.architectureState,text:f.innerText}:null})()');
       need(map&&['HAA','BAA','ADM','FAA','LAA','TFAA','MVAR','ADAA','Portfolio Decision System'].every(x=>map.text.includes(x)),'ARCHITECTURE_MAP_MISSING_OR_INCOMPLETE');
       need(map.state==='active'||(map.state==='published-design'&&map.text.includes('previous portfolio definition')),'ARCHITECTURE_RELEASE_BOUNDARY');
+      result.architectureState=map.state;
       result.checks.push('VISIBLE_SEVEN_STRATEGY_DESIGN');
     }
     if(route==='/systems/')for(const name of ['pds','adaa','mvar','tfaa','equity-alpha'])need(s.links.some(x=>x.includes('/systems/'+name+'/')),'SYSTEM_LINK_MISSING_'+name);
@@ -205,10 +206,21 @@ async function run(){
       }
       if(route==='/systems/adaa/dashboard/'){
         const hasComponents=await c.eval('!!document.querySelector("iframe").contentDocument.querySelector("button[data-tab=components]")');
+        const design=results.find(x=>x.route==='/systems/adaa/'&&x.viewport===mode.name);
+        const integrated=design?.architectureState==='active';
+        need(!!design?.architectureState,'ADAA_OPERATING_IDENTITY_UNKNOWN');
+        need(hasComponents===integrated,'ADAA_COMPONENT_TAB_VERSION_MISMATCH');
+        result.operatingArchitecture=integrated?'INTEGRATED_SEVEN_STRATEGY':'PREVIOUS_PORTFOLIO_DEFINITION';
+        if(!integrated)result.cutoverStatus='HOLD_NOT_ADOPTED';
         for(const name of ['monitor','overview',...(hasComponents?['components']:[]),'allocations']){
           const key=JSON.stringify(name);
           const ok=await c.eval('(()=>{const d=document.querySelector("iframe").contentDocument;const b=d.querySelector("button[data-tab="+'+key+'+"]");if(!b)return false;b.click();return b.classList.contains("active")})()');
           need(ok,'ADAA_TAB_NOT_ACTIVATED_'+name);result.checks.push('ADAA_TAB_'+name+'_active');
+          if(name==='components'){
+            const roster=await c.eval('document.querySelector("iframe").contentDocument.body.innerText');
+            need(['HAA','BAA','ADM','FAA','LAA','TFAA','MVAR'].every(x=>roster.includes(x)),'ADAA_COMPONENT_ROSTER_MISSING');
+            result.checks.push('ADAA_SEVEN_CONSTITUENTS_VISIBLE');
+          }
         }
       }
       if(route==='/systems/pds/dashboard/'){
