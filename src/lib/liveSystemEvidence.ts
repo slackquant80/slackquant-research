@@ -110,6 +110,16 @@ export function resolvePublishedCoreVersion(binding: CoreReceipt, mark: CoreRece
   return { integrated: true, lineage: line, components: roster.entries };
 }
 
+export function getAdaaPublishedDates() {
+  const raw = fs.readFileSync(path.join(process.cwd(),"public/assets/systems/adaa/snapshot.js"),"utf8");
+  const parsed=raw.match(/^\s*window\.ADAA_SNAPSHOT\s*=\s*(\{[\s\S]*\})\s*;\s*$/);
+  requireCore(parsed,"ADAA_PUBLIC_DATE_PARSE");
+  const s=JSON.parse(parsed[1]), c=s.decision_clock;
+  const market=c.market_data_through || s.decision_monitor.market_data_through;
+  requireCore(typeof market==="string" && /^\d{4}-\d{2}-\d{2}$/.test(market) && typeof c.official_signal_month==="string","ADAA_PUBLIC_DATE_CONTRACT");
+  return {market,signal:String(c.official_signal_month),execution:String(c.executable_common_close ?? "—")};
+}
+
 export function getPublishedCoreVersion(): PublishedCoreVersion {
   const root = path.join(process.cwd(), "public");
   const binding = JSON.parse(fs.readFileSync(path.join(root, "data/systems/pds/PDS_PUBLIC_BINDING_RECEIPT.json"), "utf8"));

@@ -19,7 +19,9 @@ export default function PdsDashboardPage() {
     <DashboardPublicationFrame title="PDS" href="/systems/pds/" status={version.integrated ? "Integrated ADAA Core" : "Previous Core · revised design not yet adopted"} clocks={[
       {label:"Effective signal month",value:state.officialSignal},
       {label:"Market data through",value:state.markThrough},
-      {label:"Completed performance",value:state.completedThrough}
+      {label:"Completed performance",value:state.completedThrough},
+      {label:"Execution close",value:state.executionClose},
+      {label:"Holding month",value:state.holdingMonth}
     ]}><iframe
       src={`/assets/systems/pds/Portfolio_Decision_System_Public.html?v=${encodeURIComponent(dashboardVersion)}`}
       title="Portfolio Decision System Public Dashboard"
