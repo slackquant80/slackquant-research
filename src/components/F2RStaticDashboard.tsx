@@ -29,6 +29,19 @@ const percent = (v: number | null | undefined, digits = 2) => v == null || !Numb
 const number = (v: number | null | undefined, digits = 2) => v == null || !Number.isFinite(v) ? "—" : v.toFixed(digits);
 const tabs = ["Current Portfolio", "Performance", "Portfolio History", "System"] as const;
 
+function isTargetReady(state: State): boolean {
+  const { official, current_mtd, preview } = state.live_state;
+  const perf = state.completed_performance;
+  const last = state.historical_targets.full_history.at(-1);
+  const [year, month] = official.signal_period.split("-").map(Number);
+  const next = `${year + (month === 12 ? 1 : 0)}-${String(month % 12 + 1).padStart(2, "0")}`;
+  return current_mtd.available === false && preview.available === false &&
+    current_mtd.as_of_date === null && current_mtd.mtd_return === null &&
+    preview.market_cutoff_date === null && preview.holdings.length === 0 &&
+    perf.as_of_date === perf.support_end && perf.support_end.slice(0, 7) === official.signal_period &&
+    official.holding_month === next && last?.holding_month === official.signal_period;
+}
+
 function LineChart({ points, field, label, percentAxis = false }: { points: Point[]; field: "growth" | "drawdown"; label: string; percentAxis?: boolean }) {
   const vals = points.map(p => p[field]).filter((v): v is number => typeof v === "number" && Number.isFinite(v));
   if (vals.length < 2) return <p>No completed chart evidence available.</p>;
@@ -128,7 +141,7 @@ export function F2RStaticDashboard() {
     const escape = (x: string) => '"' + x.replace(/"/g, '""') + '"';
     const u = state.system.universe;
     const rows = state.historical_targets.full_history.map(r => [r.month, r.holding_month, r.execution_date, "HISTORY", ...u.map(t => [r.rank1,r.rank2,r.rank3,r.rank4].includes(t) ? "0.25" : "0")].map(escape).join(","));
-    rows.push([officialSignal(), state.live_state.official.holding_month, "", "OFFICIAL", ...u.map(t => state.live_state.official.holdings.some(h => h.asset === t) ? "0.25" : "0")].map(escape).join(","));
+    rows.push([officialSignal(), state.live_state.official.holding_month, "", isTargetReady(state) ? "TARGET_READY" : "OFFICIAL", ...u.map(t => state.live_state.official.holdings.some(h => h.asset === t) ? "0.25" : "0")].map(escape).join(","));
     if (state.live_state.preview.available) rows.push([state.live_state.preview.signal_period || "", state.live_state.preview.prospective_holding_month || "", "", "PREVIEW", ...u.map(t => state.live_state.preview.holdings.some(h => h.asset === t) ? "0.25" : "0")].map(escape).join(","));
     const csv = [["Signal Month","Holding Month","Execution Date","Status",...u].map(escape).join(","), ...rows].join("\r\n");
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
@@ -138,6 +151,7 @@ export function F2RStaticDashboard() {
   if (!state) return <main className="f2r-static"><div className="f2r-wrap"><h1>MVAR · Multi-View Asset Rotation</h1><p>Loading portfolio data…</p></div><style>{styles}</style></main>;
   const { official, preview, current_mtd: mtd } = state.live_state;
   const perf = state.completed_performance;
+  const targetReady = isTargetReady(state);
   // Each open-month field can be published independently by the source.
   const metrics = [["CAGR", percent(perf.metrics.cagr)], ["Annualized Volatility", percent(perf.metrics.ann_vol)], ["Sharpe (Rf=0)", number(perf.metrics.sharpe_rf0)], ["Maximum Drawdown", percent(perf.metrics.max_drawdown)], ["Terminal Wealth", number(perf.metrics.terminal_wealth)+"×"], ["Completed Months", String(perf.metrics.months)]];
   const completedYear = perf.support_end.slice(0, 4);
@@ -147,30 +161,30 @@ export function F2RStaticDashboard() {
   return <main className="f2r-static"><style>{styles}</style><div className="f2r-wrap">
     <header className="f2r-head"><a className="f2r-back" href="/systems/mvar/">← SlackQuant Research / MVAR</a><span className="f2r-status">CURRENT MODEL · PUBLIC</span></header>
     <section className="f2r-hero"><div className="f2r-kicker">PORTFOLIO STRATEGY SYSTEM</div><h1>Multi-View Asset Rotation</h1><p>Conventional machine-learning and pretrained time-series forecasts guide the monthly selection of four equally weighted assets.</p><div className="f2r-issued">{dataSource === "backup" ? "Latest saved data · update unavailable" : "MVAR model portfolio"} · {state.issued_at_display}</div></section>
-    {(!mtd.available || !preview.available) && <div className="f2r-freshness" role="status"><strong>Open-month data not fully published.</strong><span> Latest source release: {state.issued_at_display}. Official targets for holding {official.holding_month} are available. {!mtd.available ? "Current MTD is not published. " : ""}{!preview.available ? "Preview is not published. " : ""}Unavailable fields are not zero values. The viewer displays only validated source-owned data.</span></div>}
+    {targetReady ? <div className="f2r-freshness" role="status"><strong>Month-end target ready.</strong><span> Performance is complete through {perf.support_end}. The {official.holding_month} target awaits its first scheduled execution close. Current MTD and intramonth Preview have not opened.</span></div> : (!mtd.available || !preview.available) && <div className="f2r-freshness" role="status"><strong>Open-month data not fully published.</strong><span> Latest source release: {state.issued_at_display}. Official targets for holding {official.holding_month} are available. {!mtd.available ? "Current MTD is not published. " : ""}{!preview.available ? "Preview is not published. " : ""}Unavailable fields are not zero values. The viewer displays only validated source-owned data.</span></div>}
     <section className="f2r-summary">
       <div><small>OFFICIAL SIGNAL</small><strong>{official.signal_period}</strong></div>
-      <div><small>CURRENT HOLDING</small><strong>{official.holding_month}</strong></div>
-      <div className={!mtd.available ? "f2r-pending" : ""}><small>CURRENT MTD</small><strong>{mtd.available ? percent(mtd.mtd_return) : "Pending source"}</strong></div>
-      <div className={!preview.available ? "f2r-pending" : ""}><small>PREVIEW SIGNAL</small><strong>{preview.available ? preview.signal_period : "Pending source"}</strong></div>
+      <div><small>{targetReady ? "NEXT HOLDING MONTH" : "CURRENT HOLDING"}</small><strong>{official.holding_month}</strong></div>
+      <div className={!mtd.available ? "f2r-pending" : ""}><small>CURRENT MTD</small><strong>{mtd.available ? percent(mtd.mtd_return) : targetReady ? "Not started" : "Pending source"}</strong></div>
+      <div className={!preview.available ? "f2r-pending" : ""}><small>PREVIEW SIGNAL</small><strong>{preview.available ? preview.signal_period : targetReady ? "Not open" : "Pending source"}</strong></div>
       <div><small>COMPLETED THROUGH</small><strong>{perf.as_of_date}</strong></div>
     </section>
     <nav className="f2r-tabs" aria-label="Dashboard sections">{tabs.map(t => <button type="button" key={t} aria-current={active === t ? "page" : undefined} onClick={() => setActive(t)}>{t}</button>)}</nav>
     {active === "Current Portfolio" && <section className="f2r-current-section">
-      <div className="f2r-section-heading"><div><div className="f2r-kicker">OFFICIAL MONTHLY DECISION</div><h2>Current model portfolio</h2><p className="f2r-muted">Signal {official.signal_period} → holding {official.holding_month} · Four equally weighted ETFs</p></div><span className="f2r-decision-label">OFFICIAL · 100% TARGET</span></div>
-      <div className="f2r-primary-holdings"><Holdings title="Official portfolio" holdings={official.holdings} note="Approved target for the current holding month. The weights shown are targets, not live investment-account holdings." /></div>
+      <div className="f2r-section-heading"><div><div className="f2r-kicker">OFFICIAL MONTHLY DECISION</div><h2>{targetReady ? "Next model portfolio" : "Current model portfolio"}</h2><p className="f2r-muted">Signal {official.signal_period} → holding {official.holding_month} · Four equally weighted ETFs</p></div><span className="f2r-decision-label">{targetReady ? "TARGET READY · NOT EXECUTED" : "OFFICIAL · 100% TARGET"}</span></div>
+      <div className="f2r-primary-holdings"><Holdings title={targetReady ? "Next portfolio target" : "Official portfolio"} holdings={official.holdings} note={targetReady ? "The month-end signal is complete. These weights are scheduled targets, not executed holdings." : "Approved target for the current holding month. The weights shown are targets, not live investment-account holdings."} /></div>
       <div className="f2r-secondary-status">
-        <section className="f2r-status-item"><div className="f2r-status-top"><strong>Current MTD</strong><span>{mtd.available ? "MARKED" : "SOURCE NOT PUBLISHED"}</span></div>
+        <section className="f2r-status-item"><div className="f2r-status-top"><strong>Current MTD</strong><span>{mtd.available ? "MARKED" : targetReady ? "NOT STARTED" : "SOURCE NOT PUBLISHED"}</span></div>
           {mtd.available ? <p className="f2r-status-value">{percent(mtd.mtd_return)} <small>through {mtd.as_of_date}</small></p> : <p className="f2r-muted">No open-month return is included in the latest approved MVAR public state. This does not represent a zero return.</p>}
         </section>
-        <section className="f2r-status-item f2r-status-preview"><div className="f2r-status-top"><strong>Intramonth Preview</strong><span>{preview.available ? "PROVISIONAL" : "SOURCE NOT PUBLISHED"}</span></div>
+        <section className="f2r-status-item f2r-status-preview"><div className="f2r-status-top"><strong>Intramonth Preview</strong><span>{preview.available ? "PROVISIONAL" : targetReady ? "NOT OPEN" : "SOURCE NOT PUBLISHED"}</span></div>
           {preview.available ? <Holdings title={`Signal ${preview.signal_period} · prospective holding ${preview.prospective_holding_month}`} holdings={preview.holdings} preview note="Provisional only · not executed and excluded from completed performance." /> : <p className="f2r-muted">No provisional target is available yet.</p>}
         </section>
       </div>
       <p className="f2r-boundary">Completed performance ends {perf.as_of_date}; current Official, open-month MTD, and Preview use separate clocks. The static viewer never computes or substitutes these values.</p>
     </section>}
     {active === "Performance" && <section><h2>Completed current-model performance</h2><p className="f2r-muted">{perf.support_start} → {perf.support_end}. Current MTD and Preview excluded.</p><div className="f2r-metrics">{metrics.map(([label,value]) => <div className="f2r-metric" key={label}><small>{label}</small><strong>{value}</strong></div>)}</div><LineChart points={perf.growth_series} field="growth" label="Daily cumulative wealth · net" /><LineChart points={perf.drawdown_series} field="drawdown" label="Daily drawdown" percentAxis /><div className="f2r-panel"><div className="f2r-panel-title">Reference portfolio comparison</div><div className="f2r-table"><table><thead><tr><th>Portfolio</th><th>CAGR</th><th>Volatility</th><th>Sharpe</th><th>MDD</th></tr></thead><tbody>{(state.benchmark_comparison?.summary || []).map(r=><tr key={r.series}><td>{r.series.replace(/\bF2R\b/g, "MVAR")}</td><td>{percent(r.cagr)}</td><td>{percent(r.ann_vol)}</td><td>{number(r.sharpe_rf0)}</td><td>{percent(r.max_drawdown)}</td></tr>)}</tbody></table></div></div><CompletedReturnMatrix monthly={perf.monthly_returns} annual={perf.annual_returns} /><p className="f2r-muted">{perf.performance_note}</p></section>}
-    {active === "Portfolio History" && <section><div className="f2r-title-row"><div><h2>Completed target history</h2><p className="f2r-muted">Historical rank order · 25% target per selected asset</p></div><button className="f2r-export" onClick={exportCsv}>Export CSV</button></div><div className="f2r-table"><table><thead><tr><th>Signal</th><th>Holding</th><th>Execution</th><th>Rank 1</th><th>Rank 2</th><th>Rank 3</th><th>Rank 4</th></tr></thead><tbody>{[...state.historical_targets.full_history].reverse().map((r,i)=><tr key={r.month+i}><td>{r.month}</td><td>{r.holding_month}</td><td>{r.execution_date}</td><td>{r.rank1}</td><td>{r.rank2}</td><td>{r.rank3}</td><td>{r.rank4}</td></tr>)}</tbody></table></div><p className="f2r-muted">CSV includes the 11-ETF target matrix for completed history and current Official/available Preview, with 0.25 target weights per selected ETF. Current rows are excluded from completed performance.</p><p className="f2r-muted">{state.historical_targets.history_note}</p></section>}
+    {active === "Portfolio History" && <section><div className="f2r-title-row"><div><h2>Completed target history</h2><p className="f2r-muted">Historical rank order · 25% target per selected asset</p></div><button className="f2r-export" onClick={exportCsv}>Export CSV</button></div><div className="f2r-table"><table><thead><tr><th>Signal</th><th>Holding</th><th>Execution</th><th>Rank 1</th><th>Rank 2</th><th>Rank 3</th><th>Rank 4</th></tr></thead><tbody>{[...state.historical_targets.full_history].reverse().map((r,i)=><tr key={r.month+i}><td>{r.month}</td><td>{r.holding_month}</td><td>{r.execution_date}</td><td>{r.rank1}</td><td>{r.rank2}</td><td>{r.rank3}</td><td>{r.rank4}</td></tr>)}</tbody></table></div><p className="f2r-muted">CSV includes the 11-ETF target matrix for completed history, Official or Target Ready, and available Preview. Targets use 25% per selected ETF. Unexecuted targets are excluded from completed performance.</p><p className="f2r-muted">{state.historical_targets.history_note}</p></section>}
     {active === "System" && <section><h2>Investment approach</h2><div className="f2r-split"><div className="f2r-panel"><div className="f2r-panel-title">Forecast → Rank → Allocate</div><p>{state.system.architecture_note.replace(/\bF2R\b/g, "MVAR")}</p><p>Monthly Top-4, equal-weight portfolio. Investment universe: {state.system.universe.join(", ")}.</p></div><div className="f2r-panel"><div className="f2r-panel-title">Timing & accounting</div><p>{state.system.execution_note}</p><p>Provisional targets are not included in historical returns.</p></div></div><div className="f2r-panel"><div className="f2r-panel-title">A broader allocation framework</div><p>Forecast-based rankings offer a different way of selecting assets from momentum and persistent allocation rules. ADAA combines complementary investment decisions; this dashboard reports the standalone MVAR strategy, not its contribution to an integrated portfolio.</p><a href="/systems/adaa/">Explore ADAA →</a></div><a href="/systems/mvar/">System documentation and related research →</a></section>}
     <footer className="f2r-footer">MVAR reports model-portfolio results, not actual investor returns.</footer>
   </div></main>;
