@@ -183,11 +183,11 @@ export default function F2rSystemPage() {
 
           <section className="prose-section" id="live">
             <div className="kicker">Live operation</div>
-            <h2>Official and Preview are shown as different operating states</h2>
+            <h2>Effective decisions, ready targets and provisional previews</h2>
             <p className="body-copy">
-              The MVAR public dashboard publishes the current official monthly target alongside a separately labeled
-              intramonth preview. The preview is indicative only: it may change before month-end, is not executed, and is kept
-              outside completed performance. Historical research results and current operation are also shown separately.
+              The dashboard distinguishes an effective monthly target from a completed month-end target awaiting execution.
+              Intramonth Preview is provisional and can change before the signal closes. Neither an unexecuted target
+              nor a Preview is included in completed performance. Research evidence remains separate from current operation.
             </p>
             <div className="repro-links documentation-artifacts">
               {dashboardHref ? (

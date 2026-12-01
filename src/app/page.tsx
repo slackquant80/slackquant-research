@@ -43,9 +43,8 @@ export default function HomePage() {
           <div className="eyebrow">Research platform</div>
           <h1>{site.tagline}</h1>
           <p className="hero-copy">
-            Research in systematic investing, economic forecasting, financial data science,
-            artificial intelligence, and quantum computing. Explore working papers,
-            reproducible methods, computational experiments, and practical investment systems.
+            Research and systems for systematic investing, economic forecasting and financial AI.
+            Explore working papers, quantitative methods and computational experiments, including quantum computing.
           </p>
           <div className="actions">
             <Link className="btn primary" href="/research/">
@@ -68,10 +67,10 @@ export default function HomePage() {
         <div className="shell">
           <div className="kicker">Investment philosophy</div>
           <h2>Diversify the decisions, not just the assets.</h2>
-          <p className="hero-copy">ADAA combines complementary allocation strategies in pursuit of competitive long-term returns and disciplined risk management. Diversifying decisions about what to own, when to take risk and how much to allocate reduces reliance on any one approach remaining successful.</p>
+          <p className="hero-copy">ADAA combines complementary investment rules: what to own, when to take risk and how much to allocate. The objective is long-term return with disciplined risk management, without depending on a single decision rule.</p>
           <IntegratedPortfolioMap compact components={version.integrated ? version.components : undefined} />
           <div className="system-role-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))" }}>
-            <div className="system-role-card"><div className="kicker">Multi-asset investing</div><h3>ADAA</h3><p>{version.integrated ? "Seven constituent strategies form one integrated USD portfolio. PDS monitors the resulting portfolios and applies risk and currency controls." : "A decision-diversified portfolio architecture. The current implementation is described on the ADAA System page."}</p><Link className="btn soft" href="/systems/adaa/">Explore ADAA</Link></div>
+            <div className="system-role-card"><div className="kicker">Multi-asset investing</div><h3>ADAA</h3><p>{version.integrated ? "Seven constituent strategies form one integrated USD portfolio. PDS monitors the resulting portfolios and applies risk and currency controls." : "Seven complementary strategies define the revised research architecture. The live dashboard still reports the previous portfolio definition."}</p><Link className="btn soft" href="/systems/adaa/">Explore ADAA</Link></div>
             <div className="system-role-card"><div className="kicker">Equity investing</div><h3>Equity Alpha</h3><p>A separate global equity strategy designed to generate benchmark-relative excess returns.</p><Link className="btn soft" href="/systems/equity-alpha/">Explore Equity Alpha</Link></div>
           </div>
         </div>
@@ -183,7 +182,7 @@ export default function HomePage() {
                   <div>
                     <span>Architecture</span>
                     <strong>{version.integrated ? "ADAA-based portfolio monitoring" : "Portfolio operating layer"}</strong>
-                    <small>{version.integrated ? "Integrated USD Core, Adaptive risk control and Dynamic FX." : "The current strategy allocation is described on the PDS System page."}</small>
+                    <small>{version.integrated ? "Integrated USD Core, Adaptive risk control and Dynamic FX." : "The live Core uses the previous portfolio definition. The revised ADAA design is presented separately."}</small>
                   </div>
                 </aside>
               </article>

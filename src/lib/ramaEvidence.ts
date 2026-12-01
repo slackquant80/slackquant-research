@@ -16,6 +16,7 @@ type Snapshot = {
   signal: string;
   execution: string;
   ready: { signalClose: string } | null;
+  readyExecution?: string | null;
   dailyReady: boolean;
   costPolicy: string;
   policies: Record<"GMV" | "EW" | "STATIC60_40", Policy>;
@@ -98,6 +99,8 @@ export function getRamaEvidence() {
   const recentMonthly: LiveEvidenceMonthlyRow[] = cal.monthly.slice(-12).map(r=>({month:r.month,primary:r.ret,
     benchmark:equal.monthly.find(q=>q.month===r.month)!.ret}));
   return {through:d.through,signal:d.signal,completedThrough,holdingCompletedThrough:d.execution,
+    latestSignal:d.ready?.signalClose ?? d.signal, effectiveExecution:d.execution,
+    readyExecution:d.ready ? d.readyExecution ?? null : null, targetReady:!!d.ready,
     start:cal.daily[0][0],periods:primary.rows.length,points,recentMonthly,
     rows:[{label:"TFAA",...cal.metrics},{label:"Matched equal weight",...equal.metrics},
       {label:"60/40 SPY / IEF",...staticRef.metrics}]};

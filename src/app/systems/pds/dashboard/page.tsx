@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { DashboardPublicationFrame } from "@/components/DashboardPublicationFrame";
+import { pdsCanonicalSummary } from "@/data/pdsCanonicalSummary";
+import { getPublishedCoreVersion } from "@/lib/liveSystemEvidence";
 
 export const metadata: Metadata = {
   title: "PDS Public Dashboard — Portfolio Decision System",
@@ -10,19 +13,16 @@ export default function PdsDashboardPage() {
   // Replaced with the validated canonical-mirror SHA during the governed PDS publish pipeline.
   const dashboardVersion = "96db04468e1b36d7";
 
+  const version = getPublishedCoreVersion();
+  const state = pdsCanonicalSummary;
   return (
-    <iframe
+    <DashboardPublicationFrame title="PDS" href="/systems/pds/" status={version.integrated ? "Integrated ADAA Core" : "Previous Core · revised design not yet adopted"} clocks={[
+      {label:"Effective signal month",value:state.officialSignal},
+      {label:"Market data through",value:state.markThrough},
+      {label:"Completed performance",value:state.completedThrough}
+    ]}><iframe
       src={`/assets/systems/pds/Portfolio_Decision_System_Public.html?v=${encodeURIComponent(dashboardVersion)}`}
       title="Portfolio Decision System Public Dashboard"
-      style={{
-        position: "fixed",
-        inset: 0,
-        width: "100vw",
-        height: "100dvh",
-        border: 0,
-        zIndex: 2147483000,
-        background: "#f5f7fa",
-      }}
-    />
+    /></DashboardPublicationFrame>
   );
 }
