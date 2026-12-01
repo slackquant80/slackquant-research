@@ -107,6 +107,78 @@ need(l_meta.get('signalMonth') == e_meta.get('latestSignalMonth') and
 holdings = live.get('currentHoldings') or []
 need(bool(holdings) and abs(sum(float(x.get('targetWeight',0)) for x in holdings)-1) < 1e-8,
      'Equity Alpha: official target weights do not sum to 100%')
+# Check public calendar accounting independently of the source-owned producer.
+# Do not recompute strategy signals or the optional mixed-profile allocation rule.
+def close_value(a, b):
+    return math.isfinite(float(a)) and math.isfinite(float(b)) and math.isclose(float(a), float(b), rel_tol=1e-8, abs_tol=1e-9)
+
+def dates_ordered(rows, field):
+    dates = [r[field] for r in rows]
+    return dates == sorted(set(dates)) and all(re.fullmatch(r'\d{4}-\d{2}-\d{2}', d) for d in dates)
+
+def equity_calendar_parity(eq, live):
+    hist = eq['globalFinalDaily']
+    need(dates_ordered(hist, 'date'), 'Equity Alpha: completed daily date sequence invalid')
+    monthly = {}
+    prior = None
+    for row in hist:
+        p, b = float(row['portfolio_wealth']), float(row['benchmark_wealth'])
+        pr, br = float(row['portfolio_return']), float(row['benchmark_return'])
+        need(all(math.isfinite(x) for x in (p,b,pr,br)) and min(p,b,1+pr,1+br)>0,
+             'Equity Alpha: invalid completed daily values')
+        if prior is not None:
+            need(close_value(p/prior[0]-1, pr) and close_value(b/prior[1]-1, br),
+                 'Equity Alpha: daily return / cumulative wealth mismatch '+row['date'])
+        else:
+            need(close_value(p,1) and close_value(b,1) and close_value(pr,0) and close_value(br,0),
+                 'Equity Alpha: invalid starting baseline')
+        prior = (p,b)
+        month = row['date'][:7]
+        factors = monthly.setdefault(month, [1.,1.,row['date']])
+        factors[0] *= 1+pr
+        factors[1] *= 1+br
+        factors[2] = row['date']
+    source_months = eq['dailyPerformanceAuthority']['calendarMonthly']
+    need([r['month'] for r in source_months] == list(monthly),
+         'Equity Alpha: completed calendar month coverage mismatch')
+    for r in source_months:
+        p,b,end = monthly[r['month']]
+        need(r['endDate']==end and close_value(p-1,r['alphaReturn']) and close_value(b-1,r['benchmarkReturn'])
+             and close_value(p-b,r['activeReturn']),
+             'Equity Alpha: completed calendar return mismatch '+r['month'])
+    meta = live['meta']
+    daily = live['daily']
+    need(bool(daily) and dates_ordered(daily,'date') and daily[0]['date']==meta['mtdBaselineDate']==hist[-1]['date']
+         and daily[-1]['date']==meta['marketDataThrough'],
+         'Equity Alpha: current MTD path dates disagree')
+    for row in daily:
+        need(close_value(row['alphaNav']-1,row['alphaMtd']) and close_value(row['benchmarkNav']-1,row['benchmarkMtd'])
+             and close_value(row['alphaMtd']-row['benchmarkMtd'],row['activeMtd']),
+             'Equity Alpha: current MTD path accounting mismatch '+row['date'])
+    current = live['currentPerformance']
+    for key in ('alphaMtd','benchmarkMtd','activeMtd'):
+        need(close_value(current[key],daily[-1][key]),'Equity Alpha: current MTD endpoint mismatch '+key)
+    year = meta['holdingMonth'][:4]
+    py = math.prod(v[0] for k,v in monthly.items() if k.startswith(year))*(1+current['alphaMtd'])-1
+    by = math.prod(v[1] for k,v in monthly.items() if k.startswith(year))*(1+current['benchmarkMtd'])-1
+    need(close_value(py,current['alphaYtd']) and close_value(by,current['benchmarkYtd'])
+         and close_value(py-by,current['activeYtd']), 'Equity Alpha: current YTD mismatch')
+    for label, rows in (('effective', live['currentHoldings']), ('preview', live.get('preview',{}).get('holdings',[]))):
+        if label=='preview' and live.get('preview',{}).get('meta',{}).get('status')!='PREVIEW':
+            need(not rows,'Equity Alpha: non-preview state has preview holdings')
+            continue
+        need(bool(rows) and len(rows)==len({r['ticker'] for r in rows}), 'Equity Alpha: duplicate or missing '+label+' holdings')
+        need(close_value(sum(r['targetWeight'] for r in rows),1),'Equity Alpha: '+label+' weight total mismatch')
+        for r in rows:
+            parts=[r[k] for k in ('a0Contribution','regionalContribution','alphaContribution')]
+            need(all(math.isfinite(float(x)) and x>=-1e-12 for x in [r['targetWeight'],*parts])
+                 and close_value(sum(parts),r['targetWeight']),
+                 'Equity Alpha: '+label+' layer contribution mismatch '+r['ticker'])
+    need(close_value(sum(r['currentWeight'] for r in live['currentHoldings']),1),
+         'Equity Alpha: marked weight total mismatch')
+
+equity_calendar_parity(eq, live)
+
 rank = live.get('currentUniverseRanks') or []
 need(bool(rank) and len(rank) == len(set(str(x.get('ticker')) for x in rank)),
      'Equity Alpha: current universe empty or contains duplicates')
@@ -145,6 +217,34 @@ need(official.get('signal_period','') < official.get('holding_month',''),
      'F2R static: official signal/holding clock invalid')
 need(len(p.get('growth_series') or []) > 100 and len(p.get('drawdown_series') or []) > 100,
      'F2R static: completed performance series missing')
+# A source-owned return series must agree with its own published wealth and
+# annual totals. Do not reconstruct the model or assume an execution schedule.
+def mvar_calendar_parity(state):
+    p=state['completed_performance']
+    months=p['monthly_returns']
+    keys=[r['month'] for r in months]
+    need(bool(keys) and keys==sorted(set(keys)) and keys[-1]==p['support_end'][:7],
+         'MVAR: completed calendar month coverage mismatch')
+    need(all(math.isfinite(float(r['return'])) and r['return']>-1 for r in months),
+         'MVAR: invalid monthly return')
+    wealth=math.prod(1+r['return'] for r in months)
+    need(close_value(wealth,p['metrics']['terminal_wealth']) and close_value(wealth,p['growth_series'][-1]['growth']),
+         'MVAR: monthly cumulative wealth mismatch')
+    annual=p['annual_returns']
+    years=sorted({k[:4] for k in keys})
+    need([r['period'][:4] for r in annual]==years, 'MVAR: annual return coverage mismatch')
+    for r in annual:
+        total=math.prod(1+m['return'] for m in months if m['month'].startswith(r['period'][:4]))-1
+        need(close_value(total,r['return']),'MVAR: annual return mismatch '+r['period'])
+    for field, rows in (('growth',p['growth_series']),('drawdown',p['drawdown_series'])):
+        need(dates_ordered(rows,'date') and rows[0]['date']==p['support_start'] and rows[-1]['date']==p['support_end']
+             and all(math.isfinite(float(r[field])) for r in rows),
+             'MVAR: invalid '+field+' path')
+    need([r['date'] for r in p['growth_series']]==[r['date'] for r in p['drawdown_series']],
+         'MVAR: growth and drawdown paths disagree')
+
+mvar_calendar_parity(static_state)
+
 need((ROOT/'src/app/systems/f2r/dashboard/page.tsx').is_file() and
      (ROOT/'src/app/systems/mvar/dashboard/page.tsx').is_file() and
      (ROOT/'src/components/F2RStaticDashboard.tsx').is_file(),
