@@ -867,7 +867,7 @@ def main() -> int:
         if not built_f2r_doc.is_file() or built_f2r_doc.read_bytes()[:5] != b"%PDF-":
             raise RuntimeError("built F2R System Documentation v2.1 PDF missing or invalid")
 
-        for rel, digest in [("/resources/systems/pds/PDS_System_Documentation_v2.0.pdf", "6c6e16a2250a0d7632b965fd5e65278424ae0e72d55b403c1a85a0b1a5cfccc8"), ("/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf", "fa03e82f1d0f68536b1f1570a6111e44e1ebc052e790f4df8acc1a52f9a6c1ea")]:
+        for rel, digest in [("/resources/systems/pds/PDS_System_Documentation_v2.0.pdf", "1197ccc555af0c8aa595115002879803b2371248aa991815e120ba300aa3e53f"), ("/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf", "06a1d3dc7460b3d4b46529799c7d0995fb0f8d82e1ccaffd50356b8ca488c03f")]:
             current_doc = ROOT / ("out" + rel)
             if not current_doc.is_file() or hashlib.sha256(current_doc.read_bytes()).hexdigest() != digest:
                 raise RuntimeError(f"Built current system documentation missing or mismatched: {rel}")

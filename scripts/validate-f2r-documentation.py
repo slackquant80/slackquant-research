@@ -10,7 +10,7 @@ DOC_REL = Path("public/resources/systems/f2r/F2R_System_Documentation_v2.1.pdf")
 LEGACY_DOC_REL = Path("public/resources/systems/f2r/F2R_System_Documentation_v1.0.pdf")
 DOC_SHA256 = "971337d86361071ba88ce328dbf615e8a862ea199df5cca6b87c710666849cea"
 REVISED_DOC_REL = Path("public/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf")
-REVISED_DOC_SHA256 = "fa03e82f1d0f68536b1f1570a6111e44e1ebc052e790f4df8acc1a52f9a6c1ea"
+REVISED_DOC_SHA256 = "06a1d3dc7460b3d4b46529799c7d0995fb0f8d82e1ccaffd50356b8ca488c03f"
 PAGE_REL = Path("src/app/systems/f2r/page.tsx")
 METHODS_REL = Path("src/data/methods.ts")
 
