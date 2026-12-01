@@ -19,11 +19,10 @@ export default function ResearchPage() {
       <section className="index-hero">
         <div className="shell">
           <div className="eyebrow">Research</div>
-          <h1>A public portfolio of investment and academic research.</h1>
+          <h1>Investment principles, empirical evidence and computational research.</h1>
           <p className="hero-copy">
-            Browse working papers and research releases with direct links to
-            supporting evidence, code, research tools, and companion quantitative
-            methods where available.
+            Explore working papers, independent strategy research and academic studies,
+            with links to evidence, research tools, code and quantitative methods where available.
           </p>
         </div>
       </section>

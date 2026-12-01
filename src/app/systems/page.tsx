@@ -40,11 +40,10 @@ export default function SystemsPage() {
       <section className="index-hero systems-index-hero">
         <div className="shell">
           <div className="eyebrow">Systems</div>
-          <h1>Investment systems, organized by operating role.</h1>
+          <h1>From investment decisions to portfolio implementation.</h1>
           <p className="hero-copy">
-            SlackQuant distinguishes portfolio operations, portfolio architecture, independent investment strategies, and risk & analytics systems.
-            Strategy engines are further grouped by opportunity domain—multi-asset and equity alpha—while related research remains
-            independently versioned under Research.
+            Explore portfolio operations, allocation architecture, independent multi-asset and equity strategies, and stress analysis.
+            Each system has a distinct role and its own data and performance dates.
           </p>
         </div>
       </section>

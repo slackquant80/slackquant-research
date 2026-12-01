@@ -3,7 +3,7 @@ export const site = {
   baseName: "SlackQuant",
   description:
     "Quantitative research, computational methods, and investment systems, spanning systematic investing, economic forecasting, financial data science, artificial intelligence, and quantum computing.",
-  tagline: "Quantitative research, computational methods, and investment systems.",
+  tagline: "Quantitative research. Disciplined investment decisions.",
   researcher: {
     name: "Sungkyu Lee",
     nameKo: "이성규",

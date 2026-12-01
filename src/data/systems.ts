@@ -45,7 +45,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Operational dashboard",
     shortSummary:
-      "PDS brings together portfolio allocation, risk management and currency exposure. Adaptive combines a reinforcement-learning signal with a separate volatility check to adjust portfolio risk. Dynamic FX manages currency exposure. The dashboard shows target weights, risk and currency decisions, and performance.",
+      "PDS turns strategy allocations into portfolio decisions. Adaptive adjusts risk using reinforcement learning and a separate volatility check; Dynamic FX manages currency exposure. Monitor targets, risk decisions and net model performance.",
     role: "Portfolio Integration, Risk Control, and Monitoring",
     methodsKey: "pds-system",
     links: {
@@ -62,7 +62,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Monthly decision cycle",
     shortSummary:
-      "ADAA is SlackQuant’s multi-asset portfolio architecture for long-term return and risk management. It combines complementary allocation decisions to reduce dependence on a single investment rule. Its current multi-asset implementation diversifies decision horizons, opportunity views, defensive responses, and persistence. The strategy pool can evolve when evidence supports a change. Effective targets, current drift and next decisions are shown separately; the System page identifies the current portfolio definition.",
+      "ADAA diversifies investment decisions across horizons, asset-selection rules and defensive responses. Its architecture combines complementary strategies for long-term return and disciplined risk management. The System page distinguishes the published design from the active portfolio.",
     role: "Decision-Diversified Portfolio Architecture",
     ssrnId: "7251518",
     evidenceLabel: "Public Working Paper",
@@ -87,7 +87,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Monthly decision cycle",
     shortSummary:
-      "Multi-View Asset Rotation (MVAR) is a systematic multi-asset strategy combining conventional machine-learning forecasts and a time-series foundation model. Their views enter a common cross-asset ranking. MVAR offers a return-seeking complement to momentum selection within the broader ADAA framework.",
+      "MVAR combines conventional machine learning and a time-series foundation model into a common asset ranking. Four equally weighted ETFs express the resulting forecast consensus, providing a return-seeking complement to momentum within ADAA’s revised design.",
     role: "Forecast-Ranked Multi-Asset Portfolio Strategy",
     methodsKey: "f2r-system",
     ssrnId: "7770281",
@@ -109,7 +109,7 @@ export const systemItems: SystemItem[] = [
     prominence: "standard",
     status: "Public live",
     dateLabel: "Monthly decision cycle",
-    shortSummary: "Threefold Asset Allocation (TFAA) is a monthly multi-asset strategy that separates market exposure, asset selection, and portfolio sizing. TIP momentum determines offensive or defensive exposure, relative momentum ranks eligible ETFs, and constrained minimum-variance allocation determines offensive weights. The strategy contributes a distinct sizing decision to the broader ADAA framework. Its dashboard reports the standalone model portfolio.",
+    shortSummary: "TFAA separates three decisions: when to take risk, which assets to own and how much to allocate. TIP momentum controls exposure, relative momentum selects assets, and constrained minimum variance sizes offensive positions.",
     role: "Three-Stage Momentum and Risk Allocation",
     methodsKey: "rama-system",
     ssrnId: "7757240",
@@ -152,7 +152,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Validated baseline v1 · On-demand analysis",
     shortSummary:
-      "A human-in-the-loop multi-asset system for exploring portfolio behavior under plausible joint market stress. It organizes conditional scenarios into interpretable stress archetypes and revalues portfolios on a common scenario set, with a transparent historical comparator retained for context. Designed for portfolio stress decision support, not market timing or automated allocation.",
+      "Explore portfolio losses under joint market stress. Compare conditional scenarios with historical resampling, identify dominant stress families and test alternative allocations on the same scenarios. A decision-support tool, not a market-timing signal.",
     role: "Scenario-Based Portfolio Stress Decision Support",
     ssrnId: "7354238",
     evidenceLabel: "Technical White Paper",
