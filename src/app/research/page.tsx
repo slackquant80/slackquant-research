@@ -24,6 +24,12 @@ export default function ResearchPage() {
             Explore working papers, independent strategy research and academic studies,
             with links to evidence, research tools, code and quantitative methods where available.
           </p>
+          <nav className="actions" aria-label="Research categories">
+            <a className="btn soft" href="#investment-foundation-heading">Foundation Research</a>
+            <a className="btn soft" href="#investment-empirical-heading">Empirical Research</a>
+            <a className="btn soft" href="#investment-strategy-heading">Strategy Research</a>
+            <a className="btn soft" href="#academic-research-heading">Academic Research</a>
+          </nav>
         </div>
       </section>
 
