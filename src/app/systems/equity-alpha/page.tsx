@@ -86,7 +86,7 @@ export default function EquityAlphaSystemPage() {
               Equity Alpha is a benchmark-aware global equity ETF strategy built from three decision layers: ML ETF Selection, Regional Momentum Allocation, and Selective Alpha. Their ETF-level targets are merged into one final portfolio before turnover, transaction costs, and performance are calculated.
             </p>
             <p className="body-copy">
-              ACWI is the primary benchmark. The dashboard reports absolute and benchmark-relative results together, including active return, tracking error, information ratio, relative drawdown, current holdings, and a Preview of the next proposed portfolio.
+              The iShares MSCI ACWI ETF (ACWI) is the primary benchmark. The dashboard presents absolute and benchmark-relative performance, current holdings and proposed portfolio changes together.
             </p>
             <div className="metrics system-metrics">
               <div className="metric"><div className="value">ACWI</div><div className="label">Primary benchmark</div></div>
@@ -103,17 +103,17 @@ export default function EquityAlphaSystemPage() {
               <div className="system-role-card">
                 <div className="kicker">01 · ML ETF Selection</div>
                 <h3>Primary alpha engine</h3>
-                <p>A point-in-time equity ETF universe is ranked using regularized cross-sectional forecasts and Chronos-2. The combined rank signal is translated into holdings through explicit entry and hold rules.</p>
+                <p>The broad engine ranks a point-in-time equity ETF universe using regularized forecasts and Chronos-2, with a separate fixed-universe anchor. Entry and retention rules translate the rankings into holdings.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">02 · Regional Momentum Allocation</div>
                 <h3>Regional allocation</h3>
-                <p>A separate regional process contributes geographic allocation decisions alongside the primary ETF-selection engine.</p>
+                <p>Short- and medium-horizon momentum allocate among SPY, QQQ, VEA and EEM. Concentration controls moderate regional and U.S. growth exposure.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">03 · Selective Alpha</div>
                 <h3>Targeted Theme / Sector / Style sleeve</h3>
-                <p>A smaller selective path adds focused Theme, Sector, and Style exposures alongside the primary ML engine.</p>
+                <p>A smaller sleeve combines portfolios selected by longer-horizon momentum and forecast rankings across themes, sectors, styles and factors.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">04 · Unified Final Portfolio</div>
@@ -127,13 +127,13 @@ export default function EquityAlphaSystemPage() {
             <div className="kicker">Operating clocks</div>
             <h2>Completed history, current performance, Official, and Preview are kept distinct</h2>
             <p className="body-copy">
-              Completed performance uses closed daily history. Current MTD/YTD uses the latest available market closes. Official is the portfolio for the current holding month. Preview is the synchronized next-period candidate portfolio and is never presented as executed.
+              Monthly targets are formed at month-end and traded at the next trading-day close, with 10 basis points charged per dollar bought or sold on the consolidated portfolio. Completed history is distinct from open-month performance. A new target is not an executed holding before its execution close; current MTD is reported only when the relevant valuation is available.
             </p>
             <div className="equity-alpha-clock-grid">
               <div><span>Completed performance</span><strong>Closed daily history</strong><small>Realized daily path used for performance statistics.</small></div>
               <div><span>Official portfolio</span><strong>Current holding month</strong><small>Signal and holding month are shown explicitly.</small></div>
-              <div><span>Current MTD / YTD</span><strong>Latest available closes</strong><small>Open-period performance is kept separate from completed history.</small></div>
-              <div><span>Preview</span><strong>Not executed</strong><small>Synchronized candidate holdings for the next holding month.</small></div>
+              <div><span>Current MTD / YTD</span><strong>Latest available closes</strong><small>Shown when available; a pending first execution is not a zero return.</small></div>
+              <div><span>Preview</span><strong>Not executed</strong><small>Proposed next-period targets, separate from executed holdings.</small></div>
             </div>
           </section>
 
@@ -262,7 +262,7 @@ export default function EquityAlphaSystemPage() {
               <Link className="artifact artifact-primary" href="/research/equity-alpha/">
                 <span className="artifact-kicker">PUBLISHED WORKING PAPER</span>
                 <strong>Global Equity Alpha</strong>
-                <small>Strategy design, historical evidence, portfolio architecture, and citation.</small>
+                <small>Research design, historical evidence, limitations and citation.</small>
                 <span className="artifact-action">Read Research →</span>
               </Link>
               {item.links.ssrn ? (
