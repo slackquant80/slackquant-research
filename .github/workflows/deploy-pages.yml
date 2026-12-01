@@ -81,6 +81,11 @@ jobs:
       - name: Validate Equity standing permission and independent hosted provenance
         run: python3 scripts/test-equity-standing-policy.py
 
+      - name: External link reachability inventory (read-only, one sweep per public release)
+        if: github.event_name != 'pull_request'
+        timeout-minutes: 5
+        run: python3 scripts/validate-platform-full-audit.py --require-build --probe-external
+
       - name: Disable Jekyll processing
         if: github.event_name != 'pull_request'
         run: touch out/.nojekyll

@@ -25,7 +25,7 @@ const architectureStages = [
   ["03", "Research Review", "Data timing, research quality, implementation assumptions, and operational readiness are reviewed before portfolio use."],
   ["04", "Portfolio Admission", "A sound research result does not automatically enter the portfolio; incremental portfolio usefulness is assessed separately."],
   ["05", "Portfolio Integration", "Approved providers are combined under a defined strategic allocation policy while each provider's identity and contribution remain traceable."],
-  ["06", "Adaptive Risk Control", "A bounded hybrid Adaptive layer can selectively reduce Core risk without replacing the underlying strategy engines."],
+  ["06", "Adaptive Risk Control", "Reinforcement learning and independent volatility confirmation guide a bounded reduction in Core risk without replacing the underlying investment strategies."],
   ["07", "Monitoring / Refresh", "Core, Adaptive, Preview, Dynamic FX, and provider states are refreshed and monitored under a common operating clock."],
 ] as const;
 
@@ -193,7 +193,7 @@ export default function PdsSystemPage() {
               <div>
                 <span className="pds-state-label">Adaptive Risk Control</span>
                 <strong>{state.adaptiveState && state.adaptiveRiskBudget !== null ? `${state.adaptiveState} · ${pct(state.adaptiveRiskBudget, 0)} risk budget` : "Unavailable"}</strong>
-                <small>{state.adaptiveState && state.adaptiveRiskBudget !== null ? "Adaptive risk control is a bounded hybrid layer that uses an RL signal alongside independent volatility confirmation; it is not a standalone alpha engine." : "Current Adaptive state is unavailable; consult the dashboard for the effective portfolio and next decision."}</small>
+                <small>{state.adaptiveState && state.adaptiveRiskBudget !== null ? "Adaptive combines a reinforcement learning (RL) signal with independent volatility confirmation to adjust Core exposure." : "Current Adaptive state is unavailable; consult the dashboard for the effective portfolio and next decision."}</small>
               </div>
               <div>
                 <span className="pds-state-label">Dynamic FX Overlay</span>
@@ -230,7 +230,7 @@ export default function PdsSystemPage() {
               <div className="system-role-card">
                 <div className="kicker">Adaptive risk control</div>
                 <h3>PDS Adaptive</h3>
-                <p>PDS Adaptive uses an RL signal inside a bounded hybrid controller with independent point-in-time volatility confirmation. It does not select securities or replace the Core allocation engines.</p>
+                <p>PDS Adaptive combines a frozen reinforcement learning (RL) policy, trained using Proximal Policy Optimization (PPO), with independent point-in-time volatility confirmation. The hybrid rule can reduce Core exposure and hold the residual in BIL. It does not select securities or generate a separate return forecast.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">{canonicalWording.pds.fxImplementationKicker}</div>
@@ -415,7 +415,7 @@ export default function PdsSystemPage() {
             <div className="system-operating-list">
               <div><strong>Portfolio views.</strong><span> Core and Adaptive are USD model portfolios. Core + Dynamic FX and Adaptive + Dynamic FX represent their currency-managed KRW implementations.</span></div>
               <div><strong>Decision timing.</strong><span> Monthly signals use the completed common ETF close. A completed next target is distinguished from the effective portfolio until the first common trading-day execution close. Intramonth marks and previews are not completed performance.</span></div>
-              <div><strong>Risk and implementation.</strong><span> Adaptive adjusts exposure through a bounded hybrid controller; Dynamic FX manages currency exposure on its own monthly decision clock. Transaction costs are modeled at 10 basis points per side for ETF trading; the currency overlay follows its separate cost convention.</span></div>
+              <div><strong>Risk and implementation.</strong><span> Adaptive adjusts exposure through a bounded hybrid controller combining reinforcement learning and volatility confirmation; Dynamic FX manages currency exposure on its own monthly decision clock. Transaction costs are modeled at 10 basis points per side for ETF trading; the currency overlay follows its separate cost convention.</span></div>
               <div><strong>Evidence and refresh.</strong><span> Historical reconstructions under a new portfolio definition are not a live track record before adoption. Each published release binds portfolio identity, effective target, market cutoff and completed history. See the dashboard for available dated results.</span></div>
             </div>
             <p className="body-copy">Related documentation: <Link href="/systems/adaa/">ADAA architecture</Link> · <Link href="/research/adaa/">ADAA Foundation Research</Link> · <Link href="/systems/mvar/">MVAR</Link> · <Link href="/systems/tfaa/">TFAA</Link>. <a href="/resources/systems/pds/PDS_System_Documentation_v1.5.pdf" target="_blank" rel="noopener noreferrer">Previous System Documentation (v1.5) ↗</a> describes the previous architecture and is retained for historical reference.</p>

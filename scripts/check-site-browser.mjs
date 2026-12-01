@@ -111,6 +111,9 @@ async function run(){
         const note=await c.eval('Array.from(document.querySelectorAll(".evidence-note")).map(x=>x.innerText).find(x=>x.includes("frozen controller"))||""');
         need(map.state==='active'?note.includes('is applied to the integrated Core'):note.includes('is operating under the previous portfolio definition')&&note.includes('separate transfer assessment'),'PDS_ADAPTIVE_PARENT_WORDING_MISMATCH');
         result.checks.push('PDS_ADAPTIVE_PARENT_WORDING_PARITY');
+        const role=await c.eval('Array.from(document.querySelectorAll(".pds-role-grid p")).map(x=>x.innerText).find(x=>x.includes("PDS Adaptive"))||""');
+        need(role.includes('reinforcement learning (RL)')&&role.includes('Proximal Policy Optimization (PPO)')&&role.includes('volatility confirmation')&&role.includes('does not select securities'),'PDS_ADAPTIVE_METHOD_EXPLANATION_MISSING');
+        result.checks.push('PDS_ADAPTIVE_METHOD_EXPLICIT');
       }
       result.checks.push('VISIBLE_SEVEN_STRATEGY_DESIGN');
     }
@@ -240,13 +243,20 @@ async function run(){
         }
       }
       if(route==='/systems/pds/dashboard/'){
-        let clicked=0;
-        for(const name of ['Adaptive','Preview','FX','Performance','Portfolio','Core']){
-          const key=JSON.stringify(name);
-          const found=await c.eval('(()=>{const d=document.querySelector("iframe").contentDocument;const b=[...d.querySelectorAll("button,a,[role=tab]")].find(x=>x.innerText?.trim().replace(/^[^A-Za-z]+/,"").trim()==='+key+');if(!b)return false;b.click();return true})()');
-          if(found){clicked++;result.checks.push('PDS_MENU_'+name+'_clicked')}await pause(120);
+        // Both source-owned cockpit versions expose the same six operating views.
+        // A click is not proof of activation: check the actual selected control and visible content.
+        const views=[['Adaptive','adaptive'],['Preview','preview'],['FX','fxperf'],['Performance','coreperf'],['Portfolio','weights'],['Core','core']];
+        const design=results.find(x=>x.route==='/systems/pds/'&&x.viewport===mode.name);
+        need(!!design?.architectureState,'PDS_OPERATING_IDENTITY_UNKNOWN');
+        result.operatingArchitecture=design.architectureState==='active'?'INTEGRATED_SEVEN_STRATEGY':'PREVIOUS_PORTFOLIO_DEFINITION';
+        if(design.architectureState!=='active')result.cutoverStatus='HOLD_NOT_ADOPTED';
+        for(const [name,legacyKey] of views){
+          const args=JSON.stringify([name,legacyKey]);
+          const facts=await c.eval('(([name,key])=>{const d=document.querySelector("iframe").contentDocument;const find=()=>[...d.querySelectorAll("[role=tab]")].find(x=>x.innerText.trim()===name)||[...d.querySelectorAll("button[data-page]")].find(x=>x.dataset.page===key&&x.innerText.trim().replace(/^[^A-Za-z]+/,"").trim()===name);const b=find();if(!b)return {found:false};b.click();const a=find();if(!a)return {found:true,active:false};const modern=a.getAttribute("role")==="tab";const panel=modern?d.getElementById(a.getAttribute("aria-controls")):d.querySelector("main")||d.querySelector(".main")||d.body;return {found:true,active:modern?a.getAttribute("aria-selected")==="true":a.classList.contains("active"),visible:!!panel&&!panel.hidden&&panel.getClientRects().length>0,chars:(panel?.innerText||"").trim().length}})('+args+')');
+          need(facts.found&&facts.active&&facts.visible&&facts.chars>60,'PDS_TAB_NOT_ACTIVE_'+name+'_'+JSON.stringify(facts));
+          result.checks.push('PDS_TAB_'+name+'_active');
+          await pause(120);
         }
-        need(clicked>=4,'PDS_MENU_CONTROLS_NOT_FOUND');
       }
     }
     if(route==='/systems/mvar/dashboard/'){

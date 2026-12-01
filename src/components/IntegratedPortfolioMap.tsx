@@ -31,7 +31,7 @@ export function IntegratedPortfolioMap({ components, compact = false }: { compon
       {arrow}
       <div className="system-role-card" style={{ textAlign: "center", padding: "12px" }}><h3><Link href="/systems/adaa/">ADAA · Integrated USD Core</Link></h3><p>Decision-diversified allocation</p></div>
       {arrow}
-      <div className="system-role-card" style={{ textAlign: "center", padding: "12px" }}><h3><Link href="/systems/pds/">Portfolio Decision System</Link></h3><p>Core · Adaptive risk control · Dynamic FX</p></div>
+      <div className="system-role-card" style={{ textAlign: "center", padding: "12px" }}><h3><Link href="/systems/pds/">Portfolio Decision System</Link></h3><p>Core · Reinforcement learning–assisted risk control · Dynamic FX</p></div>
       <figcaption style={{ marginTop: "12px", fontSize: "0.85rem" }}>{active ? "Current portfolio architecture." : "Published design; the operating dashboards still display the previous portfolio definition."} Equity Alpha is an independent equity strategy; the <Link href="/systems/scenario-stress-lab/">Stress Lab</Link> supports portfolio analysis.</figcaption>
     </figure>
   );
@@ -67,7 +67,7 @@ export function IntegratedPortfolioMap({ components, compact = false }: { compon
         <h3><Link href="/systems/pds/">Portfolio Decision System</Link></h3>
         <div style={pair}>
           <div className="system-role-card" style={{ minWidth: 0, padding: "10px" }}><strong>Core</strong><p>USD portfolio</p></div>
-          <div className="system-role-card" style={{ minWidth: 0, padding: "10px" }}><strong>Adaptive</strong><p>USD portfolio with risk control</p></div>
+          <div className="system-role-card" style={{ minWidth: 0, padding: "10px" }}><strong>Adaptive</strong><p>USD portfolio with reinforcement learning–assisted risk control</p></div>
         </div>
         <div style={{ textAlign: "center", margin: "12px 0" }}>↓ Currency overlay on either portfolio ↓</div>
         <div style={pair}>

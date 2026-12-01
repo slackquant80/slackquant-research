@@ -23,7 +23,7 @@ def need(rel: str, *tokens: str) -> str:
             raise RuntimeError(f"{rel}: missing contract token: {token}")
     return s
 
-def audit_built_links(root: Path) -> None:
+def audit_built_links(root: Path, *, probe_external: bool = False) -> None:
     """Exhaustive static first-party destination and fragment audit."""
     class Page(HTMLParser):
         def __init__(self):
@@ -82,7 +82,45 @@ def audit_built_links(root: Path) -> None:
             elif u.fragment and dest in pages and unquote(u.fragment) not in pages[dest].ids:
                 failures.append(f"missing fragment: {route} -> {u.geturl()}")
     print(f"STATIC_LINK_AUDIT pages={len(pages)} unique_links={len(urls)} external_inventory={len(external)} failures={len(failures)}")
-    print("External destinations inventoried; HTTP availability requires separate hosted checks.")
+    if probe_external:
+        # One bounded, read-only network sweep of each distinct public destination.
+        # Do not treat a publisher's anti-bot response as a broken citation or rewrite URLs.
+        from concurrent.futures import ThreadPoolExecutor
+        from collections import Counter
+        from urllib.request import Request, urlopen
+        from urllib.error import HTTPError
+        def probe(url):
+            def attempt(method):
+                req = Request(url, method=method, headers={"User-Agent": "SlackQuant-LinkAudit/1.0", "Range": "bytes=0-1023"})
+                try:
+                    with urlopen(req, timeout=8) as response:
+                        return response.status, response.geturl(), ""
+                except HTTPError as exc:
+                    return exc.code, exc.geturl(), ""
+                except Exception as exc:
+                    return None, url, type(exc).__name__
+            status, final, error = attempt("HEAD")
+            if status in (403, 405, 406, 501):
+                status, final, error = attempt("GET")
+            if status is not None and 200 <= status < 400:
+                result = "HTTP_REACHABLE"
+            elif status in (404, 410):
+                result = "MISSING_CANDIDATE"
+            elif status in (401, 403, 429, 451):
+                result = "ACCESS_RESTRICTED"
+            else:
+                result = "UNVERIFIED"
+            return dict(url=url, final_url=final, status=status, disposition=result, error=error)
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            external_results = list(pool.map(probe, sorted(external)))
+        counts = Counter(x["disposition"] for x in external_results)
+        for item in external_results:
+            print("EXTERNAL_LINK " + json.dumps(item, ensure_ascii=True))
+        print("EXTERNAL_LINK_SUMMARY " + json.dumps(dict(total=len(external_results), **counts), sort_keys=True))
+        if any(x["disposition"] != "HTTP_REACHABLE" for x in external_results):
+            print("EXTERNAL_LINK_REVIEW_OPEN: inspect unavailable destinations before overall link acceptance.")
+    else:
+        print("External destinations inventoried; HTTP availability requires separate hosted checks.")
     if failures:
         raise RuntimeError("Built link audit:\n" + "\n".join(failures))
 
@@ -879,7 +917,7 @@ def main() -> int:
                 raise RuntimeError(f"built PDS recent-month chart missing token: {token}")
 
     if require_build:
-        audit_built_links(ROOT / "out")
+        audit_built_links(ROOT / "out", probe_external="--probe-external" in sys.argv[1:])
 
     print("PLATFORM_FULL_REAUDIT_PASS")
     print(f"Research={len(expected_research_slugs)} Systems=6 Methods=26 / exact registry sets=PASS")
