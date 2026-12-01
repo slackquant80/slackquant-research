@@ -72,6 +72,11 @@ export function ResearchPaperHero({
               {systemLink.label}
             </ArtifactLink>
           ) : null}
+          {item.links.operationalDashboard ? (
+            <ArtifactLink href={item.links.operationalDashboard} dashboardApp>
+              Open Dashboard
+            </ArtifactLink>
+          ) : null}
         </div>
       </div>
     </section>
