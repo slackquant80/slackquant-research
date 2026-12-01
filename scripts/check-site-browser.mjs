@@ -14,11 +14,12 @@ const researchDetailRoutes=[
  '/research/adaa/','/research/protection-patience/',
  '/research/price-macro-decision/','/research/second-opinion-portfolio/',
  '/research/equity-alpha/','/research/beyond-average-accuracy/',
- '/research/momentum-market-regularity/',
+ '/research/momentum-market-regularity/','/research/mvar/',
 ];
-const ramaResearch='/research/rama/';
+const ramaResearch='/research/tfaa/';
+const legacyAliases={'/research/rama/':'/research/tfaa/','/systems/rama/':'/systems/tfaa/','/systems/rama/dashboard/':'/systems/tfaa/dashboard/','/systems/f2r/':'/systems/mvar/','/systems/f2r/dashboard/':'/systems/mvar/dashboard/'};
 const quantumRoutes=['/quantum/','/quantum/quantum-states/','/quantum/gates-and-interference/','/quantum/tensor-products/','/quantum/entanglement/'];
-const routes=selftest?['/']:['/','/systems/','/research/',...researchDetailRoutes,ramaResearch,'/methods/','/about/',...quantumRoutes,'/systems/pds/','/systems/adaa/','/systems/f2r/','/systems/rama/','/systems/equity-alpha/','/systems/rama/dashboard/','/systems/pds/dashboard/','/systems/adaa/dashboard/','/systems/f2r/dashboard/','/dashboards/equity-alpha/'];
+const routes=selftest?['/']:['/','/systems/','/research/',...researchDetailRoutes,ramaResearch,'/methods/','/about/',...quantumRoutes,'/systems/pds/','/systems/adaa/','/systems/mvar/','/systems/tfaa/','/systems/equity-alpha/','/systems/tfaa/dashboard/','/systems/pds/dashboard/','/systems/adaa/dashboard/','/systems/mvar/dashboard/','/dashboards/equity-alpha/',...Object.keys(legacyAliases)];
 const viewports=[{name:'desktop',width:1440,height:900},{name:'mobile',width:390,height:844}];
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 function need(cond,message){if(!cond)throw Error(message)}
@@ -77,18 +78,23 @@ async function run(){
     let s=await c.eval('('+collect.toString()+')()');
     Object.assign(result,{title:s.title,h1:s.h1,bodyChars:s.bodyChars,font:s.font,fontsReady:s.fontsReady,charts:s.chartCount,tableHeaders:s.tableHeaders,buttons:s.buttons.length,overflow:s.width>s.viewport+16});
     need(s.bodyChars>=35,'RENDERED_CONTENT_MISSING');need(s.css>0,'CSS_MISSING');need(!s.brokenImages.length,'BROKEN_IMAGES '+s.brokenImages.join(','));
-    result.checks.push('DOM','CSS','IMAGES');if(result.overflow)result.errors.push('HORIZONTAL_VIEWPORT_OVERFLOW_'+s.width+'_'+s.viewport);
+    result.checks.push('DOM','CSS','IMAGES');
+    if(legacyAliases[route]){
+      const canonical=await c.eval('document.querySelector("link[rel=canonical]")?.href||""');
+      need(canonical&&new URL(canonical).pathname===legacyAliases[route],'LEGACY_CANONICAL_ROUTE_'+route);result.checks.push('LEGACY_CANONICAL_ROUTE');
+    }if(result.overflow)result.errors.push('HORIZONTAL_VIEWPORT_OVERFLOW_'+s.width+'_'+s.viewport);
     if(route==='/')need(s.links.some(x=>x.includes('/systems/')),'HOME_SYSTEMS_LINK_MISSING');
-    if(route==='/systems/')for(const name of ['pds','adaa','f2r','rama','equity-alpha'])need(s.links.some(x=>x.includes('/systems/'+name+'/')),'SYSTEM_LINK_MISSING_'+name);
+    if(route==='/systems/')for(const name of ['pds','adaa','mvar','tfaa','equity-alpha'])need(s.links.some(x=>x.includes('/systems/'+name+'/')),'SYSTEM_LINK_MISSING_'+name);
     if(route==='/systems/'){
-      const cards=await c.eval('(()=>{return ["f2r","rama"].map(slug=>{const a=[...document.querySelectorAll(".system-card")].find(e=>[...e.querySelectorAll("a[href]")].some(x=>new URL(x.href).pathname==="/systems/"+slug+"/"));return a?{meta:a.querySelector(".card-meta")?.innerText||"",paper:[...a.querySelectorAll("a[href]")].filter(x=>x.href.includes("abstract_id=")).map(x=>({text:x.innerText,href:x.href,target:x.target})),links:[...a.querySelectorAll(".card-artifact-links a")].map(x=>x.innerText)}:null})})()');
+      const cards=await c.eval('(()=>{return ["mvar","tfaa"].map(slug=>{const a=[...document.querySelectorAll(".system-card")].find(e=>[...e.querySelectorAll("a[href]")].some(x=>new URL(x.href).pathname==="/systems/"+slug+"/"));return a?{meta:a.querySelector(".card-meta")?.innerText||"",paper:[...a.querySelectorAll("a[href]")].filter(x=>x.href.includes("abstract_id=")).map(x=>({text:x.innerText,href:x.href,target:x.target})),links:[...a.querySelectorAll(".card-artifact-links a")].map(x=>x.innerText)}:null})})()');
       need(cards.every(x=>x&&/Completed through 20\d{2}-\d{2}-\d{2}/.test(x.meta)&&x.paper.length===1&&x.paper[0].text.trim()==='Working Paper (SSRN) ↗'&&x.paper[0].target==='_blank'&&x.links.length===3),'STRATEGY_CARD_PARITY_'+JSON.stringify(cards));
-      need(cards[1].paper[0].href.includes('abstract_id=7757240'),'RAMA_CARD_PAPER_ID');
+      need(cards[0].paper[0].href.includes('abstract_id=7770281')&&cards[1].paper[0].href.includes('abstract_id=7757240'),'MVAR_TFAA_CARD_PAPER_IDS');
       need(cards.every(x=>x.meta.includes('Public live')),'STRATEGY_CARD_PUBLIC_STATUS_PARITY');
       result.checks.push('STRATEGY_CARD_PAPER_AND_CLOCK_PARITY');
     }
     if(route==='/research/'){
       need(s.links.some(x=>x.includes('/research/momentum-market-regularity/')),'MOMENTUM_FOUNDATION_INDEX_LINK_MISSING');
+      for(const p of ['/research/tfaa/','/research/mvar/','/research/equity-alpha/','/research/adaa/'])need(s.links.some(x=>new URL(x).pathname===p),'CURRENT_RESEARCH_ROUTE_MISSING_'+p);
     }
     if(!selftest&&!route.includes('/dashboard/')&&!route.startsWith('/dashboards/')){
       const nav=await c.eval('(()=>{const n=document.querySelector(".nav-links,.sq-platform-nav-links");if(!n)return null;return [...n.querySelectorAll("a[href]")].map(a=>({path:new URL(a.href).pathname,visible:!!a.getClientRects().length,inside:a.getBoundingClientRect().left>=-1&&a.getBoundingClientRect().right<=innerWidth+1}))})()');
@@ -99,7 +105,7 @@ async function run(){
     if(route===ramaResearch){
       const structure=await c.eval('(()=>[".detail-layout","#overview","#question","#design","#findings","#evidence","#interpretation","#methods","#citation"].every(s=>document.querySelector(s)))()');
       need(structure,'RAMA_PAPER_STRUCTURE_MISSING');
-      need(s.links.some(x=>x.includes('/systems/rama/'))&&s.links.some(x=>x.includes('abstract_id=7757240')),'RAMA_COMPANION_LINK_MISSING');
+      need(s.links.some(x=>x.includes('/systems/tfaa/'))&&s.links.some(x=>x.includes('abstract_id=7757240')),'RAMA_COMPANION_LINK_MISSING');
       const plot=await c.eval('(()=>{const s=document.querySelector("#evidence svg.live-performance-svg");return {points:s?.querySelectorAll("circle").length||0,titles:s?[...s.querySelectorAll("circle title")].map(t=>t.textContent):[]}})()');
       need(plot.points===6&&plot.titles.length===6&&plot.titles.every(t=>t.includes("CAGR")&&t.includes("drawdown")),'RAMA_PEER_EXHIBIT_RENDER_'+JSON.stringify(plot));
       result.checks.push('RAMA_PEER_EXHIBIT_RENDER');
@@ -109,26 +115,32 @@ async function run(){
       for(const lab of quantumRoutes.slice(1))need(s.links.some(x=>new URL(x).pathname===lab),'QUANTUM_LAB_LINK_MISSING_'+lab);
       result.checks.push('QUANTUM_FOUR_EXPERIMENTS');
     }
-    if(route==='/systems/rama/'){
+    if(route==='/systems/tfaa/'){
       const evidence=await c.eval('(()=>["#empirical-evidence .live-performance-svg","#empirical-evidence .live-monthly-svg","#empirical-evidence .evidence-table","#operation","#methods .method-used-row"].every(s=>document.querySelector(s)))()');
       need(evidence,'RAMA_SYSTEM_EVIDENCE_MISSING');
-      const clock=await c.eval('(()=>{const m=document.querySelector(".paper-meta")?.innerText||"";const p=document.querySelector("#empirical-evidence")?.innerText||"";return m.includes("Public live")&&m.includes("Completed through")&&p.includes("completed calendar month")&&p.includes("execution-to-execution holding periods through")&&p.includes("Recent Completed Monthly Returns")})()');
+      const clock=await c.eval('(()=>{const m=document.querySelector(".paper-meta")?.innerText||"";const p=document.querySelector("#empirical-evidence")?.innerText||"";return m.includes("Public live")&&m.includes("Completed through")&&p.includes("Calendar-month performance is completed through")&&p.includes("execution-to-execution holding periods through")&&p.includes("Recent Completed Monthly Returns")})()');
       need(clock,'RAMA_CALENDAR_AND_HOLDING_CLOCK_DISCLOSURE');
       result.checks.push('RAMA_SYSTEM_COMPLETED_EVIDENCE');
     }
-    if(route===ramaResearch||route==='/systems/rama/'||route==='/systems/'){
-      const links=await c.eval('(()=>[...document.querySelectorAll("a[href]")].filter(a=>new URL(a.href).pathname==="/systems/rama/dashboard/").map(a=>({target:a.target,rel:a.rel,app:a.dataset.sqDashboardApp})))()');
+    if(route===ramaResearch||route==='/systems/tfaa/'||route==='/systems/'){
+      const links=await c.eval('(()=>[...document.querySelectorAll("a[href]")].filter(a=>new URL(a.href).pathname==="/systems/tfaa/dashboard/").map(a=>({target:a.target,rel:a.rel,app:a.dataset.sqDashboardApp})))()');
       need(links.length>=1&&links.every(a=>a.target==='_blank'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer')&&a.app==='true'),'RAMA_DASHBOARD_LINK_POLICY_'+JSON.stringify(links));
       result.checks.push('RAMA_DASHBOARD_NEW_TAB');
     }
-    if(route===ramaResearch||route==='/systems/rama/'){
+    if(route===ramaResearch||route==='/systems/tfaa/'){
       const layout=await c.eval('(()=>{const scope=document.querySelector("main .rama-detail-layout");const group=scope?.querySelector(".documentation-artifacts");if(!group)return null;const cards=[...group.querySelectorAll(":scope > .artifact")];const box=e=>e.getBoundingClientRect();return {count:cards.length,groupGap:box(group).top-box(group.previousElementSibling).bottom,columns:getComputedStyle(group).gridTemplateColumns,cards:cards.map(a=>{const parts=[".artifact-kicker","strong","small",".artifact-action"].map(q=>a.querySelector(q));if(parts.some(x=>!x))return null;const rects=parts.map(box);const style=getComputedStyle(a);return {stacked:style.display==="flex"&&style.flexDirection==="column",separated:rects.slice(1).every((r,i)=>r.top>=rects[i].bottom+2),contained:rects.every(r=>r.left>=box(a).left-1&&r.right<=box(a).right+1&&r.bottom<=box(a).bottom+1),title:parts[1].textContent,action:parts[3].textContent}})}})()');
       need(layout&&layout.count===2&&layout.groupGap>=12&&layout.cards.every(a=>a&&a.stacked&&a.separated&&a.contained),'RAMA_RESOURCE_CARD_VISUAL_LAYOUT_'+JSON.stringify(layout));
-      need(layout.cards.some(a=>a.title==='RAMA Public Dashboard'&&a.action==='Open Dashboard ↗'),'RAMA_RESOURCE_CARD_LABEL');
+      need(layout.cards.some(a=>a.title==='TFAA Public Dashboard'&&a.action==='Open Dashboard ↗'),'RAMA_RESOURCE_CARD_LABEL');
       need(mode.name!=='mobile'||layout.columns.trim().split(/\s+/).length===1,'RAMA_MOBILE_CARD_COLUMNS_'+layout.columns);
       result.checks.push('RAMA_RESOURCE_CARD_LAYOUT_AND_TEXT');
 
     }
+    if(route==='/research/mvar/'){
+      need(s.h1.includes('Multi-View Asset Rotation')&&s.links.some(x=>x.includes('abstract_id=7770281'))&&s.links.some(x=>new URL(x).pathname==='/systems/mvar/')&&s.links.some(x=>new URL(x).pathname==='/systems/mvar/dashboard/'),'MVAR_RESEARCH_IDENTITY_AND_LINKS');
+      result.checks.push('MVAR_RESEARCH_IDENTITY_AND_LINKS');
+    }
+    if(route==='/research/equity-alpha/')need(s.h1.includes('Global Equity Alpha')&&s.links.some(x=>x.includes('abstract_id=7622538')),'EQUITY_REVISED_PAPER_IDENTITY');
+    if(route==='/research/adaa/')for(const p of ['/research/tfaa/','/research/mvar/','/systems/adaa/'])need(s.links.some(x=>new URL(x).pathname===p),'ADAA_RESEARCH_LINK_MISSING_'+p);
     if(researchDetailRoutes.includes(route)){
       if(route==='/research/momentum-market-regularity/'){
         // Publication exhibits are below the fold and intentionally loading="lazy".
@@ -148,21 +160,21 @@ async function run(){
       result.checks.push('PAPER_SHARED_HOUSE_STRUCTURE','PAPER_METHODS_LINK');
     }
 
-    if(route==='/systems/f2r/'){
+    if(route==='/systems/mvar/'){
       // The global ExternalLinkPolicy runs after hydration and otherwise strips target="_blank".
       // Check actual effective anchors, not only the server-rendered JSX attributes.
-      const links=await c.eval('(()=>[...document.querySelectorAll("a[href]")].filter(a=>new URL(a.href).pathname==="/systems/f2r/dashboard/").map(a=>({target:a.target,rel:a.rel,app:a.dataset.sqDashboardApp})))()');
+      const links=await c.eval('(()=>[...document.querySelectorAll("a[href]")].filter(a=>new URL(a.href).pathname==="/systems/mvar/dashboard/").map(a=>({target:a.target,rel:a.rel,app:a.dataset.sqDashboardApp})))()');
       need(links.length===3,'F2R_DASHBOARD_LINK_COUNT_'+links.length);
       need(links.every(a=>a.target==='_blank'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer')&&a.app==='true'),'F2R_DASHBOARD_NEW_TAB_POLICY_FAILURE_'+JSON.stringify(links));
       result.checks.push('F2R_THREE_DASHBOARD_LINKS_NEW_TAB');
     }
     if(route.startsWith('/systems/')&&route!='/systems/'&&!route.endsWith('/dashboard/'))need(s.links.some(x=>x.includes('dashboard')),'DASHBOARD_LINK_MISSING');
-    if(route==='/systems/pds/dashboard/'||route==='/systems/adaa/dashboard/'||route==='/systems/rama/dashboard/'){
+    if(route==='/systems/pds/dashboard/'||route==='/systems/adaa/dashboard/'||route==='/systems/tfaa/dashboard/'){
       const frame=await c.eval('(()=>{const f=document.querySelector("iframe"),d=f?.contentDocument;return {found:!!f,ready:d?.readyState||"",chars:(d?.body?.innerText||"").trim().length,src:f?.src||""}})()');
       need(frame.found&&frame.ready==='complete'&&frame.chars>=300,'DASHBOARD_IFRAME_NOT_RENDERED');
       result.iframe={src:frame.src,contentChars:frame.chars};result.checks.push('IFRAME_CONTENT_RENDERED');
-      if(route==='/systems/rama/dashboard/'){
-        need(new URL(frame.src).pathname==='/assets/systems/rama/index.html','RAMA_WRONG_IFRAME');
+      if(route==='/systems/tfaa/dashboard/'){
+        need(new URL(frame.src).pathname==='/assets/systems/tfaa/index.html','RAMA_WRONG_IFRAME');
         for(const name of ['overview','performance','history','signals','method']){
           const key=JSON.stringify(name);
           const ok=await c.eval('(()=>{const d=document.querySelector("iframe").contentDocument;const b=d.querySelector("button[data-page="+ '+key+' +"]");if(!b)return false;b.click();const p=d.getElementById('+key+');return b.getAttribute("aria-selected")==="true"&&p&&!p.hidden&&p.getBoundingClientRect().width>0})()');
@@ -174,7 +186,8 @@ async function run(){
         result.checks.push('RAMA_CLOCK_PAPER_AND_MOBILE');
       }
       if(route==='/systems/adaa/dashboard/'){
-        for(const name of ['monitor','overview','allocations']){
+        const hasComponents=await c.eval('!!document.querySelector("iframe").contentDocument.querySelector("button[data-tab=components]")');
+        for(const name of ['monitor','overview',...(hasComponents?['components']:[]),'allocations']){
           const key=JSON.stringify(name);
           const ok=await c.eval('(()=>{const d=document.querySelector("iframe").contentDocument;const b=d.querySelector("button[data-tab="+'+key+'+"]");if(!b)return false;b.click();return b.classList.contains("active")})()');
           need(ok,'ADAA_TAB_NOT_ACTIVATED_'+name);result.checks.push('ADAA_TAB_'+name+'_active');
@@ -190,7 +203,7 @@ async function run(){
         need(clicked>=4,'PDS_MENU_CONTROLS_NOT_FOUND');
       }
     }
-    if(route==='/systems/f2r/dashboard/'){
+    if(route==='/systems/mvar/dashboard/'){
       for(const name of ['Current Portfolio','Performance','Portfolio History','System']){
         const key=JSON.stringify(name);
         const click=await c.eval('(()=>{const b=[...document.querySelectorAll(".f2r-tabs button")].find(x=>x.textContent.trim()==='+key+');if(!b)return false;b.click();return true})()');
@@ -211,7 +224,12 @@ async function run(){
       const head=await fetch(excel,{method:'HEAD',signal:AbortSignal.timeout(20000)});
       need(head.ok,'EQUITY_EXCEL_EXPORT_HTTP_'+head.status);result.checks.push('EQUITY_EXCEL_EXPORT_HTTP_200');
     }
-    if(route==='/systems/f2r/dashboard/'&&s.loading){await pause(5000);s=await c.eval('('+collect.toString()+')()');if(s.loading)result.errors.push('F2R_RUNTIME_DATA_STILL_LOADING')}
+    if(route==='/systems/mvar/dashboard/'){
+      const issued=await c.eval('document.querySelector(".f2r-issued")?.innerText||""');
+      need(issued.includes('MVAR model portfolio')||issued.includes('Latest saved data'),'MVAR_SOURCE_LABEL');
+      result.dataSource=issued.includes('Latest saved data')?'BUNDLED_PUBLIC_FALLBACK':'PUBLIC_SOURCE';
+    }
+    if(route==='/systems/mvar/dashboard/'&&s.loading){await pause(5000);s=await c.eval('('+collect.toString()+')()');if(s.loading)result.errors.push('F2R_RUNTIME_DATA_STILL_LOADING')}
     const critical=c.errors.filter(e=>!/favicon\.ico|apple-touch-icon|robots\.txt/i.test(e));
     for(const message of critical){
       if(/CONSOLE UNKNOWN_URL Failed to load resource.*status of 404/.test(message)){
