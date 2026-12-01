@@ -206,6 +206,10 @@ async function run(){
       const frame=await c.eval('(()=>{const f=document.querySelector("iframe"),d=f?.contentDocument;return {found:!!f,ready:d?.readyState||"",chars:(d?.body?.innerText||"").trim().length,src:f?.src||""}})()');
       need(frame.found&&frame.ready==='complete'&&frame.chars>=300,'DASHBOARD_IFRAME_NOT_RENDERED');
       result.iframe={src:frame.src,contentChars:frame.chars};result.checks.push('IFRAME_CONTENT_RENDERED');
+      const publication=await c.eval('(()=>{const h=document.querySelector(".sq-publication-head"), f=document.querySelector("iframe");return {text:h?.innerText||"",visible:!!h&&h.getBoundingClientRect().height>0,space:!!f&&f.getBoundingClientRect().height>100}})()');
+      need(publication.visible&&publication.space&&publication.text.includes('Completed'),'DASHBOARD_PUBLICATION_CONTEXT_MISSING');
+      if(route==='/systems/tfaa/dashboard/')need(publication.text.includes('Latest finalized signal')&&publication.text.includes('Effective signal')&&publication.text.includes('Market data through'),'TFAA_SIGNAL_CLOCK_LABELS');
+      result.checks.push('DASHBOARD_PUBLICATION_CONTEXT');
       if(route==='/systems/tfaa/dashboard/'){
         // The canonical TFAA page deliberately embeds the existing byte-verified asset.
         // Storage path is not public-facing strategy branding; do not duplicate or rename the payload.
