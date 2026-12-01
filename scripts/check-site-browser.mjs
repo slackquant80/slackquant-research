@@ -233,8 +233,10 @@ async function run(){
           const daily=[...marks].filter(r=>r[0]<=cutoff).sort((a,b)=>a[0].localeCompare(b[0])),month=cutoff.slice(0,7),previous=daily.filter(r=>r[0].slice(0,7)<month).at(-1);
           d.querySelector('[data-page="overview"]').click();
           const chart=d.querySelector('#overview-wealth .chart-focus')?.textContent||'';
+          const recent=d.querySelector('#recent tbody tr')?.innerText||'';
           d.querySelector('[data-page="performance"]').click();d.querySelector('#period-mode').value='calendar';d.querySelector('#period-mode').dispatchEvent(new w.Event('change'));
           const year=[...d.querySelectorAll('#matrix tbody tr')].find(r=>r.cells[0].textContent===month.slice(0,4));
+          const rolling=d.querySelector('#rolling .chart-focus')?.textContent||'';
           const expected=((daily.at(-1)[1]/previous[1]-1)*100).toFixed(2)+'%';
           const monthly=year?.cells[Number(month.slice(5))]?.textContent||'';
           let blob=null;const create=w.URL.createObjectURL,click=w.HTMLAnchorElement.prototype.click;
@@ -245,9 +247,9 @@ async function run(){
             d.querySelector('[data-page="history"]').click();d.getElementById('history-export').click();historyCsv=await blob.text();
           }finally{w.URL.createObjectURL=create;w.HTMLAnchorElement.prototype.click=click}
           const first=d.querySelector('#weights tbody tr')?.textContent||'';
-          return {cutoff,chart,monthly,expected,dailyLast:dailyCsv.trim().split(/\\r?\\n/).at(-1),returnLast:returnsCsv.trim().split(/\\r?\\n/).at(-1),historyLast:historyCsv.trim().split(/\\r?\\n/).at(-1),ready:!!D.ready,readyDate:D.ready?.signalClose,scheduled:D.readyExecution,first};
+          return {cutoff,chart,recent,rolling,monthly,expected,dailyLast:dailyCsv.trim().split(/\\r?\\n/).at(-1),returnLast:returnsCsv.trim().split(/\\r?\\n/).at(-1),historyLast:historyCsv.trim().split(/\\r?\\n/).at(-1),ready:!!D.ready,readyDate:D.ready?.signalClose,scheduled:D.readyExecution,first};
         })()`);
-        need(dataCheck.chart.includes(dataCheck.cutoff)&&dataCheck.monthly===dataCheck.expected&&dataCheck.dailyLast.startsWith('"'+dataCheck.cutoff+'"')&&dataCheck.returnLast.startsWith('"'+dataCheck.cutoff.slice(0,7)+'"'),'TFAA_CALENDAR_TABLE_CHART_CSV_MISMATCH '+JSON.stringify(dataCheck));
+        need(dataCheck.chart.includes(dataCheck.cutoff)&&dataCheck.rolling.includes(dataCheck.cutoff)&&dataCheck.recent.includes(dataCheck.cutoff.slice(0,7))&&dataCheck.recent.includes(dataCheck.expected)&&dataCheck.monthly===dataCheck.expected&&dataCheck.dailyLast.startsWith('"'+dataCheck.cutoff+'"')&&dataCheck.returnLast.startsWith('"'+dataCheck.cutoff.slice(0,7)+'"'),'TFAA_CALENDAR_TABLE_CHART_CSV_MISMATCH '+JSON.stringify(dataCheck));
         if(dataCheck.ready)need(dataCheck.first.includes('TARGET READY')&&dataCheck.first.includes(dataCheck.readyDate)&&dataCheck.first.includes(dataCheck.scheduled)&&dataCheck.historyLast.includes('"TARGET_READY"')&&dataCheck.historyLast.includes('"'+dataCheck.readyDate+'"'),'TFAA_READY_HISTORY_CSV_MISMATCH '+JSON.stringify(dataCheck));
         result.checks.push('TFAA_CALENDAR_TABLE_CHART_CSV_AND_READY_PARITY');
       }
