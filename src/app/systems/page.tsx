@@ -30,6 +30,7 @@ export default function SystemsPage() {
   // Every system owns its own clock: a refresh never re-dates another system.
   const version = getPublishedCoreVersion();
   const publishedThrough: Record<string, string> = {
+    pds: pdsCanonicalSummary.completedThrough,
     adaa: getLiveSystemEvidence("adaa").completedThrough,
     f2r: getLiveSystemEvidence("f2r").completedThrough,
     rama: getRamaEvidence().completedThrough,
@@ -45,6 +46,9 @@ export default function SystemsPage() {
             Explore portfolio operations, allocation architecture, independent multi-asset and equity strategies, and stress analysis.
             Each system has a distinct role and its own data and performance dates.
           </p>
+          <nav className="actions" aria-label="System categories">
+            {systemLayerDefinitions.map(layer => <a className="btn soft" href={`#layer-${layer.key}`} key={layer.key}>{layer.title}</a>)}
+          </nav>
         </div>
       </section>
 
@@ -54,8 +58,7 @@ export default function SystemsPage() {
             <div className="kicker">System architecture</div>
             <h2>Clear roles. Distinct strategy domains.</h2>
             <p>
-              The hierarchy distinguishes where a system sits in the investment process from the market domain in which a strategy operates.
-              Portfolio Operations integrates providers and applies portfolio-level controls; Portfolio Architecture selects and combines allocation rules; Investment Strategies generate positions; Risk & Analytics supports diagnosis and stress interpretation.
+              Investment strategies generate allocations. ADAA combines complementary multi-asset decisions, PDS manages portfolio-level risk and currency exposure, and the Stress Lab examines portfolio behavior under joint market stress.
             </p>
           </div>
 
@@ -67,7 +70,7 @@ export default function SystemsPage() {
               if (!layerItems.length) return null;
 
               return (
-                <section className={`systems-layer systems-layer-${layer.key}`} key={layer.key}>
+                <section id={`layer-${layer.key}`} className={`systems-layer systems-layer-${layer.key}`} key={layer.key} style={{ scrollMarginTop: "110px" }}>
                   <div className="systems-layer-head">
                     <div className="kicker">{layer.kicker}</div>
                     <h2>{layer.title}</h2>
@@ -97,7 +100,7 @@ export default function SystemsPage() {
                                   item.slug === "pds" && pdsCanonicalSummary.markThrough
                                     ? {
                                         ...item,
-                                        dateLabel: `Operational data through ${formatPdsPublicDate(pdsCanonicalSummary.markThrough)}`,
+                                        dateLabel: `Completed through ${pdsCanonicalSummary.completedThrough} · Market data through ${formatPdsPublicDate(pdsCanonicalSummary.markThrough)}`,
                                       }
                                     : publishedThrough[item.slug]
                                     ? { ...item, dateLabel: `Completed through ${publishedThrough[item.slug]}` }
