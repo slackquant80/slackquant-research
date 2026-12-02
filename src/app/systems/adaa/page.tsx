@@ -106,7 +106,7 @@ export default function AdaaSystemPage() {
             <div className="kicker">Decision timing</div>
             <h2>{integrated ? "Effective portfolio, current mark and next target" : "Three operating states, one decision process"}</h2>
             <p className="body-copy">
-              {integrated ? "The effective target is the portfolio implemented under the model execution convention. Current MTD measures its marked return; current weights track market drift. Preview is provisional. Target Ready is a completed month-end target awaiting its scheduled common ETF close." : "The official month-end decision is the portfolio target. Current MTD shows how that portfolio has drifted since execution, while Intramonth Preview estimates a possible next target from partial-month data. Keeping these states separate makes the live interface useful for monitoring without blurring what is actionable."}
+              {integrated ? "The effective target is the portfolio implemented under the model execution convention. Current MTD measures the model portfolio return since the previous calendar month-end close; current weights track market drift. Preview is provisional. Target Ready is a completed month-end target awaiting its scheduled common ETF close." : "The official month-end decision is the portfolio target. Current MTD measures the portfolio return since the previous calendar month-end close, while Intramonth Preview estimates a possible next target from partial-month data. Keeping these states separate makes the live interface useful for monitoring without blurring what is actionable."}
             </p>
             <div className="system-role-grid adaa-state-grid">
               <div className="system-role-card adaa-state-card official">
@@ -117,7 +117,7 @@ export default function AdaaSystemPage() {
               <div className="system-role-card adaa-state-card current">
                 <div className="kicker">02 · Mark</div>
                 <h3>Current MTD</h3>
-                <p>Marked portfolio return for the current holding month. Current weights separately reflect price-driven drift; neither creates a new target.</p>
+                <p>Marked portfolio return since the previous calendar month-end close. Current weights separately reflect price-driven drift; neither creates a new target.</p>
               </div>
               <div className="system-role-card adaa-state-card preview">
                 <div className="kicker">{integrated ? "03 · Next decision" : "03 · Provisional"}</div>
