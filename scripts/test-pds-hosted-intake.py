@@ -27,7 +27,10 @@ spec.loader.exec_module(receiver)
 
 
 def records_from_public_repo() -> dict[str, bytes]:
-    return {name: (ROOT / name).read_bytes() for name in receiver.expected_paths(ROOT)}
+    paths = receiver.expected_paths(ROOT)
+    if (ROOT / receiver.PDS_CLOCK_RECEIPT).is_file():
+        paths = paths | {receiver.PDS_CLOCK_RECEIPT}
+    return {name: (ROOT / name).read_bytes() for name in paths}
 
 
 def sealed_index(files: dict[str, bytes], **updates) -> dict:
@@ -58,6 +61,9 @@ def sealed_index(files: dict[str, bytes], **updates) -> dict:
             "canonical_mirror_receipt_sha256": receiver.digest(mirror_receipt),
         },
     }
+    if receiver.PDS_CLOCK_RECEIPT in files:
+        result["contract"] = receiver.PDS_V2_TRANSPORT
+        result[receiver.KEY] = receipt[receiver.KEY]
     result.update(updates)
     return result
 
@@ -94,7 +100,7 @@ class IntakeSafetyTests(unittest.TestCase):
     def test_platform_fixture_accepted_read_only(self):
         write_bundle(self.bundle, self.files)
         content, clock = receiver.verify_archive(self.bundle, ROOT)
-        self.assertEqual(len(content), 19)
+        self.assertEqual(len(content), 20 if receiver.PDS_CLOCK_RECEIPT in self.files else 19)
         receiver.nonregression(ROOT, content, clock)
         result = subprocess.run(
             [sys.executable, str(S), "--bundle", str(self.bundle)],
@@ -121,7 +127,7 @@ class IntakeSafetyTests(unittest.TestCase):
     def test_windows_crlf_receipt_is_not_a_new_pds_release(self):
         records = dict(self.files)
         name = receiver.MIRROR_PREFIX + "PDS_PUBLIC_DASHBOARD_RECEIPT.json"
-        records[name] = records[name].replace(b"\n", b"\r\n")
+        records[name] = json.dumps(json.loads(records[name]), indent=2).replace("\n", "\r\n").encode()
         self.assertNotEqual(records[name], self.files[name])
         self.assertEqual(receiver.material_changes(records, ROOT), [])
 
@@ -195,7 +201,7 @@ class IntakeSafetyTests(unittest.TestCase):
 
     def test_transport_clock_mismatch_rejected(self):
         meta = sealed_index(self.files)
-        meta["clock"]["canonical_holding_month"] = "2026-12"
+        meta["clock"]["canonical_holding_month"] = receiver.holding_after(meta["clock"]["canonical_holding_month"])
         self.assert_rejected(meta=meta)
 
     def test_future_rollback_clock_rejected(self):
@@ -253,7 +259,9 @@ class IntakeSafetyTests(unittest.TestCase):
         receipt = json.loads(candidate[receipt_rel])
         receipt["html_sha256"] = receiver.digest(candidate[html_rel])
         candidate[receipt_rel] = json.dumps(receipt).encode()
-        clock = receiver.receipt_clock(candidate)
+        # This method-level test varies the HTML; the unmodified source
+        # fixture establishes the clock. V2 source hashes are checked separately.
+        clock = receiver.receipt_clock(self.files)
         with self.assertRaisesRegex(ValueError, "explicit review"):
             receiver.nonregression(app, candidate, clock)
 
@@ -327,9 +335,15 @@ class IntakeSafetyTests(unittest.TestCase):
             [sys.executable, str(scratch / "scripts/receive-pds-hosted-intake.py"),
              "--bundle", str(self.bundle), "--app-root", str(scratch), "--apply-reviewed"],
             cwd=scratch, capture_output=True, text=True, check=False)
-        self.assertEqual(result.returncode, 0, result.stdout[-3000:] + result.stderr[-3000:])
-        self.assertIn("PDS_HOSTED_REVIEW_WORKSPACE_BOUND_PASS", result.stdout)
-        self.assertIn("PDS_PUBLICATION_VALIDATION_PASS", result.stdout)
+        if receiver.PDS_CLOCK_RECEIPT in self.files:
+            # Integrated V2 intentionally forbids standalone PDS apply.
+            self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+            self.assertIn("V2 apply requires paired source inputs", result.stderr)
+            self.assertNotIn("PDS_HOSTED_REVIEW_WORKSPACE_BOUND_PASS", result.stdout)
+        else:
+            self.assertEqual(result.returncode, 0, result.stdout[-3000:] + result.stderr[-3000:])
+            self.assertIn("PDS_HOSTED_REVIEW_WORKSPACE_BOUND_PASS", result.stdout)
+            self.assertIn("PDS_PUBLICATION_VALIDATION_PASS", result.stdout)
         self.assertEqual((scratch / receiver.MIRROR_PREFIX /
                           "Portfolio_Decision_System_Public.html").read_bytes(),
                          self.files[receiver.MIRROR_PREFIX + "Portfolio_Decision_System_Public.html"])
