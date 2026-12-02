@@ -330,13 +330,13 @@ function restoreWealthAxes(doc: Document, card: HTMLElement) {
   // Use a rounded axis domain and a single linear mapping for ticks and data.
   const rough = (hi - lo) / 5;
   const mag = 10 ** Math.floor(Math.log10(rough));
-  const step = ([1, 2, 5, 10].find(n => n * mag >= rough) ?? 10) * mag;
+  const step = ([1, 2, 2.5, 5, 10].find(n => n * mag >= rough) ?? 10) * mag;
   const lower = Math.floor(lo / step + 1e-10);
   const upper = Math.ceil(hi / step - 1e-10);
   const axisLo = lower * step, axisHi = upper * step;
   if (!(axisHi > axisLo) || !Number.isFinite(step) || upper - lower > 10) return;
   const yFor = (v: number) => 205 - 168 * (v - axisLo) / (axisHi - axisLo);
-  const decimals = Math.min(6, Math.max(1, Math.ceil(-Math.log10(step))));
+  const decimals = Math.min(6, Math.max(1, Math.ceil(-Math.log10(step)) + (Math.abs(step / mag - 2.5) < 1e-9 ? 1 : 0)));
   // Replot only the SVG coordinates; the certified wealth series stays unchanged.
   for (let i = 0; i < rows.length; i++) {
     paths[i].setAttribute("points", rows[i]!.map((point, j) =>
