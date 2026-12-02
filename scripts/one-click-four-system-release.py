@@ -674,7 +674,7 @@ def choose_current_inputs(args):
         raw=pinned_public_file(HOST,F2R_TARGET,main)
     clocks=assert_common_market_clock(merged_pds,merged_eq,raw)
     if expected:
-        required_keys=(*( () if independent else ("PDS",)),*(("F2R_COMPLETED",) if "F2R_COMPLETED" in clocks else ("F2R_MTD","F2R_PREVIEW")),"EQUITY")
+        required_keys=(() if independent else ("PDS",)) + (("F2R_COMPLETED",) if "F2R_COMPLETED" in clocks else ("F2R_MTD","F2R_PREVIEW")) + ("EQUITY",)
         for key in required_keys:
             if clocks[key]<expected:
                 raise Hold("CANDIDATE_BELOW_OPERATOR_REQUIRED_CLOSE_"+key+
@@ -1061,6 +1061,20 @@ def main():
     try:
         combined,identity,created=stage(a)
         if combined is None:
+            if a.independent_only and a.publish:
+                commit=identity["platform_main"]
+                if gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]!=commit:
+                    raise Hold("INDEPENDENT_NO_CHANGE_MAIN_CHANGED")
+                runs=pages_runs(commit)
+                if len(runs)!=1:
+                    raise Hold("INDEPENDENT_NO_CHANGE_DEPLOYMENT_NOT_CERTIFIED")
+                result=pages_certified(runs[0],commit)
+                if gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]!=commit:
+                    raise Hold("INDEPENDENT_NO_CHANGE_MAIN_CHANGED")
+                print(json.dumps({"status":"INDEPENDENT_NO_CHANGE_EXISTING_DEPLOYMENT_CERTIFIED",
+                      "provenance":identity,"existing_deployment":result,
+                      "public_deployment":False,"actions_dispatched":False},sort_keys=True))
+                return 0
             print(json.dumps({"status":"NO_CHANGE_ALREADY_PUBLISHED",
                   "provenance":identity,"model_refreshed":False,
                   "actions_dispatched":False,"public_deployment":False},sort_keys=True))

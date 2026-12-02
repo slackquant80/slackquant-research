@@ -15,6 +15,45 @@ mod=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 
 class ReleaseSafety(unittest.TestCase):
+    def test_independent_source_selection_keeps_old_pair_and_reuses_public_data(self):
+        main="a"*40
+        source="b"*40
+        base={mod.PDS_MARK:"c"*40,mod.PDS_BINDING:"d"*40,
+              mod.ADAA_SNAPSHOT:"e"*40,mod.EQUITY_OVERLAY:"f"*40,
+              mod.F2R_TARGET:source}
+        args=SimpleNamespace(stage=True,publish=False,wait_seconds=60,
+                             expected_market_close="2026-12-01",independent_only=True)
+        def clock(path,blob):
+            return "2026-12-01" if path==mod.EQUITY_OVERLAY else "2026-11-27"
+        raw=json.dumps({"schema_version":"2.0","completed_performance":
+                        {"support_end":"2026-11-30","as_of_date":"2026-11-30"},
+                        "live_state":{"official":{"holdings":[{}, {}, {}, {}]}}}).encode()
+        def reviewed(kind,current,reviews):
+            self.assertEqual(kind,"equity")
+            return {},[]
+        with patch.object(mod,"gh",return_value={"object":{"sha":main}}),\
+             patch.object(mod,"tree",side_effect=[base,{mod.F2R_SOURCE:source}]),\
+             patch.object(mod,"open_pulls",return_value=[]),\
+             patch.object(mod,"_market_clock_from_blob",side_effect=clock),\
+             patch.object(mod,"reviewed_overlay",side_effect=reviewed),\
+             patch.object(mod,"ready_f2r_source",return_value="b"*40) as ready,\
+             patch.object(mod,"pinned_public_file",return_value=raw),\
+             patch.object(mod,"assert_common_market_clock",return_value={
+                 "PDS":"2026-11-27","F2R_MTD":"2026-12-01",
+                 "F2R_PREVIEW":"2026-12-01","EQUITY":"2026-12-01"}):
+            selected,original,updates,identity=mod.choose_current_inputs(args)
+        self.assertEqual((selected,original,updates),(main,base,{}))
+        self.assertEqual(identity["mode"],"INDEPENDENT_ONLY_PAIR_UNCHANGED")
+        self.assertEqual(ready.call_args.args[2],"2026-12-01")
+
+    def test_independent_stage_cannot_change_pair(self):
+        args=SimpleNamespace(independent_only=True)
+        with patch.object(mod,"source_inputs",return_value=(
+                "a"*40,{mod.PDS_MARK:"b"*40},{mod.PDS_MARK:"c"*40},{})),\
+             patch.object(mod,"_check_paired_core",side_effect=AssertionError("no gate/write")):
+            with self.assertRaisesRegex(mod.Hold,"INDEPENDENT_ONLY_PATH_SCOPE"):
+                mod.stage(args)
+
     def test_unmerged_f2r_does_not_authorize_new_source_blob(self):
         with patch.object(mod,"gh",return_value=[
                 {"number":15,"merged_at":None},
