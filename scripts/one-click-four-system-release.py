@@ -742,7 +742,7 @@ def choose_current_inputs(args):
         desired_floor=_market_clock_from_blob(
             PDS_MARK,pds.get(PDS_MARK,main_tree[PDS_MARK]))
         adaa_close=_market_clock_from_blob(
-            ADAA_SNAPSHOT,adaa.get(ADAA_SNAPSHOT,main_tree[ADAA_SNAPSHOT]))
+            ADAA_SNAPSHOT,adaa.get(ADAA_SNAPSHOT,pds.get(ADAA_SNAPSHOT,main_tree[ADAA_SNAPSHOT])))
         if adaa_close<desired_floor:
             raise Hold("ADAA_SOURCE_STALE_BELOW_PDS_MARK_"+desired_floor)
         eq, equity_reviews=reviewed_overlay("equity",main_tree,reviews)
