@@ -603,6 +603,99 @@ def ready_f2r_source(args, platform_main, required, deadline):
             raise Hold("F2R_CURRENT_REVIEW_NOT_READY_"+required)
         time.sleep(min(15.0,max(0,deadline-time.monotonic())))
 
+def reviewed_pair_overlay(args, main, main_tree):
+    """Use existing reviewed paired transport, not a private draft or a new model run."""
+    import paired_core_admission as gate
+    path=Path(args.paired_head_file)
+    raw=path.read_bytes()
+    if path.is_symlink() or hashlib.sha256(raw).hexdigest()!=args.paired_head_sha256:
+        raise Hold("PAIRED_ADMITTED_HEAD_CHANGED")
+    head=json.loads(raw)
+    expected=args.expected_market_close
+    if (head.get("contract")!="ADAA_PRIVATE_CONTINUITY_HEAD_V1" or
+        head.get("authority")!="SHADOW_ONLY" or head.get("release") is not False
+        or head.get("installed") is not False or head.get("market_through")!=expected):
+        raise Hold("PAIRED_ADMITTED_HEAD_SCOPE")
+    current=json.loads(pinned_public_file(HOST,PDS_MARK,main))[gate.KEY]
+    if current["market_through"]==expected and current["shared_view_sha256"]==head["shared"]:
+        return {},{"market_through":expected,"shared_view_sha256":head["shared"],"reuse":True}
+    matches=[]
+    for folder in path.parent.glob("ADAA_PDS_REVIEWED_RECURRING_INTAKE_*"):
+        if folder.is_symlink() or not folder.is_dir():
+            continue
+        receipt_path=folder/"paired_transport.private.json"
+        if not receipt_path.is_file() or receipt_path.is_symlink():
+            continue
+        receipt_raw=receipt_path.read_bytes()
+        if folder.name!="ADAA_PDS_REVIEWED_RECURRING_INTAKE_"+hashlib.sha256(receipt_raw).hexdigest():
+            continue
+        receipt=json.loads(receipt_raw)
+        line=receipt.get(gate.KEY,{})
+        if (receipt.get("contract")=="ADAA_PDS_PAIRED_TRANSPORT_V2" and
+            receipt.get("authority")=="INTAKE_REVIEW_ONLY" and receipt.get("release") is False
+            and line.get("market_through")==expected and line.get("shared_view_sha256")==head["shared"]
+            and line.get("decision_state")==head["decision_state"]):
+            matches.append((folder,receipt))
+    if len(matches)!=1:
+        raise Hold("PAIRED_EXACT_REVIEWED_TRANSPORT_NOT_AVAILABLE")
+    folder,receipt=matches[0]
+    review_path=folder/"source_review.private.json"
+    if not review_path.is_file() or review_path.is_symlink():
+        raise Hold("PAIRED_SOURCE_REVIEW_MISSING")
+    review_raw=review_path.read_bytes()
+    review=json.loads(review_raw)
+    if (hashlib.sha256(review_raw).hexdigest()!=receipt["source_review_sha256"]
+        or review.get("contract")!="ADAA_PDS_INDEPENDENT_SOURCE_REVIEW_V2"
+        or review.get("status")!="PASS_SOURCE_RIGHTS_RAW_PARITY_REVIEW_ONLY"):
+        raise Hold("PAIRED_EXISTING_REVIEW_NOT_BOUND")
+    # Run the existing exact paired receiver in an isolated current platform tree.
+    # No private files or review envelopes are copied into the public repository.
+    def run(cmd, cwd):
+        p=subprocess.run(cmd,cwd=cwd,capture_output=True,timeout=240,check=False,
+                         env={**os.environ,"PYTHONDONTWRITEBYTECODE":"1","GIT_TERMINAL_PROMPT":"0"})
+        if p.returncode:
+            raise Hold("PAIRED_EXISTING_RECEIVER_OR_CHECKOUT_HOLD")
+        return p.stdout
+    with tempfile.TemporaryDirectory(prefix="sq_pair_review_") as td:
+        app=Path(td)
+        run(["git","init","-q"],app)
+        run(["git","remote","add","origin","https://github.com/"+HOST+".git"],app)
+        run(["git","fetch","--depth=1","origin",main],app)
+        run(["git","-c","core.autocrlf=false","checkout","--detach",main],app)
+        if run(["git","rev-parse","HEAD"],app).decode().strip()!=main:
+            raise Hold("PAIRED_REVIEW_BASE_CHANGED")
+        run([sys.executable,str(app/"scripts/receive-pds-hosted-intake.py"),
+             "--app-root",str(app),"--bundle",str(folder/"pds.zip"),
+             "--paired-adaa-assets",str(folder/"adaa"),"--paired-source-review",str(review_path),
+             "--expected-source-review-sha256",receipt["source_review_sha256"],
+             "--expected-source-commit",receipt["source_commit"],
+             "--expected-adaa-manifest-sha256",receipt["adaa_manifest_sha256"],
+             "--expected-pds-zip-sha256",receipt["pds_zip_sha256"],"--apply-reviewed"],app)
+        changed=set(run(["git","diff","--name-only","--no-renames","-z"],app).decode("utf-8").split("\0"))-{""}
+        allowed=(gate.ADAA_ASSETS|{gate.ADAA_SNAPSHOT,gate.ADAA_EVIDENCE}|
+                 gate.PDS_V2_SOURCE_PATHS|{gate.PDS_BINDING,gate.PDS_SUMMARY,
+                 "src/data/pdsPublicSnapshot.ts","src/app/systems/pds/dashboard/page.tsx"})
+        if not changed or not changed<=allowed or not changed<=set(main_tree) or any(not (app/k).is_file() or (app/k).is_symlink() for k in changed):
+            raise Hold("PAIRED_REVIEWED_PUBLIC_PATH_SCOPE")
+        if run(["git","ls-files","--others","--exclude-standard","-z"],app):
+            raise Hold("PAIRED_REVIEW_UNTRACKED_PATH")
+        payload={k:(app/k).read_bytes() for k in changed}
+        blobs={hashlib.sha1(b"blob "+str(len(v)).encode()+b"\x00"+v).hexdigest():v for v in payload.values()}
+        overlay={k:hashlib.sha1(b"blob "+str(len(v)).encode()+b"\x00"+v).hexdigest() for k,v in payload.items()}
+        state=gate.admit(main_tree,overlay,lambda sha:blobs[sha] if sha in blobs else pinned_git_blob_bytes(HOST,sha))
+        if state["lineage"]!=receipt[gate.KEY] or path.read_bytes()!=raw or gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]!=main:
+            raise Hold("PAIRED_REVIEW_LINEAGE_OR_BASE_CHANGED")
+        if not args.stage:
+            raise Hold("PAIRED_REVIEWED_BYTES_READY_NO_STAGE_REQUESTED")
+        # Only already reviewed, allowlisted derived public bytes enter GitHub.
+        for sha,v in blobs.items():
+            item=gh(f"repos/{HOST}/git/blobs","POST",{"content":base64.b64encode(v).decode("ascii"),"encoding":"base64"})
+            if item.get("sha")!=sha:
+                raise Hold("PAIRED_REVIEW_PUBLIC_BLOB_IMPORT_PARITY")
+    return overlay,{"market_through":expected,"shared_view_sha256":head["shared"],
+                    "source_review_sha256":receipt["source_review_sha256"]}
+
+
 def choose_current_inputs(args):
     main=gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]
     main_tree=tree(HOST,main)
@@ -611,6 +704,17 @@ def choose_current_inputs(args):
             raise Hold("CURRENT_PUBLIC_SNAPSHOT_INCOMPLETE: "+path)
     independent=getattr(args,"independent_only",False)
     expected=getattr(args,"expected_market_close","") or ""
+    pair=None
+    if getattr(args,"paired_head_file",None):
+        try:
+            pair=reviewed_pair_overlay(args,main,main_tree)
+            independent=False
+            args.independent_only=False
+        except (Hold,OSError,ValueError,KeyError,TypeError,subprocess.TimeoutExpired) as exc:
+            args._pair_hold=True
+            independent=True
+            args.independent_only=True
+            print("PAIRED_REVIEW_TRANSPORT_HOLD; INDEPENDENT_SYSTEMS_CONTINUE: "+str(exc)[:160],flush=True)
     if independent and not expected:
         raise Hold("INDEPENDENT_REQUIRED_MARKET_CLOSE_MISSING")
     if expected and not re.fullmatch(r"20\d{2}-\d{2}-\d{2}",expected):
@@ -622,7 +726,10 @@ def choose_current_inputs(args):
     published_eq_clock=_market_clock_from_blob(EQUITY_OVERLAY,main_tree[EQUITY_OVERLAY])
     while True:
         reviews=open_pulls()
-        if independent:
+        if pair is not None:
+            pds,rp=pair[0],[pair[1]]
+            adaa,ra={},[]
+        elif independent:
             # Preserve the incumbent pair byte-for-byte; no legacy promotion or
             # claim that its clock has advanced. Independent sources retain
             # their existing receiver, rights, and exact market-clock checks.
@@ -687,6 +794,7 @@ def choose_current_inputs(args):
        "equity":equity_reviews,
     }
     if independent: identity["mode"]="INDEPENDENT_ONLY_PAIR_UNCHANGED"
+    if pair is not None: identity["pair"]=pair[1]
     changed={**pds,**adaa,**eq}
     if source_blob!=main_tree[F2R_TARGET]:
         changed[F2R_TARGET]=source_blob
@@ -876,7 +984,7 @@ def stage(args):
             MARKER not in (combined.get("body") or "") or
             json.dumps(identity,sort_keys=True) not in (combined.get("body") or "")):
             raise Hold("EXISTING_COMBINED_REVIEW_BASE_OR_PROVENANCE_HOLD")
-        if "rama" in identity or STRESS_TARGET in updates or F2R_EVIDENCE in updates or getattr(args,"independent_only",False):
+        if "rama" in identity or "pair" in identity or STRESS_TARGET in updates or F2R_EVIDENCE in updates or getattr(args,"independent_only",False):
             reviewed=tree(HOST,combined["head"]["sha"])
             actual={k:v for k,v in reviewed.items() if main_tree.get(k)!=v}
             if actual!=updates or set(main_tree)-set(reviewed):
@@ -1162,11 +1270,15 @@ def main():
     p.add_argument("--rama-only",action="store_true")
     p.add_argument("--independent-only",action="store_true",help="Update only eligible independent strategies; preserve incumbent ADAA/PDS")
     p.add_argument("--include-stress",action="store_true",help="Include reviewed Stress aggregate in the same Pages release")
+    p.add_argument("--paired-head-file",type=Path)
+    p.add_argument("--paired-head-sha256",default="")
     p.add_argument("--wait-seconds",type=int,default=900)
     p.add_argument("--expected-market-close",default="",
                    help="Source-owned PDS validated completed US market close")
     a=p.parse_args()
     if a.include_stress and a.rama_only: p.error("Stress cannot be included in TFAA-only release")
+    if bool(a.paired_head_file)!=bool(a.paired_head_sha256): p.error("paired head file and hash must be supplied together")
+    if a.paired_head_file and (a.rama_only or not a.expected_market_close or not re.fullmatch(r"[a-f0-9]{64}",a.paired_head_sha256)): p.error("invalid paired release arguments")
     if a.independent_only and (a.rama_only or not a.expected_market_close):
         p.error("independent-only requires an explicit market close and is not RAMA-only")
     if a.publish and not a.stage:
@@ -1187,11 +1299,11 @@ def main():
                 print(json.dumps({"status":"INDEPENDENT_NO_CHANGE_EXISTING_DEPLOYMENT_CERTIFIED",
                       "provenance":identity,"existing_deployment":result,
                       "public_deployment":False,"actions_dispatched":False},sort_keys=True))
-                return 3 if getattr(a,"_stress_hold",False) else 0
+                return 3 if (getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False)) else 0
             print(json.dumps({"status":"NO_CHANGE_ALREADY_PUBLISHED",
                   "provenance":identity,"model_refreshed":False,
                   "actions_dispatched":False,"public_deployment":False},sort_keys=True))
-            return 3 if getattr(a,"_stress_hold",False) else 0
+            return 3 if (getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False)) else 0
         report={"status":"DRAFT_REVIEW_ONLY","pr":combined["number"],
                 "head":combined["head"]["sha"],"created":created,
                 "provenance":identity,"public_deployment":False}
@@ -1213,7 +1325,7 @@ def main():
                 a.approved_head=combined["head"]["sha"]
             report=publish(a,combined)
         print(json.dumps(report,sort_keys=True))
-        return 0 if a.publish and not getattr(a,"_stress_hold",False) else 3
+        return 0 if a.publish and not (getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False)) else 3
     except Hold as e:
         print(json.dumps({"status":"HOLD","reason":str(e),
                           "public_deployment_certified":False},sort_keys=True))
