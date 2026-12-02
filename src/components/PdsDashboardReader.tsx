@@ -287,7 +287,7 @@ function addExposureBars(doc: Document, weights: HTMLElement) {
 }
 
 // Add readable ticks to the existing certified wealth SVG. The original
-// polylines, data coordinates, legend, and portfolio return values are retained.
+// source series and legend are retained; only display coordinates are rescaled.
 function restoreWealthAxes(doc: Document, card: HTMLElement) {
   const svg = card.querySelector<SVGSVGElement>('svg[aria-label="wealth on identical daily dates"]');
   if (!svg || svg.getAttribute("viewBox") !== "0 0 790 240" ||
@@ -327,18 +327,29 @@ function restoreWealthAxes(doc: Document, card: HTMLElement) {
     node.textContent = label;
     svg.append(node);
   };
+  // Use a rounded axis domain and a single linear mapping for ticks and data.
   const rough = (hi - lo) / 5;
   const mag = 10 ** Math.floor(Math.log10(rough));
-  const step = ([1, 2, 2.5, 5, 10].find(n => n * mag >= rough) ?? 10) * mag;
-  const decimals = Math.min(6, Math.max(0, Math.ceil(-Math.log10(step)) + (step / mag === 2.5 ? 1 : 0)));
-  for (let v = Math.ceil(lo / step) * step; v < hi; v += step) {
-    if (v - lo < step * .12 || hi - v < step * .12) continue;
-    const y = 205 - 168 * (v - lo) / (hi - lo);
+  const step = ([1, 2, 5, 10].find(n => n * mag >= rough) ?? 10) * mag;
+  const lower = Math.floor(lo / step + 1e-10);
+  const upper = Math.ceil(hi / step - 1e-10);
+  const axisLo = lower * step, axisHi = upper * step;
+  if (!(axisHi > axisLo) || !Number.isFinite(step) || upper - lower > 10) return;
+  const yFor = (v: number) => 205 - 168 * (v - axisLo) / (axisHi - axisLo);
+  const decimals = Math.min(6, Math.max(1, Math.ceil(-Math.log10(step))));
+  // Replot only the SVG coordinates; the certified wealth series stays unchanged.
+  for (let i = 0; i < rows.length; i++) {
+    paths[i].setAttribute("points", rows[i]!.map((point, j) =>
+      (72 + 690 * j / (first.length - 1)).toFixed(3) + "," + yFor(point.wealth).toFixed(3)).join(" "));
+  }
+  text[0].remove(); text[1].remove();
+  for (let k = lower; k <= upper; k++) {
+    const v = k * step, y = yFor(v);
     const line = doc.createElementNS(ns, "line");
     for (const [key, value] of Object.entries({ x1:72, x2:762, y1:y, y2:y })) line.setAttribute(key, String(value));
     line.setAttribute("class", "pds-axis-grid");
     svg.insertBefore(line, paths[0]);
-    tick(66, y + 3, v.toFixed(decimals), "end");
+    tick(66, y + 3, v.toFixed(decimals) + "x", "end");
   }
   for (let i = 1; i < first.length; i++) {
     const year = first[i].date.slice(0, 4);
@@ -347,7 +358,7 @@ function restoreWealthAxes(doc: Document, card: HTMLElement) {
     if (x < 135 || x > 700) continue;
     tick(x, 227, year, "middle", Number(year) % 2 === 1);
   }
-  text.forEach(node => node.classList.add("pds-axis-tick"));
+  text.slice(2).forEach(node => node.classList.add("pds-axis-tick"));
 }
 
 function restoreWorkspace(doc: Document) {
