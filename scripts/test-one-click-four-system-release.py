@@ -831,6 +831,27 @@ class ReleaseSafety(unittest.TestCase):
         self.assertEqual(sum(m=="POST" for _,m,_ in calls),1)
         self.assertGreaterEqual(now[0],mod.PAGES_TRIGGER_GRACE_SECONDS)
 
+    def test_explicit_same_close_replay_dispatches_once_and_certifies_new_run(self):
+        commit="a"*40
+        old={"id":18,"head_sha":commit,"event":"push","status":"completed","conclusion":"success"}
+        new=dict(old,id=19,event="workflow_dispatch")
+        with patch.object(mod,"gh",side_effect=[{"object":{"sha":commit}},{"object":{"sha":commit}},{},{"object":{"sha":commit}},{"object":{"sha":commit}}]) as api,\
+             patch.object(mod,"certify_independent_no_change"),\
+             patch.object(mod,"pages_runs",side_effect=[[old],[old],[old,new]]),\
+             patch.object(mod,"pages_certified",return_value={"run":19}) as certify:
+            self.assertEqual(mod.replay_current_pages(commit,60)["run"],19)
+            certify.assert_called_once_with(new,commit)
+            self.assertEqual(sum(x.args[1:2]==("POST",) for x in api.call_args_list),1)
+
+    def test_explicit_replay_refuses_uncertified_source_and_pending_run(self):
+        commit="a"*40
+        with patch.object(mod,"gh",return_value={"object":{"sha":commit}}) as api,\
+             patch.object(mod,"certify_independent_no_change"),\
+             patch.object(mod,"pages_runs",return_value=[{"id":18,"status":"in_progress"}]):
+            with self.assertRaisesRegex(mod.Hold,"PAGES_REPLAY_EXISTING_RUN_UNCERTIFIED"):
+                mod.replay_current_pages(commit,60)
+            self.assertTrue(all(len(x.args)==1 for x in api.call_args_list))
+
     def test_pages_existing_push_no_fallback(self):
         commit="a"*40
         run={"head_sha":commit,"event":"push","status":"completed","conclusion":"success","id":18}
