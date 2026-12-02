@@ -99,7 +99,10 @@ PROSPECTIVE_OWNER_BASIS = 'OWNER_PROSPECTIVE_DERIVED_OUTPUT_POLICY_CONTINUATION_
 
 
 # Existing main model-publication scope, not a new vendor license attestation.
-RECURRING_MODEL_POLICY_BLOB = '097389b21b327cc562000e587b78c0af5b193485'
+RECURRING_MODEL_POLICY_BLOB = '51949346070480106fafc4b34a18e7172ff5a990'
+# Historical reviewed intake receipts remain replayable. The coordinator still
+# requires the exact current MAIN policy bytes for any new release.
+RECURRING_MODEL_POLICY_BLOBS = frozenset((RECURRING_MODEL_POLICY_BLOB, '097389b21b327cc562000e587b78c0af5b193485'))
 RECURRING_MODEL_BASIS = 'OWNER_EXISTING_MODEL_OUTPUT_SCOPE__LICENSE_NOT_INDEPENDENTLY_CERTIFIED'
 
 
@@ -119,7 +122,7 @@ def review_basis(review, expected_source_commit):
              and review.get('independent_license_certification')=='NOT_CERTIFIED','TRANSPORT_RECURRING_REVIEW_SCOPE')
         raw=review['owner_policy_raw'].encode('utf-8')
         policy_blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
-        need(policy_blob==RECURRING_MODEL_POLICY_BLOB,'TRANSPORT_RECURRING_POLICY_PIN')
+        need(policy_blob in RECURRING_MODEL_POLICY_BLOBS,'TRANSPORT_RECURRING_POLICY_PIN')
         policy=json.loads(raw)
         seal=review['final_seal'];line=review[KEY]
         need(policy['contract']=='SLACKQUANT_PAIRED_PUBLIC_MODEL_V1'
@@ -198,7 +201,9 @@ def check_pair(adaa_proposal_raw,pds_proposal_raw,*,expected_review,expected_com
     need(isinstance(a.get(KEY),dict) and a[KEY]==p.get(KEY),'TRANSPORT_PAIR_LINEAGE')
     fields=('review_basis','independent_license_certification','owner_policy_blob')
     need(all(a.get(k)==p.get(k) for k in fields),'TRANSPORT_PAIR_BASIS')
-    need(tuple(a.get(k) for k in fields) in ((None,None,None),(OWNER_BASIS,'NOT_CERTIFIED',OWNER_POLICY_BLOB),(PROSPECTIVE_OWNER_BASIS,'NOT_CERTIFIED',PROSPECTIVE_OWNER_POLICY_BLOB),(RECURRING_MODEL_BASIS,'NOT_CERTIFIED',RECURRING_MODEL_POLICY_BLOB)),'TRANSPORT_PAIR_BASIS')
+    accepted=((None,None,None),(OWNER_BASIS,'NOT_CERTIFIED',OWNER_POLICY_BLOB),(PROSPECTIVE_OWNER_BASIS,'NOT_CERTIFIED',PROSPECTIVE_OWNER_POLICY_BLOB))
+    accepted+=tuple((RECURRING_MODEL_BASIS,'NOT_CERTIFIED',pin) for pin in RECURRING_MODEL_POLICY_BLOBS)
+    need(tuple(a.get(k) for k in fields) in accepted,'TRANSPORT_PAIR_BASIS')
     return a[KEY]
 
 
