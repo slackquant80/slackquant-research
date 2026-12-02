@@ -755,7 +755,7 @@ def main() -> int:
         raise RuntimeError("legacy F2R System Documentation v1.0 remains on the primary public resource surface")
     need(
         "src/app/systems/adaa/page.tsx",
-        "Decision Diversification: diversify the",
+        "Its guiding principle is decision diversification",
         "Diversify the decision process before diversifying the portfolio",
         "Live operational evidence",
         "Live Completed Performance",
