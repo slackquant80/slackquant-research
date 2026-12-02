@@ -158,7 +158,14 @@ def check_public_model_policy(tree, read_blob, *, initial=False):
         scope={p for p in tree if p.startswith(('public/assets/systems/adaa/',
                 'public/assets/systems/pds/', 'public/data/systems/adaa/', PDS_DATA))
                 or p in ('src/data/pdsCanonicalSummary.ts','src/data/pdsPublicSnapshot.ts')}
-        need(scope==set(pins) and all(tree[p]==v for p,v in pins.items())
+        revision=policy.get('same_close_reader_revision_blobs', {})
+        allowed={'public/assets/systems/adaa/dashboard.js','public/assets/systems/adaa/snapshot.js'}
+        need(not revision or set(revision)==allowed, 'PAIR_PUBLIC_MODEL_READER_SCOPE')
+        revised={**pins, **revision}
+        need(scope==set(pins), 'PAIR_PUBLIC_MODEL_READER_SCOPE')
+        original=all(tree[p]==v for p,v in pins.items())
+        reader_revision=bool(revision) and all(tree[p]==v for p,v in revised.items())
+        need(scope==set(pins) and (original or reader_revision)
              and line['shared_view_sha256']==policy['initial_shared_view_sha256'],
              'PAIR_PUBLIC_MODEL_INITIAL_BYTES')
     return state

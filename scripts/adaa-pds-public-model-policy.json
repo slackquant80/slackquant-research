@@ -35,5 +35,9 @@
     "public/data/systems/pds/public_variants.json": "4880f94bd091a301ece9e93292b0834bf7ba1d13",
     "src/data/pdsCanonicalSummary.ts": "d8eb7081b6b0ce083de0bbdaa08ae40941844e14",
     "src/data/pdsPublicSnapshot.ts": "1e32ac68c1c298df883fa1a6ee3d4a22066957dd"
+  },
+  "same_close_reader_revision_blobs": {
+    "public/assets/systems/adaa/dashboard.js": "fd97acfa2e1bf47acf15dd0a14251c98d5b30ba3",
+    "public/assets/systems/adaa/snapshot.js": "cfa6a0db4792a3f32f55fa3a432039a2b61ce8aa"
   }
 }
