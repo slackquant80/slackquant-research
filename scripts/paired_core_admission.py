@@ -562,8 +562,16 @@ def check_adaa_v2_snapshot(snap, evidence, line):
     need(meta['contract_id']=='ADAA_VIEW_SNAPSHOT_V2_0' and meta['snapshot_class']=='PUBLIC_SAFE' and meta['validation_status']=='PASS_RAW_PARITY' and meta['canonical_calculation_source']=='CANONICAL_ADAA_CALCULATION_AUTHORITY' and meta['final_decision_asset_count']==18 and meta[KEY]==line,'ADAA_V2_META')
     check_component_roster(meta,line)
     need(meta['market_data_through']==line['market_through'] and meta['official_signal_month']==line['signal_period'],'ADAA_V2_META_CLOCK')
-    need(set(clock)=={'official_signal_month','executable_common_close','market_data_through','canonical_performance_support_end','decision_state','ready_execution_close'} and clock['official_signal_month']==line['signal_period'] and clock['executable_common_close']==line['effective_execution_close'] and clock['market_data_through']==line['market_through'] and clock['decision_state']==line['decision_state'] and clock['ready_execution_close']==line['ready_execution_close'],'ADAA_V2_CLOCK')
-    need(set(monitor)=={'market_data_through','current_mtd_usd','current_mtd_through'} and monitor['market_data_through']==line['market_through'],'ADAA_V2_MONITOR')
+    pending=not ready and clock.get('preview_status')=='NOT_ACTIVE'
+    clock_fields={'official_signal_month','executable_common_close','market_data_through','canonical_performance_support_end','decision_state','ready_execution_close'}
+    monitor_fields={'market_data_through','current_mtd_usd','current_mtd_through'}
+    if pending:
+        need(clock.get('preview_pending_dependency')=='UNRATE_LAA_INFORMATION_STATE'
+             and clock.get('preview_signal_month') is None and monitor.get('intramonth_preview_active') is False,'ADAA_V2_PENDING_SCOPE')
+        clock_fields|={'preview_status','preview_pending_dependency','preview_signal_month'}
+        monitor_fields.add('intramonth_preview_active')
+    need(set(clock)==clock_fields and clock['official_signal_month']==line['signal_period'] and clock['executable_common_close']==line['effective_execution_close'] and clock['market_data_through']==line['market_through'] and clock['decision_state']==line['decision_state'] and clock['ready_execution_close']==line['ready_execution_close'],'ADAA_V2_CLOCK')
+    need(set(monitor)==monitor_fields and monitor['market_data_through']==line['market_through'],'ADAA_V2_MONITOR')
     def num(v):return type(v) in (int,float) and isfinite(v)
     mt=monitor['current_mtd_usd']
     need((mt is None and monitor['current_mtd_through'] is None) if ready else (num(mt) and mt>-1 and monitor['current_mtd_through']==line['market_through']),'ADAA_V2_MTD')
@@ -573,17 +581,21 @@ def check_adaa_v2_snapshot(snap, evidence, line):
         need(set(book)==ADAA_TICKERS and all(num(v) and v>=0 for v in book.values()) and abs(fsum(book.values())-1)<=1e-10,'ADAA_V2_BOOK')
     def hash_book(book):return byte_sha256(json.dumps(book,sort_keys=True,separators=(',',':'),allow_nan=False).encode('utf-8'))
     books={k:{r['Asset']:r[k] for r in rows} for k in ('Official_Target','Current_Drift',field)}
-    for b in books.values():check_book(b)
-    need(all(num(r[delta]) and abs(r[delta]-(r[field]-r['Official_Target']))<=1e-10 for r in rows),'ADAA_V2_TARGET_DELTA')
+    for key in (('Official_Target','Current_Drift') if pending else books):check_book(books[key])
+    if pending:
+        need(all(r[field] is r[delta] is None for r in rows),'ADAA_V2_PENDING_BOOK')
+    else:
+        need(all(num(r[delta]) and abs(r[delta]-(r[field]-r['Official_Target']))<=1e-10 for r in rows),'ADAA_V2_TARGET_DELTA')
     need(hash_book(books['Official_Target'])==line['core_target_sha256'] and (not ready or hash_book(books[field])==line['ready_target_sha256']),'ADAA_V2_TARGET_PIN')
     hist=snap['portfolio_history_display'];states=[r['Status'] for r in hist];prospective='TARGET_READY' if ready else 'PREVIEW'
-    need(len(hist)>=2 and states==['HISTORY']*(len(hist)-2)+['OFFICIAL',prospective],'ADAA_V2_HISTORY_STATES')
+    tail=['OFFICIAL'] if pending else ['OFFICIAL',prospective]
+    need(len(hist)>=len(tail) and states==['HISTORY']*(len(hist)-len(tail))+tail,'ADAA_V2_HISTORY_STATES')
     months=[r['Holding Month'] for r in hist]
-    need(months==sorted(set(months)) and all(month_after(a)==b for a,b in zip(months,months[1:])) and months[-2]==line['effective_execution_close'][:7] and months[-1]==month_after(months[-2]),'ADAA_V2_HISTORY_CLOCK')
+    need(months==sorted(set(months)) and all(month_after(a)==b for a,b in zip(months,months[1:])) and months[-len(tail)]==line['effective_execution_close'][:7] and (pending or months[-1]==month_after(months[-2])),'ADAA_V2_HISTORY_CLOCK')
     for r in hist:
         need(set(r)==ADAA_TICKERS|{'Status','Signal Month','Holding Month'} and month_after(r['Signal Month'])==r['Holding Month'],'ADAA_V2_HISTORY_SCOPE')
         check_book({a:r[a] for a in ADAA_TICKERS})
-    need(all(hist[-2][a]==books['Official_Target'][a] and hist[-1][a]==books[field][a] for a in ADAA_TICKERS),'ADAA_V2_HISTORY_PARITY')
+    need(all(hist[-len(tail)][a]==books['Official_Target'][a] and (pending or hist[-1][a]==books[field][a]) for a in ADAA_TICKERS),'ADAA_V2_HISTORY_PARITY')
     need(snap['performance']==evidence and set(evidence)=={'schema','system','sourceAuthority','completedThrough','supportStart','supportEnd','primaryLabel','path','recentMonthly','metrics','boundary'},'ADAA_V2_EVIDENCE_SCOPE')
     need(evidence['schema']=='SLACKQUANT_LIVE_EVIDENCE_V1' and evidence['system']=='ADAA' and evidence['sourceAuthority']=='ADAA source-owned integrated USD Core · completed history only' and evidence['primaryLabel']=='ADAA Core · USD' and evidence['boundary']=='Completed current-definition USD Core history only. PDS owns investor currency implementation. Current MTD, Official decision, and Preview are excluded.','ADAA_V2_EVIDENCE_IDENTITY')
     end=evidence['completedThrough'];start=evidence['supportStart']
