@@ -565,7 +565,9 @@ def main() -> int:
         "src/app/systems/page.tsx",
         'import { pdsCanonicalSummary } from "@/data/pdsCanonicalSummary";',
         "pdsCanonicalSummary.markThrough",
-        "Operational data through",
+        "pdsCanonicalSummary.completedThrough",
+        "Completed through",
+        "Market data through",
     )
     # PDS_LEGACY_READER_NO_IMPORT_GATE_V1
     legacy_snapshot = need(

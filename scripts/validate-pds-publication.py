@@ -336,7 +336,9 @@ def main() -> int:
     for tok in [
         'import { pdsCanonicalSummary } from "@/data/pdsCanonicalSummary";',
         "pdsCanonicalSummary.markThrough",
-        "Operational data through",
+        "pdsCanonicalSummary.completedThrough",
+        "Completed through",
+        "Market data through",
     ]:
         require(systems_page, tok, "Systems index PDS canonical-state binding")
     if "pdsPublicSnapshot" in systems_page or "pdsPublicSnapshot" in pds:
