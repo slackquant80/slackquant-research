@@ -134,6 +134,35 @@ svg.chart .pds-axis-tick{fill:var(--muted);font-size:10px}
 .pds-preview-delta[data-sign="plus"] i{left:50%;background:var(--good)}
 .pds-preview-delta[data-sign="minus"] i{right:50%;background:var(--bad)}
 .pds-preview-fx{margin-top:12px}
+
+.pds-reader-overview #overview th{font-size:9px}
+.pds-reader-overview #overview td{font-variant-numeric:tabular-nums}
+.pds-reader-overview #overview th:first-child,.pds-reader-overview #overview td:first-child{min-width:118px}
+.pds-filter-bar{display:flex;gap:7px 12px;align-items:center;flex-wrap:wrap;margin:0 0 10px;color:var(--muted);font-size:11px}
+.pds-filter-bar label{display:flex;align-items:center;gap:6px}
+.pds-filter-bar select,.pds-filter-bar button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.pds-filter-bar select:focus-visible,.pds-filter-bar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pds-chart-focus{font-size:11px;color:var(--muted);margin:3px 0 7px;min-height:30px;display:flex;flex-wrap:wrap;gap:4px 13px;align-items:center;font-variant-numeric:tabular-nums}
+.pds-chart-focus b{color:var(--text);font-weight:700}
+.pds-reader-portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:9px 0 12px}
+.pds-reader-position-card{border:1px solid var(--line);border-radius:8px;padding:10px 11px;background:var(--panel2);min-width:0}
+.pds-reader-position-card h4{margin:0 0 7px;font-size:11px}
+.pds-reader-position-card .pds-pos{display:grid;grid-template-columns:43px minmax(0,1fr) 49px;gap:7px;align-items:center;font-size:10px;font-variant-numeric:tabular-nums;margin:4px 0}
+.pds-pos-track{background:var(--soft);height:7px;border-radius:4px;overflow:hidden}
+.pds-pos-track i{display:block;height:100%;background:#527eaf;border-radius:3px}
+.pds-pos strong{text-align:right}
+.pds-reader-position-card p{margin:5px 0 0;color:var(--muted);font-size:10px}
+.pds-reader-position-card .pds-pos[data-asset="BIL"] i{background:#92a6bc}
+.pds-reader-weights .pds-reader-book-detail{margin-top:10px}
+.pds-reader-book-detail summary{cursor:pointer;font-size:11px;color:var(--muted);font-weight:600;padding:6px 0}
+.pds-history-table{max-height:540px}
+.pds-history-table table th:first-child,.pds-history-table table td:first-child{position:sticky;left:0;background:#f8fafc;z-index:1}
+.pds-history-table table th:first-child{z-index:2}
+.pds-fx-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.pds-fx-compare>.card{margin:0}
+@media(max-width:1080px){.pds-fx-compare{grid-template-columns:1fr}}
+@media(max-width:520px){.pds-reader-portfolio-grid{grid-template-columns:1fr}.pds-chart-focus{font-size:10px}.pds-history-table{max-height:380px}}
+
 @media(max-width:1000px){.pds-preview-tables{grid-template-columns:1fr}}
 @media(max-width:520px){.pds-preview-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pds-preview-fact{padding:8px}.pds-preview-fact strong{font-size:12px}.pds-chart-tick{font-size:19px}.pds-chart-secondary{display:none}.pds-chart-period{font-size:10px}}
 `;
@@ -202,6 +231,13 @@ function addRiskColumns(doc: Document) {
     const match = byName.get(cellText(row.cells[0]))!;
     for (const index of indices) row.append(match.cells[index].cloneNode(true));
   }
+  const full=readerData(doc)?.cockpit?.full;
+  const ids=["CORE_USD","ADAPTIVE_USD","CORE_DYNAMIC_KRW","ADAPTIVE_DYNAMIC_KRW"];
+  const names=["PDS Core · USD","PDS Adaptive · USD","Core + Dynamic FX · KRW","Adaptive + Dynamic FX · KRW"];
+  if(full&&rows.every(r=>{const id=ids[names.indexOf(cellText(r.cells[0]))];const v=full[id]?.metrics?.terminal;return typeof v==="number"&&Number.isFinite(v)&&v>0;})){
+    const th=doc.createElement("th");th.scope="col";th.textContent="Cumulative";overview.tHead.rows[0].insertBefore(th,overview.tHead.rows[0].cells[5]);
+    for(const row of rows){const id=ids[names.indexOf(cellText(row.cells[0]))],v=full[id].metrics!.terminal!;const td=row.insertCell(5);td.textContent=((v-1)*100).toFixed(2)+"%";}
+  }
   const note = doc.createElement("p");
   note.className = "pds-reader-context";
   note.textContent = "Risk and return statistics use each portfolio's completed history. Compare identical dates in Performance. Current MTD runs from the prior calendar month-end valuation close to the latest valid mark.";
@@ -229,8 +265,9 @@ function restoreCalendarYtd(doc: Document) {
     if(!series||!last||last.date!==series.end||last.date>market||!Number.isFinite(last.wealth)||last.wealth<=0)return null;
     const through=series.current_through;
     const nextMonth=new Date(Date.UTC(Number(last.date.slice(0,4)),Number(last.date.slice(5,7)),1)).toISOString().slice(0,7);
-    const hasMtd=typeof through==="string"&&through<=market&&through.slice(0,7)===nextMonth&&typeof series.current_mtd==="number"&&Number.isFinite(series.current_mtd)&&series.current_mtd>-1;
+    const hasMtd=typeof through==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(through)&&through>last.date&&through<=market&&through.slice(0,7)===nextMonth&&typeof series.current_mtd==="number"&&Number.isFinite(series.current_mtd)&&series.current_mtd>-1;
     const date=hasMtd?through:last.date;
+    if(date.slice(0,4)!==market.slice(0,4))return null;
     const priorYear=String(Number(date.slice(0,4))-1);
     const base=[...daily].reverse().find(p=>p.date.startsWith(priorYear+"-12-"));
     const months=series.completed_monthly??[],monthIds=new Set(months.map(m=>m.month));
@@ -361,9 +398,9 @@ function addExposureBars(doc: Document, weights: HTMLElement) {
 // Present exact source-owned daily paths on a calendar-time axis. Match the
 // native plotted coordinates before replacing them; never change portfolio data.
 type ReaderPoint = { date:string; wealth:number; drawdown:number };
-type ReaderSeries = { completed_daily?:ReaderPoint[] };
-type ReaderNext = { status?:string; execution?:string|null; state?:string|null; risk_budget?:number|null; fx?:{hedge_ratio?:number; observation_date?:string}; pending_dependency?:string; fx_prospective_execution?:string };
-type ReaderData = { meta?:{portfolio_version_lineage?:{market_through?:string;effective_execution_close?:string;signal_period?:string}}; cockpit?:{common?:Record<string,ReaderSeries>;blend?:Record<string,ReaderSeries>;references?:{full?:Record<string,ReaderSeries>};next_target?:ReaderNext;effective?:{state?:string;risk_budget?:number;fx?:{hedge_ratio?:number}};history?:Record<string,{status:string;holding_period:string}[]>} };
+type ReaderSeries = { completed_daily?:ReaderPoint[];metrics?:{terminal?:number} };
+type ReaderNext = { status?:string; execution?:string|null; state?:string|null; risk_budget?:number|null; core?:Record<string,number>|null; adaptive?:Record<string,number>|null; fx?:{hedge_ratio?:number; observation_date?:string}; pending_dependency?:string; fx_prospective_execution?:string };
+type ReaderData = { meta?:{portfolio_version_lineage?:{market_through?:string;effective_execution_close?:string;signal_period?:string}}; cockpit?:{assets?:string[];full?:Record<string,ReaderSeries>;common?:Record<string,ReaderSeries>;blend?:Record<string,ReaderSeries>;references?:{full?:Record<string,ReaderSeries>};next_target?:ReaderNext;effective?:{core?:Record<string,number>;adaptive?:Record<string,number>;core_drift?:Record<string,number>;adaptive_drift?:Record<string,number>;state?:string;risk_budget?:number;fx?:{hedge_ratio?:number}};fx_comparison?:Record<string,{completed_daily?:{date:string;unhedged:number;fixed_net:number;dynamic_net:number}[]}>;history?:Record<string,{status:string;holding_period:string}[]>} };
 function readerData(doc:Document):ReaderData|undefined {
   return (doc.defaultView as unknown as {PDL_DATA?:ReaderData})?.PDL_DATA;
 }
@@ -400,9 +437,46 @@ function addCalendarAxis(svg:SVGSVGElement,dates:string[],left:number,right:numb
   const period=svg.ownerDocument.createElement("p");
   period.className="pds-chart-period";period.textContent="Completed history: "+dates[0]+" to "+dates[dates.length-1];svg.after(period);
 }
+type DisplayLine={label:string;color:string;values:number[]};
+function chartInspection(svg:SVGSVGElement,dates:string[],lines:DisplayLine[],percent:boolean,left:number,right:number,top:number,bottom:number) {
+  const doc=svg.ownerDocument,ns="http://www.w3.org/2000/svg";
+  if(dates.length<2||lines.some(s=>s.values.length!==dates.length))return;
+  const times=dates.map(d=>Date.parse(d)),first=times[0],last=times[times.length-1];
+  if(!(last>first))return;
+  const focus=doc.createElement("div");focus.className="pds-chart-focus";focus.setAttribute("aria-live","off");svg.after(focus);
+  const cursor=doc.createElementNS(ns,"line");cursor.setAttribute("stroke","#64748b");cursor.setAttribute("stroke-dasharray","3 3");cursor.setAttribute("y1",String(top));cursor.setAttribute("y2",String(bottom));cursor.setAttribute("visibility","hidden");svg.append(cursor);
+  const overlay=doc.createElementNS(ns,"rect");for(const [k,v] of Object.entries({x:left,y:top,width:right-left,height:bottom-top,fill:"transparent"}))overlay.setAttribute(k,String(v));svg.append(overlay);
+  svg.setAttribute("tabindex","0");svg.setAttribute("aria-description","Use left and right arrow keys to inspect daily values.");
+  let index=dates.length-1;
+  function show(i:number,active:boolean){
+    index=Math.max(0,Math.min(dates.length-1,i));const x=left+(right-left)*(times[index]-first)/(last-first);
+    cursor.setAttribute("x1",String(x));cursor.setAttribute("x2",String(x));cursor.setAttribute("visibility",active?"visible":"hidden");
+    const date=doc.createElement("b");date.textContent=dates[index];focus.replaceChildren(date);
+    for(const line of lines){const el=doc.createElement("span"),v=line.values[index];el.textContent=line.label+" "+(percent?(100*v).toFixed(2)+"%":v.toFixed(2)+"×");el.style.color=line.color;focus.append(el);}
+  }
+  overlay.addEventListener("pointermove",ev=>{
+    const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;if(!r.width||!vb.width)return;
+    const x=(ev.clientX-r.left)*vb.width/r.width,target=first+(last-first)*Math.max(0,Math.min(1,(x-left)/(right-left)));
+    let lo=0,hi=times.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(times[mid]<target)lo=mid+1;else hi=mid;}
+    if(lo>0&&target-times[lo-1]<times[lo]-target)lo--;show(lo,true);
+  });overlay.addEventListener("pointerleave",()=>show(dates.length-1,false));
+  svg.onkeydown=ev=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(ev.key))return;ev.preventDefault();show(ev.key==="Home"?0:ev.key==="End"?dates.length-1:index+(ev.key==="ArrowLeft"?-1:1),true);};
+  show(index,false);
+}
+function performanceRange(doc:Document,handlers:((years:number)=>void)[]) {
+  const panel=doc.getElementById("panel-4");
+  if(!panel||!handlers.length||panel.querySelector(".pds-performance-range"))return;
+  const bar=doc.createElement("div");bar.className="pds-filter-bar pds-performance-range";
+  const label=doc.createElement("label");label.textContent="Chart period";const select=doc.createElement("select");select.setAttribute("aria-label","Performance chart period");
+  for(const [value,title] of [["0","Full history"],["5","5 years"],["3","3 years"],["1","1 year"]]){const o=doc.createElement("option");o.value=value;o.textContent=title;select.append(o);}
+  label.append(select);const note=doc.createElement("span");note.textContent="Charts only · tables retain their labeled full history";bar.append(label,note);panel.querySelector("h2")?.after(bar);
+  select.addEventListener("change",()=>handlers.forEach(f=>f(Number(select.value))));
+}
+
 function restorePerformanceCharts(doc:Document) {
   const c=readerData(doc)?.cockpit;if(!c?.common)return;
   const common=Object.values(c.common),all=[...common,...Object.values(c.blend??{})],refs=Object.values(c.references?.full??{});
+  const handlers:((years:number)=>void)[]=[];
   const charts=Array.from(doc.querySelectorAll<SVGSVGElement>('svg[aria-label="wealth on identical daily dates"],svg[aria-label="drawdown on identical daily dates"]'));
   for(const svg of charts){
     if(svg.getAttribute("viewBox")!=="0 0 790 240"||svg.querySelector("path")?.getAttribute("d")!=="M72 37V205H762")continue;
@@ -424,20 +498,47 @@ function restorePerformanceCharts(doc:Document) {
         return Math.abs(x-(72+690*j/(row.length-1)))<.02&&Math.abs(y-(205-168*(p[key]-lo)/(hi-lo)))<.02;
       });
     }))continue;
-    const rough=(hi-lo)/5,mag=10**Math.floor(Math.log10(rough)),step=([1,2,2.5,5,10].find(n=>n*mag>=rough)??10)*mag;
-    const lower=Math.floor(lo/step+1e-10),upper=Math.max(lower+1,Math.ceil(hi/step-1e-10));
-    if(!Number.isFinite(step)||upper-lower>10)continue;
-    const y=(v:number)=>205-168*(v-lower*step)/((upper-lower)*step);
-    const x=(j:number)=>72+690*(times[j]-times[0])/(times[times.length-1]-times[0]);
-    const precision=Math.min(6,Math.max(0,Math.ceil(-Math.log10(step*(key==="drawdown"?100:1)))+(Math.abs(step/mag-2.5)<1e-9?1:0)));
-    rows.forEach((row,i)=>paths[i].setAttribute("points",row.map((p,j)=>x(j).toFixed(3)+","+y(p[key]).toFixed(3)).join(" ")));
-    labels.forEach(n=>n.remove());
-    for(let k=lower;k<=upper;k++){const v=k*step,yy=y(v);
-      svgGrid(svg,72,762,yy,paths[0]);
-      svgLabel(svg,65,yy+4,(key==="drawdown"?100*v:v).toFixed(precision)+(key==="drawdown"?"%":"x"),"end");
-    }
-    addCalendarAxis(svg,dates,72,762,228);
+    // Exact source-path parity was established above. Full history keeps the
+    // certified wealth levels. A shorter view rebases to its first actual close.
+    const legend=Array.from(svg.parentElement?.querySelectorAll<HTMLElement>(".legend span")??[]);
+    // The reference card contains two legends; select the one following this SVG.
+    const nativeLegend=svg.nextElementSibling?.classList.contains("legend")?Array.from(svg.nextElementSibling.querySelectorAll("span")):legend.slice(0,paths.length);
+    const names=paths.map((path,i)=>({label:nativeLegend[i]?.textContent?.replace(/^●\s*/,"").trim()??"Portfolio "+(i+1),color:path.getAttribute("stroke")??"#2563eb"}));
+    const initial=svg.cloneNode(true) as SVGSVGElement;
+    const draw=(years:number)=>{
+      let start=0;
+      if(years>0){const cutoff=new Date(times[times.length-1]);cutoff.setUTCFullYear(cutoff.getUTCFullYear()-years);start=Math.max(0,times.findIndex(t=>t>=cutoff.getTime()));}
+      if(dates.length-start<2)start=0;
+      const sd=dates.slice(start),ts=times.slice(start),display=rows.map(row=>row.slice(start).map(p=>key==="wealth"&&start>0?p.wealth/row[start].wealth:p[key]));
+      const vals=display.flat(),minimum=Math.min(seed,...vals),maximum=Math.max(minimum+.0001,seed,...vals);
+      const rough=(maximum-minimum)/5,mag=10**Math.floor(Math.log10(rough)),step=([1,2,2.5,5,10].find(n=>n*mag>=rough)??10)*mag;
+      const lower=Math.floor(minimum/step+1e-10),upper=Math.max(lower+1,Math.ceil(maximum/step-1e-10));
+      if(!Number.isFinite(step)||upper-lower>10)return;
+      const y=(v:number)=>205-168*(v-lower*step)/((upper-lower)*step);
+      const x=(j:number)=>72+690*(ts[j]-ts[0])/(ts[ts.length-1]-ts[0]);
+      const precision=Math.min(6,Math.max(0,Math.ceil(-Math.log10(step*(key==="drawdown"?100:1)))+(Math.abs(step/mag-2.5)<1e-9?1:0)));
+      // Replace only the chart DOM, keeping source objects and original legends.
+      let el=svg;
+      if(svg.dataset.readerChart==="true"){
+        for(const n of Array.from(svg.parentElement?.children??[]))if((n as HTMLElement).dataset?.pdsChartFor===svg.id)n.remove();
+        const copy=initial.cloneNode(true) as SVGSVGElement;svg.replaceChildren(...Array.from(copy.childNodes));el=svg;
+      }
+      const pl=Array.from(el.querySelectorAll("polyline"));if(pl.length!==display.length)return;
+      const textNodes=Array.from(el.querySelectorAll("text"));textNodes.forEach(n=>n.remove());
+      display.forEach((row,i)=>pl[i].setAttribute("points",row.map((v,j)=>x(j).toFixed(3)+","+y(v).toFixed(3)).join(" ")));
+      for(let k=lower;k<=upper;k++){const v=k*step,yy=y(v);svgGrid(el,72,762,yy,pl[0]);svgLabel(el,65,yy+4,(key==="drawdown"?100*v:v).toFixed(precision)+(key==="drawdown"?"%":"×"),"end");}
+      addCalendarAxis(el,sd,72,762,228);
+      const period=el.nextElementSibling as HTMLElement|null;if(period?.classList.contains("pds-chart-period")){period.dataset.pdsChartFor=svg.id;if(start>0)period.textContent+=(key==="wealth"?" · rebased at first displayed close":" · drawdown from historical peak");}
+      chartInspection(el,sd,names.map((n,i)=>({...n,values:display[i]})),key==="drawdown",72,762,37,205);
+      const focus=el.nextElementSibling as HTMLElement|null;if(focus?.classList.contains("pds-chart-focus"))focus.dataset.pdsChartFor=svg.id;
+      svg.dataset.readerChart="true";
+    };
+    svg.id="pds-performance-svg-"+charts.indexOf(svg);
+    // Replace chart children on range changes; reassign the keyboard handler.
+    draw(0);
+    if(!inCore)handlers.push(draw);
   }
+  performanceRange(doc,handlers);
   // Allocation is a monthly sequence, not a daily wealth path. Keep the
   // native polygons and expose the matching intermediate calendar labels.
   for(const svg of Array.from(doc.querySelectorAll<SVGSVGElement>('svg[aria-label="Asset class allocation through time"]'))){
@@ -564,6 +665,69 @@ function restoreWorkspace(doc: Document) {
   });
 }
 
+function positionCard(doc:Document,title:string,weights:Record<string,number>):HTMLElement|null {
+  const rows=Object.entries(weights);
+  if(!rows.length||rows.some(([a,w])=>!/^[A-Z0-9]+$/.test(a)||!Number.isFinite(w)||w<0)||Math.abs(rows.reduce((s,r)=>s+r[1],0)-1)>1e-7)return null;
+  const card=doc.createElement("div");card.className="pds-reader-position-card";const h=doc.createElement("h4");h.textContent=title;card.append(h);
+  for(const [asset,weight] of rows.filter(r=>r[1]>1e-10).sort((a,b)=>b[1]-a[1])){
+    const row=doc.createElement("div");row.className="pds-pos";row.dataset.asset=asset;
+    const ticker=doc.createElement("span");ticker.textContent=asset;const track=doc.createElement("span");track.className="pds-pos-track";const fill=doc.createElement("i");fill.style.width=(weight*100)+"%";track.append(fill);
+    const value=doc.createElement("strong");value.textContent=(weight*100).toFixed(2)+"%";row.append(ticker,track,value);card.append(row);
+  }
+  return card;
+}
+function restoreCurrentPortfolioCards(doc:Document,weights:HTMLElement){
+  const e=readerData(doc)?.cockpit?.effective,table=doc.getElementById("core-book"),wrap=table?.closest(".table-wrap");
+  if(!e?.core||!e.adaptive||!e.core_drift||!e.adaptive_drift||!wrap)return;
+  const pairs:[string,Record<string,number>,Record<string,number>][]=[["Core",e.core,e.core_drift],["Adaptive",e.adaptive,e.adaptive_drift]];
+  const grid=doc.createElement("div");grid.className="pds-reader-portfolio-grid";
+  for(const [label,target,drift] of pairs){
+    const same=Object.keys(target).length===Object.keys(drift).length&&Object.keys(target).every(k=>Math.abs(target[k]-drift[k])<1e-10);
+    const a=positionCard(doc,label+(same?" · target & current weight":" · effective target"),target);
+    const b=same?null:positionCard(doc,label+" · current weight",drift);
+    if(!a||(!same&&!b))return;grid.append(a);if(b)grid.append(b);
+  }
+  const detail=doc.createElement("details");detail.className="pds-reader-book-detail";const summary=doc.createElement("summary");summary.textContent="Full ETF target and current-weight table";detail.append(summary);
+  wrap.before(grid,detail);detail.append(wrap);
+}
+function restorePortfolioHistoryControls(doc:Document){
+  for(const id of ["hist-core","hist-adaptive","hist-blend"]){
+    const table=doc.getElementById(id) as HTMLTableElement|null,wrap=table?.closest<HTMLElement>(".table-wrap");if(!table?.tBodies[0]||!wrap)continue;
+    const headers=tableHeaders(table),holding=headers.indexOf("Holding"),status=headers.indexOf("Status");if(holding<0||status<0)continue;
+    const rows=Array.from(table.tBodies[0].rows),years=[...new Set(rows.map(r=>cellText(r.cells[holding]).slice(0,4)).filter(y=>/^\d{4}$/.test(y)))].sort().reverse();
+    if(years.length<2)continue;wrap.classList.add("pds-history-table");
+    const bar=doc.createElement("div");bar.className="pds-filter-bar";const label=doc.createElement("label");label.textContent="Holding year";
+    const select=doc.createElement("select");select.setAttribute("aria-label",id.replace("hist-","")+" holding year");
+    for(const year of ["All",...years]){const o=doc.createElement("option");o.value=year;o.textContent=year;select.append(o);}
+    label.append(select);const count=doc.createElement("span");count.textContent=rows.length+" rows";bar.append(label,count);wrap.before(bar);
+    select.addEventListener("change",()=>{let n=0;for(const row of rows){const show=select.value==="All"||cellText(row.cells[holding]).startsWith(select.value+"-");row.hidden=!show;if(show)n++;}count.textContent=n+" rows · chart retains full history";});
+  }
+}
+function restoreFxComparison(doc:Document){
+  const c=readerData(doc)?.cockpit,table=doc.getElementById("fx-current")?.closest("article"),source=c?.fx_comparison;
+  if(!source||!table||!c?.full)return;
+  const grid=doc.createElement("div");grid.className="pds-fx-compare";
+  const keys=["unhedged","fixed_net","dynamic_net"] as const,names=["Unhedged","Fixed 50%","Dynamic FX"],colors=["#64748b","#d97706","#2563eb"];
+  for(const kind of ["core","adaptive"]){
+    const rows=source[kind]?.completed_daily??[],full=c.full[kind==="core"?"CORE_DYNAMIC_KRW":"ADAPTIVE_DYNAMIC_KRW"]?.completed_daily;
+    if(rows.length<2||!full||rows.length!==full.length||!rows.every((r,i)=>r.date===full[i].date&&keys.every(k=>Number.isFinite(r[k])&&r[k]>-1)))return;
+    const paths=keys.map(k=>{let wealth=1;return rows.map(r=>wealth*=1+r[k]);});
+    if(Math.abs(paths[2][paths[2].length-1]-full[full.length-1].wealth)>1e-8*Math.max(1,full[full.length-1].wealth))return;
+    const dates=rows.map(r=>r.date),times=dates.map(Date.parse);if(times.some((v,i)=>!Number.isFinite(v)||(i>0&&v<=times[i-1])))return;
+    const ns="http://www.w3.org/2000/svg",card=doc.createElement("article");card.className="card";const h=doc.createElement("h3");h.textContent=(kind==="core"?"Core":"Adaptive")+" · KRW hedge comparison";card.append(h);
+    const svg=doc.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 790 240");svg.setAttribute("class","chart");svg.setAttribute("role","img");svg.setAttribute("aria-label",h.textContent);
+    const lo=Math.min(1,...paths.flat()),hi=Math.max(1,...paths.flat()),rough=Math.max((hi-lo)/5,.0001),mag=10**Math.floor(Math.log10(rough)),step=([1,2,2.5,5,10].find(n=>n*mag>=rough)??10)*mag;
+    const lower=Math.floor(lo/step+1e-10),upper=Math.max(lower+1,Math.ceil(hi/step-1e-10)),x=(i:number)=>72+690*(times[i]-times[0])/(times[times.length-1]-times[0]),y=(v:number)=>205-168*(v-lower*step)/((upper-lower)*step);
+    const legend=doc.createElement("div");legend.className="legend";
+    paths.forEach((line,i)=>{const poly=doc.createElementNS(ns,"polyline");poly.setAttribute("points",line.map((v,j)=>x(j).toFixed(2)+","+y(v).toFixed(2)).join(" "));poly.setAttribute("fill","none");poly.setAttribute("stroke",colors[i]);poly.setAttribute("stroke-width","2.3");svg.append(poly);const el=doc.createElement("span");el.style.color=colors[i];el.textContent="● "+names[i];legend.append(el);});
+    const decimals=Math.min(5,Math.max(0,Math.ceil(-Math.log10(step))+(Math.abs(step/mag-2.5)<1e-9?1:0)));
+    for(let k=lower;k<=upper;k++){const v=k*step;svgGrid(svg,72,762,y(v),svg.querySelector("polyline")!);svgLabel(svg,65,y(v)+4,v.toFixed(decimals)+"×","end");}
+    card.append(legend,svg);addCalendarAxis(svg,dates,72,762,228);chartInspection(svg,dates,paths.map((values,i)=>({label:names[i],color:colors[i],values})),false,72,762,37,205);
+    const note=doc.createElement("p");note.className="pds-reader-context";note.textContent="Completed KRW wealth from the same underlying portfolio. Fixed and dynamic hedge series include the modeled renewal costs.";card.append(note);grid.append(card);
+  }
+  table.after(grid);
+}
+
 function arrangeCore(doc: Document) {
   const panel = doc.querySelector<HTMLElement>('#panel-0[role="tabpanel"]');
   if (!panel || panel.classList.contains("pds-reader-core")) return;
@@ -584,6 +748,7 @@ function arrangeCore(doc: Document) {
   addRiskColumns(doc);
   restoreCalendarYtd(doc);
   addExposureBars(doc, weights);
+  restoreCurrentPortfolioCards(doc, weights);
   const heading = panel.querySelector<HTMLElement>(":scope > h2");
   if (heading) {
     const head = doc.createElement("div");
@@ -620,7 +785,7 @@ function markReturnCells(doc: Document) {
     const headers = tableHeaders(table);
     for (const row of Array.from(table.tBodies[0]?.rows ?? [])) {
       for (let i = 1; i < row.cells.length; i++) {
-        if (selector === "#overview" && !["Current MTD", "Current YTD", "Completed YTD", "Latest completed month", "CAGR", "MDD"].includes(headers[i])) continue;
+        if (selector === "#overview" && !["Current MTD", "Current YTD", "Completed YTD", "Latest completed month", "Cumulative", "CAGR", "MDD"].includes(headers[i])) continue;
         const value = cellText(row.cells[i]);
         if (!/^[+-]?\d+(?:\.\d+)?%/.test(value)) continue;
         const n = Number.parseFloat(value);
@@ -658,6 +823,8 @@ export function PdsDashboardReader({ src, title }: { src: string; title: string 
     arrangePreview(doc);
     restorePerformanceCharts(doc);
     restoreDecisionCharts(doc);
+    restoreFxComparison(doc);
+    restorePortfolioHistoryControls(doc);
     markReturnCells(doc);
     annotateCompletedAnnual(doc);
   }

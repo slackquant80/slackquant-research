@@ -9,6 +9,7 @@ type ChartWindow = Window & {
   ADAA_SNAPSHOT?:{
     performance?:{path?:{date:string;primary:number}[];supportEnd?:string};
     decision_monitor?:{current_mtd_usd?:number|null;current_mtd_through?:string|null};
+    portfolio_state?:{Asset:string;Official_Target:number;Current_Drift:number;Preview_Target?:number|null;Target_Ready?:number|null}[];
   };
 };
 type Kind="adaa"|"tfaa";
@@ -47,11 +48,37 @@ function addText(svg:SVGSVGElement,x:number,y:number,label:string,color:string,a
   for(const [k,v] of Object.entries({x:String(x),y:String(y),fill:color,"font-size":"11","text-anchor":anchor}))n.setAttribute(k,v);
   n.textContent=label;svg.insertBefore(n,before??null);
 }
+function addAdaaAllocation(doc:Document,w:ChartWindow){
+  const host=doc.getElementById("portfolio-state"),rows=w.ADAA_SNAPSHOT?.portfolio_state;
+  if(!host||!rows?.length||host.querySelector("[data-sq-exposure]"))return;
+  const classes=[["Equity",["QQQ","SPY","IWM","EEM","EFA","EWY","VGK"],"#315e88"],["Fixed Income",["AGG","TIP","IEF","TLT","LQD","HYG","SHY"],"#668f9c"],["Real Assets",["DBC","VNQ","GLD"],"#c89b61"],["Cash",["BIL"],"#a9b8c9"]] as const;
+  const set=new Set(classes.flatMap(c=>[...c[1]] as string[]));
+  if(rows.length!==set.size||new Set(rows.map(r=>r.Asset)).size!==set.size||!rows.every(r=>set.has(r.Asset)&&Number.isFinite(r.Official_Target)&&Number.isFinite(r.Current_Drift)&&r.Official_Target>=0&&r.Current_Drift>=0))return;
+  if(["Official_Target","Current_Drift"].some(k=>Math.abs(rows.reduce((s,r)=>s+r[k as "Official_Target"|"Current_Drift"],0)-1)>1e-7))return;
+  const box=doc.createElement("div");box.dataset.sqExposure="true";box.className="sq-adaa-exposure";
+  const same=rows.every(r=>Math.abs(r.Official_Target-r.Current_Drift)<1e-10);
+  const variants:[string,"Official_Target"|"Current_Drift"][]=same?[["Effective target and current exposure","Official_Target"]]:[["Effective target","Official_Target"],["Current exposure","Current_Drift"]];
+  for(const [label,key] of variants){
+    const title=doc.createElement("strong");title.textContent=label;box.append(title);
+    const bar=doc.createElement("div");bar.className="sq-adaa-exposure-bar";bar.setAttribute("role","img");
+    const values=classes.map(([name,assets,color])=>({name,color,value:rows.filter(r=>(assets as readonly string[]).includes(r.Asset)).reduce((s,r)=>s+r[key],0)}));
+    bar.setAttribute("aria-label",values.map(v=>v.name+" "+(100*v.value).toFixed(1)+"%").join(", "));
+    const legend=doc.createElement("div");legend.className="sq-adaa-exposure-legend";
+    for(const v of values){if(v.value>1e-10){const block=doc.createElement("i");block.style.flexGrow=String(v.value);block.style.background=v.color;block.title=v.name+" "+(100*v.value).toFixed(1)+"%";bar.append(block);}
+      const item=doc.createElement("span"),dot=doc.createElement("i");dot.style.background=v.color;item.append(dot,doc.createTextNode(v.name+" "+(100*v.value).toFixed(1)+"%"));legend.append(item);}
+    box.append(bar,legend);
+  }
+  host.prepend(box);
+  const style=doc.createElement("style");style.textContent=".sq-adaa-exposure{padding:4px 0 12px}.sq-adaa-exposure>strong{display:block;color:#52657a;font-size:11px;margin:5px 0}.sq-adaa-exposure-bar{display:flex;height:14px;overflow:hidden;border-radius:4px;background:#e5eaf0;gap:1px}.sq-adaa-exposure-bar i{flex-basis:0;min-width:0}.sq-adaa-exposure-legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin:6px 0 10px;font-size:11px;color:#52657a}.sq-adaa-exposure-legend span{display:inline-flex;align-items:center;gap:4px}.sq-adaa-exposure-legend i{width:8px;height:8px;border-radius:2px;display:inline-block}";
+  doc.head.append(style);
+}
+
 function polishAdaa(doc:Document,w:ChartWindow) {
   const snapshot=w.ADAA_SNAPSHOT,path=snapshot?.performance?.path;
   if(!path?.length||!snapshot?.decision_monitor)return false;
   const primary=doc.getElementById("kpi-primary"),clock=doc.getElementById("decision-clock");
   if(!primary||!clock)return false;
+  addAdaaAllocation(doc,w);
   const mtd=Array.from(primary.querySelectorAll<HTMLElement>(".kpi")).find(n=>n.querySelector(".kpi-label")?.textContent==="Current MTD · USD");
   const ytd=Array.from(clock.querySelectorAll<HTMLElement>(".contract-row")).find(n=>n.querySelector("span")?.textContent==="Current YTD · USD");
   if(mtd&&ytd&&!primary.querySelector("[data-current-ytd]")){
@@ -79,6 +106,7 @@ function polishAdaaAxes(doc:Document,w:ChartWindow) {
   texts.forEach(n=>n.remove());
   ticks.forEach(t=>addText(svg,48+(W-60)*t.i/(dates.length-1),H-5,t.label,"#667085",t.i===0?"start":t.i===dates.length-1?"end":"middle"));
   svg.dataset.sqCalendarAxis="true";
+  const card=svg.closest("article"),title=card?.querySelector(".eyebrow");if(title)title.textContent="USD CORE · COMPLETED MONTH-END WEALTH";
 }
 
 function niceDomain(lo:number,hi:number) {
