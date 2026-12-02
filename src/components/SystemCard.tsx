@@ -48,6 +48,12 @@ export function SystemCard({ item }: { item: SystemItem }) {
               {evidenceLinkLabel(item)}
             </a>
           ) : null}
+          {item.links.systemDocumentation ? (
+            <a href={item.links.systemDocumentation} target="_blank" rel="noopener noreferrer">System Documentation (PDF) ↗</a>
+          ) : null}
+          {item.links.fullManual ? (
+            <a href={item.links.fullManual} target="_blank" rel="noopener noreferrer">Full Manual (KR) ↗</a>
+          ) : null}
           {item.links.whitePaper && !item.links.ssrn ? <a href={item.links.whitePaper} target="_blank" rel="noopener noreferrer">White Paper PDF ↗</a> : null}
         </div>
       </div>

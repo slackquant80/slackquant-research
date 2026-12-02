@@ -136,10 +136,11 @@ export default function PdsSystemPage() {
           <h1 className="paper-title">{item.title}</h1>
           <div className="paper-subtitle">{item.subtitle}</div>
           <div className="paper-meta">
-            <span>{item.status}</span>
+            <span>{integrated ? "Public model portfolio" : item.status}</span>
             <span>Core allocation · {providerLabel}</span>
             <span>{canonicalWording.pds.adaptiveRiskMeta}</span>
           </div>
+          {integrated ? <p className="body-copy">Model portfolio targets and performance follow the stated execution convention. The dashboard does not place trades or represent actual account holdings.</p> : null}
           <div className="actions">
             <Link
               className="btn primary"
@@ -186,7 +187,7 @@ export default function PdsSystemPage() {
 
             <div className="pds-state-band">
               <div>
-                <span className="pds-state-label">Current Active Core</span>
+                <span className="pds-state-label">{integrated ? "Current Model Core" : "Current Active Core"}</span>
                 <strong>{providerLabel}</strong>
                 <small>{integrated ? "ADAA determines the USD Core allocation. See the dashboard for current target weights." : "Core combines independent strategies at predetermined weights. See the dashboard for current target weights."}</small>
               </div>
@@ -355,7 +356,7 @@ export default function PdsSystemPage() {
               </table>
             </div>
             <div className="boundary-note pds-adaptive-history-note">
-              <b>Adaptive history note:</b> {integrated ? "The historical returns use the current Core allocation throughout the simulation rather than combining results from different Core definitions. The dashboard explains the Adaptive risk rule and the period covered." : "Adaptive begins in May 2021. Results through 31 August 2026 use the earlier Core allocation. Subsequent observations use the same Adaptive risk-control model without retraining. Standalone ADAA and MVAR histories remain separate."}
+              <b>Adaptive history note:</b> {integrated ? "Historical returns use the current Core allocation and accepted data vintage throughout the simulation rather than combining results from different Core definitions. Previously issued model results are retained separately; the revised series is not an actual trading record. The dashboard explains the Adaptive risk rule and the period covered." : "Adaptive begins in May 2021. Results through 31 August 2026 use the earlier Core allocation. Subsequent observations use the same Adaptive risk-control model without retraining. Standalone ADAA and MVAR histories remain separate."}
             </div>
             <div className="actions">
               <Link className="btn primary" href="/systems/pds/dashboard/" target="_blank" rel="noopener noreferrer" data-sq-dashboard-app="true">
@@ -368,7 +369,7 @@ export default function PdsSystemPage() {
             <div className="kicker">Operations & monitoring</div>
             <h2>One operating clock, with private infrastructure kept out of the public view</h2>
             <p className="body-copy">
-              The public dashboard uses the same decision state, clocks, and portfolio data as the operating system. It omits
+              The public dashboard uses the model decision state, clocks, and portfolio data. It omits
               machine-specific infrastructure and private controls rather than maintaining a separate investment view. Current
               decision state, Adaptive state, Preview, portfolio weights, Dynamic FX monitoring, and performance follow the same
               data and clock conventions.

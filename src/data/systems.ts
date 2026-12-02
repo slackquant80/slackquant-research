@@ -25,6 +25,7 @@ export type SystemItem = {
     liveDashboard?: string;
     publicDashboard?: string;
     fullManual?: string;
+    systemDocumentation?: string;
     deploymentRepository?: string;
     replicationRepository?: string;
     relatedResearch?: string;
@@ -50,6 +51,7 @@ export const systemItems: SystemItem[] = [
     methodsKey: "pds-system",
     links: {
       publicDashboard: "/systems/pds/dashboard/",
+      systemDocumentation: "/resources/systems/pds/PDS_System_Documentation_v2.0.pdf",
     },
   },
   {
@@ -95,6 +97,7 @@ export const systemItems: SystemItem[] = [
     links: {
       ssrn: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7770281",
       publicDashboard: "/systems/mvar/dashboard/",
+      systemDocumentation: "/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf",
       deploymentRepository: "https://github.com/slackquant80/f2r-forecast-to-rank-allocation",
       relatedResearch: "/research/mvar/",
     },
@@ -238,7 +241,7 @@ export const systemLayerDefinitions: Array<{
     kicker: "Investment strategy layer",
     title: "Investment Strategies",
     description:
-      "Independent strategy engines generate investable decisions. They are grouped by opportunity domain so multi-asset allocation and benchmark-relative equity alpha remain conceptually distinct without being treated as different operating layers.",
+      "Independent strategies generate ETF allocations across asset classes or seek excess returns within global equities.",
     groupKeys: ["portfolio-strategy", "equity-alpha"],
   },
   {

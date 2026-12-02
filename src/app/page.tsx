@@ -43,8 +43,7 @@ export default function HomePage() {
           <div className="eyebrow">Research platform</div>
           <h1>{site.tagline}</h1>
           <p className="hero-copy">
-            Research and systems for systematic investing, economic forecasting and financial AI.
-            Explore working papers, quantitative methods and computational experiments, including quantum computing.
+            Explore investment research and model portfolios for systematic investing, alongside academic work in economic forecasting, financial AI and quantum computing.
           </p>
           <div className="actions">
             <Link className="btn primary" href="/research/">
@@ -117,13 +116,12 @@ export default function HomePage() {
               </div>
               <aside className="feature-side">
                 <div>
-                  <div className="side-label">{investmentFeatured.status}</div>
+                  <div className="side-label">{investmentFeatured.investmentTrackLabel ?? investmentFeatured.streamLabel}</div>
                   <div className="side-number">
                     {investmentFeatured.ssrnId ?? investmentFeatured.publicVersion}
                   </div>
                   <div className="side-note">
-                    {investmentFeatured.ssrnId ? "SSRN working paper" : "Public research"}
-                    {" · "}{investmentFeatured.dateLabel}
+                    {investmentFeatured.status}{" · "}{investmentFeatured.dateLabel}
                   </div>
                 </div>
                 <div>
@@ -307,7 +305,8 @@ export default function HomePage() {
       <section className="section">
         <div className="shell">
           <div className="section-head">
-            <div className="section-title">Public Research Releases</div>
+            <div className="section-title">Research Papers &amp; Working Papers</div>
+            <Link className="section-link" href="/research/">Browse research by category &#8594;</Link>
           </div>
           <div className="release-list">
             {[...researchItems].reverse().map((item) => (

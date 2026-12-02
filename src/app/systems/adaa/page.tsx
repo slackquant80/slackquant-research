@@ -42,10 +42,11 @@ export default function AdaaSystemPage() {
           <h1 className="paper-title">{item.title}</h1>
           <div className="paper-subtitle">{item.subtitle}</div>
           <div className="paper-meta">
-            <span>{item.status}</span>
+            <span>{integrated ? "Public model portfolio" : item.status}</span>
             <span>Monthly decision cycle</span>
             <span>{integrated ? "Effective · Current MTD · Preview / Ready" : "Official · Current MTD · Preview"}</span>
           </div>
+          {integrated ? <p className="body-copy">Model portfolio targets and performance follow the stated execution convention. The dashboard does not place trades or represent actual account holdings.</p> : null}
           <div className="actions">
             {dashboardHref ? (
               <a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app={dashboardIsFirstPartyApp ? "true" : undefined}>
@@ -105,7 +106,7 @@ export default function AdaaSystemPage() {
             <div className="kicker">Decision timing</div>
             <h2>{integrated ? "Effective portfolio, current mark and next target" : "Three operating states, one decision process"}</h2>
             <p className="body-copy">
-              {integrated ? "The effective target is the executed portfolio. Current MTD measures its marked return; current weights track market drift. Preview is provisional. Target Ready is a completed month-end target awaiting its scheduled common ETF close." : "The official month-end decision is the portfolio target. Current MTD shows how that portfolio has drifted since execution, while Intramonth Preview estimates a possible next target from partial-month data. Keeping these states separate makes the live interface useful for monitoring without blurring what is actionable."}
+              {integrated ? "The effective target is the portfolio implemented under the model execution convention. Current MTD measures its marked return; current weights track market drift. Preview is provisional. Target Ready is a completed month-end target awaiting its scheduled common ETF close." : "The official month-end decision is the portfolio target. Current MTD shows how that portfolio has drifted since execution, while Intramonth Preview estimates a possible next target from partial-month data. Keeping these states separate makes the live interface useful for monitoring without blurring what is actionable."}
             </p>
             <div className="system-role-grid adaa-state-grid">
               <div className="system-role-card adaa-state-card official">
@@ -184,7 +185,7 @@ export default function AdaaSystemPage() {
             <div className="kicker">{integrated ? "Current portfolio evidence" : "Live operational evidence"}</div>
             <h2>{integrated ? "Completed Performance · Current Portfolio" : "Live Completed Performance"}</h2>
             <p className="body-copy adaa-live-performance-copy">
-              {integrated ? "Historical USD Core performance is reconstructed using the current allocation rules. It is not a live track record for periods before adoption. See PDS for currency-managed portfolios and Adaptive risk control. Current MTD and prospective targets are excluded." : " For a Korean investor implementation, ADAA Core + Dynamic FX is the primary live series: the asset-allocation Core remains intact while Dynamic FX manages currency exposure. The cumulative and recent-return charts compare that implementation directly with ADAA Core. The 60/40 SPY/IEF portfolio remains a secondary market reference in the summary table. Current MTD and Intramonth Preview are excluded throughout."}
+              {integrated ? "Historical USD Core performance is reconstructed using the current allocation rules and the latest accepted data vintage. Previously issued model results are retained separately; revised historical returns are not a record of actual trades or an unchanged live track record. See PDS for currency-managed portfolios and Adaptive risk control. Current MTD and prospective targets are excluded." : " For a Korean investor implementation, ADAA Core + Dynamic FX is the primary live series: the asset-allocation Core remains intact while Dynamic FX manages currency exposure. The cumulative and recent-return charts compare that implementation directly with ADAA Core. The 60/40 SPY/IEF portfolio remains a secondary market reference in the summary table. Current MTD and Intramonth Preview are excluded throughout."}
             </p>
             <LivePerformanceChart
               points={liveEvidence.path}
