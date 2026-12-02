@@ -54,6 +54,36 @@ class ReleaseSafety(unittest.TestCase):
             with self.assertRaisesRegex(mod.Hold,"INDEPENDENT_ONLY_PATH_SCOPE"):
                 mod.stage(args)
 
+    def test_independent_no_change_reuses_deployed_code_only_parent(self):
+        main,prior="a"*40,"b"*40
+        name="scripts/one-click-four-system-release.py"
+        with patch.object(mod,"tree",side_effect=[
+                 {name:"new","public/a":"same"},{name:"old","public/a":"same"}]),\
+             patch.object(mod,"pages_runs",side_effect=[[],[{"id":17}]]),\
+             patch.object(mod,"gh",return_value={"parents":[{"sha":prior}]}),\
+             patch.object(mod,"pages_certified",return_value={"commit":prior,"run":17}) as cert:
+            result=mod.certify_independent_no_change(main)
+        self.assertEqual(result["current_main"],main)
+        self.assertTrue(result["site_tree_equivalent"])
+        cert.assert_called_once_with({"id":17},prior)
+
+    def test_independent_no_change_never_reuses_changed_site_or_failed_run(self):
+        main,prior="a"*40,"b"*40
+        with patch.object(mod,"tree",side_effect=[{"public/a":"new"},{"public/a":"old"}]),\
+             patch.object(mod,"pages_runs",return_value=[]),\
+             patch.object(mod,"gh",return_value={"parents":[{"sha":prior}]}),\
+             patch.object(mod,"pages_certified") as cert:
+            with self.assertRaisesRegex(mod.Hold,"INDEPENDENT_NO_CHANGE_DEPLOYMENT_NOT_CERTIFIED"):
+                mod.certify_independent_no_change(main)
+            cert.assert_not_called()
+        with patch.object(mod,"tree",return_value={}),\
+             patch.object(mod,"pages_runs",return_value=[{"id":18}]),\
+             patch.object(mod,"pages_certified",side_effect=mod.Hold("FAILED")),\
+             patch.object(mod,"gh") as api:
+            with self.assertRaisesRegex(mod.Hold,"FAILED"):
+                mod.certify_independent_no_change(main)
+            api.assert_not_called()
+
     def test_unmerged_f2r_does_not_authorize_new_source_blob(self):
         with patch.object(mod,"gh",return_value=[
                 {"number":15,"merged_at":None},

@@ -925,6 +925,35 @@ def pages_certified(run,commit):
             "run":run["id"],"event":run["event"]}
 
 
+def certify_independent_no_change(commit):
+    """Reuse an exact deployed ancestor only across these two non-site files.
+    Never dispatch, skip an unsuccessful run, or accept a changed site tree.
+    """
+    ignored={"scripts/one-click-four-system-release.py",
+             "scripts/test-one-click-four-system-release.py"}
+    current_tree=tree(HOST,commit)
+    candidate=commit
+    for _ in range(5):
+        runs=pages_runs(candidate)
+        if runs:
+            if len(runs)!=1:
+                raise Hold("INDEPENDENT_NO_CHANGE_DEPLOYMENT_NOT_CERTIFIED")
+            result=pages_certified(runs[0],candidate)
+            return {**result,"current_main":commit,
+                    "site_tree_equivalent":candidate!=commit}
+        obj=gh(f"repos/{HOST}/git/commits/{candidate}")
+        parents=obj.get("parents",[])
+        if len(parents)!=1 or not HEX40.fullmatch(parents[0].get("sha","")):
+            break
+        candidate=parents[0]["sha"]
+        prior=tree(HOST,candidate)
+        delta={k for k in set(current_tree)|set(prior)
+               if current_tree.get(k)!=prior.get(k)}
+        if not delta<=ignored:
+            break
+    raise Hold("INDEPENDENT_NO_CHANGE_DEPLOYMENT_NOT_CERTIFIED")
+
+
 def wait_for_pages(commit,wait_seconds,*,clock=None,pause=None):
     """Only the fresh, approved merge may invoke this one-shot fallback.
 
@@ -1065,10 +1094,7 @@ def main():
                 commit=identity["platform_main"]
                 if gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]!=commit:
                     raise Hold("INDEPENDENT_NO_CHANGE_MAIN_CHANGED")
-                runs=pages_runs(commit)
-                if len(runs)!=1:
-                    raise Hold("INDEPENDENT_NO_CHANGE_DEPLOYMENT_NOT_CERTIFIED")
-                result=pages_certified(runs[0],commit)
+                result=certify_independent_no_change(commit)
                 if gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]!=commit:
                     raise Hold("INDEPENDENT_NO_CHANGE_MAIN_CHANGED")
                 print(json.dumps({"status":"INDEPENDENT_NO_CHANGE_EXISTING_DEPLOYMENT_CERTIFIED",
