@@ -23,7 +23,8 @@ function readPublishedMarketDates() {
   try {
     const state = JSON.parse(fs.readFileSync(path.join(process.cwd(), "public/data/systems/f2r/public_state.json"), "utf8"));
     const dates = [state.completed_performance?.support_end,
-      state.live_state?.current_mtd?.as_of_date, state.live_state?.preview?.market_cutoff_date];
+      state.live_state?.current_mtd?.available ? state.live_state.current_mtd.as_of_date : null,
+      state.live_state?.preview?.available ? state.live_state.preview.market_cutoff_date : null];
     mvar = dates.filter((v): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)).sort().at(-1) ?? mvar;
   } catch { /* Missing presentation metadata must not block a financial refresh. */ }
   try {
