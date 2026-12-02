@@ -120,7 +120,7 @@ async function run(){
     if(route==='/systems/')for(const name of ['pds','adaa','mvar','tfaa','equity-alpha'])need(s.links.some(x=>x.includes('/systems/'+name+'/')),'SYSTEM_LINK_MISSING_'+name);
     if(route==='/systems/'){
       const cards=await c.eval('(()=>{return ["mvar","tfaa"].map(slug=>{const a=[...document.querySelectorAll(".system-card")].find(e=>[...e.querySelectorAll("a[href]")].some(x=>new URL(x.href).pathname==="/systems/"+slug+"/"));return a?{meta:a.querySelector(".card-meta")?.innerText||"",paper:[...a.querySelectorAll("a[href]")].filter(x=>x.href.includes("abstract_id=")).map(x=>({text:x.innerText,href:x.href,target:x.target})),links:[...a.querySelectorAll(".card-artifact-links a")].map(x=>x.innerText)}:null})})()');
-      need(cards.every(x=>x&&/Completed through 20\d{2}-\d{2}-\d{2}/.test(x.meta)&&x.paper.length===1&&x.paper[0].text.trim()==='Working Paper (SSRN) ↗'&&x.paper[0].target==='_blank'&&x.links.length===3),'STRATEGY_CARD_PARITY_'+JSON.stringify(cards));
+      need(cards.every(x=>x&&/Completed through 20\d{2}-\d{2}-\d{2}/.test(x.meta)&&x.paper.length===1&&x.paper[0].text.trim()==='Working Paper (SSRN) ↗'&&x.paper[0].target==='_blank'&&['Open Dashboard ↗','View Research →','Working Paper (SSRN) ↗'].every(label=>x.links.includes(label))),'STRATEGY_CARD_PARITY_'+JSON.stringify(cards));
       need(cards[0].paper[0].href.includes('abstract_id=7770281')&&cards[1].paper[0].href.includes('abstract_id=7757240'),'MVAR_TFAA_CARD_PAPER_IDS');
       need(cards.every(x=>x.meta.includes('Public live')),'STRATEGY_CARD_PUBLIC_STATUS_PARITY');
       result.checks.push('STRATEGY_CARD_PAPER_AND_CLOCK_PARITY');
@@ -257,6 +257,9 @@ async function run(){
         need(dataCheck.chart.includes(dataCheck.cutoff)&&dataCheck.rolling.includes(dataCheck.cutoff)&&dataCheck.recent.includes(dataCheck.cutoff.slice(0,7))&&dataCheck.recent.includes(dataCheck.expected)&&dataCheck.monthly===dataCheck.expected&&dataCheck.dailyLast.startsWith('"'+dataCheck.cutoff+'"')&&dataCheck.returnLast.startsWith('"'+dataCheck.cutoff.slice(0,7)+'"'),'TFAA_CALENDAR_TABLE_CHART_CSV_MISMATCH '+JSON.stringify(dataCheck));
         if(dataCheck.ready)need(dataCheck.first.includes('TARGET READY')&&dataCheck.first.includes(dataCheck.readyDate)&&dataCheck.first.includes(dataCheck.scheduled)&&dataCheck.historyLast.includes('"TARGET_READY"')&&dataCheck.historyLast.includes('"'+dataCheck.readyDate+'"'),'TFAA_READY_HISTORY_CSV_MISMATCH '+JSON.stringify(dataCheck));
         result.checks.push('TFAA_CALENDAR_TABLE_CHART_CSV_AND_READY_PARITY');
+        const singleMtd=await c.eval('(()=>{const d=document.querySelector("iframe").contentDocument;return !/Holding MTD|OPEN · MTD/.test(d.body.textContent)&&!d.querySelector("#kpis")?.textContent.includes("Calendar MTD")})()');
+        need(singleMtd,'TFAA_DUPLICATE_MTD');
+        result.checks.push('TFAA_SINGLE_MTD');
       }
       if(route==='/systems/adaa/dashboard/'){
         const hasComponents=await c.eval('!!document.querySelector("iframe").contentDocument.querySelector("button[data-tab=components]")');
@@ -277,6 +280,15 @@ async function run(){
           const key=JSON.stringify(name);
           const ok=await c.eval('(()=>{const d=document.querySelector("iframe").contentDocument;const b=d.querySelector("button[data-tab="+'+key+'+"]");if(!b)return false;b.click();return b.classList.contains("active")})()');
           need(ok,'ADAA_TAB_NOT_ACTIVATED_'+name);result.checks.push('ADAA_TAB_'+name+'_active');
+          if(name==='overview'&&integrated){
+            let referenceReady=false;
+            for(let attempt=0;attempt<20&&!referenceReady;attempt++){
+              referenceReady=await c.eval('(()=>{const d=document.querySelector("iframe").contentDocument,h=d.querySelector("#performance-chart");return h?.querySelectorAll("polyline.chart-line").length===3&&h.innerText.includes("SPY/AGG 60/40")&&h.innerText.includes("BIL cash")})()');
+              if(!referenceReady)await pause(200);
+            }
+            need(referenceReady,'ADAA_USD_REFERENCE_CHART_MISSING');
+            result.checks.push('ADAA_USD_REFERENCE_CHART_RESTORED');
+          }
           if(name==='components'){
             const roster=await c.eval('document.querySelector("iframe").contentDocument.body.innerText');
             need(['HAA','BAA','ADM','FAA','LAA','TFAA','MVAR'].every(x=>roster.includes(x)),'ADAA_COMPONENT_ROSTER_MISSING');
