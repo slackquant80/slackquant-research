@@ -153,3 +153,43 @@ export function assertPdsCoreSummary(version: PublishedCoreVersion, state: {
   requireCore(stable(state.coreProviders) === stable(["ADAA"]) && state.coreVersionId === l.version_id && state.coreSharedViewSha256 === l.shared_view_sha256, "PDS_V2_SUMMARY_IDENTITY");
   requireCore(state.officialSignal === l.signal_period && state.markThrough === l.market_through && state.completedThrough.slice(0, 7) === l.completed_holding_month_cutoff && state.executionClose === l.effective_execution_close, "PDS_V2_SUMMARY_CLOCK");
 }
+
+
+// Display-only comparison with the existing, source-owned USD reference.
+// Do not modify the ADAA evidence, admission receipt or underlying model paths.
+// Missing or unaligned references suppress only the optional comparison.
+export function getAdaaDisplayComparison(evidence: LiveSystemEvidence): {
+  path: LiveEvidencePoint[]; recentMonthly: LiveEvidenceMonthlyRow[]; label: string;
+} | null {
+  try {
+    const raw = fs.readFileSync(path.join(process.cwd(), "public/data/systems/pds/public_core_performance_path.csv"), "utf8");
+    const lines = raw.trim().split(/\r?\n/);
+    if (lines.shift() !== "signal_period,holding_month,series_id,display_name,net_return,cumulative_wealth,drawdown,series_role") return null;
+    const core = new Map<string, {wealth:number; ret:number}>();
+    const reference = new Map<string, {wealth:number; ret:number}>();
+    for (const line of lines) {
+      const [,month,id,,ret,wealth] = line.split(",");
+      const target = id === "PDS_ACTIVE_CORE" ? core : id === "SPY_AGG_60_40" ? reference : null;
+      if (!target) continue;
+      const v=Number(wealth), r=Number(ret);
+      if (target.has(month) || !Number.isFinite(v) || v<=0 || !Number.isFinite(r) || r<=-1) return null;
+      target.set(month,{wealth:v,ret:r});
+    }
+    const months = evidence.path.map(row=>row.date.slice(0,7));
+    if (months.length<2 || core.size!==months.length-1 || reference.size!==months.length-1) return null;
+    const close = (a:number,b:number) => Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(a),Math.abs(b));
+    for (let i=1;i<months.length;i++) {
+      const c=core.get(months[i]), r=reference.get(months[i]);
+      if (!c || !r || !close(c.wealth,evidence.path[i].primary)) return null;
+    }
+    const first=core.get(months[1])!, refFirst=reference.get(months[1])!, base=evidence.path[0].primary;
+    if (!(base>0) || !close(first.wealth/(1+first.ret),base)) return null;
+    const refBase=refFirst.wealth/(1+refFirst.ret);
+    if (!(refBase>0) || !evidence.recentMonthly.every(row=>reference.has(row.month)&&core.has(row.month)&&close(core.get(row.month)!.ret,row.primary))) return null;
+    return {
+      path:evidence.path.map((row,i)=>({...row,primary:row.primary/base,benchmark:i===0?1:reference.get(months[i])!.wealth/refBase})),
+      recentMonthly:evidence.recentMonthly.map(row=>({...row,benchmark:reference.get(row.month)!.ret})),
+      label:"SPY / AGG 60 / 40 · USD",
+    };
+  } catch { return null; }
+}

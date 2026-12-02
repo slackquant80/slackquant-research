@@ -57,7 +57,7 @@ export default function ScenarioStressLabPage() {
             <span>{item.role}</span>
             <span>20-day joint scenario horizon</span>
             <span>{item.evidenceLabel ?? "SSRN"} · SSRN {item.ssrnId}</span>
-            <span>{item.dateLabel}</span>
+            <span>Scenario data through {liveEvidence.dataAsOf}</span>
           </div>
           <div className="actions">
             {item.links.liveDashboard ? (
@@ -278,7 +278,7 @@ export default function ScenarioStressLabPage() {
             </div>
 
             <div className="evidence-note">
-              Expected shortfall (ES 5%) is the average portfolio return in the worst 5% of modeled scenarios. Stress-family shares describe the composition of the generated tail, not real-world event probabilities. Neither is a prediction of the next market decline.
+              Expected shortfall (ES 5%) is the average portfolio return in the worst 5% of modeled scenarios. Stress-family shares are conditional proportions within the generated tail; they are not unconditional scenario frequencies or calibrated real-world event probabilities. Neither statistic predicts the next market decline.
             </div>
             </details>
           </section>
