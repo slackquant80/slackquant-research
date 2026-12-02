@@ -34,19 +34,22 @@ def rows_and_meta(snap):
     rows=snap['portfolio_history_display'];c=snap['decision_clock']
     need(c['decision_state'] in ('OFFICIAL','TARGET_READY'),'XLSX_STATE')
     ready=c['decision_state']=='TARGET_READY';states=[r['Status'] for r in rows]
-    need(len(rows)>=2 and states==['HISTORY']*(len(rows)-2)+['OFFICIAL','TARGET_READY' if ready else 'PREVIEW'],'XLSX_STATE_ORDER')
+    pending=not ready and c.get('preview_status')=='NOT_ACTIVE'
+    if pending:need(c.get('preview_pending_dependency')=='UNRATE_LAA_INFORMATION_STATE' and all(r['Preview_Target'] is r['Preview_Delta'] is None for r in snap['portfolio_state']),'XLSX_PENDING_PREVIEW')
+    tail=['OFFICIAL'] if pending else ['OFFICIAL','TARGET_READY' if ready else 'PREVIEW']
+    need(len(rows)>=len(tail) and states==['HISTORY']*(len(rows)-len(tail))+tail,'XLSX_STATE_ORDER')
     months=[r['Holding Month'] for r in rows]
     from datetime import date
     def after(m):
         d=date.fromisoformat(m+'-01');return f'{d.year+(d.month==12):04d}-{d.month%12+1:02d}'
-    need(months==sorted(set(months)) and all(after(a)==b for a,b in zip(months,months[1:])) and months[-2]==c['executable_common_close'][:7],'XLSX_MONTHS')
+    need(months==sorted(set(months)) and all(after(a)==b for a,b in zip(months,months[1:])) and months[-len(tail)]==c['executable_common_close'][:7],'XLSX_MONTHS')
     for r in rows:
         need(set(r)==set(HEADERS) and after(r['Signal Month'])==r['Holding Month'],'XLSX_SCOPE')
         w=[r[a] for a in ASSETS]
         need(all(type(v) in (int,float) and isfinite(v) and v>=0 for v in w) and abs(fsum(w)-1)<=1e-10,'XLSX_WEIGHT')
     ordered=list(reversed(rows))
     data=[HEADERS]+[[r[k] for k in HEADERS] for r in ordered]
-    meta=[['Field','Value'],['Definition','ADAA integrated USD Core — aggregate ETF target history'],['History','Current-definition reconstructed targets; not an as-issued execution record.'],['Official','Effective target of the current executed holding period.'],['Preview','Provisional next target; not an executed holding.'],['Target Ready','Completed next target awaiting its scheduled execution; excluded from realized performance.'],['Market through',c['market_data_through']],['Effective execution close',c['executable_common_close']],['Next scheduled execution',c['ready_execution_close'] or 'Not finalized'],['Completed through',c['canonical_performance_support_end']],['Authority','Research information only; no order or execution authority.'],['Rows',str(len(rows))]]
+    meta=[['Field','Value'],['Definition','ADAA integrated USD Core — aggregate ETF target history'],['History','Current-definition reconstructed targets; not an as-issued execution record.'],['Official','Effective target of the current executed holding period.'],['Preview','Pending: required unemployment-rate information used by LAA is not yet available.' if pending else 'Provisional next target; not an executed holding.'],['Target Ready','Completed next target awaiting its scheduled execution; excluded from realized performance.'],['Market through',c['market_data_through']],['Effective execution close',c['executable_common_close']],['Next scheduled execution',c['ready_execution_close'] or 'Not finalized'],['Completed through',c['canonical_performance_support_end']],['Authority','Research information only; no order or execution authority.'],['Rows',str(len(rows))]]
     return ordered,data,meta
 
 
