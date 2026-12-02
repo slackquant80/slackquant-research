@@ -5,7 +5,7 @@ import { getPublishedCoreVersion } from "@/lib/liveSystemEvidence";
 
 export const metadata: Metadata = {
   title: "PDS Public Dashboard — Portfolio Decision System",
-  description: "Validated public operational dashboard for SlackQuant's Portfolio Decision System.",
+  description: "Public model portfolio dashboard for SlackQuant's Portfolio Decision System.",
   alternates: { canonical: "/systems/pds/dashboard/" },
 };
 
@@ -16,7 +16,7 @@ export default function PdsDashboardPage() {
   const version = getPublishedCoreVersion();
   const state = pdsCanonicalSummary;
   return (
-    <DashboardPublicationFrame title="PDS" href="/systems/pds/" status={version.integrated ? "Integrated ADAA Core" : "Previous Core · revised design not yet adopted"} clocks={[
+    <DashboardPublicationFrame title="PDS" href="/systems/pds/" status={version.integrated ? "Integrated ADAA model Core" : "Previous Core · revised design not yet adopted"} clocks={[
       {label:"Effective signal month",value:state.officialSignal},
       {label:"Market data through",value:state.markThrough},
       {label:"Completed performance",value:state.completedThrough},

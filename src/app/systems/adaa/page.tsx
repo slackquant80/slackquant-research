@@ -42,10 +42,11 @@ export default function AdaaSystemPage() {
           <h1 className="paper-title">{item.title}</h1>
           <div className="paper-subtitle">{item.subtitle}</div>
           <div className="paper-meta">
-            <span>{item.status}</span>
+            <span>{integrated ? "Public model portfolio" : item.status}</span>
             <span>Monthly decision cycle</span>
             <span>{integrated ? "Effective · Current MTD · Preview / Ready" : "Official · Current MTD · Preview"}</span>
           </div>
+          {integrated ? <p className="body-copy">Model portfolio targets and performance follow the stated execution convention. The dashboard does not place trades or represent actual account holdings.</p> : null}
           <div className="actions">
             {dashboardHref ? (
               <a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app={dashboardIsFirstPartyApp ? "true" : undefined}>
@@ -105,7 +106,7 @@ export default function AdaaSystemPage() {
             <div className="kicker">Decision timing</div>
             <h2>{integrated ? "Effective portfolio, current mark and next target" : "Three operating states, one decision process"}</h2>
             <p className="body-copy">
-              {integrated ? "The effective target is the executed portfolio. Current MTD measures its marked return; current weights track market drift. Preview is provisional. Target Ready is a completed month-end target awaiting its scheduled common ETF close." : "The official month-end decision is the portfolio target. Current MTD shows how that portfolio has drifted since execution, while Intramonth Preview estimates a possible next target from partial-month data. Keeping these states separate makes the live interface useful for monitoring without blurring what is actionable."}
+              {integrated ? "The effective target is the portfolio implemented under the model execution convention. Current MTD measures its marked return; current weights track market drift. Preview is provisional. Target Ready is a completed month-end target awaiting its scheduled common ETF close." : "The official month-end decision is the portfolio target. Current MTD shows how that portfolio has drifted since execution, while Intramonth Preview estimates a possible next target from partial-month data. Keeping these states separate makes the live interface useful for monitoring without blurring what is actionable."}
             </p>
             <div className="system-role-grid adaa-state-grid">
               <div className="system-role-card adaa-state-card official">

@@ -140,12 +140,36 @@ def read_state(tree, read_blob):
     return dict(architecture=ARCH, lineage=line)
 
 
+PUBLIC_MODEL_POLICY = 'scripts/adaa-pds-public-model-policy.json'
+
+def check_public_model_policy(tree, read_blob, *, initial=False):
+    """Public model publication does not certify account execution or installation."""
+    policy=decode(read_blob(tree[PUBLIC_MODEL_POLICY]), PUBLIC_MODEL_POLICY)
+    state=read_state(tree, read_blob)
+    line=state['lineage']
+    need(policy.get('contract')=='SLACKQUANT_PAIRED_PUBLIC_MODEL_V1'
+         and policy.get('authority')=='PUBLIC_RESEARCH_NO_PORTFOLIO_AUTHORITY'
+         and policy.get('architecture')==ARCH and state['architecture']==ARCH
+         and line['version_id']==policy.get('version_id')
+         and line['market_through']>=policy.get('initial_market_through','9999'),
+         'PAIR_PUBLIC_MODEL_POLICY')
+    if initial or line['market_through']==policy['initial_market_through']:
+        pins=policy['initial_blobs']
+        scope={p for p in tree if p.startswith(('public/assets/systems/adaa/',
+                'public/assets/systems/pds/', 'public/data/systems/adaa/', PDS_DATA))
+                or p in ('src/data/pdsCanonicalSummary.ts','src/data/pdsPublicSnapshot.ts')}
+        need(scope==set(pins) and all(tree[p]==v for p,v in pins.items())
+             and line['shared_view_sha256']==policy['initial_shared_view_sha256'],
+             'PAIR_PUBLIC_MODEL_INITIAL_BYTES')
+    return state
+
+
 def admit(main, overlay, read_blob):
     """Check version compatibility before PR staging and again before merge.
     The initial V2 policy is intentionally not created by this patch. Existing
     approved legacy flows retain the existing coordinator's market-clock gates.
     """
-    need(POLICY not in overlay, 'PAIR_POLICY_SELF_APPROVAL')
+    need(POLICY not in overlay and PUBLIC_MODEL_POLICY not in overlay, 'PAIR_POLICY_SELF_APPROVAL')
     old = read_state(main, read_blob)
     new = read_state({**main, **overlay}, read_blob)
     if new['architecture'] == LEGACY:
@@ -153,6 +177,16 @@ def admit(main, overlay, read_blob):
         return new
     # Trusted main-only admission. A private receipt or a candidate policy
     # cannot authorize migration. Policy shape remains proposed until approval.
+    if POLICY not in main and PUBLIC_MODEL_POLICY in main:
+        # Public model-only refresh: retain source lineage, clock and atomicity.
+        state=check_public_model_policy({**main, **overlay}, read_blob, initial=old['architecture']==LEGACY)
+        if old['architecture']==ARCH:
+            need(old['lineage']['version_id']==state['lineage']['version_id'], 'PAIR_UNAPPROVED_VERSION_TRANSITION')
+            need(state['lineage']['market_through']>=old['lineage']['market_through'], 'PAIR_STALE_MARK')
+            check_lineage_transition(old['lineage'],state['lineage'])
+        if old!=state:
+            need(all(p in overlay and overlay[p]!=main.get(p) for p in PATHS), 'PAIR_ATOMIC_RECEIPTS_REQUIRED')
+        return state
     need(POLICY in main, 'PAIR_VERSION_NOT_ADMITTED')
     policy = decode(read_blob(main[POLICY]), POLICY)
     line = new['lineage']

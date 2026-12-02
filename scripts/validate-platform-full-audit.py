@@ -127,6 +127,22 @@ def audit_built_links(root: Path, *, probe_external: bool = False) -> None:
 
 def main() -> int:
     require_build = "--require-build" in sys.argv[1:]
+    from paired_core_admission import (PUBLIC_MODEL_POLICY, POLICY, ADAA_SNAPSHOT,
+        KEY, check_public_model_policy, git_blob_id)
+    if (ROOT / PUBLIC_MODEL_POLICY).is_file() and not (ROOT / POLICY).exists() and b'"'+KEY.encode()+b'"' in (ROOT / ADAA_SNAPSHOT).read_bytes():
+        scope={p.relative_to(ROOT).as_posix() for root in ('public/assets/systems/adaa','public/assets/systems/pds','public/data/systems/adaa','public/data/systems/pds') for p in (ROOT / root).rglob('*') if p.is_file()}
+        scope.update((PUBLIC_MODEL_POLICY,'src/data/pdsCanonicalSummary.ts','src/data/pdsPublicSnapshot.ts'))
+        pins=json.loads((ROOT / PUBLIC_MODEL_POLICY).read_text(encoding='utf-8'))['initial_blobs']
+        blobs={}
+        for p in scope:
+            raw=(ROOT / p).read_bytes()
+            if git_blob_id(raw)!=pins.get(p) and git_blob_id(raw.replace(b'\r\n',b'\n'))==pins.get(p):
+                raw=raw.replace(b'\r\n',b'\n')
+            blobs[p]=(git_blob_id(raw),raw)
+        by_sha={v[0]:v[1] for v in blobs.values()}
+        check_public_model_policy({p:v[0] for p,v in blobs.items()},by_sha.__getitem__)
+        print("PAIRED_PUBLIC_MODEL_SNAPSHOT_PASS")
+
 
     expected_research_slugs = {
         "adaa", "protection-patience", "price-macro-decision", "beyond-average-accuracy",
