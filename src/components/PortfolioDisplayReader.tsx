@@ -169,7 +169,6 @@ function polishTfaaCalendarTables(doc:Document,completedThrough:string) {
     : cell.textContent?.trim()==="—"))return;
   const annual=Array.from(doc.querySelectorAll<HTMLTableRowElement>("#annual tbody tr")).find(r=>r.cells[0]?.textContent?.trim()===year);
   if(!annual||annual.cells[annual.cells.length-1]?.textContent?.trim()!=="Partial")return;
-  row.cells[0].textContent=year+" · Completed YTD";
   annual.cells[annual.cells.length-1].textContent="Completed YTD";
   const note=doc.getElementById("annual-note");
   if(note)note.textContent="Completed calendar-year returns; Completed YTD through "+completedThrough+" excludes current MTD. Partial first years retain their actual coverage.";
