@@ -847,6 +847,39 @@ class ReleaseSafety(unittest.TestCase):
         self.assertEqual(result,selected)
         self.assertTrue(args._stress_hold)
 
+    def test_current_paired_model_uses_exact_admitted_head_without_new_transport(self):
+        import tempfile
+        import paired_core_admission as gate
+        with tempfile.TemporaryDirectory() as td:
+            head=Path(td)/"ADAA_RECURRING_PRIVATE_HEAD.json"
+            data={"contract":"ADAA_PRIVATE_CONTINUITY_HEAD_V1","authority":"SHADOW_ONLY",
+                  "release":False,"installed":False,"market_through":"2026-12-01","shared":"a"*64}
+            head.write_text(json.dumps(data),encoding="utf-8")
+            args=SimpleNamespace(paired_head_file=head,paired_head_sha256=hashlib.sha256(head.read_bytes()).hexdigest(),expected_market_close="2026-12-01")
+            mark={gate.KEY:{"market_through":"2026-12-01","shared_view_sha256":"a"*64}}
+            with patch.object(mod,"pinned_public_file",return_value=json.dumps(mark).encode()),\
+                 patch.object(mod,"gh",side_effect=AssertionError("no write")):
+                overlay,info=mod.reviewed_pair_overlay(args,"b"*40,{})
+                self.assertEqual(overlay,{})
+                self.assertTrue(info["reuse"])
+                args.paired_head_sha256="c"*64
+                with self.assertRaisesRegex(mod.Hold,"PAIRED_ADMITTED_HEAD_CHANGED"):
+                    mod.reviewed_pair_overlay(args,"b"*40,{})
+    
+    def test_fresh_paired_draft_without_reviewed_transport_cannot_publish(self):
+        import tempfile
+        import paired_core_admission as gate
+        with tempfile.TemporaryDirectory() as td:
+            head=Path(td)/"ADAA_RECURRING_PRIVATE_HEAD.json"
+            head.write_text(json.dumps({"contract":"ADAA_PRIVATE_CONTINUITY_HEAD_V1",
+                "authority":"SHADOW_ONLY","release":False,"installed":False,
+                "market_through":"2026-12-02","shared":"a"*64}),encoding="utf-8")
+            args=SimpleNamespace(paired_head_file=head,paired_head_sha256=hashlib.sha256(head.read_bytes()).hexdigest(),expected_market_close="2026-12-02")
+            with patch.object(mod,"pinned_public_file",return_value=json.dumps({gate.KEY:{"market_through":"2026-12-01","shared_view_sha256":"b"*64}}).encode()),\
+                 patch.object(mod,"gh",side_effect=AssertionError("no write")):
+                with self.assertRaisesRegex(mod.Hold,"PAIRED_EXACT_REVIEWED_TRANSPORT_NOT_AVAILABLE"):
+                    mod.reviewed_pair_overlay(args,"b"*40,{})
+
     def test_no_commands_triggered_by_import(self):
         self.assertEqual(mod.MARKER,"SLACKQUANT_ONE_PAGES_FOUR_SYSTEM_V1")
 
