@@ -155,7 +155,7 @@ function addRiskColumns(doc: Document) {
   }
   const note = doc.createElement("p");
   note.className = "pds-reader-context";
-  note.textContent = "Risk and return statistics use each portfolio's completed history. Compare the same-period metrics in Performance. MTD is the current calendar-month return.";
+  note.textContent = "Statistics use each portfolio's completed history. See Performance for identical-period comparisons. MTD is measured from the previous calendar month-end close.";
   overview.closest("article")?.append(note);
 }
 
@@ -196,7 +196,7 @@ function recentReturns(doc: Document): HTMLElement | null {
   card.append(title, wrap);
   const note = doc.createElement("p");
   note.className = "pds-reader-context";
-  note.textContent = "Completed calendar months; current MTD excluded. Full history and monitoring blends are in Performance.";
+  note.textContent = "Latest 12 completed holding months; current MTD excluded. Full history and monitoring blends are in Performance.";
   card.append(note);
   return card;
 }
