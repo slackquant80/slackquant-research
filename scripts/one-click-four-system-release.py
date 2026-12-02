@@ -23,6 +23,8 @@ F2R_TARGET="public/data/systems/f2r/public_state.json"
 F2R_EVIDENCE="public/data/systems/f2r/live_evidence.json"
 RAMA_TARGET="public/assets/systems/rama/index.html"
 RAMA_RECEIVER="scripts/sync-rama-public-candidate.py"
+STRESS="slackquant80/multi-asset-scenario-stress-lab"
+STRESS_TARGET="public/data/systems/scenario-stress-lab/live_evidence.json"
 EQUITY="public/dashboards/equity-alpha/"
 EQUITY_PATHS={EQUITY+x for x in ("index.html","assets/app.js","assets/holdings-view.js",
  "assets/styles.css","data/dashboard_data.js","data/live_overlay.js",
@@ -742,7 +744,7 @@ def validated_rama_bytes(args, main, minimum):
         raise Hold("RAMA_EXACT_RECEIVER_HOLD "+type(exc).__name__+": "+str(exc)[:160]) from exc
 
 
-def source_inputs(args):
+def _portfolio_source_inputs(args):
     """Existing four-system selection plus an optional separately approved RAMA overlay."""
     if not rama_options(args): return choose_current_inputs(args)
     # Validate RAMA before incumbent source promotion to avoid a known early HOLD.
@@ -766,6 +768,79 @@ def source_inputs(args):
     return selected,main_tree,updates,identity
 
 
+def stress_source_aggregate(main, expected):
+    """Read only the public-safe aggregate from the already approved host run.
+    Never download private inputs, dispatch CI, or recompute a model here.
+    """
+    head=gh(f"repos/{STRESS}/git/ref/heads/main")["object"]["sha"]
+    manifest=json.loads(pinned_public_file(STRESS,"public_manifest.json",head))
+    prior=json.loads(pinned_public_file(HOST,STRESS_TARGET,main))
+    date=manifest.get("data_as_of_date","")
+    if (manifest.get("artifact")!="MULTI_ASSET_SCENARIO_STRESS_LAB_PUBLIC_RELEASE"
+        or not re.fullmatch(r"20\d{2}-\d{2}-\d{2}",date)
+        or date<prior["dataAsOf"] or (expected and date>expected)):
+        raise Hold("STRESS_SOURCE_CLOCK_OR_IDENTITY")
+    runs=gh(f"repos/{STRESS}/actions/runs?head_sha={head}&per_page=30")
+    selected=[x for x in runs.get("workflow_runs",[]) if x.get("head_sha")==head
+              and x.get("name")=="Verify governed Stress public deployment candidate"
+              and x.get("event") in ("push","workflow_dispatch")
+              and x.get("status")=="completed" and x.get("conclusion")=="success"]
+    if not selected:
+        raise Hold("STRESS_MAIN_INTEGRITY_NOT_READY")
+    for run in selected:
+        jobs=gh(f"repos/{STRESS}/actions/runs/{run['id']}/jobs?per_page=100").get("jobs",[])
+        approved=[j for j in jobs if j.get("name")=="release-audit-and-public-ui-smoke"
+                  and j.get("conclusion")=="success"
+                  and any(st.get("name")=="Emit approved aggregate platform evidence from the exact reviewed snapshot"
+                          and st.get("conclusion")=="success" for st in j.get("steps",[]))]
+        if len(approved)!=1:
+            continue
+        job=approved[0]
+        result=subprocess.run(["gh","run","view",str(run["id"]),"--job",str(job["id"]),
+                               "--log","--repo",STRESS],capture_output=True,timeout=60,check=False)
+        if result.returncode:
+            raise Hold("STRESS_APPROVED_AGGREGATE_LOG_UNAVAILABLE")
+        lines=_utf8_output(result.stdout,"STRESS_APPROVED_AGGREGATE").splitlines()
+        candidates=[]
+        for line in lines:
+            match=re.search(r"STRESS_PLATFORM_EVIDENCE_JSON=(\{.*\})\s*$",line)
+            if match:
+                candidates.append(json.loads(match.group(1)))
+        if len(candidates)!=1:
+            raise Hold("STRESS_AGGREGATE_LOG_AMBIGUOUS")
+        data=candidates[0]
+        if (not isinstance(data,dict) or set(data)!=set(prior)
+            or data.get("schema")!="SLACKQUANT_STRESS_LIVE_EVIDENCE_V1"
+            or data.get("system")!="SCENARIO_STRESS_LAB"
+            or data.get("dataAsOf")!=date or data.get("canonicalVersion")!=manifest.get("canonical_version")):
+            raise Hold("STRESS_AGGREGATE_SOURCE_BINDING")
+        raw=(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+"\n").encode("utf-8")
+        if any(x in raw for x in (b"run_id",b"runId",b"_LOCAL_",b"shadow_runs",b"operational_snapshot_path")):
+            raise Hold("STRESS_PRIVATE_FIELD_IN_AGGREGATE")
+        if gh(f"repos/{STRESS}/git/ref/heads/main")["object"]["sha"]!=head:
+            raise Hold("STRESS_SOURCE_CHANGED")
+        identity={"source_main":head,"run":run["id"],"job":job["id"],"date":date,
+                  "blob":hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\x00"+raw).hexdigest()}
+        return raw,identity
+    raise Hold("STRESS_APPROVED_AGGREGATE_NOT_READY")
+
+
+def source_inputs(args):
+    main,main_tree,updates,identity=_portfolio_source_inputs(args)
+    if getattr(args,"include_stress",False):
+        try:
+            raw,info=stress_source_aggregate(main,getattr(args,"expected_market_close","") or "")
+            identity["stress"]=info
+            args._stress_payload=raw
+            if main_tree.get(STRESS_TARGET)!=info["blob"]:
+                updates[STRESS_TARGET]=info["blob"]
+        except (Hold,KeyError,ValueError,TypeError,OSError,subprocess.TimeoutExpired) as exc:
+            # Stress is independent: do not block other eligible portfolios.
+            args._stress_hold=True
+            print("STRESS_AGGREGATE_HOLD; OTHER_SYSTEMS_CONTINUE: "+str(exc)[:160],flush=True)
+    return main,main_tree,updates,identity
+
+
 def _check_paired_core(main_tree, updates):
     # Source-owned receipts must describe one admitted portfolio version.
     # A candidate overlay cannot activate its own admission policy.
@@ -782,7 +857,7 @@ def _check_paired_core(main_tree, updates):
 
 def stage(args):
     main,main_tree,updates,identity=source_inputs(args)
-    if getattr(args,"independent_only",False) and not set(updates)<=(EQUITY_PATHS|{F2R_TARGET,F2R_EVIDENCE,RAMA_TARGET}):
+    if getattr(args,"independent_only",False) and not set(updates)<=(EQUITY_PATHS|{F2R_TARGET,F2R_EVIDENCE,RAMA_TARGET,STRESS_TARGET}):
         raise Hold("INDEPENDENT_ONLY_PATH_SCOPE")
     if updates:
         _check_paired_core(main_tree, updates)
@@ -801,7 +876,7 @@ def stage(args):
             MARKER not in (combined.get("body") or "") or
             json.dumps(identity,sort_keys=True) not in (combined.get("body") or "")):
             raise Hold("EXISTING_COMBINED_REVIEW_BASE_OR_PROVENANCE_HOLD")
-        if "rama" in identity or F2R_EVIDENCE in updates or getattr(args,"independent_only",False):
+        if "rama" in identity or STRESS_TARGET in updates or F2R_EVIDENCE in updates or getattr(args,"independent_only",False):
             reviewed=tree(HOST,combined["head"]["sha"])
             actual={k:v for k,v in reviewed.items() if main_tree.get(k)!=v}
             if actual!=updates or set(main_tree)-set(reviewed):
@@ -847,6 +922,16 @@ def stage(args):
             "content":base64.b64encode(raw).decode("ascii"),"encoding":"base64"})
         if imported.get("sha")!=rama["blob"]:
             raise Hold("RAMA_PLATFORM_GIT_BLOB_IMPORT_PARITY_HOLD")
+    if STRESS_TARGET in updates:
+        raw=args._stress_payload
+        info=identity["stress"]
+        if (hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\x00"+raw).hexdigest()!=updates[STRESS_TARGET]
+            or gh(f"repos/{STRESS}/git/ref/heads/main")["object"]["sha"]!=info["source_main"]):
+            raise Hold("STRESS_APPROVED_BYTES_OR_SOURCE_CHANGED")
+        imported=gh(f"repos/{HOST}/git/blobs","POST",{
+            "content":base64.b64encode(raw).decode("ascii"),"encoding":"base64"})
+        if imported.get("sha")!=updates[STRESS_TARGET]:
+            raise Hold("STRESS_AGGREGATE_IMPORT_PARITY")
     base_commit=gh(f"repos/{HOST}/git/commits/{main}")
     elements=[{"path":x,"mode":"100644","type":"blob","sha":sha}
               for x,sha in sorted(updates.items())]
@@ -1030,7 +1115,7 @@ def publish(args,combined):
     if set(base_tree) - set(proposed_tree):
         raise Hold('PAIRED_CORE_RELEASE_TREE_DELETIONS')
     delta={k:v for k,v in proposed_tree.items() if base_tree.get(k)!=v}
-    if getattr(args,"independent_only",False) and not set(delta)<=(EQUITY_PATHS|{F2R_TARGET,F2R_EVIDENCE,RAMA_TARGET}):
+    if getattr(args,"independent_only",False) and not set(delta)<=(EQUITY_PATHS|{F2R_TARGET,F2R_EVIDENCE,RAMA_TARGET,STRESS_TARGET}):
         raise Hold("INDEPENDENT_PREMERGE_PATH_SCOPE")
     _check_paired_core(base_tree,delta)
     try:
@@ -1076,10 +1161,12 @@ def main():
     p.add_argument("--rama-operator-consent",action="store_true")
     p.add_argument("--rama-only",action="store_true")
     p.add_argument("--independent-only",action="store_true",help="Update only eligible independent strategies; preserve incumbent ADAA/PDS")
+    p.add_argument("--include-stress",action="store_true",help="Include reviewed Stress aggregate in the same Pages release")
     p.add_argument("--wait-seconds",type=int,default=900)
     p.add_argument("--expected-market-close",default="",
                    help="Source-owned PDS validated completed US market close")
     a=p.parse_args()
+    if a.include_stress and a.rama_only: p.error("Stress cannot be included in TFAA-only release")
     if a.independent_only and (a.rama_only or not a.expected_market_close):
         p.error("independent-only requires an explicit market close and is not RAMA-only")
     if a.publish and not a.stage:
@@ -1100,11 +1187,11 @@ def main():
                 print(json.dumps({"status":"INDEPENDENT_NO_CHANGE_EXISTING_DEPLOYMENT_CERTIFIED",
                       "provenance":identity,"existing_deployment":result,
                       "public_deployment":False,"actions_dispatched":False},sort_keys=True))
-                return 0
+                return 3 if getattr(a,"_stress_hold",False) else 0
             print(json.dumps({"status":"NO_CHANGE_ALREADY_PUBLISHED",
                   "provenance":identity,"model_refreshed":False,
                   "actions_dispatched":False,"public_deployment":False},sort_keys=True))
-            return 0
+            return 3 if getattr(a,"_stress_hold",False) else 0
         report={"status":"DRAFT_REVIEW_ONLY","pr":combined["number"],
                 "head":combined["head"]["sha"],"created":created,
                 "provenance":identity,"public_deployment":False}
@@ -1126,7 +1213,7 @@ def main():
                 a.approved_head=combined["head"]["sha"]
             report=publish(a,combined)
         print(json.dumps(report,sort_keys=True))
-        return 0 if a.publish else 3
+        return 0 if a.publish and not getattr(a,"_stress_hold",False) else 3
     except Hold as e:
         print(json.dumps({"status":"HOLD","reason":str(e),
                           "public_deployment_certified":False},sort_keys=True))

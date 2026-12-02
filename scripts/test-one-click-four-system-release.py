@@ -813,6 +813,40 @@ class ReleaseSafety(unittest.TestCase):
             with self.assertRaisesRegex(mod.Hold,"PAGES_REQUIRED_DEPLOY_STEPS"):
                 mod.pages_certified(run,commit)
 
+    def test_stress_aggregate_uses_exact_completed_host_ci_log(self):
+        source="a"*40; platform="b"*40
+        payload={"schema":"SLACKQUANT_STRESS_LIVE_EVIDENCE_V1","system":"SCENARIO_STRESS_LAB",
+                 "dataAsOf":"2026-12-01","canonicalVersion":"0.1.73"}
+        old={**payload,"dataAsOf":"2026-11-30"}
+        manifest={"artifact":"MULTI_ASSET_SCENARIO_STRESS_LAB_PUBLIC_RELEASE",
+                  "data_as_of_date":"2026-12-01","canonical_version":"0.1.73"}
+        def api(path,method="GET",data=None):
+            self.assertEqual(method,"GET")
+            if path.endswith("/main"):return {"object":{"sha":source}}
+            if "/runs?" in path:return {"workflow_runs":[{"id":1,"head_sha":source,
+                "name":"Verify governed Stress public deployment candidate","event":"push",
+                "status":"completed","conclusion":"success"}]}
+            if "/jobs?" in path:return {"jobs":[{"id":2,"name":"release-audit-and-public-ui-smoke",
+                "conclusion":"success","steps":[{"name":"Emit approved aggregate platform evidence from the exact reviewed snapshot","conclusion":"success"}]}]}
+            raise AssertionError(path)
+        log=SimpleNamespace(returncode=0,stdout=("2026-12-02 STRESS_PLATFORM_EVIDENCE_JSON="+json.dumps(payload)+"\n").encode())
+        with patch.object(mod,"gh",side_effect=api),\
+             patch.object(mod,"pinned_public_file",side_effect=[json.dumps(manifest).encode(),json.dumps(old).encode()]),\
+             patch.object(mod.subprocess,"run",return_value=log):
+            raw,identity=mod.stress_source_aggregate(platform,"2026-12-01")
+        self.assertEqual(json.loads(raw),payload)
+        self.assertEqual(identity["source_main"],source)
+        self.assertEqual(identity["job"],2)
+
+    def test_stress_aggregate_failure_does_not_block_other_portfolio_selection(self):
+        args=SimpleNamespace(include_stress=True,expected_market_close="2026-12-01")
+        selected=("a"*40,{},{"portfolio":"b"*40},{})
+        with patch.object(mod,"_portfolio_source_inputs",return_value=selected),\
+             patch.object(mod,"stress_source_aggregate",side_effect=mod.Hold("STRESS_NOT_READY")):
+            result=mod.source_inputs(args)
+        self.assertEqual(result,selected)
+        self.assertTrue(args._stress_hold)
+
     def test_no_commands_triggered_by_import(self):
         self.assertEqual(mod.MARKER,"SLACKQUANT_ONE_PAGES_FOUR_SYSTEM_V1")
 
