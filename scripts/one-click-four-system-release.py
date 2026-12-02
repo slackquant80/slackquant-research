@@ -607,7 +607,10 @@ def choose_current_inputs(args):
     for path in (PDS_MARK,PDS_BINDING,ADAA_SNAPSHOT,EQUITY_OVERLAY,F2R_TARGET):
         if path not in main_tree:
             raise Hold("CURRENT_PUBLIC_SNAPSHOT_INCOMPLETE: "+path)
+    independent=getattr(args,"independent_only",False)
     expected=getattr(args,"expected_market_close","") or ""
+    if independent and not expected:
+        raise Hold("INDEPENDENT_REQUIRED_MARKET_CLOSE_MISSING")
     if expected and not re.fullmatch(r"20\d{2}-\d{2}-\d{2}",expected):
         raise Hold("OPERATOR_REQUIRED_MARKET_CLOCK_INVALID")
     # The source-owned PDS/ADAA/Equity review workflows run asynchronously.
@@ -617,8 +620,14 @@ def choose_current_inputs(args):
     published_eq_clock=_market_clock_from_blob(EQUITY_OVERLAY,main_tree[EQUITY_OVERLAY])
     while True:
         reviews=open_pulls()
-        pds, rp=reviewed_overlay("pds",main_tree,reviews)
-        adaa, ra=reviewed_overlay("adaa",main_tree,reviews)
+        if independent:
+            # Preserve the incumbent pair byte-for-byte; no legacy promotion or
+            # claim that its clock has advanced. Independent sources retain
+            # their existing receiver, rights, and exact market-clock checks.
+            pds, rp, adaa, ra={},[],{},[]
+        else:
+            pds, rp=reviewed_overlay("pds",main_tree,reviews)
+            adaa, ra=reviewed_overlay("adaa",main_tree,reviews)
         if set(pds).intersection(adaa):
             raise Hold("PDS_ADAA_CANDIDATE_PATH_CONFLICT")
         desired_floor=_market_clock_from_blob(
@@ -630,7 +639,7 @@ def choose_current_inputs(args):
         eq, equity_reviews=reviewed_overlay("equity",main_tree,reviews)
         desired_eq=_market_clock_from_blob(
             EQUITY_OVERLAY,eq.get(EQUITY_OVERLAY,main_tree[EQUITY_OVERLAY]))
-        needed=(expected and (desired_floor<expected or desired_eq<expected))
+        needed=(expected and (desired_eq<expected or (not independent and desired_floor<expected)))
         waiting=(needed or desired_floor>desired_eq)
         if not waiting:
             break
@@ -665,7 +674,8 @@ def choose_current_inputs(args):
         raw=pinned_public_file(HOST,F2R_TARGET,main)
     clocks=assert_common_market_clock(merged_pds,merged_eq,raw)
     if expected:
-        for key in ("PDS",*(("F2R_COMPLETED",) if "F2R_COMPLETED" in clocks else ("F2R_MTD","F2R_PREVIEW")),"EQUITY"):
+        required_keys=(*( () if independent else ("PDS",)),*(("F2R_COMPLETED",) if "F2R_COMPLETED" in clocks else ("F2R_MTD","F2R_PREVIEW")),"EQUITY")
+        for key in required_keys:
             if clocks[key]<expected:
                 raise Hold("CANDIDATE_BELOW_OPERATOR_REQUIRED_CLOSE_"+key+
                            ": required="+expected+" observed="+clocks[key])
@@ -674,6 +684,7 @@ def choose_current_inputs(args):
        "f2r":{"review":source_approved,"source_main":f2r_main,"blob":source_blob},
        "equity":equity_reviews,
     }
+    if independent: identity["mode"]="INDEPENDENT_ONLY_PAIR_UNCHANGED"
     changed={**pds,**adaa,**eq}
     if source_blob!=main_tree[F2R_TARGET]:
         changed[F2R_TARGET]=source_blob
@@ -771,6 +782,8 @@ def _check_paired_core(main_tree, updates):
 
 def stage(args):
     main,main_tree,updates,identity=source_inputs(args)
+    if getattr(args,"independent_only",False) and not set(updates)<=(EQUITY_PATHS|{F2R_TARGET,F2R_EVIDENCE,RAMA_TARGET}):
+        raise Hold("INDEPENDENT_ONLY_PATH_SCOPE")
     if updates:
         _check_paired_core(main_tree, updates)
     if not updates:
@@ -778,6 +791,7 @@ def stage(args):
         return None,identity,False
     ident=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()[:16]
     branch=("review/rama-one-pages-" if getattr(args,"rama_only",False)
+            else "review/independent-one-pages-" if getattr(args,"independent_only",False)
             else "review/four-system-one-pages-")+ident
     matches=[x for x in open_pulls() if x["head"]["ref"]==branch]
     if len(matches)>1: raise Hold("DUPLICATE_COMBINED_RELEASE")
@@ -787,7 +801,7 @@ def stage(args):
             MARKER not in (combined.get("body") or "") or
             json.dumps(identity,sort_keys=True) not in (combined.get("body") or "")):
             raise Hold("EXISTING_COMBINED_REVIEW_BASE_OR_PROVENANCE_HOLD")
-        if "rama" in identity or F2R_EVIDENCE in updates:
+        if "rama" in identity or F2R_EVIDENCE in updates or getattr(args,"independent_only",False):
             reviewed=tree(HOST,combined["head"]["sha"])
             actual={k:v for k,v in reviewed.items() if main_tree.get(k)!=v}
             if actual!=updates or set(main_tree)-set(reviewed):
@@ -840,6 +854,7 @@ def stage(args):
         {"base_tree":base_commit["tree"]["sha"],"tree":elements})["sha"]
     commit=gh(f"repos/{HOST}/git/commits","POST",
         {"message":("Stage source-owned RAMA data only" if getattr(args,"rama_only",False)
+                    else "Stage independent source-owned updates; preserve pair" if getattr(args,"independent_only",False)
                     else "Stage source-owned current five-system data only" if "rama" in identity
                     else "Stage source-owned current four-system data only"),
          "tree":candidate_tree,"parents":[main]})["sha"]
@@ -849,6 +864,7 @@ def stage(args):
        "MUST PASS prior to one public release. No model compute.")
     combined=gh(f"repos/{HOST}/pulls","POST",
          {"title":("Reviewed current RAMA one-Pages release " if getattr(args,"rama_only",False)
+                   else "Reviewed independent one-Pages release " if getattr(args,"independent_only",False)
                    else "Reviewed current five-system one-Pages release " if "rama" in identity
                    else "Reviewed current four-system one-Pages release ")+ident,
           "head":branch,"base":"main","body":body,"draft":True})
@@ -984,7 +1000,10 @@ def publish(args,combined):
     proposed_tree = tree(HOST, head)
     if set(base_tree) - set(proposed_tree):
         raise Hold('PAIRED_CORE_RELEASE_TREE_DELETIONS')
-    _check_paired_core(base_tree, {k:v for k,v in proposed_tree.items() if base_tree.get(k)!=v})
+    delta={k:v for k,v in proposed_tree.items() if base_tree.get(k)!=v}
+    if getattr(args,"independent_only",False) and not set(delta)<=(EQUITY_PATHS|{F2R_TARGET,F2R_EVIDENCE,RAMA_TARGET}):
+        raise Hold("INDEPENDENT_PREMERGE_PATH_SCOPE")
+    _check_paired_core(base_tree,delta)
     try:
         check_f2r_evidence_transition(base_tree, proposed_tree,
             lambda sha:pinned_git_blob_bytes(HOST,sha))
@@ -1027,10 +1046,13 @@ def main():
     p.add_argument("--rama-approval-sha256")
     p.add_argument("--rama-operator-consent",action="store_true")
     p.add_argument("--rama-only",action="store_true")
+    p.add_argument("--independent-only",action="store_true",help="Update only eligible independent strategies; preserve incumbent ADAA/PDS")
     p.add_argument("--wait-seconds",type=int,default=900)
     p.add_argument("--expected-market-close",default="",
                    help="Source-owned PDS validated completed US market close")
     a=p.parse_args()
+    if a.independent_only and (a.rama_only or not a.expected_market_close):
+        p.error("independent-only requires an explicit market close and is not RAMA-only")
     if a.publish and not a.stage:
         p.error("publishing requires --stage")
     if a.approved_head and not HEX40.fullmatch(a.approved_head):
