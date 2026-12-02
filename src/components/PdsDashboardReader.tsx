@@ -187,6 +187,46 @@ function addRiskColumns(doc: Document) {
   overview.closest("article")?.append(note);
 }
 
+// Calendar YTD is the return from the prior year's final close, including
+// the current month's available mark. Do not expose the first return date
+// as a valuation baseline.
+function restoreCalendarYtd(doc: Document) {
+  const table=doc.querySelector<HTMLTableElement>("#overview");
+  if(!table?.tHead?.rows[0]||!table.tBodies[0])return;
+  const headers=tableHeaders(table), yi=headers.indexOf("Completed YTD"), di=headers.indexOf("YTD from");
+  if(yi<0||di<0)return;
+  type Daily = {date:string;wealth:number};
+  type Series = {completed_daily?:Daily[];current_mtd?:number|null;current_through?:string;end?:string};
+  const data=(doc.defaultView as unknown as {PDL_DATA?:{meta?:{portfolio_version_lineage?:{market_through?:string}};cockpit?:{full?:Record<string,Series>}}})?.PDL_DATA;
+  const keys:Record<string,string>={"PDS Core · USD":"CORE_USD","PDS Adaptive · USD":"ADAPTIVE_USD","Core + Dynamic FX · KRW":"CORE_DYNAMIC_KRW","Adaptive + Dynamic FX · KRW":"ADAPTIVE_DYNAMIC_KRW"};
+  const market=data?.meta?.portfolio_version_lineage?.market_through;
+  const year=market?.slice(0,4);
+  const priorYear=year?String(Number(year)-1):"";
+  const rows=Array.from(table.tBodies[0].rows);
+  if(!year||!market||!/^\d{4}-\d{2}-\d{2}$/.test(market)||!rows.every(row=>keys[cellText(row.cells[0])]))return;
+  const outcomes=rows.map(row=>{
+    const series=data?.cockpit?.full?.[keys[cellText(row.cells[0])]];
+    const daily=series?.completed_daily??[],last=daily[daily.length-1];
+    const base=[...daily].reverse().find(p=>p.date.startsWith(priorYear+"-12-"));
+    if(!base||base.date<priorYear+"-12-28"||!last||last.date!==series?.end||!Number.isFinite(base.wealth)||base.wealth<=0||!Number.isFinite(last.wealth)||last.wealth<=0||last.date<base.date)return null;
+    if(last.date===market)return last.wealth/base.wealth-1;
+    if(series.current_through!==market||typeof series.current_mtd!=="number"||!Number.isFinite(series.current_mtd)||series.current_mtd<=-1||last.date.slice(0,7)>=market.slice(0,7))return null;
+    return last.wealth/base.wealth*(1+series.current_mtd)-1;
+  });
+  table.tHead.rows[0].cells[yi].textContent="YTD";
+  table.tHead.rows[0].deleteCell(di);
+  rows.forEach((row,i)=>{
+    const value=outcomes[i],cell=row.cells[yi];
+    cell.textContent=value===null?"—":(100*value).toFixed(2)+"%";
+    cell.dataset.raw=cell.textContent;
+    row.deleteCell(di);
+  });
+  const note=doc.createElement("p");
+  note.className="pds-reader-context";
+  note.textContent="YTD: return since the prior calendar year’s final trading close, including the current MTD when available. Through "+market+". A dash indicates unavailable year-end or current valuation.";
+  table.closest("article")?.append(note);
+}
+
 function recentReturns(doc: Document): HTMLElement | null {
   const source = doc.querySelector<HTMLTableElement>("#monthly");
   if (!source?.tHead || !source.tBodies[0]) return null;
@@ -424,6 +464,7 @@ function arrangeCore(doc: Document) {
   architecture.classList.add("pds-reader-architecture");
   architecture.insertBefore(flow, architecture.querySelector("h3")?.nextSibling ?? null);
   addRiskColumns(doc);
+  restoreCalendarYtd(doc);
   addExposureBars(doc, weights);
   restoreWealthAxes(doc, wealth);
   const heading = panel.querySelector<HTMLElement>(":scope > h2");
@@ -462,7 +503,7 @@ function markReturnCells(doc: Document) {
     const headers = tableHeaders(table);
     for (const row of Array.from(table.tBodies[0]?.rows ?? [])) {
       for (let i = 1; i < row.cells.length; i++) {
-        if (selector === "#overview" && !["Current MTD", "Completed YTD", "Latest completed month", "CAGR", "MDD"].includes(headers[i])) continue;
+        if (selector === "#overview" && !["Current MTD", "YTD", "Completed YTD", "Latest completed month", "CAGR", "MDD"].includes(headers[i])) continue;
         const value = cellText(row.cells[i]);
         if (!/^[+-]?\d+(?:\.\d+)?%/.test(value)) continue;
         const n = Number.parseFloat(value);
