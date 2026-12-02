@@ -154,6 +154,27 @@ function polishTfaaChart(doc:Document,id:string,series:ChartSeries[]) {
   }
   svg.dataset.sqCalendarAxis="true";
 }
+// The source matrix can switch between calendar and execution-to-execution
+// periods. Only a contiguous, incomplete calendar year is Completed YTD.
+function polishTfaaCalendarTables(doc:Document,completedThrough:string) {
+  const mode=doc.getElementById("period-mode") as HTMLSelectElement|null;
+  if(mode?.value!=="calendar"||!/^\d{4}-\d{2}-\d{2}$/.test(completedThrough))return;
+  const year=completedThrough.slice(0,4),month=Number(completedThrough.slice(5,7));
+  if(month<1||month>=12)return;
+  const row=Array.from(doc.querySelectorAll<HTMLTableRowElement>("#matrix tbody tr")).find(r=>r.cells[0]?.textContent?.trim()===year);
+  if(!row||row.cells.length!==14)return;
+  const months=Array.from(row.cells).slice(1,13);
+  if(!months.every((cell,i)=>i<month
+    ? /^[+-]?\d+(?:\.\d+)?%$/.test(cell.textContent?.trim()??"")&&!cell.querySelector(".partial-mark")
+    : cell.textContent?.trim()==="—"))return;
+  const annual=Array.from(doc.querySelectorAll<HTMLTableRowElement>("#annual tbody tr")).find(r=>r.cells[0]?.textContent?.trim()===year);
+  if(!annual||annual.cells[annual.cells.length-1]?.textContent?.trim()!=="Partial")return;
+  row.cells[0].textContent=year+" · Completed YTD";
+  annual.cells[annual.cells.length-1].textContent="Completed YTD";
+  const note=doc.getElementById("annual-note");
+  if(note)note.textContent="Completed calendar-year returns; Completed YTD through "+completedThrough+" excludes current MTD. Partial first years retain their actual coverage.";
+}
+
 function polishTfaa(doc:Document,w:ChartWindow,through:string,completedThrough:string,ready:boolean) {
   const kpis=doc.getElementById("kpis");
   if(!kpis||!w.chart||!w.drawCharts)return false;
@@ -169,6 +190,10 @@ function polishTfaa(doc:Document,w:ChartWindow,through:string,completedThrough:s
     const cell=row.querySelector("td:first-child");if(cell)cell.textContent=normalize(cell.textContent??"");
   }
   if(doc.documentElement.dataset.sqTfaaReader==="true")return true;
+  polishTfaaCalendarTables(doc,completedThrough);
+  for(const id of ["matrix-policy","period-mode"]){
+    doc.getElementById(id)?.addEventListener("change",()=>polishTfaaCalendarTables(doc,completedThrough));
+  }
   const original=w.chart;
   w.chart=function(id,series,fmt){original.call(w,id,series,fmt);polishTfaaChart(doc,id,series);};
   doc.documentElement.dataset.sqTfaaReader="true";
