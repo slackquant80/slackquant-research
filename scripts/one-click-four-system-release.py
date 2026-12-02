@@ -644,10 +644,15 @@ def reviewed_pair_overlay(args, main, main_tree):
         raise Hold("PAIRED_SOURCE_REVIEW_MISSING")
     review_raw=review_path.read_bytes()
     review=json.loads(review_raw)
+    basis=(review.get("contract"),review.get("status"))
     if (hashlib.sha256(review_raw).hexdigest()!=receipt["source_review_sha256"]
-        or review.get("contract")!="ADAA_PDS_INDEPENDENT_SOURCE_REVIEW_V2"
-        or review.get("status")!="PASS_SOURCE_RIGHTS_RAW_PARITY_REVIEW_ONLY"):
+        or basis not in (("ADAA_PDS_INDEPENDENT_SOURCE_REVIEW_V2","PASS_SOURCE_RIGHTS_RAW_PARITY_REVIEW_ONLY"),
+                         ("ADAA_PDS_RECURRING_MODEL_POLICY_INTAKE_V1","EXISTING_MODEL_OUTPUT_SCOPE_INTAKE_ONLY"))):
         raise Hold("PAIRED_EXISTING_REVIEW_NOT_BOUND")
+    if basis[0]=="ADAA_PDS_RECURRING_MODEL_POLICY_INTAKE_V1":
+        policy=pinned_public_file(HOST,gate.PUBLIC_MODEL_POLICY,main)
+        if review.get("owner_policy_raw","").encode("utf-8")!=policy:
+            raise Hold("PAIRED_RECURRING_MAIN_POLICY_CHANGED")
     # Run the existing exact paired receiver in an isolated current platform tree.
     # No private files or review envelopes are copied into the public repository.
     def run(cmd, cwd):
