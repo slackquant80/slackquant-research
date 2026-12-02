@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DashboardPublicationFrame } from "@/components/DashboardPublicationFrame";
+import { PortfolioDisplayReader } from "@/components/PortfolioDisplayReader";
 import { getAdaaPublishedDates, getLiveSystemEvidence, getPublishedCoreVersion } from "@/lib/liveSystemEvidence";
 export const metadata: Metadata = {
   title: "ADAA Public Dashboard — SlackQuant",
@@ -15,5 +16,5 @@ export default function AdaaDashboardPage() {
     {label:"Market data through",value:dates.market},
     {label:"Effective signal",value:dates.signal},
     {label:"Execution close",value:dates.execution}
-  ]}><iframe src="/assets/systems/adaa/index.html" title="ADAA Public Dashboard" loading="eager" referrerPolicy="no-referrer" /></DashboardPublicationFrame>;
+  ]}><PortfolioDisplayReader kind="adaa" src="/assets/systems/adaa/index.html" title="ADAA Public Dashboard" /></DashboardPublicationFrame>;
 }

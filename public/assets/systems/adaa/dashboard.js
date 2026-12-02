@@ -21,29 +21,34 @@
   $('#component-roster').innerHTML=table(roster.entries.map(x=>({'Strategy':x.id==='RAMA'?'TFAA · Threefold Asset Allocation':x.id==='F2R'?'MVAR · Multi-View Asset Rotation':x.id===x.name?x.id:x.id+' · '+x.name,'Research origin':x.origin,'Decision role':x.role})),['Strategy','Research origin','Decision role']);
   const links=document.createElement('p');
   roster.entries.filter(x=>x.system_url).forEach(x=>{
-    if(!['/systems/tfaa/','/systems/mvar/'].includes(x.system_url))return;
+    if(!['/systems/tfaa/','/systems/mvar/','/systems/rama/','/systems/f2r/'].includes(x.system_url))return;
     const a=document.createElement('a');a.href=x.id==='RAMA'?'/systems/tfaa/':x.id==='F2R'?'/systems/mvar/':x.system_url;a.target='_blank';a.rel='noopener';a.textContent=(x.id==='RAMA'?'TFAA':x.id==='F2R'?'MVAR':x.id)+' system and research';links.appendChild(a);links.appendChild(document.createTextNode('  ·  '));
   });
   $('#component-roster').appendChild(links);
   const period=p.supportStart+' → '+p.supportEnd;
+  const hasMtd=typeof d.current_mtd_usd==='number'&&Number.isFinite(d.current_mtd_usd)&&d.current_mtd_usd>-1&&/^\d{4}-\d{2}-\d{2}$/.test(d.current_mtd_through||'');
+  const valuationThrough=hasMtd?d.current_mtd_through:p.supportEnd, year=valuationThrough.slice(0,4);
+  const months=r.monthly.filter(z=>z.month.startsWith(year+'-'));
+  const yearCoverage=p.supportStart.slice(0,4)<year&&months.length===Number(valuationThrough.slice(5,7))-(hasMtd?1:0)&&months.every((z,i)=>z.month===year+'-'+String(i+1).padStart(2,'0')&&Number.isFinite(z.net_return)&&z.net_return>-1);
+  const currentYtd=yearCoverage?months.reduce((w,z)=>w*(1+z.net_return),1)*(hasMtd?1+d.current_mtd_usd:1)-1:null;
   $('#snapshot-status').textContent=shadow?'REVIEW ONLY':'CURRENT DATA';
-  $('#kpi-primary').innerHTML=[kpi('Official Signal',c.official_signal_month,'Effective target'),kpi('Current MTD · USD',pct(d.current_mtd_usd),ready?'New calendar month not started':p.supportEnd+' → '+d.current_mtd_through),kpi('Next Target',ready?'TARGET READY':pending?'PENDING':'PREVIEW',ready?'Awaiting execution':pending?'Waiting for unemployment-rate information':'Provisional'),kpi('Completed Through',p.supportEnd),kpi('Market Through',c.market_data_through)].join('');
+  $('#kpi-primary').innerHTML=[kpi('Official Signal',c.official_signal_month,'Effective target'),kpi('Current MTD · USD',pct(d.current_mtd_usd),d.current_mtd_usd==null?'Awaiting first completed mark':p.supportEnd+' → '+d.current_mtd_through),kpi('Next Target',ready?'TARGET READY':pending?'PENDING':'PREVIEW',ready?'Awaiting execution':pending?'Waiting for unemployment-rate information':'Provisional'),kpi('Completed Through',p.supportEnd),kpi('Market Through',c.market_data_through)].join('');
   $('#clock-meta').innerHTML=[['Effective execution close',c.executable_common_close],['Market close',c.market_data_through],['Next execution close',ready?c.ready_execution_close:'Not finalized']].map(([k,v])=>`<div class="clock-meta-item"><span class="clock-meta-label">${esc(k)}</span><strong class="clock-meta-value">${esc(v)}</strong></div>`).join('');
   $('#kpi-secondary').innerHTML=[kpi('USD Core CAGR',pct(m.cagr),period),kpi('Annualized Volatility',pct(m.annVol)),kpi('Maximum Drawdown',pct(m.mdd))].join('');
   $('#overview-kpis').innerHTML=[kpi('Cumulative Return',pct(m.cumulativeReturn)),kpi('CAGR',pct(m.cagr)),kpi('Sharpe (Rf=0)',num(m.sharpe)),kpi('MDD',pct(m.mdd)),kpi('Calmar',num(m.calmar))].join('');
   $('#portfolio-state').innerHTML=table(S.portfolio_state.map(z=>({'Asset':z.Asset,'Official Target':z.Official_Target,'Current Weight':z.Current_Drift,[next]:z[field],[next+' Δ']:z[delta]})),['Asset','Official Target','Current Weight',next,next+' Δ'],(v,k)=>k==='Asset'?v:pct(v,1));
-  $('#decision-clock').innerHTML=`<div class="status-row"><span class="badge">OFFICIAL</span><span class="badge preview">${ready?'TARGET READY':pending?'PENDING':'PREVIEW'}</span></div><div class="contract-grid">${row('Effective signal',c.official_signal_month)}${row('Effective execution',c.executable_common_close)}${row('Market close',c.market_data_through)}${row('Completed performance period',period)}${row('Current MTD through',d.current_mtd_through)}${row('Next scheduled execution',ready?c.ready_execution_close:'Not finalized')}</div><p class="preview-reason">${ready?'The completed next target is not yet executed. No new calendar-month MTD exists.':pending?'Preview pending: the required unemployment-rate information used by LAA is not yet available. Official targets and performance remain available.':'The next target remains provisional until month-end.'} USD Core only; PDS manages portfolio-level risk and currency implementation.</p>`;
+  $('#decision-clock').innerHTML=`<div class="status-row"><span class="badge">OFFICIAL</span><span class="badge preview">${ready?'TARGET READY':pending?'PENDING':'PREVIEW'}</span></div><div class="contract-grid">${row('Effective signal',c.official_signal_month)}${row('Effective execution',c.executable_common_close)}${row('Market close',c.market_data_through)}${row('Completed performance period',period)}${row('Current MTD through',hasMtd?d.current_mtd_through:'Unavailable')+row('Current YTD · USD',pct(currentYtd))}${row('Next scheduled execution',ready?c.ready_execution_close:'Not finalized')}</div><p class="preview-reason">${ready?'The completed next target is not yet executed. Current MTD reflects the prior effective portfolio until the execution close.':pending?'Preview pending: the required unemployment-rate information used by LAA is not yet available. Official targets and performance remain available.':'The next target remains provisional until month-end.'} USD Core only; PDS manages portfolio-level risk and currency implementation.</p><p class="note">Current MTD: prior month-end close to latest valid mark. Current YTD: prior year-end close to ${esc(valuationThrough)}${hasMtd?' · includes current MTD':' · latest completed valuation; no newer MTD available'}. Completed performance excludes current MTD.</p>`;
   $('#footer-meta').textContent=`Signal ${c.official_signal_month} · Performance ${p.supportEnd} · Market ${c.market_data_through}`;
   $('#performance-asof').textContent='Completed USD performance · '+period;
   // Use the already-published shared Core ledger; do not copy or reconstruct model returns.
-  let benchmarkState='idle', benchmarks=[];
+  let benchmarkState='idle', benchmarks=[], performanceKey='summary';
   function chart(){
     const host=$('#performance-chart');
     if(benchmarkState==='idle'){
       benchmarkState='loading';
-      fetch('../../../data/systems/pds/public_core_performance_path.csv',{cache:'no-cache'})
-        .then(r=>{if(!r.ok)throw Error('Reference data unavailable');return r.text();})
-        .then(raw=>{
+      Promise.all(['public_core_performance_path.csv','public_core_performance_summary.csv','public_core_calendar_returns.csv'].map(file=>
+        fetch('../../../data/systems/pds/'+file,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Reference data unavailable');return r.text();})
+      )).then(([raw,summaryRaw,annualRaw])=>{
           const ids=['PDS_ACTIVE_CORE','SPY_AGG_60_40','BIL_CASH'];
           const by=Object.fromEntries(ids.map(k=>[k,new Map()]));
           const lines=raw.trim().split(/\r?\n/);
@@ -62,19 +67,50 @@
             if(!ids.every(id=>by[id].has(months[i]))||!close(by.PDS_ACTIVE_CORE.get(months[i]).v,p.path[i].primary))throw Error('Core lineage mismatch');
           }
           if(!close(by.PDS_ACTIVE_CORE.get(months[1]).v/(1+by.PDS_ACTIVE_CORE.get(months[1]).r),p.path[0].primary))throw Error('Core initial mark mismatch');
+          const readRows=(raw,header,keyIndex,idIndex)=>{
+            const lines=raw.trim().split(/\r?\n/);
+            if(lines.shift()!==header)throw Error('Reference schema');
+            const maps=Object.fromEntries(ids.map(id=>[id,new Map()]));
+            for(const line of lines){
+              const fields=line.split(','), id=fields[idIndex];
+              if(!maps[id])continue;
+              const key=fields[keyIndex];
+              if(maps[id].has(key))throw Error('Duplicate reference row');
+              maps[id].set(key,fields);
+            }
+            return maps;
+          };
+          const summaries=readRows(summaryRaw,'series_id,display_name,months,start_holding_month,end_holding_month,start_date,end_date,days,cagr,ann_vol,sharpe_rf0,max_drawdown,calmar,cumulative_return,terminal_wealth,series_role',0,0);
+          const annual=readRows(annualRaw,'year,series_id,display_name,annual_return,months_observed,series_role',0,1);
+          const metricKeys=['cagr','annVol','sharpe','mdd','calmar','cumulativeReturn'];
+          for(const id of ids){
+            const sr=summaries[id].get(id);
+            if(!sr||Number(sr[2])!==n-1||sr[3]!==months[1]||sr[4]!==months[n-1]||sr[6]!==p.supportEnd||!sr.slice(8,15).every(v=>v!==''&&Number.isFinite(Number(v))))throw Error('Reference summary support');
+            if(annual[id].size!==r.annual.length)throw Error('Annual reference support');
+            for(const z of r.annual){
+              const ar=annual[id].get(String(z.year));
+              if(!ar||Number(ar[4])!==z.months_observed||ar[3]===''||!Number.isFinite(Number(ar[3])))throw Error('Annual reference coverage');
+              if(id==='PDS_ACTIVE_CORE'&&!close(Number(ar[3]),z.net_return))throw Error('Annual core mismatch');
+            }
+            if(id==='PDS_ACTIVE_CORE'&&!metricKeys.every((key,i)=>close(Number(sr[8+i]),m[key])))throw Error('Core summary mismatch');
+          }
+          if(r.monthly.length!==n-1||!r.monthly.every(z=>by.PDS_ACTIVE_CORE.has(z.month)&&close(by.PDS_ACTIVE_CORE.get(z.month).r,z.net_return)))throw Error('Monthly core mismatch');
           benchmarks=[['SPY_AGG_60_40','SPY/AGG 60/40','line-6040'],['BIL_CASH','BIL cash','line-kr']].map(([id,label,style])=>{
             const m=by[id],first=m.get(months[1]),base=first.v/(1+first.r);
-            return {label,style,values:[1,...months.slice(1).map(k=>m.get(k).v/base)]};
+            return {label,style,values:[1,...months.slice(1).map(k=>m.get(k).v/base)],metrics:summaries[id].get(id).slice(8,14).map(Number),monthly:m,annual:annual[id]};
           });
           benchmarkState='ready';
         }).catch(()=>{benchmarkState='unavailable';})
-        .finally(()=>{if($('#tab-overview').classList.contains('active'))chart();});
+        .finally(()=>{performance(performanceKey);if($('#tab-overview').classList.contains('active'))chart();});
     }
     const initial=p.path[0].primary;
     const series=[{label:'ADAA Core · USD',style:'line-unhedged',values:p.path.map(z=>z.primary/initial)},...benchmarks];
     const values=series.flatMap(s=>s.values), W=Math.max(320,host.clientWidth||800), H=Math.max(220,host.clientHeight-45||300);
-    const lo=Math.min(...values),hi=Math.max(...values),span=Math.max(hi-lo,.00001),x=i=>48+(W-60)*i/Math.max(p.path.length-1,1),y=v=>15+(H-45)*(1-(v-lo)/span);
-    const ticks=Array.from({length:5},(_,i)=>lo+span*i/4).map(v=>'<line class="chart-grid" x1="48" x2="'+(W-12)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="chart-label" x="3" y="'+(y(v)+4)+'">'+v.toFixed(2)+'x</text>').join('');
+    const lo=Math.min(...values),hi=Math.max(...values),rough=Math.max((hi-lo)/5,.000001),mag=10**Math.floor(Math.log10(rough));
+    const step=([1,2,5,10].find(n=>n*mag>=rough)??10)*mag,lower=Math.floor(lo/step+1e-10),upper=Math.max(lower+1,Math.ceil(hi/step-1e-10));
+    const axisLo=lower*step,axisHi=upper*step,span=axisHi-axisLo,decimals=Math.min(6,Math.max(1,Math.ceil(-Math.log10(step))));
+    const x=i=>48+(W-60)*i/Math.max(p.path.length-1,1),y=v=>15+(H-45)*(1-(v-axisLo)/span);
+    const ticks=Array.from({length:upper-lower+1},(_,i)=>(lower+i)*step).map(v=>'<line class="chart-grid" x1="48" x2="'+(W-12)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="chart-label" x="41" text-anchor="end" y="'+(y(v)+4)+'">'+v.toFixed(decimals)+'x</text>').join('');
     const count=W<520?4:7,indices=[...new Set(Array.from({length:count},(_,i)=>Math.round(i*(p.path.length-1)/(count-1))))];
     const labels=indices.map(i=>'<text class="chart-label" x="'+x(i)+'" y="'+(H-5)+'" text-anchor="'+(i===0?'start':i===p.path.length-1?'end':'middle')+'">'+esc(p.path[i].date.slice(0,7))+'</text>').join('');
     const legend=series.map(s=>'<span><i class="legend-dot '+s.style+'"></i>'+esc(s.label)+'</span>').join('');
@@ -83,11 +119,33 @@
     host.innerHTML='<div class="legend">'+legend+'</div><div class="note">'+esc(notice)+'</div><div class="chart-canvas"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="ADAA Core and aligned USD market references">'+ticks+paths+labels+'</svg></div>';
   }
   function performance(key){
+    performanceKey=key;
+    const labels=benchmarks.map(b=>b.label);
     let rows,cols;
-    if(key==='annual'){rows=r.annual.slice().reverse().map(z=>({'Year':z.year,'Completed months':z.months_observed,'USD return':pct(z.net_return),'Coverage':z.months_observed===12?'Full year':'Partial year'}));cols=['Year','Completed months','USD return','Coverage'];}
-    else if(key==='monthly'){rows=r.monthly.slice().reverse().map(z=>({'Holding month':z.month,'USD return':pct(z.net_return)}));cols=['Holding month','USD return'];}
-    else{rows=[['Cumulative Return',pct(m.cumulativeReturn)],['CAGR',pct(m.cagr)],['Annualized Volatility',pct(m.annVol)],['Sharpe (Rf=0)',num(m.sharpe)],['Maximum Drawdown',pct(m.mdd)],['Calmar',num(m.calmar)]].map(([a,b])=>({'Metric':a,'USD Core':b}));cols=['Metric','USD Core'];}
-    $('#performance-table').innerHTML=table(rows,cols);
+    if(key==='annual'){
+      rows=r.annual.slice().reverse().map(z=>({'Year':z.year,'Completed months':z.months_observed,'ADAA Core':pct(z.net_return),...Object.fromEntries(benchmarks.map(b=>[b.label,pct(Number(b.annual.get(String(z.year))[3]))])),'Coverage':z.months_observed===12?'Full year':String(z.year)===p.supportEnd.slice(0,4)?'Completed YTD':'Partial year'}));
+      cols=['Year','Completed months','ADAA Core',...labels,'Coverage'];
+    }else if(key==='monthly'){
+      rows=r.monthly.slice().reverse().map(z=>({'Holding month':z.month,'ADAA Core':pct(z.net_return),...Object.fromEntries(benchmarks.map(b=>[b.label,pct(b.monthly.get(z.month).r)]))}));
+      cols=['Holding month','ADAA Core',...labels];
+    }else{
+      const spec=[['Cumulative Return','cumulativeReturn',5,pct],['CAGR','cagr',0,pct],['Annualized Volatility','annVol',1,pct],['Sharpe (Rf=0)','sharpe',2,num],['Maximum Drawdown','mdd',3,pct],['Calmar','calmar',4,num]];
+      rows=spec.map(([label,k,i,fmt])=>({'Metric':label,'ADAA Core':fmt(m[k]),...Object.fromEntries(benchmarks.map(b=>[b.label,fmt(b.metrics[i])]))}));
+      cols=['Metric','ADAA Core',...labels];
+    }
+    const note=benchmarkState==='ready'?(key==='summary'?'USD statistics from the published series. Core includes the initial partial month; market references begin at their own initial market close. Cumulative chart is rebased to the first common month-end.':'USD returns over the same completed calendar months; current MTD excluded.'):'Aligned market references '+(benchmarkState==='unavailable'?'unavailable; Core shown alone.':'loading…');
+    const host=$('#performance-table');
+    host.innerHTML='<p class="note">'+esc(note)+'</p>'+table(rows,cols);
+    host.querySelectorAll('tbody tr').forEach(tr=>{
+      const cells=tr.querySelectorAll('td');
+      const primary=cols.indexOf('ADAA Core');
+      if(cells[primary])cells[primary].classList.add('highlight');
+      if(key!=='summary')for(let i=primary;i<primary+1+labels.length;i++){
+        const value=parseFloat(cells[i]?.textContent);
+        if(value>0)cells[i].classList.add('positive');
+        if(value<0)cells[i].classList.add('negative');
+      }
+    });
   }
   let page=0;
   function allocation(){
@@ -97,7 +155,7 @@
     $('#allocation-history').querySelectorAll('tbody tr').forEach((tr,i)=>{if(['PREVIEW','TARGET_READY'].includes(rows[i].Status))tr.classList.add('adaa-preview-row');});
     $('#allocation-page-label').textContent=sel==='all'?`${all.length} rows`:`Page ${page+1} / ${pages}`;$('#allocation-prev').disabled=page===0;$('#allocation-next').disabled=page===pages-1;
   }
-  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.tab-panel').forEach(t=>t.classList.remove('active'));b.classList.add('active');$('#tab-'+b.dataset.tab).classList.add('active');if(b.dataset.tab==='overview')requestAnimationFrame(chart);}));
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.tab-panel').forEach(t=>t.classList.remove('active'));b.classList.add('active');$('#tab-'+b.dataset.tab).classList.add('active');if(b.dataset.tab==='overview')requestAnimationFrame(chart);window.scrollTo({top:0,behavior:'instant'});}));
   document.querySelectorAll('.subtab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.subtab').forEach(t=>t.classList.remove('active'));b.classList.add('active');performance(b.dataset.subtab);}));
   ['allocation-date-order','allocation-page-size'].forEach(id=>$('#'+id).addEventListener('change',()=>{page=0;allocation();}));
   $('#allocation-prev').addEventListener('click',()=>{page--;allocation();});$('#allocation-next').addEventListener('click',()=>{page++;allocation();});

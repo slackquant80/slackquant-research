@@ -7,8 +7,8 @@ const relatedResources: Record<string, { href: string; label: string }> = {
   "/systems/pds/": { href: "/resources/systems/pds/PDS_System_Documentation_v2.0.pdf", label: "System documentation (PDF)" },
 };
 // The presentation shell does not mutate the independently approved iframe artifact.
-export function DashboardPublicationFrame({ title, href, status, clocks, children }: {
-  title: string; href: string; status: string; clocks: Clock[]; children: ReactNode;
+export function DashboardPublicationFrame({ title, href, status, clocks, performanceNote, children }: {
+  title: string; href: string; status: string; clocks: Clock[]; performanceNote?: string; children: ReactNode;
 }) {
   const resource = relatedResources[href];
   return <div className="sq-publication-frame">
@@ -17,6 +17,7 @@ export function DashboardPublicationFrame({ title, href, status, clocks, childre
       <div className="sq-publication-clocks" aria-label="Publication and portfolio dates">
         {clocks.map(c => <div key={c.label}><small>{c.label}</small><strong>{c.value}</strong></div>)}
       </div>
+      {performanceNote && <p style={{margin:"6px 0 0",fontSize:"0.78rem",lineHeight:1.45,color:"#52657a"}}>{performanceNote}</p>}
     </header>
     <div className="sq-publication-body">{children}</div>
   </div>;

@@ -224,21 +224,49 @@ function renderGlobalProfileControl(){
 }
 function showTip(e,html){tooltip.innerHTML=html;tooltip.style.display='block';tooltip.style.left=(e.clientX+13)+'px';tooltip.style.top=(e.clientY+13)+'px'}
 function hideTip(){tooltip.style.display='none'}
+// Reader-only calendar axes. Portfolio calculations and source observations remain unchanged.
+function readerNiceAxis(lo,hi,integer=false){
+ if(lo===hi){const gap=Math.max(Math.abs(lo)*.02,integer?1:.0001);lo-=gap;hi+=gap}
+ const rough=Math.max((hi-lo)/5,integer?1:1e-10),mag=10**Math.floor(Math.log10(rough));
+ const step=([1,2,2.5,5,10].find(n=>n*mag>=rough)||10)*mag;
+ const lower=Math.floor(lo/step+1e-10),upper=Math.max(lower+1,Math.ceil(hi/step-1e-10));
+ return {step,lower,upper,mag};
+}
+function readerCalendarTicks(labels,maxTicks){
+ const n=labels.length;if(n<2)return n?[{i:0,label:labels[0]}]:[];
+ const first=Date.parse(labels[0]),last=Date.parse(labels[n-1]);
+ if(!Number.isFinite(first)||!Number.isFinite(last)||last<=first)return [{i:0,label:labels[0]},{i:n-1,label:labels[n-1]}];
+ const a=new Date(first),b=new Date(last),years=b.getUTCFullYear()-a.getUTCFullYear(),anchors=[];
+ if(years>=2){
+  const step=Math.max(1,Math.ceil((years+1)/maxTicks));
+  for(let yr=Math.ceil(a.getUTCFullYear()/step)*step;yr<=b.getUTCFullYear();yr+=step){const t=Date.UTC(yr,0,1);if(t>=first&&t<=last)anchors.push([t,String(yr)])}
+ }else{
+  const count=years*12+b.getUTCMonth()-a.getUTCMonth(),step=Math.max(1,Math.ceil((count+1)/maxTicks));
+  for(let i=0;i<=count;i+=step){const t=Date.UTC(a.getUTCFullYear(),a.getUTCMonth()+i,1);if(t>=first&&t<=last)anchors.push([t,new Date(t).toISOString().slice(0,7)])}
+ }
+ const ticks=[];for(const [t,label] of anchors){const i=labels.findIndex(x=>Date.parse(x)>=t);if(i>=0&&(!ticks.length||i-ticks[ticks.length-1].i>=Math.max(1,Math.floor((n-1)/(maxTicks+1)))))ticks.push({i,label})}
+ return ticks.length?ticks:[{i:0,label:labels[0]},{i:n-1,label:labels[n-1]}];
+}
 function svgLine(el,series,opts={}){
  if(!el)return;
- const w=900,h=270,p={l:48,r:18,t:15,b:32};
- const vals=series.flatMap(s=>s.values.filter(v=>v!=null&&isFinite(v)));
+ const w=Math.max(320,Math.min(900,el.clientWidth||window.innerWidth-32)),h=w<520?230:270,p={l:54,r:16,t:15,b:32};
+ const vals=series.flatMap(s=>s.values.filter(v=>v!=null&&Number.isFinite(v)));
  if(!vals.length){el.innerHTML='<div class="muted">No chart data.</div>';return}
- let ymin=opts.includeZero?Math.min(0,...vals):Math.min(...vals),ymax=opts.includeZero?Math.max(0,...vals):Math.max(...vals);
- if(ymin===ymax){ymin-=1;ymax+=1}const pad=(ymax-ymin)*.08;ymin-=pad;ymax+=pad;
- const n=Math.max(...series.map(s=>s.values.length)),x=i=>p.l+(w-p.l-p.r)*(i/Math.max(1,n-1)),y=v=>p.t+(h-p.t-p.b)*(1-(v-ymin)/(ymax-ymin));
- let g='';for(let k=0;k<5;k++){const yy=p.t+(h-p.t-p.b)*k/4,v=ymax-(ymax-ymin)*k/4;g+=`<line x1="${p.l}" y1="${yy}" x2="${w-p.r}" y2="${yy}" stroke="#17303d"/><text x="${p.l-8}" y="${yy+3}" fill="#67818f" font-size="9" text-anchor="end">${opts.format?opts.format(v):v.toFixed(2)}</text>`}
+ const lo=opts.includeZero?Math.min(0,...vals):Math.min(...vals),hi=opts.includeZero?Math.max(0,...vals):Math.max(...vals);
+ const percentAxis=String(opts.format?.(0)||'').endsWith('%'),wealthAxis=['cockpitWealthChart','wealthChart'].includes(el.id),integer=el.id==='breadthChart';
+ const {step,lower,upper,mag}=readerNiceAxis(lo,hi,integer);
+ const digits=Math.min(6,Math.max(0,Math.ceil(-Math.log10(step*(percentAxis?100:1)))+(Math.abs(step/mag-2.5)<1e-9?1:0)));
+ const tickFormat=v=>(v*(percentAxis?100:1)).toFixed(digits)+(percentAxis?'%':wealthAxis?'×':'');
+ const n=Math.max(...series.map(s=>s.values.length)),x=i=>p.l+(w-p.l-p.r)*i/Math.max(1,n-1),y=v=>p.t+(h-p.t-p.b)*(upper*step-v)/((upper-lower)*step);
+ let g='';for(let k=lower;k<=upper;k++){const v=k*step,yy=y(v);g+='<line x1="'+p.l+'" y1="'+yy+'" x2="'+(w-p.r)+'" y2="'+yy+'" stroke="#25404d"/><text x="'+(p.l-7)+'" y="'+(yy+4)+'" fill="#a3b8c4" font-size="11" text-anchor="end">'+tickFormat(v)+'</text>'}
  const colors=['#52d3a7','#68a8ff','#ffcf70','#f29fbc'];let lines='';
- series.forEach((s,j)=>{let d='',started=false;s.values.forEach((v,i)=>{if(v==null||!isFinite(v)){started=false;return}d+=(started?'L':'M')+x(i)+','+y(v);started=true});lines+=`<path d="${d}" fill="none" stroke="${colors[j%colors.length]}" stroke-width="${j===0?2.3:1.8}" vector-effect="non-scaling-stroke"/>`});
- const labels=opts.labels||[];let ticks='';[0,Math.floor((n-1)/2),n-1].filter((v,i,a)=>a.indexOf(v)===i&&v>=0).forEach(i=>ticks+=`<text x="${x(i)}" y="${h-8}" fill="#67818f" font-size="9" text-anchor="${i===0?'start':i===n-1?'end':'middle'}">${esc(labels[i]||'')}</text>`);
- let hover='';for(let i=0;i<n;i++)hover+=`<rect data-i="${i}" x="${Math.max(p.l,x(i)-(w-p.l-p.r)/Math.max(1,n-1)/2)}" y="${p.t}" width="${Math.max(4,(w-p.l-p.r)/Math.max(1,n-1))}" height="${h-p.t-p.b}" fill="transparent"/>`;
- el.innerHTML=`<svg class="svgchart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${g}${lines}${ticks}${hover}</svg>`;
- el.querySelectorAll('rect[data-i]').forEach(r=>{r.addEventListener('mousemove',e=>{const i=Number(r.dataset.i);showTip(e,`<b>${esc(labels[i]||'')}</b><br>`+series.map(s=>`${esc(s.name)}: <b>${opts.format?opts.format(s.values[i]):num(s.values[i])}</b>`).join('<br>'))});r.addEventListener('mouseleave',hideTip)});
+ series.forEach((s,j)=>{let d='',started=false;s.values.forEach((v,i)=>{if(v==null||!Number.isFinite(v)){started=false;return}d+=(started?'L':'M')+x(i)+','+y(v);started=true});lines+='<path d="'+d+'" fill="none" stroke="'+colors[j%colors.length]+'" stroke-width="'+(j===0?2.3:1.8)+'" vector-effect="non-scaling-stroke"/>'});
+ const labels=opts.labels||[];let ticks='';
+ readerCalendarTicks(labels,w<520?3:Math.min(7,Math.floor((w-p.l-p.r)/66))).forEach(t=>{ticks+='<text x="'+x(t.i)+'" y="'+(h-8)+'" fill="#a3b8c4" font-size="11" text-anchor="'+(t.i===0?'start':t.i===n-1?'end':'middle')+'">'+esc(t.label)+'</text>'});
+ el.innerHTML='<svg class="svgchart" style="height:auto" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Historical series">'+g+lines+ticks+'<rect data-reader-hover="true" x="'+p.l+'" y="'+p.t+'" width="'+(w-p.l-p.r)+'" height="'+(h-p.t-p.b)+'" fill="transparent"/></svg>';
+ const svg=el.querySelector('svg'),hover=svg.querySelector('[data-reader-hover]');
+ hover.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect(),local=(e.clientX-r.left)/r.width*w,i=Math.max(0,Math.min(n-1,Math.round((local-p.l)/(w-p.l-p.r)*(n-1))));showTip(e,'<b>'+esc(labels[i]||'')+'</b><br>'+series.map(s=>esc(s.name)+': <b>'+(opts.format?opts.format(s.values[i]):num(s.values[i]))+'</b>').join('<br>'))});
+ hover.addEventListener('pointerleave',hideTip);
 }
 function bars(el,rows,valueKey,labelKey,format=pct,coreKey=null){
  if(!el)return;
@@ -248,13 +276,17 @@ function bars(el,rows,valueKey,labelKey,format=pct,coreKey=null){
 function groupedReturnBars(el,rows,labelKey){
  if(!el||!rows.length){if(el)el.innerHTML='<div class="muted">No return data.</div>';return}
  const series=[{key:'portfolio',color:'#52d3a7'},{key:'benchmark',color:'#68a8ff'},{key:'active',color:'#ffcf70'}];
- const w=920,h=300,p={l:50,r:18,t:26,b:54},vals=rows.flatMap(r=>series.map(s=>Number(r[s.key])).filter(Number.isFinite));
- const ymax=Math.max(0,...vals),ymin=Math.min(0,...vals),span=Math.max(1e-9,ymax-ymin),pad=span*.12,yhi=ymax+pad,ylo=ymin-pad;
- const y=v=>p.t+(h-p.t-p.b)*(1-(v-ylo)/(yhi-ylo)),y0=y(0),groupW=(w-p.l-p.r)/rows.length,barW=Math.max(2,Math.min(16,groupW*.22));
- let svg='';for(let k=0;k<5;k++){const yy=p.t+(h-p.t-p.b)*k/4,v=yhi-(yhi-ylo)*k/4;svg+=`<line x1="${p.l}" y1="${yy}" x2="${w-p.r}" y2="${yy}" stroke="#17303d"/><text x="${p.l-8}" y="${yy+3}" fill="#67818f" font-size="9" text-anchor="end">${pct(v,0)}</text>`}
- svg+=`<line x1="${p.l}" y1="${y0}" x2="${w-p.r}" y2="${y0}" stroke="#49606d"/>`;
- rows.forEach((r,i)=>{const cx=p.l+groupW*(i+.5);series.forEach((s,j)=>{const v=Number(r[s.key]);if(!Number.isFinite(v))return;const bx=cx+(j-1)*barW*1.15-barW/2,yy=y(v),bh=Math.max(1,Math.abs(y0-yy)),by=Math.min(y0,yy);svg+=`<rect x="${bx}" y="${by}" width="${barW}" height="${bh}" fill="${s.color}" rx="1"><title>${esc(r[labelKey])}: ${pct(v,2)}</title></rect>`});if(rows.length<=14||i%Math.ceil(rows.length/12)===0||i===rows.length-1)svg+=`<text x="${cx}" y="${h-18}" fill="#67818f" font-size="9" text-anchor="middle">${esc(r[labelKey])}</text>`});
- el.innerHTML=`<div class="legend"><span class="a"><i></i>Portfolio</span><span class="b"><i></i>ACWI ETF</span><span class="c"><i></i>Excess</span></div><svg class="svgchart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${svg}</svg>`;
+ const w=Math.max(320,Math.min(920,el.clientWidth||window.innerWidth-32)),h=w<520?250:300,p={l:50,r:18,t:20,b:42};
+ const vals=rows.flatMap(r=>series.map(s=>r[s.key]).filter(v=>v!=null&&Number.isFinite(v)));
+ if(!vals.length){el.innerHTML='<div class="muted">No return data.</div>';return}
+ const {step,lower,upper,mag}=readerNiceAxis(Math.min(0,...vals),Math.max(0,...vals));
+ const digits=Math.min(4,Math.max(0,Math.ceil(-Math.log10(step*100))+(Math.abs(step/mag-2.5)<1e-9?1:0)));
+ const y=v=>p.t+(h-p.t-p.b)*(upper*step-v)/((upper-lower)*step),y0=y(0),groupW=(w-p.l-p.r)/rows.length,barW=Math.max(1,Math.min(16,groupW*.22));
+ let svg='';for(let k=lower;k<=upper;k++){const v=k*step,yy=y(v);svg+='<line x1="'+p.l+'" y1="'+yy+'" x2="'+(w-p.r)+'" y2="'+yy+'" stroke="#25404d"/><text x="'+(p.l-7)+'" y="'+(yy+4)+'" fill="#a3b8c4" font-size="11" text-anchor="end">'+pct(v,digits)+'</text>'}
+ svg+='<line x1="'+p.l+'" y1="'+y0+'" x2="'+(w-p.r)+'" y2="'+y0+'" stroke="#49606d"/>';
+ const labelStep=Math.max(1,Math.ceil(rows.length/Math.max(2,Math.floor((w-p.l-p.r)/62))));
+ rows.forEach((r,i)=>{const cx=p.l+groupW*(i+.5);series.forEach((s,j)=>{const v=r[s.key];if(v==null||!Number.isFinite(v))return;const bx=cx+(j-1)*barW*1.15-barW/2,yy=y(v),bh=Math.abs(y0-yy),by=Math.min(y0,yy);svg+='<rect x="'+bx+'" y="'+by+'" width="'+barW+'" height="'+bh+'" fill="'+s.color+'" rx="1"><title>'+esc(r[labelKey])+': '+pct(v,2)+'</title></rect>'});if(i%labelStep===0&&i<rows.length-1||i===rows.length-1){const label=String(r[labelKey]);svg+='<text x="'+cx+'" y="'+(h-12)+'" fill="#a3b8c4" font-size="10" text-anchor="middle">'+esc(label)+'</text>'}});
+ el.innerHTML='<div class="legend"><span class="a"><i></i>Portfolio</span><span class="b"><i></i>ACWI ETF</span><span class="c"><i></i>Excess</span></div><svg class="svgchart" style="height:auto" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Completed portfolio returns">'+svg+'</svg>';
 }
 function annualRows(P){
  const groups={};P.monthly.forEach(r=>{const y=String(r.month).slice(0,4);if(!groups[y])groups[y]=[];groups[y].push(r)});
@@ -397,21 +429,34 @@ function previewHoldingCard(x){
    </div>
   </div>`;
 }
+function currentCalendarYtd(P,LP,lm){
+ const completed=P.support.end,market=String(lm.marketDataThrough||''),base=String(lm.mtdBaselineDate||'');
+ const nextMonth=/^\d{4}-\d{2}-\d{2}$/.test(completed)?new Date(Date.UTC(Number(completed.slice(0,4)),Number(completed.slice(5,7)),1)).toISOString().slice(0,7):'';
+ const includesMtd=!!LP&&base===completed&&/^\d{4}-\d{2}-\d{2}$/.test(market)&&market>completed&&market.slice(0,7)===nextMonth&&[LP.mtd,LP.benchmarkMtd].every(v=>Number.isFinite(v)&&v>-1);
+ const through=includesMtd?market:completed,year=through.slice(0,4);
+ const invalid={portfolio:null,benchmark:null,excess:null,through,includesMtd:false,available:false};
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(through)||P.dates.length<2||(!includesMtd&&market.slice(0,4)>year))return invalid;
+ const prior=String(Number(year)-1)+'-12-',baseline=P.dates.findLastIndex(d=>d.startsWith(prior)),expected=Number(through.slice(5,7))-(includesMtd?1:0),closed=P.monthly.filter(r=>r.month.startsWith(year+'-'));
+ if(baseline<0||closed.length!==expected||!closed.every((r,i)=>r.month===year+'-'+String(i+1).padStart(2,'0')&&[r.portfolio,r.benchmark].every(v=>Number.isFinite(v)&&v>-1)))return invalid;
+ const a=closed.reduce((v,r)=>v*(1+r.portfolio),1)*(includesMtd?1+LP.mtd:1)-1,b=closed.reduce((v,r)=>v*(1+r.benchmark),1)*(includesMtd?1+LP.benchmarkMtd:1)-1;
+ return {portfolio:a,benchmark:b,excess:a-b,through,includesMtd,available:true};
+}
 function renderCockpit(){
  const P=currentProfile(),m=P.metrics,h=investorHoldings(),LP=liveProfile(alphaWeight),lm=L.meta||{};
- const marketThrough=String(lm.marketDataThrough||'—'),mtdStart=String(lm.mtdBaselineDate||'—'),ytdStart=/^\d{4}/.test(marketThrough)?`${marketThrough.slice(0,4)}-01-01`:'—',histSupport=`${P.support.start||'—'} → ${P.support.end||'—'}`;
+ const marketThrough=String(lm.marketDataThrough||'—'),mtdStart=String(lm.mtdBaselineDate||'—'),ytdStart='Prior year-end close',histSupport=`${P.support.start||'—'} → ${P.support.end||'—'}`;
+ const Y=currentCalendarYtd(P,LP,lm),ytdCaption=Y.available?ytdStart+' → '+Y.through+(Y.includesMtd?' · includes current MTD':' · completed valuation'):'Current-year valuation or baseline unavailable';
  $('#liveKpis').innerHTML=[
-  ['Current MTD · Portfolio',LP?pct(LP.mtd,2):'—',`Through ${marketThrough} · open holding month`],
-  ['Current MTD · ACWI',LP?pct(LP.benchmarkMtd,2):'—',`Through ${marketThrough} · open holding month`],
-  ['Current MTD · Excess',LP?pct(LP.activeMtd,2):'—',`Through ${marketThrough} · open holding month`],
-  ['Current YTD · Portfolio',LP?pct(LP.ytd,2):'—',`${ytdStart} → ${marketThrough} · includes current MTD`],
-  ['Current YTD · ACWI',LP?pct(LP.benchmarkYtd,2):'—',`${ytdStart} → ${marketThrough} · includes current MTD`],
-  ['Current YTD · Excess',LP?pct(LP.activeYtd,2):'—',`${ytdStart} → ${marketThrough} · includes current MTD`]
+  ['Current MTD · Portfolio',LP?pct(LP.mtd,2):'—',LP?`${mtdStart} → ${marketThrough} · calendar MTD`:'No valid current-month mark'],
+  ['Current MTD · ACWI',LP?pct(LP.benchmarkMtd,2):'—',LP?`${mtdStart} → ${marketThrough} · calendar MTD`:'No valid current-month mark'],
+  ['Current MTD · Excess',LP?pct(LP.activeMtd,2):'—',LP?`${mtdStart} → ${marketThrough} · calendar MTD`:'No valid current-month mark'],
+  ['Current YTD · Portfolio',pct(Y.portfolio,2),ytdCaption],
+  ['Current YTD · ACWI',pct(Y.benchmark,2),ytdCaption],
+  ['Current YTD · Excess',pct(Y.excess,2),ytdCaption]
  ].map((x,i)=>`<div class="kpi ${i===2||i===5?'accent':''}"><div class="k">${x[0]}</div><div class="v">${x[1]}</div><div class="note">${x[2]}</div></div>`).join('');
  $('#mtdPanelPortfolio').textContent=LP?pct(LP.mtd,2):'—';
  $('#mtdPanelAcwi').textContent=LP?pct(LP.benchmarkMtd,2):'—';
  $('#mtdPanelExcess').textContent=LP?pct(LP.activeMtd,2):'—';
- $('#mtdPanelAsOf').textContent=`Through ${marketThrough} · open holding month · excluded from completed history`;
+ $('#mtdPanelAsOf').textContent=LP?`${mtdStart} → ${marketThrough} · calendar MTD · excluded from completed history`:'No valid current-month mark';
  $('#cockpitKpis').innerHTML=[
   ['IR vs ACWI',num(m.ir,2),histSupport],
   ['Ann. active return',pct(m.activeReturn,2),histSupport],
@@ -507,7 +552,7 @@ function renderPerformance(){
  const annualDisplayRows=annualRows.map(r=>{
   const y=String(r.year),isEnd=y===endYear&&endMonth!=='12',isStart=y===startYear&&startMonth&&startMonth!=='01';
   const tableLabel=isEnd?`${r.year} Completed YTD`:isStart?`${r.year} (partial)`:y;
-  const chartLabel=isEnd?`${r.year} Completed YTD`:isStart?`${r.year}*`:y;
+  const chartLabel=isEnd?`${r.year} YTD`:isStart?`${r.year}*`:y;
   return {...r,yearLabel:tableLabel,chartLabel};
  });
  groupedReturnBars($('#monthlyReturnBars'),monthlyRows,'month');
@@ -515,7 +560,7 @@ function renderPerformance(){
  $('#recentMonthlyBody').innerHTML=fullMonthlyRows.map(r=>`<tr><td>${esc(r.holdingMonth||r.month||'—')}</td><td class="num">${pct(r.portfolio,2)}</td><td class="num">${pct(r.benchmark,2)}</td><td class="num ${r.active>=0?'up':'down'}">${pct(r.active,2)}</td></tr>`).join('');
  $('#annualBody').innerHTML=annualDisplayRows.slice().reverse().map(r=>`<tr><td>${esc(r.yearLabel)}</td><td class="num">${pct(r.portfolio,1)}</td><td class="num">${pct(r.benchmark,1)}</td><td class="num ${r.active>=0?'up':'down'}">${pct(r.active,1)}</td></tr>`).join('');
  const mrn=$('#recentMonthlyBody')?.closest('section')?.querySelector('.panel-title p');if(mrn&&monthlyRows.length)mrn.textContent=`Latest 12 completed months: ${monthlyRows[0].month} → ${monthlyRows.at(-1).month}. Full monthly history below, latest first; current MTD excluded.`;
- const arn=$('#annualBody')?.closest('section')?.querySelector('.panel-title p');if(arn)arn.textContent=`Annual returns through ${P.support.end}. ${startMonth&&startMonth!=='01'?`${startYear} is partial because the history begins in ${P.support.holdingStart}. `:''}${endMonth!=='12'?`${endYear} is YTD through ${P.support.end}.`:''}`;
+ const arn=$('#annualBody')?.closest('section')?.querySelector('.panel-title p');if(arn)arn.textContent=`Annual returns through ${P.support.end}. ${startMonth&&startMonth!=='01'?`${startYear} is partial because the history begins in ${P.support.holdingStart}. `:''}${endMonth!=='12'?`${endYear} is Completed YTD through ${P.support.end}; current MTD excluded.`:''}`;
 }
 function renderHoldings(){
  const h=investorHoldings(),ph=previewInvestorHoldings(true),pm=L.preview?.meta||{};

@@ -6,7 +6,7 @@ import { MethodsUsed } from "@/components/MethodsUsed";
 import { IntegratedPortfolioMap, publishedDesignComponents } from "@/components/IntegratedPortfolioMap";
 import { LivePerformanceChart } from "@/components/LivePerformanceChart";
 import { LiveMonthlyReturnsChart } from "@/components/LiveMonthlyReturnsChart";
-import { getLiveSystemEvidence, getPublishedCoreVersion, assertAdaaCoreEvidence, getAdaaDisplayComparison } from "@/lib/liveSystemEvidence";
+import { getLiveSystemEvidence, getPublishedCoreVersion, assertAdaaCoreEvidence, getAdaaDisplayComparison, getAdaaReferenceMetrics } from "@/lib/liveSystemEvidence";
 
 const item = getSystem("adaa");
 
@@ -28,6 +28,7 @@ export default function AdaaSystemPage() {
   assertAdaaCoreEvidence(version, liveEvidence);
   const integrated = version.integrated;
   const comparison = integrated ? getAdaaDisplayComparison(liveEvidence) : null;
+  const references = integrated ? getAdaaReferenceMetrics(liveEvidence) : [];
   const designComponents = version.integrated ? version.components : publishedDesignComponents;
   const dashboardHref = item.links.publicDashboard ?? item.links.liveDashboard;
   const dashboardIsFirstPartyApp = Boolean(item.links.publicDashboard);
@@ -83,17 +84,12 @@ export default function AdaaSystemPage() {
         <article>
           <section className="prose-section" id="overview">
             <div className="kicker">System role</div>
-            <h2>Decision Diversification for a live multi-asset portfolio</h2>
+            <h2>Decision diversification in multi-asset allocation</h2>
             <p className="lede">
-              ADAA is a portfolio architecture with a live multi-asset implementation, built around Decision Diversification: diversify the
-              decision process before relying on asset diversification alone. Complementary allocation perspectives carry
-              different horizons, opportunity views, defensive responses, and persistence, so portfolio behavior is not
-              tied to one rule, one model family, or one regime response.
+              ADAA combines complementary allocation strategies into one multi-asset ETF portfolio. Its guiding principle is decision diversification: strategies should differ not only in the assets they hold, but also in how they identify opportunities, respond to market risk and adjust exposures. The objective is to reduce dependence on a single allocation rule.
             </p>
             <p className="body-copy">
-              This is not a simple average of interchangeable rules. The design objective is to reduce dependence on any
-              single decision path while retaining an interpretable, operationally disciplined monthly portfolio. The public
-              interface distinguishes the executed target, market drift, provisional estimates, and completed signals awaiting execution.
+              The constituent strategies contribute different investment horizons, defensive rules and allocation methods. Their combined decisions form a single target portfolio, reviewed monthly. The dashboard distinguishes effective targets, current weights and the next potential allocation.
             </p>
             <div className="metrics system-metrics">
               <div className="metric"><div className="value">Monthly</div><div className="label">Official decision cycle</div></div>
@@ -127,7 +123,7 @@ export default function AdaaSystemPage() {
               </div>
             </div>
             <div className="boundary-note">
-              <b>Decision timing:</b> {integrated ? "The executed target and subsequent market drift determine current holdings. Target Ready does not create new-month MTD. The dashboard does not place trades." : "only the Official Decision defines the portfolio target. Current MTD and Intramonth Preview are monitoring views; the dashboard itself does not place trades."}
+              <b>Decision timing:</b> {integrated ? "The executed target and subsequent market drift determine current holdings. Target Ready does not reset the calendar-month return. The dashboard does not place trades." : "only the Official Decision defines the portfolio target. Current MTD and Intramonth Preview are monitoring views; the dashboard itself does not place trades."}
             </div>
           </section>
 
@@ -136,10 +132,7 @@ export default function AdaaSystemPage() {
             <h2>Diversify the decision process before diversifying the portfolio</h2>
             <IntegratedPortfolioMap components={version.integrated ? version.components : undefined} />
             <p className="body-copy">
-              ADAA treats allocation rules as decision engines with different jobs rather than interchangeable signals to
-              average. Complementary perspectives respond at different speeds, emphasize different forms of cross-asset
-              opportunity, and carry different defensive and persistence characteristics. Their diversity is intentional: the
-              portfolio should not depend on one model family, one horizon, or one regime response.
+              The constituent strategies address different sources of allocation uncertainty: trend persistence, cross-asset leadership, defensive switching, risk-based sizing and forecast-ranked selection. Combining these approaches seeks to balance responsiveness to changing markets with stability of the overall portfolio.
             </p>
             <div className="system-role-grid adaa-architecture-grid">
               <div className="system-role-card">
@@ -212,12 +205,13 @@ export default function AdaaSystemPage() {
                 <thead><tr><th>Series</th><th>Cumulative</th><th>CAGR</th><th>Vol</th><th>Sharpe</th><th>MDD</th><th>Calmar</th></tr></thead>
                 <tbody>
                   <tr className="adaa-primary-row"><th scope="row">{liveEvidence.primaryLabel}</th><td>{pct(liveEvidence.metrics.primary.cumulativeReturn)}</td><td>{pct(liveEvidence.metrics.primary.cagr)}</td><td>{pct(liveEvidence.metrics.primary.annVol)}</td><td>{num(liveEvidence.metrics.primary.sharpe)}</td><td>{pct(liveEvidence.metrics.primary.mdd)}</td><td>{num(liveEvidence.metrics.primary.calmar)}</td></tr>
-                  {liveEvidence.metrics.benchmark ? <tr><th scope="row">{liveEvidence.benchmarkLabel}</th><td>{pct(liveEvidence.metrics.benchmark.cumulativeReturn)}</td><td>{pct(liveEvidence.metrics.benchmark.cagr)}</td><td>{pct(liveEvidence.metrics.benchmark.annVol)}</td><td>{num(liveEvidence.metrics.benchmark.sharpe)}</td><td>{pct(liveEvidence.metrics.benchmark.mdd)}</td><td>{num(liveEvidence.metrics.benchmark.calmar)}</td></tr> : null}
-                  {liveEvidence.metrics.reference ? <tr className="adaa-reference-row"><th scope="row">{liveEvidence.referenceLabel}</th><td>{pct(liveEvidence.metrics.reference.cumulativeReturn)}</td><td>{pct(liveEvidence.metrics.reference.cagr)}</td><td>{pct(liveEvidence.metrics.reference.annVol)}</td><td>{num(liveEvidence.metrics.reference.sharpe)}</td><td>{pct(liveEvidence.metrics.reference.mdd)}</td><td>{num(liveEvidence.metrics.reference.calmar)}</td></tr> : null}
+                  {integrated && references.map(({label,metrics}) => <tr className="adaa-reference-row" key={label}><th scope="row">{label}</th><td>{pct(metrics.cumulativeReturn)}</td><td>{pct(metrics.cagr)}</td><td>{pct(metrics.annVol)}</td><td>{num(metrics.sharpe)}</td><td>{pct(metrics.mdd)}</td><td>{num(metrics.calmar)}</td></tr>)}
+                  {!integrated && liveEvidence.metrics.benchmark ? <tr><th scope="row">{liveEvidence.benchmarkLabel}</th><td>{pct(liveEvidence.metrics.benchmark.cumulativeReturn)}</td><td>{pct(liveEvidence.metrics.benchmark.cagr)}</td><td>{pct(liveEvidence.metrics.benchmark.annVol)}</td><td>{num(liveEvidence.metrics.benchmark.sharpe)}</td><td>{pct(liveEvidence.metrics.benchmark.mdd)}</td><td>{num(liveEvidence.metrics.benchmark.calmar)}</td></tr> : null}
+                  {!integrated && liveEvidence.metrics.reference ? <tr className="adaa-reference-row"><th scope="row">{liveEvidence.referenceLabel}</th><td>{pct(liveEvidence.metrics.reference.cumulativeReturn)}</td><td>{pct(liveEvidence.metrics.reference.cagr)}</td><td>{pct(liveEvidence.metrics.reference.annVol)}</td><td>{num(liveEvidence.metrics.reference.sharpe)}</td><td>{pct(liveEvidence.metrics.reference.mdd)}</td><td>{num(liveEvidence.metrics.reference.calmar)}</td></tr> : null}
                 </tbody>
               </table>
             </div>
-            <div className="evidence-note"><b>Implementation note:</b> {integrated ? "ADAA performance is denominated in USD. See PDS for investor-currency implementation and the portfolio-level risk and reference comparisons." : "ADAA Core + Dynamic FX is the investor-facing implementation shown here. ADAA Core isolates the underlying allocation engine; 60/40 SPY/IEF is retained as a secondary reference rather than the direct FX-overlay comparison."}</div>
+            <div className="evidence-note"><b>Implementation note:</b> {integrated ? "ADAA and its market references are denominated in USD. The summary uses each published series’ own initial mark; the cumulative chart uses the first common month-end. See PDS for Adaptive risk control and currency-managed portfolios." : "ADAA Core + Dynamic FX is the investor-facing implementation shown here. ADAA Core isolates the underlying allocation engine; 60/40 SPY/IEF is retained as a secondary reference rather than the direct FX-overlay comparison."}</div>
             <div className="actions">
               {dashboardHref ? (
                 <a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app={dashboardIsFirstPartyApp ? "true" : undefined}>
@@ -231,11 +225,11 @@ export default function AdaaSystemPage() {
 
           <section className="prose-section" id="evidence">
             <div className="kicker">Research & versioning</div>
-            <h2>Live operation and published research remain distinct</h2>
+            <h2>Model portfolio and foundation research</h2>
             <div className="dual adaa-evidence-dual">
               <div className="dual-card operational">
                 <div className="kicker">Live operation</div>
-                <h3>ADAA Live System</h3>
+                <h3>ADAA Model Portfolio</h3>
                 <p>
                   Before release, ADAA refreshes its {integrated ? "market inputs" : "market and FX inputs"}, recalculates the current state, and runs consistency
                   checks. The public dashboard then displays that prepared state; it does not rerun the strategy or fetch source
@@ -251,7 +245,7 @@ export default function AdaaSystemPage() {
                 <div className="kicker">Published research record</div>
                 <h3>Diversify the Decisions, Not Just the Assets</h3>
                 <p>
-                  The current Foundation Research paper documents decision diversification, weight robustness and the seven-strategy extension. Its historical evidence remains separate from current portfolio operation.
+                  The Foundation Research paper examines decision diversification, robustness to strategy weights and the seven-strategy extension. Its research experiments are distinct from the model portfolio and performance history published on the dashboard.
                 </p>
                 {item.links.relatedResearch ? (
                   <Link className="btn soft" href={item.links.relatedResearch}>Open Research Page</Link>
@@ -261,7 +255,7 @@ export default function AdaaSystemPage() {
             <div className="system-operating-list adaa-evidence-list">
               <div><strong>Published research.</strong><span> The current SSRN paper and public evidence companion are linked below; original-study archives remain available on the research page.</span></div>
               <div><strong>Live dashboard.</strong><span> Market data are refreshed and the current strategy state is checked before release; the public application displays the prepared result.</span></div>
-              <div><strong>Interpretation.</strong><span> The dashboard reports the current strategy state alongside the related research record; it is not a claim of guaranteed future performance.</span></div>
+              <div><strong>Interpretation.</strong><span> The dashboard reports a rules-based model portfolio. Historical simulations and current model returns do not establish future investment performance.</span></div>
             </div>
             <div className="repro-links documentation-artifacts adaa-artifact-grid compact-artifact-grid">
               {item.links.ssrn ? (

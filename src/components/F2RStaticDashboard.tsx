@@ -43,16 +43,25 @@ function isTargetReady(state: State): boolean {
 }
 
 function LineChart({ points, field, label, percentAxis = false }: { points: Point[]; field: "growth" | "drawdown"; label: string; percentAxis?: boolean }) {
-  const vals = points.map(p => p[field]).filter((v): v is number => typeof v === "number" && Number.isFinite(v));
-  if (vals.length < 2) return <p>No completed chart evidence available.</p>;
-  const lo = Math.min(...vals), hi = Math.max(...vals);
-  const range = hi - lo || 1, w = 900, h = 244, pad = 24;
-  const line = vals.map((v, i) => `${i === 0 ? "M" : "L"}${(pad + i * (w - 2 * pad) / (vals.length - 1)).toFixed(1)},${(h - pad - (v - lo) * (h - 2 * pad) / range).toFixed(1)}`).join(" ");
-  const fmt = (v: number) => percentAxis ? percent(v, 1) : number(v, 2) + "×";
-  return <div className="f2r-chart" data-series={field} data-end-date={points[points.length-1]?.date} data-end-value={vals[vals.length-1]}><div className="f2r-panel-title">{label}</div><svg viewBox="0 0 900 244" role="img" aria-label={label} preserveAspectRatio="none">
-    {[0, 0.25, 0.5, 0.75, 1].map(t => <line key={t} x1={pad} x2={w-pad} y1={pad+t*(h-2*pad)} y2={pad+t*(h-2*pad)} stroke="#243543" strokeWidth="1" />)}
-    <path d={line} fill="none" stroke={field === "growth" ? "#52bddf" : "#e0aa58"} strokeWidth="2.4" vectorEffect="non-scaling-stroke" />
-  </svg><div className="f2r-chart-axis"><span>Start {points[0]?.date} · {fmt(vals[0])}</span><span>End {points[points.length-1]?.date} · {fmt(vals[vals.length-1])}</span></div></div>;
+  const rows=points.map(p=>({date:p.date,t:Date.parse(p.date),v:p[field]}));
+  if(rows.length<2||!rows.every((p,i)=>typeof p.v==="number"&&Number.isFinite(p.v)&&Number.isFinite(p.t)&&(i===0||p.t>rows[i-1].t)))return <p>No completed chart evidence available.</p>;
+  const vals=rows.map(p=>p.v as number),first=rows[0].t,last=rows[rows.length-1].t,seed=percentAxis?0:1;
+  const lo=Math.min(seed,...vals),hi=Math.max(seed,...vals),rough=Math.max((hi-lo)/5,.000001),mag=10**Math.floor(Math.log10(rough));
+  const step=([1,2,2.5,5,10].find(n=>n*mag>=rough)??10)*mag,lower=Math.floor(lo/step+1e-10),upper=Math.max(lower+1,Math.ceil(hi/step-1e-10));
+  const w=900,h=270,L=72,R=878,T=17,B=230;
+  const x=(t:number)=>L+(R-L)*(t-first)/(last-first),y=(v:number)=>B-(B-T)*(v-lower*step)/((upper-lower)*step);
+  const decimals=Math.min(5,Math.max(0,Math.ceil(-Math.log10(step*(percentAxis?100:1)))+(Math.abs(step/mag-2.5)<1e-9?1:0)));
+  const fmt=(v:number)=> (percentAxis?v*100:v).toFixed(decimals)+(percentAxis?"%":"×");
+  const path=rows.map((p,i)=>(i===0?"M":"L")+x(p.t).toFixed(2)+","+y(vals[i]).toFixed(2)).join(" ");
+  const startYear=new Date(first).getUTCFullYear(),endYear=new Date(last).getUTCFullYear(),stride=Math.max(1,Math.ceil((endYear-startYear)/6));
+  const ticks:{date:number;label:string}[]=[];
+  if(endYear-startYear>=2){for(let year=Math.ceil(startYear/stride)*stride;year<=endYear;year+=stride){const date=Date.UTC(year,0,1);if(date>=first&&date<=last)ticks.push({date,label:String(year)});}}
+  else {const d=new Date(first),n=Math.ceil((last-first)/(86400000*30.4375)),stepMonth=Math.max(1,Math.ceil(n/5));for(let i=0;i<=n+1;i+=stepMonth){const date=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+i,1);if(date>=first&&date<=last)ticks.push({date,label:new Date(date).toISOString().slice(0,7)});}}
+  return <div className="f2r-chart" data-series={field} data-end-date={rows[rows.length-1].date} data-end-value={vals[vals.length-1]}><div className="f2r-panel-title">{label}</div><svg viewBox={"0 0 "+w+" "+h} role="img" aria-label={label}>
+    {Array.from({length:upper-lower+1},(_,i)=>(lower+i)*step).map(v=><g key={v}><line x1={L} x2={R} y1={y(v)} y2={y(v)} stroke="#304554" strokeWidth="1"/><text x={L-7} y={y(v)+4} textAnchor="end" className="f2r-axis-label">{fmt(v)}</text></g>)}
+    <path d={path} fill="none" stroke={field==="growth"?"#52bddf":"#e0aa58"} strokeWidth="2.2" vectorEffect="non-scaling-stroke"/>
+    {ticks.map((t,i)=><text key={t.date} x={x(t.date)} y={B+25} textAnchor="middle" className={"f2r-axis-label"+(i%2===1?" f2r-axis-secondary":"")}>{t.label}</text>)}
+  </svg><div className="f2r-chart-axis"><span>Completed history: {rows[0].date} – {rows[rows.length-1].date}</span><span>End {rows[rows.length-1].date} · {percentAxis?percent(vals[vals.length-1],1):number(vals[vals.length-1],2)+"×"}</span></div></div>;
 }
 
 type MonthlyReturn = { month: string; return: number };
@@ -73,16 +82,16 @@ function CompletedReturnMatrix({ monthly, annual }: { monthly: MonthlyReturn[]; 
     <div className="f2r-panel-title">Full completed monthly performance</div>
     <p className="f2r-muted">Net returns by realized holding month. Partial first/current years are explicitly labeled; open-month MTD and Preview are excluded.</p>
     <div className="f2r-table f2r-matrix-scroll"><table aria-label="MVAR all completed monthly and annual returns">
-      <thead><tr><th>Year</th>{months.map(m => <th key={m}>{m}</th>)}<th>Year / YTD</th></tr></thead>
+      <thead><tr><th>Year</th>{months.map(m => <th key={m}>{m}</th>)}<th>Year / Completed YTD</th></tr></thead>
       <tbody>{years.map(y => {
         const annualRow = annualByYear.get(y);
         return <tr key={y}><th scope="row">{y}</th>{months.map(m => {
           const v = byYear.get(y)?.get(m);
           return <td key={m} className={v == null ? "f2r-return-empty" : v < 0 ? "f2r-return-negative" : "f2r-return-positive"}>{v == null ? "—" : percent(v)}</td>;
-        })}<td title={annualRow?.period || ""}><strong>{annualRow ? percent(annualRow.return) : "—"}</strong>{annualRow?.period.includes("YTD") ? <small> YTD</small> : annualRow && byYear.get(y)!.size < 12 ? <small> partial</small> : null}</td></tr>;
+        })}<td title={annualRow?.period || ""}><strong>{annualRow ? percent(annualRow.return) : "—"}</strong>{annualRow?.period.includes("YTD") ? <small> Completed YTD</small> : annualRow && byYear.get(y)!.size < 12 ? <small> partial</small> : null}</td></tr>;
       })}</tbody>
     </table></div>
-    <p className="f2r-muted">Annual/YTD totals use source-published annual returns. Missing months are not zero-return observations.</p>
+    <p className="f2r-muted">Annual / Completed YTD totals use source-published completed returns; current MTD is excluded. Missing months are not zero-return observations.</p>
   </div>;
 }
 
@@ -180,6 +189,14 @@ export function F2RStaticDashboard() {
   const completedYear = perf.support_end.slice(0, 4);
   const completedAnnual = perf.annual_returns.find(r => r.period.startsWith(completedYear));
   const yearLabel = completedAnnual?.period.includes("YTD") ? "Completed YTD" : "Latest annual return";
+  const valuationThrough = mtd.available && mtd.as_of_date ? mtd.as_of_date : perf.support_end;
+  const valuationYear = valuationThrough.slice(0,4);
+  const completedInYear = perf.monthly_returns.filter(row=>row.month.startsWith(valuationYear+"-"));
+  const expectedMonths = Number(valuationThrough.slice(5,7)) - (mtd.available ? 1 : 0);
+  const fullYearCoverage = valuationYear===marketThrough.slice(0,4) && completedInYear.length===expectedMonths && completedInYear.every((row,i)=>row.month===valuationYear+"-"+String(i+1).padStart(2,"0") && Number.isFinite(row.return) && row.return>-1) &&
+    perf.support_start.slice(0,4)<valuationYear;
+  const currentYtd = fullYearCoverage && (!mtd.available || (mtd.mtd_return!==null && Number.isFinite(mtd.mtd_return) && mtd.mtd_return>-1))
+    ? completedInYear.reduce((wealth,row)=>wealth*(1+row.return),1)*(mtd.available?1+mtd.mtd_return!:1)-1 : null;
   if (completedAnnual) metrics.unshift([yearLabel, percent(completedAnnual.return)]);
   return <main className="f2r-static"><style>{styles}</style><div className="f2r-wrap">
     <header className="f2r-head"><nav className="f2r-head-links" aria-label="Related research"><a className="f2r-back" href="/systems/mvar/">← MVAR system</a><a href="/research/mvar/">Strategy research</a><a href="/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf" target="_blank" rel="noopener noreferrer">System documentation ↗</a></nav><span className="f2r-status">{dataSource === "backup" ? "SAVED SNAPSHOT · PUBLIC" : "CURRENT MODEL · PUBLIC"}</span></header>
@@ -192,6 +209,7 @@ export function F2RStaticDashboard() {
       <div className={!preview.available ? "f2r-pending" : ""}><small>PREVIEW SIGNAL</small><strong>{preview.available ? preview.signal_period : targetReady ? "Not open" : "Pending source"}</strong></div>
       <div><small>COMPLETED THROUGH</small><strong>{perf.as_of_date}</strong></div>
       <div><small>PUBLISHED MARKET THROUGH</small><strong>{marketThrough}</strong></div>
+      <div><small>CURRENT YTD</small><strong>{percent(currentYtd)}</strong><small>{currentYtd===null?"Current-year valuation unavailable":`Through ${valuationThrough}${mtd.available ? " · includes MTD" : " · completed valuation"}`}</small></div>
     </section>
     <nav className="f2r-tabs" aria-label="Dashboard sections">{tabs.map(t => <button type="button" key={t} aria-current={active === t ? "page" : undefined} onClick={() => setActive(t)}>{t}</button>)}</nav>
     {active === "Current Portfolio" && <section className="f2r-current-section">
@@ -201,13 +219,13 @@ export function F2RStaticDashboard() {
       {targetReady && latestCompleted && <p className="f2r-muted">Completed {latestCompleted.month} return: <strong>{percent(latestCompleted.return)}</strong></p>}
       <div className="f2r-secondary-status">
         <section className="f2r-status-item"><div className="f2r-status-top"><strong>Return measurement</strong><span>{mtd.available ? "MARKED" : targetReady ? "NOT STARTED" : "SOURCE NOT PUBLISHED"}</span></div>
-          <p className="f2r-muted">{mtd.available ? `Current MTD above is the model portfolio return from the preceding calendar month-end close (${perf.support_end}) through ${mtd.as_of_date}. It excludes Preview.` : targetReady ? "The next calendar month has not opened. See Performance for completed returns." : "The open-month return is not published. This does not represent a zero return."}</p>
+          <p className="f2r-muted">{mtd.available ? `Current MTD is the model portfolio return from the preceding calendar month-end close (${perf.support_end}) through ${mtd.as_of_date}. It excludes Preview.` : targetReady ? "The next calendar month has not opened. See Performance for completed returns." : "The open-month return is not published. This does not represent a zero return."}</p>
         </section>
         <section className="f2r-status-item f2r-status-preview"><div className="f2r-status-top"><strong>Intramonth Preview</strong><span>{preview.available ? "PROVISIONAL" : targetReady ? "NOT OPEN" : "SOURCE NOT PUBLISHED"}</span></div>
           {preview.available ? <Holdings title={`Signal ${preview.signal_period} · prospective holding ${preview.prospective_holding_month}`} holdings={preview.holdings} preview note="Provisional only · not executed and excluded from completed performance." /> : <p className="f2r-muted">No provisional target is available yet.</p>}
         </section>
       </div>
-      <p className="f2r-boundary">Completed performance ends {perf.as_of_date}; effective targets, open-month MTD, and Preview use separate clocks. {completedAnnual ? <span>{yearLabel} ({completedYear}): <strong>{percent(completedAnnual.return)}</strong>. </span> : null}Completed annual/YTD returns exclude current MTD.</p>
+      <p className="f2r-boundary">Completed performance ends {perf.as_of_date}; effective targets, open-month MTD, and Preview use separate clocks. Current YTD is measured from the prior year-end close to the latest valid valuation, including current MTD when available. Completed performance excludes current MTD.</p>
     </section>}
     {active === "Performance" && <section><h2>Completed current-model performance</h2><p className="f2r-muted">{perf.support_start} → {perf.support_end}. Current MTD and Preview excluded.</p><div className="f2r-metrics">{metrics.map(([label,value]) => <div className="f2r-metric" key={label}><small>{label}</small><strong>{value}</strong></div>)}</div><LineChart points={perf.growth_series} field="growth" label="Daily cumulative wealth · net" /><LineChart points={perf.drawdown_series} field="drawdown" label="Daily drawdown" percentAxis /><div className="f2r-panel"><div className="f2r-panel-title">Reference portfolio comparison</div><p className="f2r-muted">{state.benchmark_comparison.support_start} → {state.benchmark_comparison.support_end} · Same completed daily support, net of costs. Reference portfolios, not a benchmark-relative mandate. The cumulative and drawdown charts above show the MVAR model only; this table compares the reference statistics.</p><div className="f2r-table"><table><thead><tr><th>Portfolio</th><th>CAGR</th><th>Volatility</th><th>Sharpe</th><th>MDD</th><th>Calmar</th></tr></thead><tbody>{(state.benchmark_comparison?.summary || []).map(r=><tr key={r.series}><td>{r.series.replace(/\bF2R\b/g, "MVAR")}</td><td>{percent(r.cagr)}</td><td>{percent(r.ann_vol)}</td><td>{number(r.sharpe_rf0)}</td><td>{percent(r.max_drawdown)}</td><td>{number(r.calmar)}</td></tr>)}</tbody></table></div></div><CompletedReturnMatrix monthly={perf.monthly_returns} annual={perf.annual_returns} /><div className="f2r-downloads"><button type="button" className="f2r-export" onClick={() => exportPerformance("daily")}>Download daily wealth &amp; drawdown</button><button type="button" className="f2r-export" onClick={() => exportPerformance("period")}>Download monthly &amp; annual returns</button></div><p className="f2r-muted">CSV files contain completed, source-published values in decimal form (0.01 = 1%); wealth is a growth multiple.</p><p className="f2r-muted">{perf.performance_note.replace(/\bF2R\b/g, "MVAR")}</p></section>}
     {active === "Portfolio History" && <section><div className="f2r-title-row"><div><h2>Portfolio target history</h2><p className="f2r-muted">Latest decision and executed history · 25% per selected ETF</p></div><button className="f2r-export" onClick={exportCsv}>Export CSV</button></div><div className="f2r-table"><table aria-label="MVAR portfolio target history"><thead><tr><th>State</th><th>Signal</th><th>Holding</th><th>Execution</th><th>Rank 1</th><th>Rank 2</th><th>Rank 3</th><th>Rank 4</th></tr></thead><tbody>{!state.historical_targets.full_history.some(r=>r.month===official.signal_period) && <tr data-target-state={targetReady?"TARGET_READY":"OFFICIAL"}><td>{targetReady?"Target ready":"Official"}</td><td>{official.signal_period}</td><td>{official.holding_month}</td><td>—</td>{official.holdings.map(h=><td key={h.asset}>{h.asset}</td>)}</tr>}{[...state.historical_targets.full_history].reverse().map((r,i)=><tr key={r.month+i}><td>Executed</td><td>{r.month}</td><td>{r.holding_month}</td><td>{r.execution_date}</td><td>{r.rank1}</td><td>{r.rank2}</td><td>{r.rank3}</td><td>{r.rank4}</td></tr>)}</tbody></table></div><p className="f2r-muted">CSV includes the 11-ETF target matrix for completed history, Official or Target Ready, and available Preview. Targets use 25% per selected ETF. Unexecuted targets are excluded from completed performance.</p><p className="f2r-muted">Target history starts with the earliest published executed allocation ({state.historical_targets.full_history[0]?.execution_date}). Completed performance has its own support, {perf.support_start} → {perf.support_end}. Any later finalized target is listed separately; provisional Preview is available in the current-portfolio view and CSV only.</p></section>}
@@ -224,7 +242,7 @@ const styles = `
 .f2r-summary{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.f2r-summary>div,.f2r-metric,.f2r-panel,.f2r-chart{background:#101d28;border:1px solid #273b4a;border-radius:10px;padding:18px}.f2r-summary small,.f2r-metric small{display:block;font-size:10px;letter-spacing:.09em;color:#91a6b6}.f2r-summary strong,.f2r-metric strong{display:block;font-size:20px;margin-top:9px;overflow-wrap:anywhere}
 .f2r-tabs{display:flex;gap:10px;overflow:auto;border-bottom:1px solid #293b49;margin:30px 0 25px}.f2r-tabs button{background:transparent;color:#adbdc9;padding:14px;border:0;border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer}.f2r-tabs button[aria-current=page]{color:#6bc6e6;border-bottom-color:#6bc6e6}
 .f2r-static h2{font-size:23px;font-weight:650;margin:12px 0}.f2r-panel-title{font-size:16px;font-weight:700;margin:0 0 16px}.f2r-split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}.f2r-official{border-top:3px solid #48badf}.f2r-preview{border-top:3px solid #d8a54b}.f2r-holdings{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.f2r-holding{padding:15px 10px;border:1px solid #324656;border-radius:8px;text-align:center}.f2r-holding span{display:block;font-size:11px;color:#a3b5c1}.f2r-holding strong{display:block;font-size:22px;margin:8px 0}.f2r-panel p{line-height:1.7}
-.f2r-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.f2r-chart{margin:15px 0}.f2r-chart svg{display:block;width:100%;height:250px}.f2r-chart-axis{display:flex;justify-content:space-between;font-size:12px;color:#92a5b4}.f2r-table{overflow:auto;max-height:580px;border:1px solid #324656;border-radius:8px;margin:15px 0}.f2r-table table{width:100%;border-collapse:collapse;font-size:13px}.f2r-table th,.f2r-table td{padding:12px 14px;white-space:nowrap;text-align:left;border-bottom:1px solid #263b49}.f2r-table th{position:sticky;top:0;background:#183041;color:#c5d8e5}.f2r-title-row{display:flex;justify-content:space-between;gap:20px;align-items:center}.f2r-export{color:#deeff6;border:1px solid #51778b;background:#173242;padding:11px 16px;border-radius:7px;cursor:pointer}.f2r-footer{border-top:1px solid #273a49;margin-top:48px;padding-top:20px}.f2r-resource-links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:18px}.f2r-head-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:12px}.f2r-downloads{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.f2r-downloads button{font-size:13px;text-align:left}
+.f2r-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.f2r-chart{margin:15px 0}.f2r-chart svg{display:block;width:100%;height:auto;overflow:visible}.f2r-axis-label{font-size:13px;fill:#a9bdcc;font-variant-numeric:tabular-nums}.f2r-chart-axis{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:#92a5b4}@media(max-width:520px){.f2r-axis-label{font-size:21px}.f2r-axis-secondary{display:none}}.f2r-table{overflow:auto;max-height:580px;border:1px solid #324656;border-radius:8px;margin:15px 0}.f2r-table table{width:100%;border-collapse:collapse;font-size:13px}.f2r-table th,.f2r-table td{padding:12px 14px;white-space:nowrap;text-align:left;border-bottom:1px solid #263b49}.f2r-table th{position:sticky;top:0;background:#183041;color:#c5d8e5}.f2r-title-row{display:flex;justify-content:space-between;gap:20px;align-items:center}.f2r-export{color:#deeff6;border:1px solid #51778b;background:#173242;padding:11px 16px;border-radius:7px;cursor:pointer}.f2r-footer{border-top:1px solid #273a49;margin-top:48px;padding-top:20px}.f2r-resource-links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:18px}.f2r-head-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:12px}.f2r-downloads{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.f2r-downloads button{font-size:13px;text-align:left}
 .f2r-matrix-scroll{max-height:none}.f2r-matrix-scroll table{font-size:12px;min-width:960px}.f2r-matrix-scroll td,.f2r-matrix-scroll th{text-align:right;padding:10px 8px}.f2r-matrix-scroll th:first-child,.f2r-matrix-scroll td:first-child{text-align:left}.f2r-matrix-scroll td:last-child,.f2r-matrix-scroll th:last-child{font-weight:700;border-left:1px solid #385060}.f2r-return-positive{color:#9ed9c1}.f2r-return-negative{color:#efacaa}.f2r-return-empty{color:#647887}.f2r-matrix-scroll small{font-weight:400;color:#a8bbca}
 @media(max-width:950px){.f2r-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.f2r-split{grid-template-columns:1fr}.f2r-holdings{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.f2r-static{padding:0 12px 35px}.f2r-summary{grid-template-columns:1fr 1fr}.f2r-metrics{grid-template-columns:repeat(2,1fr)}.f2r-summary strong{font-size:15px}.f2r-head{align-items:center}.f2r-status{font-size:9px}.f2r-hero{padding-top:22px}}
 /* F2R public-state readability: compact shell, authoritative targets first, 
@@ -236,7 +254,7 @@ const styles = `
 .f2r-hero h1{font-size:clamp(29px,3vw,43px);margin:8px 0 9px;letter-spacing:-.035em}
 .f2r-hero p{max-width:900px;margin:0 0 8px;font-size:14px;line-height:1.55}
 .f2r-issued{font-size:12px}
-.f2r-summary{gap:9px;margin-top:14px}
+.f2r-summary{gap:9px;margin-top:14px;grid-template-columns:repeat(7,minmax(0,1fr))}
 .f2r-summary>div{padding:13px 14px;border-radius:9px;background:#101f2b}
 .f2r-summary strong{font-size:17px;margin-top:6px}
 .f2r-summary .f2r-pending{background:#1c2228;border-color:#594b32}
