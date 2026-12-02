@@ -291,6 +291,7 @@ export default function ScenarioStressLabPage() {
               representation of the joint stress pattern that subsequently occurred. Across 56 fixed
               large-drawdown origins, B1 placed more tail mass on the realized archetype and produced
               closer representative stress geometry than B0. These results support the use of B1 to explore stress patterns, not to predict when a drawdown will occur.
+              Published Stage-D evidence remains citable and unchanged.
             </p>
             <div className="metrics system-evidence-metrics">
               <div className="metric"><div className="value">+24.45pp</div><div className="label">B1 minus B0 realized-family share (D1)</div></div>
