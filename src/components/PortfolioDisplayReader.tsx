@@ -8,6 +8,7 @@ type ChartWindow = Window & {
   drawCharts?:()=>void;
   ADAA_SNAPSHOT?:{
     performance?:{path?:{date:string;primary:number}[];supportEnd?:string};
+    decision_clock?:{market_data_through?:string};
     decision_monitor?:{current_mtd_usd?:number|null;current_mtd_through?:string|null};
     portfolio_state?:{Asset:string;Official_Target:number;Current_Drift:number;Preview_Target?:number|null;Target_Ready?:number|null}[];
   };
@@ -84,12 +85,17 @@ function polishAdaa(doc:Document,w:ChartWindow) {
   if(mtd&&ytd&&!primary.querySelector("[data-current-ytd]")){
     const copy=mtd.cloneNode(true) as HTMLElement;
     const label=copy.querySelector(".kpi-label"),value=copy.querySelector(".kpi-value"),sub=copy.querySelector(".kpi-sub");
-    const through=snapshot.decision_monitor.current_mtd_through,hasMtd=typeof snapshot.decision_monitor.current_mtd_usd==="number"&&!!through;
+    const through=snapshot.decision_monitor.current_mtd_through,cut=snapshot.performance?.supportEnd??"",market=snapshot.decision_clock?.market_data_through??cut,mark=snapshot.decision_monitor.current_mtd_usd;
+    const nextMonth=/^\d{4}-\d{2}-\d{2}$/.test(cut)?new Date(Date.UTC(Number(cut.slice(0,4)),Number(cut.slice(5,7)),1)).toISOString().slice(0,7):"";
+    const hasMtd=typeof mark==="number"&&Number.isFinite(mark)&&mark>-1&&typeof through==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(through)&&through>cut&&through<=market&&through.slice(0,7)===nextMonth;
+    const validYear=(hasMtd?through!:cut).slice(0,4)===market.slice(0,4);
     if(label&&value&&sub){
-      label.textContent="Current YTD · USD";value.textContent=ytd.querySelector("strong")?.textContent??"—";
-      sub.textContent=(hasMtd?through:snapshot.performance?.supportEnd??"—")+(hasMtd?" · includes MTD":" · completed valuation");
+      label.textContent="Current YTD · USD";value.textContent=validYear&&(hasMtd||mark==null)?ytd.querySelector("strong")?.textContent??"—":"—";
+      sub.textContent=value.textContent==="—"?"Current-year valuation unavailable":(hasMtd?through:cut)+(hasMtd?" · includes MTD":" · completed valuation");
+      if(!hasMtd&&mark!=null){const v=mtd.querySelector(".kpi-value"),n=mtd.querySelector(".kpi-sub");if(v)v.textContent="—";if(n)n.textContent="Current-month mark unavailable";}
+      const periodNote=clock.querySelector("p.note");if(periodNote)periodNote.textContent="Current MTD: prior month-end close to latest valid mark. Current YTD: prior year-end close to latest valid current-year valuation, including current MTD when available. Completed performance excludes current MTD."
       copy.dataset.currentYtd="true";mtd.after(copy);ytd.remove();
-      const style=doc.createElement("style");style.textContent="@media(min-width:1101px){#kpi-primary{grid-template-columns:repeat(6,minmax(0,1fr))}#kpi-primary .kpi{padding:13px 12px}#kpi-primary .kpi-value{font-size:22px}}";doc.head.append(style);
+      const style=doc.createElement("style");style.textContent="@media(min-width:1101px){#kpi-primary{grid-template-columns:repeat(6,minmax(0,1fr))}#kpi-primary .kpi{padding:13px 12px}#kpi-primary .kpi-value{font-size:22px}.overview-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}";doc.head.append(style);
     }
   }
   return true;

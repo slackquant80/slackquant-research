@@ -160,7 +160,7 @@ svg.chart .pds-axis-tick{fill:var(--muted);font-size:10px}
 .pds-history-table table th:first-child{z-index:2}
 .pds-fx-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
 .pds-fx-compare>.card{margin:0}
-@media(max-width:1080px){.pds-fx-compare{grid-template-columns:1fr}}
+@media(max-width:1400px){.pds-fx-compare{grid-template-columns:1fr}}
 @media(max-width:520px){.pds-reader-portfolio-grid{grid-template-columns:1fr}.pds-chart-focus{font-size:10px}.pds-history-table{max-height:380px}}
 
 @media(max-width:1000px){.pds-preview-tables{grid-template-columns:1fr}}
@@ -238,10 +238,7 @@ function addRiskColumns(doc: Document) {
     const th=doc.createElement("th");th.scope="col";th.textContent="Cumulative";overview.tHead.rows[0].insertBefore(th,overview.tHead.rows[0].cells[5]);
     for(const row of rows){const id=ids[names.indexOf(cellText(row.cells[0]))],v=full[id].metrics!.terminal!;const td=row.insertCell(5);td.textContent=((v-1)*100).toFixed(2)+"%";}
   }
-  const note = doc.createElement("p");
-  note.className = "pds-reader-context";
-  note.textContent = "Risk and return statistics use each portfolio's completed history. Compare identical dates in Performance. Current MTD runs from the prior calendar month-end valuation close to the latest valid mark.";
-  overview.closest("article")?.append(note);
+
 }
 
 // Calendar YTD is the return from the prior year's final close, including
@@ -292,8 +289,20 @@ function restoreCalendarYtd(doc: Document) {
   });
   const note=doc.createElement("p");
   note.className="pds-reader-context";
-  note.textContent="Current YTD: prior year-end close to "+(dates.length===1?dates[0]:"each latest valid valuation")+". "+(valid.length&&valid.every(x=>x.hasMtd)?"Includes current MTD.":"Includes current MTD when available; otherwise uses the latest completed valuation.")+" Completed performance excludes current MTD.";
+  note.textContent="Current MTD: prior month-end close to the latest valid mark. Current YTD: prior year-end close to "+(dates.length===1?dates[0]:"the latest valid current-year valuation")+". "+(valid.length&&valid.every(x=>x.hasMtd)?"Includes current MTD.":"Includes current MTD when available; unavailable current-year returns are not zero.")+" Longer-term statistics use each portfolio’s completed history; compare common dates in Performance.";
   table.closest("article")?.append(note);
+}
+
+function reorderOverview(doc:Document) {
+  const table=doc.getElementById("overview") as HTMLTableElement|null;if(!table?.tHead||!table.tBodies[0])return;
+  const old=tableHeaders(table),desired=["Portfolio","History from","Current MTD","Current YTD","Latest completed month","Cumulative","CAGR","Volatility","Sharpe","MDD","Calmar"];
+  if(old.length!==desired.length||!desired.every(x=>old.includes(x)))return;
+  const indices=desired.map(x=>old.indexOf(x));
+  for(const row of Array.from(table.rows)){const cells=Array.from(row.cells);if(cells.length!==old.length)return;for(const index of indices)row.append(cells[index]);}
+  table.tHead.rows[0].cells[1].textContent="History from";
+  table.tHead.rows[0].cells[4].textContent="Last completed month";
+  table.tHead.rows[0].cells[7].textContent="Ann. volatility";
+  table.tHead.rows[0].cells[8].title="Annualized Sharpe ratio, risk-free rate = 0";
 }
 
 function recentReturns(doc: Document): HTMLElement | null {
@@ -556,7 +565,7 @@ function restorePerformanceCharts(doc:Document) {
     const tickIndices=dates.map((d,i)=>({d,i})).filter(q=>q.d.endsWith("-01")&&Number(q.d.slice(0,4))%stride===0);
     if(tickIndices.length)tickIndices.forEach((q,i)=>svgLabel(svg,62+690*q.i/(dates.length-1),228,q.d.slice(0,4),"middle",i%2===1));
     else svgLabel(svg,62,228,dates[0],"start");
-    const period=doc.createElement("p");period.className="pds-chart-period";period.textContent="Completed allocations: "+dates[0]+" to "+dates[dates.length-1];svg.after(period);
+    const period=doc.createElement("p");period.className="pds-chart-period";period.textContent="Executed target allocations: "+dates[0]+" to "+dates[dates.length-1];svg.after(period);
   }
 }
 // Restore allocation-control history from the published execution-date table.
@@ -747,6 +756,7 @@ function arrangeCore(doc: Document) {
   architecture.insertBefore(flow, architecture.querySelector("h3")?.nextSibling ?? null);
   addRiskColumns(doc);
   restoreCalendarYtd(doc);
+  reorderOverview(doc);
   addExposureBars(doc, weights);
   restoreCurrentPortfolioCards(doc, weights);
   const heading = panel.querySelector<HTMLElement>(":scope > h2");
@@ -785,7 +795,7 @@ function markReturnCells(doc: Document) {
     const headers = tableHeaders(table);
     for (const row of Array.from(table.tBodies[0]?.rows ?? [])) {
       for (let i = 1; i < row.cells.length; i++) {
-        if (selector === "#overview" && !["Current MTD", "Current YTD", "Completed YTD", "Latest completed month", "Cumulative", "CAGR", "MDD"].includes(headers[i])) continue;
+        if (selector === "#overview" && !["Current MTD", "Current YTD", "Completed YTD", "Latest completed month", "Last completed month", "Cumulative", "CAGR", "MDD"].includes(headers[i])) continue;
         const value = cellText(row.cells[i]);
         if (!/^[+-]?\d+(?:\.\d+)?%/.test(value)) continue;
         const n = Number.parseFloat(value);
