@@ -81,7 +81,7 @@ main .legend{margin:7px 0 0;font-size:10px;gap:12px}
 main .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 11px;min-width:0}
 main .kpi span{font-size:10px;color:var(--muted)}
 main .kpi b{font-size:19px;font-weight:760}
-.pds-reader-core{display:grid;gap:12px;min-width:0}
+.pds-reader-core{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
 .pds-reader-core[hidden]{display:none!important}
 .pds-reader-core>.card,.pds-reader-core>h2{margin:0}
 .pds-reader-core .pds-reader-duplicate-clock{display:none}
@@ -111,7 +111,10 @@ main .kpi b{font-size:19px;font-weight:760}
 .pds-reader-exposure-legend i{display:inline-block;width:8px;height:8px;border-radius:2px}
 @media(max-width:1180px){.app-shell{grid-template-columns:175px minmax(0,1fr)}.pds-reader-monitor-grid{grid-template-columns:1fr}}
 @media(max-width:820px){.app-shell{display:block}.sidebar{height:auto;position:static;padding:11px 12px}.sidebar .brand-lockup{padding:0 2px 10px}.sidebar .side-nav{flex-direction:row;overflow:auto;padding-top:9px}.sidebar .side-nav button{padding:8px 9px}.sidebar .side-bottom{display:none}.main>.wrap{padding:14px 12px 34px}.pagehead{align-items:flex-start;flex-direction:column}.main .card{padding:12px}}
-@media(max-width:520px){.pds-reader-core .pds-reader-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.pds-reader-overview #overview{min-width:660px}.main>.wrap{padding:12px 10px 24px}}
+svg.chart .pds-axis-grid{stroke:var(--line);stroke-width:.7;stroke-dasharray:3 3}
+svg.chart .pds-axis-tick{fill:var(--muted);font-size:10px}
+@media(max-width:520px){.pds-reader-core .pds-reader-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pds-reader-summary .kpi{padding:9px 7px}.pds-reader-summary .kpi b{font-size:15px}.pds-reader-summary .kpi span{font-size:9px}.pds-reader-overview #overview{min-width:660px}.main>.wrap{padding:12px 10px 24px}svg.chart .pds-axis-tick{font-size:15px}svg.chart .pds-year-secondary{display:none}}
+@media(max-width:350px){.pds-reader-core .pds-reader-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 `;
 
 function cellText(cell: HTMLTableCellElement | undefined): string {
@@ -283,6 +286,70 @@ function addExposureBars(doc: Document, weights: HTMLElement) {
   }
 }
 
+// Add readable ticks to the existing certified wealth SVG. The original
+// polylines, data coordinates, legend, and portfolio return values are retained.
+function restoreWealthAxes(doc: Document, card: HTMLElement) {
+  const svg = card.querySelector<SVGSVGElement>('svg[aria-label="wealth on identical daily dates"]');
+  if (!svg || svg.getAttribute("viewBox") !== "0 0 790 240" ||
+      svg.querySelector("path")?.getAttribute("d") !== "M72 37V205H762") return;
+  type Point = { date: string; wealth: number };
+  type CommonSeries = { completed_daily?: Point[] };
+  const source = (doc.defaultView as unknown as { PDL_DATA?: { cockpit?: { common?: Record<string, CommonSeries> } } })?.PDL_DATA?.cockpit?.common;
+  const keys = ["CORE_USD", "ADAPTIVE_USD", "CORE_DYNAMIC_KRW", "ADAPTIVE_DYNAMIC_KRW"];
+  const rows = keys.map(key => source?.[key]?.completed_daily);
+  const paths = Array.from(svg.querySelectorAll("polyline"));
+  const first = rows[0];
+  if (!first || first.length < 2 || paths.length !== keys.length ||
+      !rows.every((series, i) => series?.length === first.length &&
+        paths[i].getAttribute("points")?.trim().split(/\s+/).length === first.length &&
+        series.every((point, j) => point.date === first[j].date && Number.isFinite(point.wealth)))) return;
+  const values = rows.flatMap(series => series!.map(point => point.wealth));
+  const lo = Math.min(...values), hi = Math.max(...values);
+  const text = Array.from(svg.querySelectorAll("text"));
+  if (!(hi > lo) || text.length !== 4 || text[0].textContent !== hi.toFixed(2) ||
+      text[1].textContent !== lo.toFixed(2) || text[2].textContent !== first[0].date ||
+      text[3].textContent !== first[first.length - 1].date) return;
+  // Verify actual source-path coordinates, not just matching endpoint labels.
+  for (let i = 0; i < rows.length; i++) {
+    const coords = paths[i].getAttribute("points")!.trim().split(/\s+/);
+    if (!rows[i]!.every((point, j) => {
+      const [x, y] = coords[j].split(",").map(Number);
+      return Math.abs(x - (72 + 690 * j / (first.length - 1))) < .02 &&
+        Math.abs(y - (205 - 168 * (point.wealth - lo) / (hi - lo))) < .02;
+    })) return;
+  }
+  const ns = "http://www.w3.org/2000/svg";
+  const tick = (x: number, y: number, label: string, anchor: string, secondary = false) => {
+    const node = doc.createElementNS(ns, "text");
+    node.setAttribute("x", String(x)); node.setAttribute("y", String(y));
+    node.setAttribute("text-anchor", anchor);
+    node.setAttribute("class", "pds-axis-tick" + (secondary ? " pds-year-secondary" : ""));
+    node.textContent = label;
+    svg.append(node);
+  };
+  const rough = (hi - lo) / 5;
+  const mag = 10 ** Math.floor(Math.log10(rough));
+  const step = ([1, 2, 2.5, 5, 10].find(n => n * mag >= rough) ?? 10) * mag;
+  const decimals = Math.min(6, Math.max(0, Math.ceil(-Math.log10(step)) + (step / mag === 2.5 ? 1 : 0)));
+  for (let v = Math.ceil(lo / step) * step; v < hi; v += step) {
+    if (v - lo < step * .12 || hi - v < step * .12) continue;
+    const y = 205 - 168 * (v - lo) / (hi - lo);
+    const line = doc.createElementNS(ns, "line");
+    for (const [key, value] of Object.entries({ x1:72, x2:762, y1:y, y2:y })) line.setAttribute(key, String(value));
+    line.setAttribute("class", "pds-axis-grid");
+    svg.insertBefore(line, paths[0]);
+    tick(66, y + 3, v.toFixed(decimals), "end");
+  }
+  for (let i = 1; i < first.length; i++) {
+    const year = first[i].date.slice(0, 4);
+    if (year === first[i-1].date.slice(0, 4)) continue;
+    const x = 72 + 690 * i / (first.length - 1);
+    if (x < 135 || x > 700) continue;
+    tick(x, 227, year, "middle", Number(year) % 2 === 1);
+  }
+  text.forEach(node => node.classList.add("pds-axis-tick"));
+}
+
 function restoreWorkspace(doc: Document) {
   const header = doc.querySelector<HTMLElement>("body > header");
   const status = doc.querySelector<HTMLElement>("body > .status");
@@ -347,6 +414,7 @@ function arrangeCore(doc: Document) {
   architecture.insertBefore(flow, architecture.querySelector("h3")?.nextSibling ?? null);
   addRiskColumns(doc);
   addExposureBars(doc, weights);
+  restoreWealthAxes(doc, wealth);
   const heading = panel.querySelector<HTMLElement>(":scope > h2");
   if (heading) {
     const head = doc.createElement("div");
