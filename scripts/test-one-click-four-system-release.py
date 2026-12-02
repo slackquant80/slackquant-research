@@ -84,6 +84,66 @@ class ReleaseSafety(unittest.TestCase):
                 mod.certify_independent_no_change(main)
             api.assert_not_called()
 
+
+    def test_transport_only_merge_reuses_hosted_site_with_exact_ignore_change(self):
+        main,prior="a"*40,"b"*40
+        workflow=".github/workflows/deploy-pages.yml"
+        transport="scripts/paired_transport_assembly.py"
+        old=b'      - "scripts/one-click-four-system-release.py"\n'
+        new=old+b'      - "scripts/paired_transport_assembly.py"\n'
+        trees=[{workflow:"new-w",transport:"new-t","public/a":"same"},
+               {workflow:"old-w",transport:"old-t","public/a":"same"}]
+        for body,accepted in ((new,True),(new+b"jobs: changed\n",False)):
+            with patch.object(mod,"tree",side_effect=trees),\
+                 patch.object(mod,"pages_runs",side_effect=[[],[{"id":17}]]),\
+                 patch.object(mod,"gh",return_value={"parents":[{"sha":prior}]}),\
+                 patch.object(mod,"pinned_git_blob_bytes",
+                              side_effect=lambda repo,sha:{"old-w":old,"new-w":body}[sha]),\
+                 patch.object(mod,"pages_certified",return_value={"commit":prior,"run":17}) as cert:
+                if accepted:
+                    self.assertTrue(mod.certify_independent_no_change(main)["site_tree_equivalent"])
+                    cert.assert_called_once_with({"id":17},prior)
+                else:
+                    with self.assertRaisesRegex(mod.Hold,"INDEPENDENT_NO_CHANGE_DEPLOYMENT_NOT_CERTIFIED"):
+                        mod.certify_independent_no_change(main)
+                    cert.assert_not_called()
+
+    def test_recurring_model_scope_is_not_independent_rights_or_release_authority(self):
+        import copy
+        import paired_transport_assembly as transport
+        raw=Path(__file__).with_name("adaa-pds-public-model-policy.json").read_text(encoding="utf-8")
+        policy=json.loads(raw)
+        source="a"*40
+        line={"architecture":policy["architecture"],"version_id":policy["version_id"],
+              "market_through":"2026-12-02"}
+        fields={transport.KEY:line,"adaa_files":{},"pds_files":{}}
+        seal=dict(contract="ADAA_PDS_FINAL_SOURCE_CANDIDATE_V2",authority="INTAKE_REVIEW_ONLY",
+                  release=False,independent_final_byte_review="NOT_GRANTED",
+                  rights_review_basis="OWNER_EXISTING_MODEL_OUTPUT_SCOPE_NOT_LICENSE_CERTIFICATION",
+                  external_draft_evidence_sha256=None,source_draft_sha256="b"*64,
+                  owner_continuation_raw_preflight_sha256="c"*64,**fields)
+        review=dict(contract="ADAA_PDS_RECURRING_MODEL_POLICY_INTAKE_V1",
+                    status="EXISTING_MODEL_OUTPUT_SCOPE_INTAKE_ONLY",authority="INTAKE_REVIEW_ONLY",
+                    release=False,source_commit=source,owner_policy_raw=raw,final_seal=seal,
+                    independent_license_certification="NOT_CERTIFIED",**fields)
+        self.assertEqual(transport.review_basis(review,source),
+                         {"review_basis":transport.RECURRING_MODEL_BASIS,
+                          "independent_license_certification":"NOT_CERTIFIED",
+                          "owner_policy_blob":transport.RECURRING_MODEL_POLICY_BLOB})
+        for key,value in (("release",True),("owner_policy_raw",raw+" "),
+                          ("independent_license_certification","PASS"),("authority","PUBLIC")):
+            bad=copy.deepcopy(review);bad[key]=value
+            with self.assertRaises(ValueError):
+                transport.review_basis(bad,source)
+        for key,value in (("market_through",policy["initial_market_through"]),
+                          ("architecture","OTHER"),("version_id","OTHER")):
+            bad=copy.deepcopy(review);bad[transport.KEY][key]=value
+            with self.assertRaises(ValueError):
+                transport.review_basis(bad,source)
+        bad=copy.deepcopy(review);bad["final_seal"]["owner_continuation_raw_preflight_sha256"]=""
+        with self.assertRaises(ValueError):
+            transport.review_basis(bad,source)
+
     def test_unmerged_f2r_does_not_authorize_new_source_blob(self):
         with patch.object(mod,"gh",return_value=[
                 {"number":15,"merged_at":None},

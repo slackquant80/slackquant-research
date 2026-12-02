@@ -1124,11 +1124,13 @@ def pages_certified(run,commit):
 
 
 def certify_independent_no_change(commit):
-    """Reuse an exact deployed ancestor only across these two non-site files.
+    """Reuse an exact deployed ancestor only across reviewed non-site files.
     Never dispatch, skip an unsuccessful run, or accept a changed site tree.
     """
     ignored={"scripts/one-click-four-system-release.py",
-             "scripts/test-one-click-four-system-release.py"}
+             "scripts/test-one-click-four-system-release.py",
+             "scripts/paired_transport_assembly.py"}
+    workflow=".github/workflows/deploy-pages.yml"
     current_tree=tree(HOST,commit)
     candidate=commit
     for _ in range(5):
@@ -1147,6 +1149,15 @@ def certify_independent_no_change(commit):
         prior=tree(HOST,candidate)
         delta={k for k in set(current_tree)|set(prior)
                if current_tree.get(k)!=prior.get(k)}
+        if workflow in delta:
+            # Only this exact paths-ignore insertion is deployment-neutral.
+            # An arbitrary workflow edit can change build/output semantics.
+            old=pinned_git_blob_bytes(HOST,prior[workflow]) if workflow in prior else b""
+            new=pinned_git_blob_bytes(HOST,current_tree[workflow]) if workflow in current_tree else b""
+            anchor=b'      - "scripts/one-click-four-system-release.py"\n'
+            addition=b'      - "scripts/paired_transport_assembly.py"\n'
+            if old.count(anchor)==1 and new==old.replace(anchor,anchor+addition,1):
+                delta.remove(workflow)
         if not delta<=ignored:
             break
     raise Hold("INDEPENDENT_NO_CHANGE_DEPLOYMENT_NOT_CERTIFIED")
