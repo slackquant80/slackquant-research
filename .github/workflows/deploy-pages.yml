@@ -13,6 +13,7 @@ on:
       - "scripts/check-four-system-live-release.py"
       - "scripts/four-system-release-readiness.py"
       - "scripts/one-click-four-system-release.py"
+      - "scripts/paired_transport_assembly.py"
       - "scripts/test-one-click-four-system-release.py"
       - "scripts/test-one-click-recurring-release.py"
       - "scripts/test-four-system-release-readiness.py"

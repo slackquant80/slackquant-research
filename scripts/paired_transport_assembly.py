@@ -98,6 +98,11 @@ PROSPECTIVE_OWNER_SEAL = 'd8182823ebbc20fd295533f03a50b74032236bba30d1eda54f974e
 PROSPECTIVE_OWNER_BASIS = 'OWNER_PROSPECTIVE_DERIVED_OUTPUT_POLICY_CONTINUATION__NO_INDEPENDENT_LICENSE_CERTIFICATION'
 
 
+# Existing main model-publication scope, not a new vendor license attestation.
+RECURRING_MODEL_POLICY_BLOB = '097389b21b327cc562000e587b78c0af5b193485'
+RECURRING_MODEL_BASIS = 'OWNER_EXISTING_MODEL_OUTPUT_SCOPE__LICENSE_NOT_INDEPENDENTLY_CERTIFIED'
+
+
 def review_basis(review, expected_source_commit):
     """Accept separately identified owner policy for private intake only.
     Never manufacture an independent review or grant public-release authority.
@@ -108,6 +113,30 @@ def review_basis(review, expected_source_commit):
     if review.get('contract')=='ADAA_PDS_INDEPENDENT_SOURCE_REVIEW_V2':
         need(set(review)==fields and review['status']=='PASS_SOURCE_RIGHTS_RAW_PARITY_REVIEW_ONLY','TRANSPORT_REVIEW_SCOPE')
         return {}
+    if review.get('contract')=='ADAA_PDS_RECURRING_MODEL_POLICY_INTAKE_V1':
+        need(set(review)==fields|{'owner_policy_raw','final_seal','independent_license_certification'}
+             and review.get('status')=='EXISTING_MODEL_OUTPUT_SCOPE_INTAKE_ONLY'
+             and review.get('independent_license_certification')=='NOT_CERTIFIED','TRANSPORT_RECURRING_REVIEW_SCOPE')
+        raw=review['owner_policy_raw'].encode('utf-8')
+        policy_blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+        need(policy_blob==RECURRING_MODEL_POLICY_BLOB,'TRANSPORT_RECURRING_POLICY_PIN')
+        policy=json.loads(raw)
+        seal=review['final_seal'];line=review[KEY]
+        need(policy['contract']=='SLACKQUANT_PAIRED_PUBLIC_MODEL_V1'
+             and policy['authority']=='PUBLIC_RESEARCH_NO_PORTFOLIO_AUTHORITY'
+             and line['architecture']==policy['architecture']
+             and line['version_id']==policy['version_id']
+             and line['market_through']>policy['initial_market_through'],'TRANSPORT_RECURRING_MODEL_SCOPE')
+        need(seal.get('contract')=='ADAA_PDS_FINAL_SOURCE_CANDIDATE_V2'
+             and seal.get('authority')=='INTAKE_REVIEW_ONLY' and seal.get('release') is False
+             and seal.get('independent_final_byte_review')=='NOT_GRANTED'
+             and seal.get('rights_review_basis')=='OWNER_EXISTING_MODEL_OUTPUT_SCOPE_NOT_LICENSE_CERTIFICATION'
+             and seal.get('external_draft_evidence_sha256') is None
+             and all(re.fullmatch(r'[a-f0-9]{64}',str(seal.get(k,''))) for k in
+                     ('source_draft_sha256','owner_continuation_raw_preflight_sha256'))
+             and all(review[k]==seal[k] for k in (KEY,'adaa_files','pds_files')),
+             'TRANSPORT_RECURRING_SEAL')
+        return {'review_basis':RECURRING_MODEL_BASIS,'independent_license_certification':'NOT_CERTIFIED','owner_policy_blob':policy_blob}
     need(set(review)==fields|{'owner_policy_raw','final_seal','independent_license_certification'} and review.get('contract')=='ADAA_PDS_OWNER_POLICY_INTAKE_V1' and review.get('status')=='OWNER_POLICY_CONTINUATION_INTAKE_ONLY' and review.get('independent_license_certification')=='NOT_CERTIFIED','TRANSPORT_OWNER_REVIEW_SCOPE')
     raw=review['owner_policy_raw'].encode('utf-8')
     policy_blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
@@ -169,7 +198,7 @@ def check_pair(adaa_proposal_raw,pds_proposal_raw,*,expected_review,expected_com
     need(isinstance(a.get(KEY),dict) and a[KEY]==p.get(KEY),'TRANSPORT_PAIR_LINEAGE')
     fields=('review_basis','independent_license_certification','owner_policy_blob')
     need(all(a.get(k)==p.get(k) for k in fields),'TRANSPORT_PAIR_BASIS')
-    need(tuple(a.get(k) for k in fields) in ((None,None,None),(OWNER_BASIS,'NOT_CERTIFIED',OWNER_POLICY_BLOB),(PROSPECTIVE_OWNER_BASIS,'NOT_CERTIFIED',PROSPECTIVE_OWNER_POLICY_BLOB)),'TRANSPORT_PAIR_BASIS')
+    need(tuple(a.get(k) for k in fields) in ((None,None,None),(OWNER_BASIS,'NOT_CERTIFIED',OWNER_POLICY_BLOB),(PROSPECTIVE_OWNER_BASIS,'NOT_CERTIFIED',PROSPECTIVE_OWNER_POLICY_BLOB),(RECURRING_MODEL_BASIS,'NOT_CERTIFIED',RECURRING_MODEL_POLICY_BLOB)),'TRANSPORT_PAIR_BASIS')
     return a[KEY]
 
 

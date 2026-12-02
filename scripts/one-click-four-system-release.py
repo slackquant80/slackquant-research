@@ -644,10 +644,15 @@ def reviewed_pair_overlay(args, main, main_tree):
         raise Hold("PAIRED_SOURCE_REVIEW_MISSING")
     review_raw=review_path.read_bytes()
     review=json.loads(review_raw)
+    basis=(review.get("contract"),review.get("status"))
     if (hashlib.sha256(review_raw).hexdigest()!=receipt["source_review_sha256"]
-        or review.get("contract")!="ADAA_PDS_INDEPENDENT_SOURCE_REVIEW_V2"
-        or review.get("status")!="PASS_SOURCE_RIGHTS_RAW_PARITY_REVIEW_ONLY"):
+        or basis not in (("ADAA_PDS_INDEPENDENT_SOURCE_REVIEW_V2","PASS_SOURCE_RIGHTS_RAW_PARITY_REVIEW_ONLY"),
+                         ("ADAA_PDS_RECURRING_MODEL_POLICY_INTAKE_V1","EXISTING_MODEL_OUTPUT_SCOPE_INTAKE_ONLY"))):
         raise Hold("PAIRED_EXISTING_REVIEW_NOT_BOUND")
+    if basis[0]=="ADAA_PDS_RECURRING_MODEL_POLICY_INTAKE_V1":
+        policy=pinned_public_file(HOST,gate.PUBLIC_MODEL_POLICY,main)
+        if review.get("owner_policy_raw","").encode("utf-8")!=policy:
+            raise Hold("PAIRED_RECURRING_MAIN_POLICY_CHANGED")
     # Run the existing exact paired receiver in an isolated current platform tree.
     # No private files or review envelopes are copied into the public repository.
     def run(cmd, cwd):
@@ -1119,11 +1124,13 @@ def pages_certified(run,commit):
 
 
 def certify_independent_no_change(commit):
-    """Reuse an exact deployed ancestor only across these two non-site files.
+    """Reuse an exact deployed ancestor only across reviewed non-site files.
     Never dispatch, skip an unsuccessful run, or accept a changed site tree.
     """
     ignored={"scripts/one-click-four-system-release.py",
-             "scripts/test-one-click-four-system-release.py"}
+             "scripts/test-one-click-four-system-release.py",
+             "scripts/paired_transport_assembly.py"}
+    workflow=".github/workflows/deploy-pages.yml"
     current_tree=tree(HOST,commit)
     candidate=commit
     for _ in range(5):
@@ -1142,6 +1149,15 @@ def certify_independent_no_change(commit):
         prior=tree(HOST,candidate)
         delta={k for k in set(current_tree)|set(prior)
                if current_tree.get(k)!=prior.get(k)}
+        if workflow in delta:
+            # Only this exact paths-ignore insertion is deployment-neutral.
+            # An arbitrary workflow edit can change build/output semantics.
+            old=pinned_git_blob_bytes(HOST,prior[workflow]) if workflow in prior else b""
+            new=pinned_git_blob_bytes(HOST,current_tree[workflow]) if workflow in current_tree else b""
+            anchor=b'      - "scripts/one-click-four-system-release.py"\n'
+            addition=b'      - "scripts/paired_transport_assembly.py"\n'
+            if old.count(anchor)==1 and new==old.replace(anchor,anchor+addition,1):
+                delta.remove(workflow)
         if not delta<=ignored:
             break
     raise Hold("INDEPENDENT_NO_CHANGE_DEPLOYMENT_NOT_CERTIFIED")
