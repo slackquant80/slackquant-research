@@ -355,7 +355,7 @@ export default function PdsSystemPage() {
               </table>
             </div>
             <div className="boundary-note pds-adaptive-history-note">
-              <b>Adaptive history note:</b> {integrated ? "The historical returns use the current Core allocation throughout the simulation rather than combining results from different Core definitions. The dashboard explains the Adaptive risk rule and the period covered." : "Adaptive begins in May 2021. Results through 31 August 2026 use the earlier Core allocation. Subsequent observations use the same Adaptive risk-control model without retraining. Standalone ADAA and MVAR histories remain separate."}
+              <b>Adaptive history note:</b> {integrated ? "Historical returns use the current Core allocation and accepted data vintage throughout the simulation rather than combining results from different Core definitions. Previously issued model results are retained separately; the revised series is not an actual trading record. The dashboard explains the Adaptive risk rule and the period covered." : "Adaptive begins in May 2021. Results through 31 August 2026 use the earlier Core allocation. Subsequent observations use the same Adaptive risk-control model without retraining. Standalone ADAA and MVAR histories remain separate."}
             </div>
             <div className="actions">
               <Link className="btn primary" href="/systems/pds/dashboard/" target="_blank" rel="noopener noreferrer" data-sq-dashboard-app="true">

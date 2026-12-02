@@ -93,6 +93,9 @@ def check_pair_values(gate, adaa, pds, line):
 OWNER_POLICY_BLOB = 'c9e5d6c4efdb6eda80744bccf9602582cfe0464f'
 OWNER_SEAL = 'f7303026f996babf235ea16133e0f25516d76c26f42b94e0a9bb2ecf00c320d8'
 OWNER_BASIS = 'OWNER_EXISTING_DERIVED_OUTPUT_POLICY_CONTINUATION__NO_INDEPENDENT_LICENSE_CERTIFICATION'
+PROSPECTIVE_OWNER_POLICY_BLOB = '2210bdbd58666c17d5fb7b8f58a76e4e699f468e'
+PROSPECTIVE_OWNER_SEAL = 'd8182823ebbc20fd295533f03a50b74032236bba30d1eda54f974e8b4ec7df4c'
+PROSPECTIVE_OWNER_BASIS = 'OWNER_PROSPECTIVE_DERIVED_OUTPUT_POLICY_CONTINUATION__NO_INDEPENDENT_LICENSE_CERTIFICATION'
 
 
 def review_basis(review, expected_source_commit):
@@ -107,14 +110,19 @@ def review_basis(review, expected_source_commit):
         return {}
     need(set(review)==fields|{'owner_policy_raw','final_seal','independent_license_certification'} and review.get('contract')=='ADAA_PDS_OWNER_POLICY_INTAKE_V1' and review.get('status')=='OWNER_POLICY_CONTINUATION_INTAKE_ONLY' and review.get('independent_license_certification')=='NOT_CERTIFIED','TRANSPORT_OWNER_REVIEW_SCOPE')
     raw=review['owner_policy_raw'].encode('utf-8')
-    need(hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==OWNER_POLICY_BLOB,'TRANSPORT_OWNER_POLICY_PIN')
+    policy_blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+    need(policy_blob in (OWNER_POLICY_BLOB,PROSPECTIVE_OWNER_POLICY_BLOB),'TRANSPORT_OWNER_POLICY_PIN')
+    prospective=policy_blob==PROSPECTIVE_OWNER_POLICY_BLOB
+    expected_seal=PROSPECTIVE_OWNER_SEAL if prospective else OWNER_SEAL
     policy=json.loads(raw)
-    need(policy['source_commit']==expected_source_commit and policy['final_source_sha256']==OWNER_SEAL and policy['release'] is policy['public_release_authorized'] is policy['operational_install_authorized'] is False and policy['independent_license_certification']=='NOT_CERTIFIED','TRANSPORT_OWNER_POLICY_AUTHORITY')
+    need(policy['source_commit']==expected_source_commit and policy['final_source_sha256']==expected_seal and policy['release'] is policy['public_release_authorized'] is policy['operational_install_authorized'] is False and policy['independent_license_certification']=='NOT_CERTIFIED','TRANSPORT_OWNER_POLICY_AUTHORITY')
     seal=review['final_seal']
     sealraw=json.dumps(seal,sort_keys=True,separators=(',',':'),allow_nan=False).encode('utf-8')
-    need(sha(sealraw)==OWNER_SEAL and seal['release'] is False and seal['independent_final_byte_review']=='NOT_GRANTED' and seal['source_draft_sha256']==policy['source_draft_sha256'] and seal['owner_continuation_raw_preflight_sha256']==policy['raw_parity_receipt_sha256'],'TRANSPORT_OWNER_SEAL')
+    need(sha(sealraw)==expected_seal and seal['release'] is False and seal['independent_final_byte_review']=='NOT_GRANTED' and seal['source_draft_sha256']==policy['source_draft_sha256'] and seal['owner_continuation_raw_preflight_sha256']==policy['raw_parity_receipt_sha256'],'TRANSPORT_OWNER_SEAL')
     need(all(review[k]==seal[k] for k in (KEY,'adaa_files','pds_files')),'TRANSPORT_OWNER_INVENTORY')
-    return {'review_basis':OWNER_BASIS,'independent_license_certification':'NOT_CERTIFIED','owner_policy_blob':OWNER_POLICY_BLOB}
+    if prospective:
+        need(policy['contract']=='ADAA_OWNER_PROSPECTIVE_SOURCE_POLICY_V1' and policy['historical_continuity']=='NOT_ASSERTED' and seal['rights_review_basis']=='OWNER_PROSPECTIVE_EXISTING_POLICY_CONTINUATION_NOT_LICENSE_CERTIFICATION','TRANSPORT_PROSPECTIVE_OWNER_SCOPE')
+    return {'review_basis':PROSPECTIVE_OWNER_BASIS if prospective else OWNER_BASIS,'independent_license_certification':'NOT_CERTIFIED','owner_policy_blob':policy_blob}
 
 
 def assemble(gate, adaa, pds, review_raw, *, expected_review, expected_source_commit):
@@ -161,7 +169,7 @@ def check_pair(adaa_proposal_raw,pds_proposal_raw,*,expected_review,expected_com
     need(isinstance(a.get(KEY),dict) and a[KEY]==p.get(KEY),'TRANSPORT_PAIR_LINEAGE')
     fields=('review_basis','independent_license_certification','owner_policy_blob')
     need(all(a.get(k)==p.get(k) for k in fields),'TRANSPORT_PAIR_BASIS')
-    need(tuple(a.get(k) for k in fields) in ((None,None,None),(OWNER_BASIS,'NOT_CERTIFIED',OWNER_POLICY_BLOB)),'TRANSPORT_PAIR_BASIS')
+    need(tuple(a.get(k) for k in fields) in ((None,None,None),(OWNER_BASIS,'NOT_CERTIFIED',OWNER_POLICY_BLOB),(PROSPECTIVE_OWNER_BASIS,'NOT_CERTIFIED',PROSPECTIVE_OWNER_POLICY_BLOB)),'TRANSPORT_PAIR_BASIS')
     return a[KEY]
 
 
