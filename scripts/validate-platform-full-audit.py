@@ -182,7 +182,7 @@ def main() -> int:
     need("src/data/systems.ts", 'relatedResearch: "/research/tfaa/"')
     rama_registry = need("src/data/systems.ts").split('slug: "rama"',1)[1].split('slug: "equity-alpha"',1)[0]
     if 'status: "Public live"' not in rama_registry: raise RuntimeError("RAMA hosted service status mismatch")
-    need("src/app/systems/page.tsx", "rama: getRamaEvidence().completedThrough")
+    need("src/app/systems/page.tsx", "const rama = getRamaEvidence()", "rama: completedAndMarket(rama.completedThrough, rama.through)")
     need("src/components/SystemCard.tsx", 'item.evidenceLabel === "Working Paper"', 'Working Paper (SSRN)')
     # Momentum Foundation is public working-paper research, not peer-reviewed journal publication.
     momentum_page = need(
