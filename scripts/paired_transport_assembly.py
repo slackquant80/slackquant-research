@@ -59,10 +59,18 @@ def check_pair_values(gate, adaa, pds, line):
     html=pds[gate.PDS_HTML].decode('utf-8-sig');marker='window.PDL_DATA=';start=html.find(marker);end=html.find(';</script>',start+len(marker))
     need(html.count(marker)==1 and start>=0 and end>start,'PAIR_VALUE_PDS_PARSE')
     d=json.loads(html[start+len(marker):end]);c=d['cockpit'];q=c['full']['CORE_USD'];e=c['effective'];n=c['next_target'];ready=line['decision_state']=='TARGET_READY'
-    need(s['snapshot_meta'][KEY]==d['meta'][KEY]==line and n['status']==('TARGET_READY' if ready else 'PREVIEW'),'PAIR_VALUE_STATE')
+    pending=not ready and s['decision_clock'].get('preview_status')=='NOT_ACTIVE'
+    if pending:
+        need(s['decision_clock'].get('preview_pending_dependency')=='UNRATE_LAA_INFORMATION_STATE'
+             and n.get('pending_dependency')=='UNRATE_LAA_INFORMATION_STATE'
+             and n['core'] is n['adaptive'] is n['execution'] is n['state'] is n['risk_budget'] is None
+             and d['pds_forward_preview']['available'] is d['adaptive_preview']['available'] is False
+             and not d['pds_forward_preview']['summary'] and not d['adaptive_preview']['summary'],'PAIR_VALUE_PENDING')
+    need(s['snapshot_meta'][KEY]==d['meta'][KEY]==line and n['status']==('PENDING_SOURCE_PREVIEW' if pending else 'TARGET_READY' if ready else 'PREVIEW'),'PAIR_VALUE_STATE')
     assets=gate.ADAA_TICKERS;rows=s['portfolio_state'];field='Target_Ready' if ready else 'Preview_Target'
     need(len(rows)==len(assets) and {r['Asset'] for r in rows}==assets and set(c['assets'])==assets and len(c['assets'])==len(assets),'PAIR_VALUE_ASSETS')
-    for key,book in [('Official_Target',e['core']),('Current_Drift',e['core_drift']),(field,n['core'])]:
+    if pending:need(all(r[field] is r['Preview_Delta'] is None for r in rows),'PAIR_VALUE_PENDING_BOOK')
+    for key,book in [('Official_Target',e['core']),('Current_Drift',e['core_drift'])]+([] if pending else [(field,n['core'])]):
         need(set(book)==assets and all(close(r[key],book[r['Asset']]) for r in rows),'PAIR_VALUE_TARGET')
     monitor=s['decision_monitor'];mt=q['current_mtd']
     need(monitor['market_data_through']==line['market_through'] and (monitor['current_mtd_usd'] is mt is None and monitor['current_mtd_through'] is q['current_through'] is None if ready else close(monitor['current_mtd_usd'],mt) and monitor['current_mtd_through']==q['current_through']==line['market_through']),'PAIR_VALUE_MTD')
