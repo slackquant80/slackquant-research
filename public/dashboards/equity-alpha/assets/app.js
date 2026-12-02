@@ -399,11 +399,11 @@ function previewHoldingCard(x){
 }
 function renderCockpit(){
  const P=currentProfile(),m=P.metrics,h=investorHoldings(),LP=liveProfile(alphaWeight),lm=L.meta||{};
- const marketThrough=String(lm.marketDataThrough||'—'),mtdStart=String(lm.mtdBaselineDate||'—'),ytdStart=/^\d{4}/.test(marketThrough)?`${marketThrough.slice(0,4)}-01-01`:'—',histSupport=`${P.support.start||'—'} → ${P.support.end||'—'}`;
+ const marketThrough=String(lm.marketDataThrough||'—'),mtdStart=String(lm.mtdBaselineDate||'—'),ytdStart='Prior year-end close',histSupport=`${P.support.start||'—'} → ${P.support.end||'—'}`;
  $('#liveKpis').innerHTML=[
-  ['Current MTD · Portfolio',LP?pct(LP.mtd,2):'—',`Through ${marketThrough} · open holding month`],
-  ['Current MTD · ACWI',LP?pct(LP.benchmarkMtd,2):'—',`Through ${marketThrough} · open holding month`],
-  ['Current MTD · Excess',LP?pct(LP.activeMtd,2):'—',`Through ${marketThrough} · open holding month`],
+  ['Current MTD · Portfolio',LP?pct(LP.mtd,2):'—',`${mtdStart} → ${marketThrough} · calendar MTD`],
+  ['Current MTD · ACWI',LP?pct(LP.benchmarkMtd,2):'—',`${mtdStart} → ${marketThrough} · calendar MTD`],
+  ['Current MTD · Excess',LP?pct(LP.activeMtd,2):'—',`${mtdStart} → ${marketThrough} · calendar MTD`],
   ['Current YTD · Portfolio',LP?pct(LP.ytd,2):'—',`${ytdStart} → ${marketThrough} · includes current MTD`],
   ['Current YTD · ACWI',LP?pct(LP.benchmarkYtd,2):'—',`${ytdStart} → ${marketThrough} · includes current MTD`],
   ['Current YTD · Excess',LP?pct(LP.activeYtd,2):'—',`${ytdStart} → ${marketThrough} · includes current MTD`]
@@ -411,7 +411,7 @@ function renderCockpit(){
  $('#mtdPanelPortfolio').textContent=LP?pct(LP.mtd,2):'—';
  $('#mtdPanelAcwi').textContent=LP?pct(LP.benchmarkMtd,2):'—';
  $('#mtdPanelExcess').textContent=LP?pct(LP.activeMtd,2):'—';
- $('#mtdPanelAsOf').textContent=`Through ${marketThrough} · open holding month · excluded from completed history`;
+ $('#mtdPanelAsOf').textContent=`${mtdStart} → ${marketThrough} · calendar MTD · excluded from completed history`;
  $('#cockpitKpis').innerHTML=[
   ['IR vs ACWI',num(m.ir,2),histSupport],
   ['Ann. active return',pct(m.activeReturn,2),histSupport],
@@ -515,7 +515,7 @@ function renderPerformance(){
  $('#recentMonthlyBody').innerHTML=fullMonthlyRows.map(r=>`<tr><td>${esc(r.holdingMonth||r.month||'—')}</td><td class="num">${pct(r.portfolio,2)}</td><td class="num">${pct(r.benchmark,2)}</td><td class="num ${r.active>=0?'up':'down'}">${pct(r.active,2)}</td></tr>`).join('');
  $('#annualBody').innerHTML=annualDisplayRows.slice().reverse().map(r=>`<tr><td>${esc(r.yearLabel)}</td><td class="num">${pct(r.portfolio,1)}</td><td class="num">${pct(r.benchmark,1)}</td><td class="num ${r.active>=0?'up':'down'}">${pct(r.active,1)}</td></tr>`).join('');
  const mrn=$('#recentMonthlyBody')?.closest('section')?.querySelector('.panel-title p');if(mrn&&monthlyRows.length)mrn.textContent=`Latest 12 completed months: ${monthlyRows[0].month} → ${monthlyRows.at(-1).month}. Full monthly history below, latest first; current MTD excluded.`;
- const arn=$('#annualBody')?.closest('section')?.querySelector('.panel-title p');if(arn)arn.textContent=`Annual returns through ${P.support.end}. ${startMonth&&startMonth!=='01'?`${startYear} is partial because the history begins in ${P.support.holdingStart}. `:''}${endMonth!=='12'?`${endYear} is YTD through ${P.support.end}.`:''}`;
+ const arn=$('#annualBody')?.closest('section')?.querySelector('.panel-title p');if(arn)arn.textContent=`Annual returns through ${P.support.end}. ${startMonth&&startMonth!=='01'?`${startYear} is partial because the history begins in ${P.support.holdingStart}. `:''}${endMonth!=='12'?`${endYear} is Completed YTD through ${P.support.end}; current MTD excluded.`:''}`;
 }
 function renderHoldings(){
  const h=investorHoldings(),ph=previewInvestorHoldings(true),pm=L.preview?.meta||{};
