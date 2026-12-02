@@ -132,7 +132,7 @@ export default function EquityAlphaSystemPage() {
             <div className="equity-alpha-clock-grid">
               <div><span>Completed performance</span><strong>Closed daily history</strong><small>Realized daily path used for performance statistics.</small></div>
               <div><span>Official portfolio</span><strong>Current holding month</strong><small>Signal and holding month are shown explicitly.</small></div>
-              <div><span>Current MTD / YTD</span><strong>Latest available closes</strong><small>MTD starts at the preceding calendar month-end close; YTD starts at the preceding year-end close. Unavailable valuations are not zero returns.</small></div>
+              <div><span>Current MTD / YTD</span><strong>Latest available closes</strong><small>Returns use the latest available market closes. MTD starts at the preceding calendar month-end close; YTD starts at the preceding year-end close. Unavailable valuations are not zero returns.</small></div>
               <div><span>Preview</span><strong>Not executed</strong><small>Proposed next-period targets, separate from executed holdings.</small></div>
             </div>
           </section>
