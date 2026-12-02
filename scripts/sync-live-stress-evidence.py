@@ -6,6 +6,7 @@ import csv
 import importlib.util
 import json
 import math
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -62,7 +63,14 @@ def load_stress_module(root: Path):
         raise RuntimeError("Could not load Stress Lab source module")
 
     mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    # Dataclasses with postponed annotations resolve their defining module.
+    sys.modules[spec.name] = mod
+    try:
+        spec.loader.exec_module(mod)
+    except BaseException:
+        if sys.modules.get(spec.name) is mod:
+            del sys.modules[spec.name]
+        raise
     return mod
 
 
