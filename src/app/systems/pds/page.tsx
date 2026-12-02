@@ -375,7 +375,7 @@ export default function PdsSystemPage() {
               data and clock conventions.
             </p>
             <div className="system-operating-list">
-              <div><strong>On-demand refresh.</strong><span> The release workflow refreshes provider state, checks cross-system consistency, and rebuilds the public dashboard from the current system state.</span></div>
+              <div><strong>On-demand refresh.</strong><span> On-demand updates check provider freshness and cross-system consistency. Changed, validated model results are published; an unchanged, verified release is retained.</span></div>
               <div><strong>Portfolio responsibilities.</strong><span>{integrated ? " ADAA supplies the integrated Core; independent strategy research and portfolio-level risk and FX controls retain distinct responsibilities." : " ADAA and MVAR retain distinct investment rules; PDS combines their allocations."}</span></div>
               <div><strong>Release checks.</strong><span> Release checks cover data consistency, clocks, identity, responsive layout, and private-environment boundaries before deployment.</span></div>
             </div>
@@ -396,7 +396,6 @@ export default function PdsSystemPage() {
                 <ul>
                   <li>Local filesystem paths, runtime/cache details, repository controls, credentials, and debug tooling</li>
                   <li>Low-level controller training settings, seeds, and implementation-specific internal identifiers</li>
-                  <li>Brokerage-account holdings, realized account P&amp;L, and order-routing infrastructure</li>
                   <li>Unpromoted research branches and internal experimental work</li>
                 </ul>
               </div>
@@ -404,7 +403,7 @@ export default function PdsSystemPage() {
             <div className="evidence-note">
               The platform page summarizes the operating architecture rather than repeating every portfolio parameter. The PDS
               dashboard is the public operating view for detailed targets, Preview, Dynamic FX, and performance diagnostics; it is
-              for research and monitoring, not brokerage execution.
+              for research and monitoring. PDS is not connected to brokerage accounts and does not route orders or report actual account P&amp;L.
             </div>
           </section>
 
@@ -415,7 +414,7 @@ export default function PdsSystemPage() {
             {!integrated ? <div className="boundary-note">The seven-strategy design is published. The operational dashboard and performance tables currently represent the previous portfolio definition, with market data through {state.markThrough}. They are not results of the revised integrated Core.</div> : null}
             <div className="system-operating-list">
               <div><strong>Portfolio views.</strong><span> Core and Adaptive are USD model portfolios. Core + Dynamic FX and Adaptive + Dynamic FX represent their currency-managed KRW implementations.</span></div>
-              <div><strong>Decision timing.</strong><span> Monthly signals use the completed common ETF close. A completed next target is distinguished from the effective portfolio until the first common trading-day execution close. Intramonth marks and previews are not completed performance.</span></div>
+              <div><strong>Decision timing.</strong><span> Monthly signals use the completed common ETF close. A completed next target is distinguished from the effective portfolio until the first common trading-day execution close. Current MTD is measured from the previous calendar month-end close; it is separate from completed performance and provisional forecasts.</span></div>
               <div><strong>Risk and implementation.</strong><span> Adaptive adjusts exposure through a bounded hybrid controller combining reinforcement learning and volatility confirmation; Dynamic FX manages currency exposure on its own monthly decision clock. Transaction costs are modeled at 10 basis points per side for ETF trading; the currency overlay follows its separate cost convention.</span></div>
               <div><strong>Evidence and refresh.</strong><span> Historical reconstructions under a new portfolio definition are not a live track record before adoption. Each published release binds portfolio identity, effective target, market cutoff and completed history. See the dashboard for available dated results.</span></div>
             </div>
