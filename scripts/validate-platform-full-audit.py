@@ -383,7 +383,7 @@ def main() -> int:
     need(
         "src/app/systems/page.tsx",
         "System architecture",
-        "Clear roles. Distinct strategy domains.",
+        "How the multi-asset systems fit together",
         "Multi-Asset Strategies",
         "Equity Alpha Strategies",
     )

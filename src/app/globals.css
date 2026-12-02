@@ -2223,3 +2223,76 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:64px;li
 .sq-publication-body{flex:1;min-height:0;min-width:0}
 .sq-publication-body iframe{display:block;width:100%;height:100%;border:0;background:#f3f6fa}
 @media(max-width:600px){.sq-publication-head{padding:8px 12px}.sq-publication-clocks{gap:5px 12px}.sq-publication-clocks>div{flex:1 1 100px}.sq-publication-clocks strong{font-size:12px}}
+
+
+/* Reader-facing editorial hierarchy. Shared across investment and system surfaces. */
+.allocation-map{container-type:inline-size;min-width:0;margin:24px 0 30px;padding:clamp(16px,3vw,28px);border:1px solid var(--line);background:var(--paper);scroll-margin-top:120px}
+.allocation-map-heading{margin-bottom:20px}
+.allocation-map-heading .kicker{margin-bottom:7px;font-size:10px}
+.allocation-map-heading h3{font:500 clamp(21px,2.5vw,28px)/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.018em;margin:0}
+.allocation-map-heading p,.allocation-map-note{font-size:12px;line-height:1.55;color:var(--muted);margin:9px 0 0}
+.allocation-map-flow{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:0}
+.allocation-map-input,.allocation-map-core,.allocation-map-pds{min-width:0;padding:16px;border:1px solid var(--line);background:var(--paper)}
+.allocation-map-input{background:#f7f8f8}
+.allocation-map-stage{font-size:10px;font-weight:750;color:var(--muted);letter-spacing:.035em;margin-bottom:10px}
+.allocation-map-groups{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.allocation-map-group{min-width:0}
+.allocation-map-group h4{margin:0 0 5px;font-size:11px;color:var(--muted);font-weight:650}
+.allocation-map-group ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.allocation-map-group li{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);align-items:baseline;font-size:12px;line-height:1.4}
+.allocation-map-group li strong{font-size:12px;color:var(--ink)}
+.allocation-map-group li span{color:#4f555a;overflow-wrap:break-word}
+.allocation-map-core{background:#172a32;color:#fff;border-color:#172a32;display:flex;flex-direction:column;justify-content:center}
+.allocation-map-core .allocation-map-stage{color:#c3d2d8}
+.allocation-map-core h4,.allocation-map-pds h4{font-size:19px;line-height:1.25;letter-spacing:-.02em;margin:0 0 5px;font-weight:700}
+.allocation-map-core p{font-size:14px;color:#f1f5f6;margin:0}
+.allocation-map-core small{color:#c8d6da;font-size:12px;line-height:1.5;margin-top:8px}
+.allocation-map-pds{border-top:2px solid var(--accent)}
+.allocation-map-pds h4{font-size:16px;margin-bottom:12px}
+.allocation-map-variants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.allocation-map-variants>div{padding:9px 10px;background:var(--soft);border:1px solid var(--line);min-width:0}
+.allocation-map-variants strong,.allocation-map-variants span{display:block;overflow-wrap:break-word}
+.allocation-map-variants strong{font-size:12px;line-height:1.35}
+.allocation-map-variants span{color:var(--muted);font-size:10px;line-height:1.4;margin-top:3px}
+.allocation-map-variants .allocation-map-fx{grid-column:1/-1;border:0;border-bottom:1px solid var(--line);background:none;text-align:center;padding:0 0 4px}
+.allocation-map-variants .allocation-map-fx span{font-weight:650;font-size:11px}
+.allocation-map-connector{position:relative;height:26px;width:100%}
+.allocation-map-connector:before{content:"";position:absolute;top:0;bottom:6px;left:50%;width:1px;background:#9aadb5}
+.allocation-map-connector:after{content:"";position:absolute;left:calc(50% - 3px);bottom:5px;width:6px;height:6px;border-bottom:1px solid #829ba6;border-right:1px solid #829ba6;transform:rotate(45deg)}
+.allocation-map-note{margin-top:16px}
+.allocation-map a:hover{text-decoration:underline;text-underline-offset:3px}
+.allocation-map-compact .allocation-map-groups{grid-template-columns:minmax(0,1fr)}
+.allocation-map-compact .allocation-map-group ul{display:flex;flex-wrap:wrap;gap:5px}
+.allocation-map-compact .allocation-map-group li{display:block;padding:5px 8px;border:1px solid var(--line);background:var(--paper)}
+@container (min-width:620px){.allocation-map-groups{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+@container (min-width:940px){
+ .allocation-map-flow{grid-template-columns:minmax(0,1.35fr) 26px minmax(0,.65fr) 26px minmax(0,1.12fr);align-items:stretch}
+ .allocation-map-groups{grid-template-columns:minmax(0,1fr)}
+ .allocation-map-connector{width:26px;height:100%;min-height:30px}
+ .allocation-map-connector:before{left:0;right:6px;top:50%;bottom:auto;width:auto;height:1px}
+ .allocation-map-connector:after{top:calc(50% - 3px);bottom:auto;left:auto;right:5px;transform:rotate(-45deg)}
+}
+@media(max-width:480px){.allocation-map{padding:13px}.allocation-map-input,.allocation-map-core,.allocation-map-pds{padding:12px}.allocation-map-variants>div{padding:8px}}
+/* Keep the original editorial palette, but give titles, evidence and actions a clear rhythm. */
+.research-list{gap:14px}
+.research-list>.research-card,.research-list>.system-card{padding:clamp(20px,3.4vw,34px)}
+.research-list>.research-card h2,.research-list>.system-card h2{font-size:clamp(25px,3.1vw,34px);line-height:1.16;letter-spacing:-.025em}
+.research-list>.system-card-flagship h2{font-size:clamp(29px,3.7vw,40px)}
+.research-list .card-kicker-row{margin-bottom:11px}
+.research-list .card-subtitle{font-size:clamp(16px,1.8vw,19px);line-height:1.4;margin:0 0 12px}
+.research-list .card-subtitle+p{font-size:15px;line-height:1.65;margin:0;max-width:850px}
+.research-list .card-meta{margin:17px 0 13px;gap:6px 18px;line-height:1.5}
+.research-list .card-action-row{padding-top:13px;border-top:1px solid var(--line);gap:10px 20px}
+.research-list .system-card-flagship .card-action-row{border-top-color:#39454c}
+.research-list .card-artifact-links{gap:8px 15px;line-height:1.55}
+.research-list .card-action-row a:focus-visible,.allocation-map a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.systems-layer-stack{gap:42px}
+.systems-layer+.systems-layer{padding-top:42px}
+.systems-layer-head{margin-bottom:20px}
+.research-stream-head p+p{margin-top:12px}
+.research-stream-group>.research-stream-group{padding-bottom:36px;margin-bottom:36px}
+.research-stream-group>.research-stream-group:last-child{padding-bottom:0;margin-bottom:0}
+@media(max-width:760px){
+ .research-list .card-action-row{align-items:flex-start;flex-direction:column}
+ .systems-layer-stack{gap:30px}.systems-layer+.systems-layer{padding-top:30px}
+}

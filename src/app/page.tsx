@@ -43,7 +43,7 @@ export default function HomePage() {
           <div className="eyebrow">Research platform</div>
           <h1>{site.tagline}</h1>
           <p className="hero-copy">
-            Explore investment research and model portfolios for systematic investing, alongside academic work in economic forecasting, financial AI and quantum computing.
+            Systematic investment research and model portfolios, alongside academic work in economic forecasting, financial AI and quantum computing.
           </p>
           <div className="actions">
             <Link className="btn primary" href="/research/">
@@ -66,10 +66,10 @@ export default function HomePage() {
         <div className="shell">
           <div className="kicker">Investment philosophy</div>
           <h2>Diversify the decisions, not just the assets.</h2>
-          <p className="hero-copy">ADAA combines complementary investment rules: what to own, when to take risk and how much to allocate. The objective is long-term return with disciplined risk management, without depending on a single decision rule.</p>
+          <p className="hero-copy">ADAA combines complementary rules for asset selection, risk exposure and portfolio sizing. The aim is durable long-term performance without relying on a single decision rule.</p>
           <IntegratedPortfolioMap compact components={version.integrated ? version.components : undefined} />
           <div className="system-role-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))" }}>
-            <div className="system-role-card"><div className="kicker">Multi-asset investing</div><h3>ADAA</h3><p>{version.integrated ? "Seven constituent strategies form one integrated USD portfolio. PDS monitors the resulting portfolios and applies risk and currency controls." : "Seven complementary strategies define the revised research architecture. The live dashboard still reports the previous portfolio definition."}</p><Link className="btn soft" href="/systems/adaa/">Explore ADAA</Link></div>
+            <div className="system-role-card"><div className="kicker">Multi-asset investing</div><h3>ADAA</h3><p>{version.integrated ? "Seven complementary allocation strategies form the USD Core. PDS adds portfolio-level risk control and currency management." : "Seven complementary strategies define the revised research architecture. The live dashboard still reports the previous portfolio definition."}</p><Link className="btn soft" href="/systems/adaa/">Explore ADAA</Link></div>
             <div className="system-role-card"><div className="kicker">Equity investing</div><h3>Equity Alpha</h3><p>A separate global equity strategy designed to generate benchmark-relative excess returns.</p><Link className="btn soft" href="/systems/equity-alpha/">Explore Equity Alpha</Link></div>
           </div>
         </div>

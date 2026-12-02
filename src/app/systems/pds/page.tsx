@@ -15,7 +15,7 @@ const item = getSystem("pds");
 export const metadata: Metadata = {
   title: "Portfolio Decision System — Multi-Strategy Portfolio Operating System",
   description:
-    "SlackQuant's multi-strategy portfolio operating system, combining independently maintained strategy providers with bounded hybrid adaptive risk control and a Dynamic FX implementation layer.",
+    "Model portfolio monitoring with Adaptive risk control and Dynamic FX currency management, including portfolio targets and historical performance.",
   alternates: { canonical: "/systems/pds/" },
 };
 
@@ -178,11 +178,9 @@ export default function PdsSystemPage() {
         <article>
           <section className="prose-section" id="decision-state">
             <div className="kicker">Portfolio operating layer</div>
-            <h2>Turn independent strategy systems into one portfolio decision process</h2>
+            <h2>Portfolio construction, risk control and monitoring</h2>
             <p className="lede">
-              PDS sits above individual strategy engines. It evaluates providers, separates research credibility from portfolio
-              usefulness, manages integration, forms portfolio-level decisions, and monitors whether each role remains justified.
-              {integrated ? "ADAA supplies the integrated USD Core. PDS applies portfolio-level Adaptive risk control and USD/KRW currency management, and monitors the resulting model portfolios." : "The current Core combines ADAA and Multi-View Asset Rotation (MVAR). PDS manages the combined portfolio, Adaptive risk control and currency exposure."}
+              {integrated ? "ADAA supplies the integrated USD Core. PDS monitors the portfolio and adds two distinct controls: Adaptive risk management and a monthly USD/KRW currency overlay." : "The current Core combines ADAA and Multi-View Asset Rotation (MVAR). PDS manages the combined portfolio, Adaptive risk control and currency exposure."}
             </p>
 
             <div className="pds-state-band">
@@ -367,36 +365,33 @@ export default function PdsSystemPage() {
 
           <section className="prose-section" id="monitoring">
             <div className="kicker">Operations & monitoring</div>
-            <h2>One operating clock, with private infrastructure kept out of the public view</h2>
+            <h2>Portfolio monitoring and information timing</h2>
             <p className="body-copy">
-              The public dashboard uses the model decision state, clocks, and portfolio data. It omits
-              machine-specific infrastructure and private controls rather than maintaining a separate investment view. Current
-              decision state, Adaptive state, Preview, portfolio weights, Dynamic FX monitoring, and performance follow the same
-              data and clock conventions.
+              The dashboard distinguishes effective model targets from next-period Preview, and current-month returns from completed performance. The underlying allocation, Adaptive risk state and currency overlay each retain their applicable decision dates.
             </p>
             <div className="system-operating-list">
               <div><strong>On-demand refresh.</strong><span> On-demand updates check provider freshness and cross-system consistency. Changed, validated model results are published; an unchanged, verified release is retained.</span></div>
               <div><strong>Portfolio responsibilities.</strong><span>{integrated ? " ADAA supplies the integrated Core; independent strategy research and portfolio-level risk and FX controls retain distinct responsibilities." : " ADAA and MVAR retain distinct investment rules; PDS combines their allocations."}</span></div>
-              <div><strong>Release checks.</strong><span> Release checks cover data consistency, clocks, identity, responsive layout, and private-environment boundaries before deployment.</span></div>
+              <div><strong>Historical comparison.</strong><span> Compare portfolios over identical dates when evaluating relative risk and return. Longer individual histories are reported separately.</span></div>
             </div>
-            <div className="kicker pds-inline-kicker">Public and internal detail</div>
-            <h2>Public operating views, private implementation</h2>
+            <div className="kicker pds-inline-kicker">Scope and interpretation</div>
+            <h2>What the dashboard represents</h2>
             <div className="system-boundary-grid">
               <div className="system-boundary-card allowed">
-                <h3>Public</h3>
+                <h3>Model portfolio information</h3>
                 <ul>
-                  <li>System architecture, provider relationships, and governance</li>
+                  <li>Portfolio structure and constituent strategy roles</li>
                   <li>Current PDS Core, Adaptive, Preview, Portfolio, Performance, and Dynamic FX operating views</li>
                   <li>Current decision clock and detailed portfolio targets through the PDS dashboard</li>
                   <li>Historical performance views with support periods and evidence boundaries stated explicitly</li>
                 </ul>
               </div>
               <div className="system-boundary-card prohibited">
-                <h3>Internal implementation</h3>
+                <h3>Interpretation limits</h3>
                 <ul>
-                  <li>Local filesystem paths, runtime/cache details, repository controls, credentials, and debug tooling</li>
-                  <li>Low-level controller training settings, seeds, and implementation-specific internal identifiers</li>
-                  <li>Unpromoted research branches and internal experimental work</li>
+                  <li>Model targets and returns, not actual account holdings or investor returns</li>
+                  <li>Preview is indicative until the next target is established and effective</li>
+                  <li>KRW currency-managed results are costed spot-sensitivity proxies, not actual forward or NDF returns</li>
                 </ul>
               </div>
             </div>

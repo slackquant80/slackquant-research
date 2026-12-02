@@ -57,10 +57,9 @@ export default function SystemsPage() {
       <section className="index-hero systems-index-hero">
         <div className="shell">
           <div className="eyebrow">Systems</div>
-          <h1>From investment decisions to portfolio implementation.</h1>
+          <h1>Investment strategies and portfolio systems.</h1>
           <p className="hero-copy">
-            Explore portfolio operations, allocation architecture, independent multi-asset and equity strategies, and stress analysis.
-            Each system has a distinct role and its own data and performance dates.
+            Multi-asset allocation, global equity investing, portfolio risk and currency management, and scenario analysis. Each system reports its own data and performance dates.
           </p>
           <nav className="actions" aria-label="System categories">
             {systemLayerDefinitions.map(layer => <a className="btn soft" href={`#layer-${layer.key}`} key={layer.key}>{layer.title}</a>)}
@@ -72,9 +71,9 @@ export default function SystemsPage() {
         <div className="shell">
           <div className="research-stream-head systems-stream-head">
             <div className="kicker">System architecture</div>
-            <h2>Clear roles. Distinct strategy domains.</h2>
+            <h2>How the multi-asset systems fit together</h2>
             <p>
-              Investment strategies generate allocations. ADAA combines complementary multi-asset decisions, PDS manages portfolio-level risk and currency exposure, and the Stress Lab examines portfolio behavior under joint market stress.
+              ADAA combines complementary multi-asset strategies into a single USD portfolio. PDS monitors the Core and applies risk and currency controls. Equity Alpha is a separate equity strategy; the Stress Lab assesses portfolio exposure to joint market stress.
             </p>
           </div>
 

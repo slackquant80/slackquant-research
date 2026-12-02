@@ -19,10 +19,9 @@ export default function ResearchPage() {
       <section className="index-hero">
         <div className="shell">
           <div className="eyebrow">Research</div>
-          <h1>Investment principles, empirical evidence and computational research.</h1>
+          <h1>Investment research and computational finance.</h1>
           <p className="hero-copy">
-            Explore working papers, independent strategy research and academic studies,
-            with links to evidence, research tools, code and quantitative methods where available.
+            Working papers and academic studies on systematic investing, economics, forecasting and computational methods, with supporting evidence and reproducibility resources where available.
           </p>
           <nav className="actions" aria-label="Research categories">
             <a className="btn soft" href="#investment-foundation-heading">Foundation Research</a>
@@ -40,11 +39,10 @@ export default function ResearchPage() {
               <div className="kicker">Research stream 01</div>
               <h2 id="investment-research-heading">Investment Research Series</h2>
               <p>
-                Practitioner-oriented research on systematic investing, asset allocation, robustness, and portfolio decision design. Foundation Research develops investment principles and portfolio architectures, Empirical Research evaluates investment questions, and Strategy Research develops and tests independent investment strategies.
+                Research on systematic investing, asset allocation and portfolio design. Foundation papers establish principles and architectures; empirical studies examine investment questions; strategy papers develop and evaluate allocation rules.
               </p>
               <p>
-                The multi-asset research program is organized around <Link href="/research/adaa/">Autonomous Dynamic Asset Allocation (ADAA)</Link> and its principle of decision diversification:
-                individual allocation strategies can be evaluated on their own merits, while ADAA combines complementary decisions in pursuit of long-term investment performance.
+                The multi-asset research program is organized around <Link href="/research/adaa/">Autonomous Dynamic Asset Allocation (ADAA)</Link> and its principle of decision diversification. Standalone strategies are evaluated individually; ADAA combines their complementary decisions into one multi-asset portfolio.
                 <Link href="/systems/adaa/"> Explore the current ADAA system</Link>. Equity Alpha addresses a separate equity-investment objective.
               </p>
             </div>
