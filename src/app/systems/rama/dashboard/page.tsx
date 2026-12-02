@@ -13,5 +13,5 @@ export default function RamaDashboardPage() {
     {label:e.targetReady ? "Scheduled execution" : "Effective execution",value:e.targetReady ? e.readyExecution ?? "Pending" : e.effectiveExecution},
     {label:"Market data through",value:e.through},
     {label:"Completed calendar performance",value:e.completedThrough}
-  ]}><iframe src="/assets/systems/rama/index.html" title="TFAA Public Dashboard" loading="eager" referrerPolicy="no-referrer" /></DashboardPublicationFrame>;
+  ]} performanceNote={`Calendar YTD is Current YTD: prior year-end close to the latest valid valuation, including current MTD when available. Completed calendar performance excludes the unfinished month.`}><iframe src="/assets/systems/rama/index.html" title="TFAA Public Dashboard" loading="eager" referrerPolicy="no-referrer" /></DashboardPublicationFrame>;
 }
