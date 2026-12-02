@@ -217,7 +217,7 @@ function restoreCalendarYtd(doc: Document) {
   const headers=tableHeaders(table), yi=headers.indexOf("Completed YTD"), di=headers.indexOf("YTD from");
   if(yi<0||di<0)return;
   type Daily = {date:string;wealth:number};
-  type Series = {completed_daily?:Daily[];current_mtd?:number|null;current_through?:string;end?:string};
+  type Series = {completed_daily?:Daily[];completed_monthly?:{month:string;net_return:number}[];current_mtd?:number|null;current_through?:string;end?:string};
   const data=(doc.defaultView as unknown as {PDL_DATA?:{meta?:{portfolio_version_lineage?:{market_through?:string}};cockpit?:{full?:Record<string,Series>}}})?.PDL_DATA;
   const keys:Record<string,string>={"PDS Core · USD":"CORE_USD","PDS Adaptive · USD":"ADAPTIVE_USD","Core + Dynamic FX · KRW":"CORE_DYNAMIC_KRW","Adaptive + Dynamic FX · KRW":"ADAPTIVE_DYNAMIC_KRW"};
   const market=data?.meta?.portfolio_version_lineage?.market_through;
@@ -233,7 +233,10 @@ function restoreCalendarYtd(doc: Document) {
     const date=hasMtd?through:last.date;
     const priorYear=String(Number(date.slice(0,4))-1);
     const base=[...daily].reverse().find(p=>p.date.startsWith(priorYear+"-12-"));
-    if(!base||base.date<priorYear+"-12-28"||!Number.isFinite(base.wealth)||base.wealth<=0||last.date<base.date)return null;
+    const months=series.completed_monthly??[],monthIds=new Set(months.map(m=>m.month));
+    const completedMonths=last.date.slice(0,4)===date.slice(0,4)?Number(last.date.slice(5,7)):0;
+    const contiguous=Array.from({length:completedMonths},(_,i)=>date.slice(0,4)+"-"+String(i+1).padStart(2,"0")).every(month=>monthIds.has(month));
+    if(!base||(!monthIds.has(priorYear+"-12")&&last.date!==base.date)||!contiguous||!Number.isFinite(base.wealth)||base.wealth<=0||last.date<base.date)return null;
     return {value:last.wealth/base.wealth*(hasMtd?1+series.current_mtd!:1)-1,date,base:base.date,hasMtd};
   });
   table.tHead.rows[0].cells[yi].textContent="Current YTD";
@@ -598,6 +601,18 @@ function markReturnCells(doc: Document) {
   }
 }
 
+function annotateCompletedAnnual(doc:Document) {
+  for(const id of ["annual","reference-annual"]){
+    const table=doc.getElementById(id) as HTMLTableElement|null;
+    if(!table?.tBodies[0]||table.dataset.periodNote)return;
+    const row=table.tBodies[0].rows[0],year=cellText(row?.cells[0]);
+    if(!row||!/^\d{4}$/.test(year))continue;
+    const partial=Array.from(row.cells).slice(1).some(cell=>/\((?:[1-9]|1[01])m\)/.test(cellText(cell)));
+    if(partial)row.cells[0].textContent=year+" · Completed YTD";
+    const note=doc.createElement("p");note.className="pds-reader-context";note.textContent="Annual totals compound completed calendar months only. Completed YTD excludes current MTD; partial first years retain their actual month counts.";
+    table.closest(".table-wrap")?.after(note);table.dataset.periodNote="true";
+  }
+}
 export function PdsDashboardReader({ src, title }: { src: string; title: string }) {
   const frame = useRef<HTMLIFrameElement>(null);
   function applyReaderStyle() {
@@ -613,6 +628,7 @@ export function PdsDashboardReader({ src, title }: { src: string; title: string 
     arrangePreview(doc);
     restorePerformanceCharts(doc);
     markReturnCells(doc);
+    annotateCompletedAnnual(doc);
   }
   useEffect(applyReaderStyle, [src]);
   return <iframe ref={frame} src={src} title={title} onLoad={applyReaderStyle} />;
