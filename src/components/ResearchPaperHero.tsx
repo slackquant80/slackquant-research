@@ -1,5 +1,6 @@
 import { ArtifactLink } from "@/components/ArtifactLink";
 import type { ResearchItem } from "@/data/types";
+import { canonicalStrategyRoute, getRelatedSystem } from "@/data/systems";
 
 type RelatedSystem = {
   href: string;
@@ -16,7 +17,9 @@ export function ResearchPaperHero({
   relatedSystem,
 }: ResearchPaperHeroProps) {
   const paperHref = item.links.ssrn ?? item.links.paper;
-  const paperLabel = item.links.ssrn ? "Open SSRN Record" : "Open Paper";
+  const paperLabel = item.links.ssrn ? "Working Paper (SSRN)" : "Open Paper";
+  const primarySystem = getRelatedSystem(item.slug);
+  const systemLink = primarySystem ? { href: canonicalStrategyRoute(`/systems/${primarySystem.slug}/`), label: "View System" } : relatedSystem;
 
   return (
     <section className="paper-hero">
@@ -28,6 +31,7 @@ export function ResearchPaperHero({
           ) : null}
         </div>
 
+        {item.slug === "adaa" ? <div className="paper-subtitle">Autonomous Dynamic Asset Allocation (ADAA)</div> : null}
         <h1 className="paper-title">{item.title}</h1>
         {item.subtitle ? (
           <div className="paper-subtitle">{item.subtitle}</div>
@@ -55,15 +59,22 @@ export function ResearchPaperHero({
             </ArtifactLink>
           ) : null}
 
-          {item.links.researchDashboard ? (
+          {item.slug === "adaa" ? (
+            <ArtifactLink href="#extension">Current Research Evidence</ArtifactLink>
+          ) : item.links.researchDashboard ? (
             <ArtifactLink href={item.links.researchDashboard} external>
               Research Dashboard
             </ArtifactLink>
           ) : null}
 
-          {relatedSystem ? (
-            <ArtifactLink href={relatedSystem.href}>
-              {relatedSystem.label}
+          {systemLink ? (
+            <ArtifactLink href={systemLink.href}>
+              {systemLink.label}
+            </ArtifactLink>
+          ) : null}
+          {item.links.operationalDashboard ? (
+            <ArtifactLink href={item.links.operationalDashboard} dashboardApp>
+              Open Dashboard
             </ArtifactLink>
           ) : null}
         </div>

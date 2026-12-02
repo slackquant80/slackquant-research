@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CANONICAL = "https://research.slackquant.com"
 SYSTEM_METHODS = {
     "adaa": ["QM007", "QM009", "QM010", "QM011", "QM014", "QM029"],
+    "rama": ["QM007", "QM008", "QM009", "QM010", "QM027"],
     "f2r": ["QM001", "QM002", "QM003", "QM007", "QM009", "QM013", "QM019", "QM020", "QM027", "QM024", "QM025"],
     "pds": ["QM007", "QM008", "QM009", "QM011", "QM013", "QM014", "QM028", "QM029"],
     "scenario-stress-lab": ["QM001", "QM003", "QM006", "QM015", "QM016", "QM017", "QM018"],
@@ -90,10 +91,49 @@ def audit_static(require_build: bool) -> list[Check]:
 
     identities = {
         "PDS registry identity": ['slug: "pds"', 'systemGroup: "portfolio-decision"', 'prominence: "flagship"', 'status: "Public live"'],
-        "ADAA registry identity": ['slug: "adaa"', 'title: "ADAA"', 'systemGroup: "portfolio-strategy"', 'status: "Public live"'],
-        "F2R formal identity": ['slug: "f2r"', 'title: "Forecast-to-Rank Allocation (F2R)"', 'subtitle: "Machine-Learning Cross-Asset Portfolio Strategy"', 'systemGroup: "portfolio-strategy"'],
+        "ADAA registry identity": ['slug: "adaa"', 'title: "ADAA"', 'systemGroup: "portfolio-architecture"', 'status: "Public live"'],
+        "F2R formal identity": ['slug: "f2r"', 'title: "Multi-View Asset Rotation (MVAR)"', 'subtitle: "A Forecast-Based Multi-Asset Investment Strategy"', 'systemGroup: "portfolio-strategy"'],
     }
-    for name, toks in identities.items(): add(c, name, all(t in systems for t in toks), "; ".join(toks))
+    def registry_blocks(source: str) -> dict[str, str]:
+        return {slug: block for slug, block in re.findall(r'(?ms)^  \{\n    slug: "([^"]+)",\n(.*?)^  \},?$', source)}
+
+    def registry_field(block: str, key: str) -> str:
+        match = re.search(r'(?m)^\s*' + re.escape(key) + r':\s*"([^"]+)"', block)
+        return match.group(1) if match else ""
+
+    sys_blocks = registry_blocks(systems)
+    research_blocks = registry_blocks(text(ROOT / "src/data/research.ts"))
+    for name, toks in identities.items():
+        slug = re.search(r'slug: "([^"]+)"', toks[0]).group(1)
+        block = sys_blocks.get(slug, "")
+        add(c, name, bool(block) and all(t in block for t in toks[1:]), "; ".join(toks))
+    link_errors = []
+    for source, registry in ((systems, sys_blocks), (text(ROOT / "src/data/research.ts"), research_blocks)):
+        if len(registry) != len(re.findall(r'(?m)^    slug: "[^"]+",$', source)):
+            link_errors.append("registry record parse/count mismatch")
+    dashboard_paths = set()
+    for slug, block in sys_blocks.items():
+        related = registry_field(block, "relatedResearch")
+        dashboard = registry_field(block, "publicDashboard")
+        if related:
+            match = re.fullmatch(r"/research/([^/]+)/", related)
+            target_slug = {"tfaa": "rama"}.get(match.group(1), match.group(1)) if match else ""
+            target = research_blocks.get(target_slug, "")
+            if not target or not registry_field(block, "ssrnId") or registry_field(block, "ssrnId") != registry_field(target, "ssrnId") or registry_field(block, "ssrn") != registry_field(target, "ssrn"):
+                link_errors.append(f"{slug}:primary research identity")
+            if target and registry_field(target, "operationalDashboard") and registry_field(target, "operationalDashboard") != dashboard:
+                link_errors.append(f"{slug}:research dashboard path mismatch")
+        if dashboard:
+            if not re.fullmatch(r"/(?!/)[^?#]+/", dashboard) or not ((ROOT / "src/app" / dashboard.strip("/") / "page.tsx").is_file() or (ROOT / "public" / dashboard.strip("/") / "index.html").is_file()):
+                link_errors.append(f"{slug}:dashboard route missing or invalid")
+            dashboard_paths.add(dashboard)
+    for registry in (sys_blocks, research_blocks):
+        for slug, block in registry.items():
+            paper_id = registry_field(block, "ssrnId")
+            paper_url = registry_field(block, "ssrn")
+            if paper_id and not re.search(r"[?&]abstract_id=" + re.escape(paper_id) + r"(?:&|$)", paper_url):
+                link_errors.append(f"{slug}:SSRN URL/id mismatch")
+    add(c, "Registry paper and dashboard identities", bool(sys_blocks and research_blocks) and not link_errors, f"{len(sys_blocks)} systems / {len(research_blocks)} research records / {len(dashboard_paths)} first-party dashboards", "; ".join(link_errors))
     add(c, "Unified operating-state labels", systems.count('status: "Public live"') >= 5 and systems.count('dateLabel: "Monthly decision cycle"') >= 2 and 'dateLabel: "Operational dashboard"' in systems and 'dateLabel: "Validated baseline v1 · On-demand analysis"' in systems and "Updated August 2026" not in systems and "Updated August 30, 2026" not in systems, "system cards separate common public status from system-specific operating state")
     add(c, "ADAA repository semantics", "replicationRepository:" in systems and not re.search(r'slug:\s*"adaa"[\s\S]{0,1500}?deploymentRepository:', systems), "ADAA replication repo separated from deployment semantics")
 
@@ -114,7 +154,7 @@ def audit_static(require_build: bool) -> list[Check]:
         add(c, f"{slug.upper()} page CTA wording", "Open Dashboard ↗" in s, "Open Dashboard ↗")
     pds = text(SYSTEM_PAGE_FILES["pds"])
     add(c, "PDS approved same-origin new-tab marker", 'href="/systems/pds/dashboard/"' in pds and 'target="_blank"' in pds and 'rel="noopener noreferrer"' in pds and 'data-sq-dashboard-app="true"' in pds, "PDS dashboard opens securely in new tab")
-    add(c, "ExternalLinkPolicy approved first-party exceptions", all(x in policy for x in ["FIRST_PARTY_NEW_TAB_APP_PATHS", "isFirstPartyPdf", ".pdf", "/systems/pds/dashboard/", "/systems/adaa/dashboard/", "anchor.dataset.sqDashboardApp", "noopener", "noreferrer", "normalizeFirstPartyAnchor"]), "PDF documents plus marked PDS and ADAA dashboard application routes are eligible")
+    add(c, "ExternalLinkPolicy approved first-party exceptions", all(x in policy for x in ["FIRST_PARTY_NEW_TAB_APP_PATHS", "getFirstPartyDashboardPaths()", "isFirstPartyPdf", ".pdf", "anchor.dataset.sqDashboardApp", "noopener", "noreferrer", "normalizeFirstPartyAnchor"]) and {"/systems/pds/dashboard/", "/systems/adaa/dashboard/", "/systems/mvar/dashboard/", "/dashboards/equity-alpha/"}.issubset(dashboard_paths), "PDF documents plus explicitly marked, registry-owned dashboard paths are eligible")
 
     unauthorized = []
     for p in (ROOT / "src").rglob("*.tsx"):
@@ -125,7 +165,7 @@ def audit_static(require_build: bool) -> list[Check]:
             href_m = re.search(r'href="(/[^"]+)"', tag)
             if not href_m: continue
             href = href_m.group(1)
-            if href == "/systems/pds/dashboard/" and 'data-sq-dashboard-app="true"' in tag: continue
+            if href in dashboard_paths and 'data-sq-dashboard-app="true"' in tag: continue
             if href.lower().endswith(".pdf"): continue
             unauthorized.append(f"{p.relative_to(ROOT)} -> {href}")
     add(c, "No unauthorized same-origin new-tab", not unauthorized, "none", "; ".join(unauthorized[:8]))
@@ -167,6 +207,7 @@ def audit_static(require_build: bool) -> list[Check]:
             if not dest.is_file() or route not in text(dest): reverse_missing.append(f"{mid}->{slug}")
     add(c, "Method reverse system usage", not reverse_missing, "all mapped Methods backlink to Systems", ", ".join(reverse_missing))
 
+    add(c, "Sitemap dashboard registry binding", "...getFirstPartyDashboardPaths()" in sitemap_src, "first-party dashboard routes derive from system registry")
     add(c, "Sitemap automatic Method discovery", all(x in sitemap_src for x in ["collectMethodArticleRoutes", 'entry.name === "article.html"', "...collectMethodArticleRoutes()"]), "future rendered QM articles auto-discovered")
     add(c, "Canonical sitemap fallback", 'https://research.slackquant.com' in sitemap_src and 'http://localhost:3000' not in sitemap_src, "production canonical fallback")
     add(c, "Robots sitemap contract", 'https://research.slackquant.com' in robots_src and 'sitemap: `${siteUrl}/sitemap.xml`' in robots_src, "robots always points to root sitemap")
@@ -192,7 +233,9 @@ def audit_static(require_build: bool) -> list[Check]:
 
     adaa = text(SYSTEM_PAGE_FILES["adaa"])
     adaa_required = [
-        "Before release, ADAA refreshes its market and FX inputs",
+        "Before release, ADAA refreshes its",
+        "market and FX inputs",
+        "market inputs",
         "The public dashboard then displays that prepared state",
         "it does not rerun the strategy or fetch source",
         "data during a public session",
@@ -201,7 +244,7 @@ def audit_static(require_build: bool) -> list[Check]:
         "Intramonth Preview",
     ]
     add(c, "ADAA public runtime parity", all(x in adaa for x in adaa_required), "pre-release refresh/check → prepared public state")
-    add(c, "ADAA live empirical evidence", all(x in adaa for x in ["Live operational evidence", "Live Completed Performance", "getLiveSystemEvidence", "LivePerformanceChart", "LiveMonthlyReturnsChart", "ADAA Core + Dynamic FX", "Core + Dynamic FX CAGR", "60/40 SPY/IEF", "Frozen research snapshot", "adaaPublishedEvidence"]), "Core + Dynamic FX is the investor-facing live implementation, ADAA Core is the direct comparison, and frozen paper evidence remains preserved")
+    add(c, "ADAA live empirical evidence", all(x in adaa for x in ["Live operational evidence", "Live Completed Performance", "getLiveSystemEvidence", "LivePerformanceChart", "LiveMonthlyReturnsChart", "ADAA Core + Dynamic FX", "Core + Dynamic FX CAGR", "60/40 SPY/IEF", "ADAA Foundation Research page", "Completed Performance · Current Portfolio"]), "Current USD Core evidence is separate from PDS currency management and historical Foundation Research; legacy rendering remains conditional")
     adaa_forbidden = [
         "19-source-series market snapshot", "public Thin-Shiny", "Decision authority:",
         "canonical snapshot validation", "no execution authority"
@@ -209,11 +252,11 @@ def audit_static(require_build: bool) -> list[Check]:
     add(c, "No internal ADAA reader wording", not any(x.lower() in adaa.lower() for x in adaa_forbidden), "none")
 
     f2r = text(SYSTEM_PAGE_FILES["f2r"])
-    add(c, "F2R identity on page", "Forecast-to-Rank Allocation (F2R)" in systems and "item.title" in f2r, "registry-driven formal identity")
-    add(c, "F2R live empirical evidence", all(x in f2r for x in ["Live operational evidence", "getLiveSystemEvidence", "LivePerformanceChart", "Recent 12 completed months", "Frozen research snapshot", "f2rPublishedEvidence"]), "live current-model completed evidence is primary while frozen model-adoption research evidence remains preserved")
+    add(c, "F2R identity on page", "Multi-View Asset Rotation (MVAR)" in systems and "item.title" in f2r and "Multi-View Asset Rotation (MVAR)" in f2r, "registry-driven formal identity")
+    add(c, "F2R live empirical evidence", all(x in f2r for x in ["Live operational evidence", "getLiveSystemEvidence", "LivePerformanceChart", "Recent 12 completed months", "Historical research evidence", "f2rPublishedEvidence"]), "live current-model completed evidence is primary while frozen model-adoption research evidence remains preserved")
     evidence = text(ROOT / "src/data/systemEvidence.ts")
-    add(c, "F2R research/live clock separation", all(x in evidence for x in ["112 historical signal dates", "Research performance path", "not a live F2R performance period", "current Official, Preview, and completed production performance"]), "frozen research dates cannot read as the current live performance cutoff")
-    add(c, "PDS chart/evidence clock separation", all(x in pds for x in ["Latest 12 completed holding months · {rows[0].holdingMonth} → {rows[rows.length - 1].holdingMonth}", "Adaptive history note:", "The cutoff is a provenance boundary, not the end of the performance series", "Current MTD is excluded throughout"]), "chart support is canonical-data-derived and distinct from the Adaptive evidence cutoff")
+    add(c, "F2R research/live clock separation", all(x in evidence for x in ["112 historical signal dates", "Research performance path", "not the current MVAR performance record", "See the MVAR dashboard for current targets and historical model returns."]), "frozen research dates cannot read as the current live performance cutoff")
+    add(c, "PDS chart/evidence clock separation", all(x in pds for x in ["Latest 12 completed holding months · {rows[0].holdingMonth} → {rows[rows.length - 1].holdingMonth}", "Adaptive history note:", "Subsequent observations use the same Adaptive risk-control model without retraining.", "Current MTD is excluded throughout"]), "chart support is canonical-data-derived and distinct from the Adaptive evidence cutoff")
     equity = text(ROOT / "src/app/systems/equity-alpha/page.tsx")
     equity_helper = text(ROOT / "src/lib/equityAlphaEvidence.ts")
     add(c, "Equity Alpha canonical evidence binding", all(x in equity for x in ["Live operational evidence", "Live Completed Performance", "LiveMonthlyReturnsChart", "getEquityAlphaEvidence", "Annualized active return vs. ACWI", "Tracking error vs. ACWI", "Information ratio vs. ACWI", "Relative drawdown", "Performance boundary:", "Open Full Equity Alpha Dashboard ↗"]) and all(x in equity_helper for x in ["dashboard_data.js", "globalFinalDaily", "informationRatio", "relativeDrawdown"]), "System page derives completed evidence from public dashboard authority")
@@ -221,7 +264,7 @@ def audit_static(require_build: bool) -> list[Check]:
     pds_public_dashboard = ROOT / "public/assets/systems/pds/Portfolio_Decision_System_Public.html"
     if pds_summary.is_file() and pds_public_dashboard.is_file():
         st = text(pds_summary); dh = text(pds_public_dashboard)
-        ok = all(tok in st for tok in ["PDS_CANONICAL_PLATFORM_SUMMARY_V1", '"officialSignal":', '"adaptiveState":', '"recentMonthlyReturns": [', '"cumulativePath": [', '"performance": [']) and all(tok in dh for tok in ["window.PDS_PUBLIC_SURFACE=true", "PM Cockpit", "<h2>Adaptive</h2>", "<h2>Preview</h2>", "<h2>FX</h2>"])
+        ok = all(tok in st for tok in ["PDS_CANONICAL_PLATFORM_SUMMARY_V1", '"officialSignal":', '"adaptiveState":', '"recentMonthlyReturns": [', '"cumulativePath": [', '"performance": [']) and all(tok in dh for tok in ["window.PDS_PUBLIC_SURFACE=true", "Portfolio Decision System", "<h2>Adaptive</h2>", "<h2>Preview</h2>", "<h2>FX</h2>"])
         add(c, "PDS disclosure boundary", ok, "current operational dashboard public / environment-only infrastructure suppressed")
     else: add(c, "PDS disclosure boundary", False, "canonical PDS summary/dashboard missing")
 
@@ -245,6 +288,8 @@ def audit_static(require_build: bool) -> list[Check]:
         if sitemap_file.is_file():
             sx = text(sitemap_file)
             exp_urls = [f"{CANONICAL}{href}" for href in hrefs.values()]
+            dashboard_missing = [CANONICAL + href for href in sorted(dashboard_paths) if CANONICAL + href not in sx]
+            add(c, "Built sitemap dashboard inclusion", not dashboard_missing, "all registry-owned first-party dashboard routes present", ", ".join(dashboard_missing))
             miss = [u for u in exp_urls if u not in sx]
             bad = [x for x in ["localhost", "/private/", "/internal/"] if x in sx.lower()]
             add(c, "Built sitemap Method inclusion", not miss, "all Method articles in root sitemap", ", ".join(miss[:8]))
@@ -259,7 +304,7 @@ def audit_static(require_build: bool) -> list[Check]:
                 add(c, "Sitemap URL ↔ built route parity", not missing_routes, f"{len(urls)} sitemap routes resolve in out", ", ".join(missing_routes[:12]))
             except Exception as e: add(c, "Sitemap URL ↔ built route parity", False, str(e))
         if robots_file.is_file(): add(c, "Built robots → sitemap", f"Sitemap: {CANONICAL}/sitemap.xml" in text(robots_file), "root sitemap declared")
-        built_routes = ["/", "/systems/", "/systems/pds/", "/systems/adaa/", "/systems/adaa/dashboard/", "/systems/f2r/", "/systems/f2r/dashboard/", "/systems/scenario-stress-lab/", "/systems/pds/dashboard/"] + list(hrefs.values())
+        built_routes = ["/", "/systems/", "/systems/pds/", "/systems/adaa/", "/systems/adaa/dashboard/", "/systems/f2r/", "/systems/f2r/dashboard/", "/systems/mvar/", "/systems/mvar/dashboard/", "/research/tfaa/", "/research/mvar/", "/systems/tfaa/", "/systems/tfaa/dashboard/", "/systems/scenario-stress-lab/", "/systems/pds/dashboard/"] + list(hrefs.values())
         bad_head=[]
         for r in built_routes:
             f=expected_out_file(r)

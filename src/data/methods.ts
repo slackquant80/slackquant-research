@@ -14,20 +14,27 @@ const systemMethodContext: Record<string, Record<string, string>> = {
     QM010: "Provides the momentum and trend concepts used by parts of ADAA's decision-diversified allocation architecture.",
     QM011: "Provides the decision-diversification framework used to distinguish complementary allocation perspectives from redundant strategy behavior.",
     QM014: "Defines release-date, vintage, and availability discipline for ADAA components that use macroeconomic information.",
-    QM029: "Defines the raw-versus-admissible FX clock, hedge-overlay accounting, and cost-aware base-currency implementation used to interpret ADAA FX monitoring consistently.",
+    QM029: "Defines the raw-versus-admissible FX clock, hedge-overlay accounting, and cost-aware base-currency implementation used to distinguish USD allocation performance from investor-currency overlay results.",
   },
   "f2r-system": {
-    QM001: "Defines the out-of-sample information boundary shared by F2R's heterogeneous forecasting layer before conventional ML and Chronos-2 views are converted into relative ranks.",
-    QM002: "Explains the time-ordered estimation design used by F2R's conventional supervised models; Chronos-2 is evaluated through a separate inference path rather than sharing the same fitting window.",
-    QM003: "Defines leakage controls for F2R's point-in-time inputs, supervised-model training, pretrained-model evaluation, current-model reconstruction, and rank-based portfolio validation.",
-    QM007: "Explains how F2R's rank-based monthly target becomes a continuous holding-period wealth path under explicit execution timing and between-rebalance weight drift.",
-    QM009: "Explains the drift-aware turnover and transaction-cost conventions used to translate F2R's monthly model-portfolio changes into net performance.",
-    QM013: "Defines benchmark-relative measures used to judge the portfolio value of F2R's heterogeneous Forecast-to-Rank decision process beyond same-universe and external comparators.",
-    QM019: "Defines the regularized linear-model family that anchors F2R's conventional supervised forecasting lane, including scaling and tuning controls for correlated predictors.",
-    QM020: "Defines chronological model-selection and hyperparameter-tuning discipline used when F2R compares conventional supervised candidates without leaking future information.",
+    QM001: "Defines the out-of-sample information boundary shared by MVAR's heterogeneous forecasting layer before conventional ML and Chronos-2 views are converted into relative ranks.",
+    QM002: "Explains the time-ordered estimation design used by MVAR's conventional supervised models; Chronos-2 is evaluated through a separate inference path rather than sharing the same fitting window.",
+    QM003: "Defines leakage controls for MVAR's point-in-time inputs, supervised-model training, pretrained-model evaluation, current-model reconstruction, and rank-based portfolio validation.",
+    QM007: "Explains how MVAR's rank-based monthly target becomes a continuous holding-period wealth path under explicit execution timing and between-rebalance weight drift.",
+    QM009: "Explains the drift-aware turnover and transaction-cost conventions used to translate MVAR's monthly model-portfolio changes into net performance.",
+    QM013: "Defines benchmark-relative measures used to judge the portfolio value of MVAR's heterogeneous Forecast-to-Rank decision process beyond same-universe and external comparators.",
+    QM019: "Defines the regularized linear-model family that anchors MVAR's conventional supervised forecasting lane, including scaling and tuning controls for correlated predictors.",
+    QM020: "Defines chronological model-selection and hyperparameter-tuning discipline used when MVAR compares conventional supervised candidates without leaking future information.",
     QM027: "Explains the rank-to-portfolio translation used after heterogeneous forecasts enter a common rank-based process, including Top-K selection, persistence, and the distinction between ranks and portfolio weights.",
     QM024: "Explains how heterogeneous predictive views can be combined or aggregated without confusing forecast weights, forecast scales, rank aggregation, and downstream portfolio weights.",
     QM025: "Defines the evaluation boundary for Chronos-2 and other pretrained time-series foundation models, separating inference-time information from pretraining knowledge and historical-evaluation claims.",
+  },
+  "rama-system": {
+    QM007: "Explains how the completed month-end signal, next-close execution and between-rebalance drift determine the TFAA model wealth path.",
+    QM008: "Explains daily maximum drawdown and recovery behavior used to interpret TFAA's risk-based allocation.",
+    QM009: "Explains bilateral turnover and net accounting when TFAA changes its selected positions or target weights.",
+    QM010: "Distinguishes the absolute TIP exposure decision from the cross-sectional momentum ranking.",
+    QM027: "Explains the top-six ranking step and why selected assets need not receive equal or positive final weights.",
   },
   "pds-system": {
     QM007: "Defines portfolio accounting and rebalance timing used to maintain a continuous PDS Core performance path across provider decisions.",
@@ -44,7 +51,7 @@ const systemMethodContext: Record<string, Record<string, string>> = {
     QM003: "Explains the look-ahead, survivorship, and data-leakage controls required when Equity Alpha reconstructs point-in-time ETF opportunity sets and model inputs.",
     QM007: "Defines the monthly signal, execution, holding-period, and weight-drift accounting needed to interpret Equity Alpha portfolio paths.",
     QM009: "Explains turnover and transaction-cost accounting used when ranked selections, entry rules, and hold buffers are translated into net portfolio performance.",
-    QM010: "Defines momentum and trend concepts used by the independent regional allocation process and momentum-based components of the selective-alpha decision path.",
+    QM010: "Defines momentum and trend concepts used by the separate regional allocation process and momentum-based components of the selective-alpha decision path.",
     QM011: "Provides the decision-diversification framework used to combine ML selection, regional allocation, and selective alpha without treating one historical optimum as the only valid decision path.",
     QM013: "Defines active return, tracking error, information ratio, relative wealth, and relative drawdown used to evaluate Equity Alpha against ACWI.",
     QM019: "Defines the Ridge and Elastic Net model family used inside the REX2 regularized cross-sectional forecasting lane.",
@@ -304,6 +311,8 @@ export const quantitativeMethods: QuantitativeMethod[] = [
 
 const artifactMethodIds: Record<string, string[]> = {
   "momentum-market-regularity": ["QM010", "QM007", "QM008", "QM009", "QM013"],
+  "rama": ["QM010", "QM027", "QM007", "QM008", "QM009", "QM012"],
+  "rama-system": ["QM007", "QM008", "QM009", "QM010", "QM027"],
   "beyond-average-accuracy": ["QM001", "QM002", "QM003", "QM004", "QM005"],
   "adaa": ["QM007", "QM010", "QM011"],
   "adaa-system": ["QM007", "QM009", "QM010", "QM011", "QM014", "QM029"],
@@ -313,6 +322,7 @@ const artifactMethodIds: Record<string, string[]> = {
   "pds-system": ["QM007", "QM008", "QM009", "QM011", "QM013", "QM014", "QM028", "QM029"],
   "protection-patience": ["QM007", "QM008", "QM009", "QM010", "QM012", "QM013"],
   "price-macro-decision": ["QM001", "QM002", "QM003", "QM006", "QM007", "QM009", "QM013", "QM014", "QM019", "QM020"],
+  "mvar": ["QM007", "QM008", "QM009", "QM010", "QM012", "QM027", "QM024", "QM025"],
   "second-opinion-portfolio": ["QM001", "QM003", "QM007", "QM009", "QM011", "QM019", "QM020", "QM027", "QM024", "QM025"],
   "scenario-stress-lab": ["QM001", "QM003", "QM006", "QM015", "QM016", "QM017", "QM018"],
 };
@@ -328,6 +338,17 @@ export function getMethodContextForArtifact(
       throw new Error(`Missing system-specific method context: ${artifactSlug} / ${method.id}`);
     }
     return systemContext;
+  }
+  if (artifactSlug === "rama") {
+    const context: Record<string, string> = {
+      QM010: "Distinguishes the TIP canary from the cross-sectional momentum selection and explains why score definitions matter.",
+      QM027: "Explains the top-six selection independently of the subsequent variance-minimizing weights.",
+      QM007: "Explains completed signal dates, next-close execution and drift in the matched historical comparison.",
+      QM008: "Explains drawdown measures used to compare risk-based and equal-weight sizing.",
+      QM009: "Explains how drift-adjusted bilateral turnover and trading costs affect the return comparison.",
+      QM012: "Explains the overlapping three- and five-year return windows and why they are not independent trials.",
+    };
+    return context[method.id] ?? method.researchContext;
   }
   return method.researchContext;
 }

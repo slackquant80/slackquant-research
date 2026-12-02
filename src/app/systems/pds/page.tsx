@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MethodsUsed } from "@/components/MethodsUsed";
+import { IntegratedPortfolioMap } from "@/components/IntegratedPortfolioMap";
 import { LivePerformanceChart } from "@/components/LivePerformanceChart";
+import { getPublishedCoreVersion, assertPdsCoreSummary } from "@/lib/liveSystemEvidence";
 import { pdsCanonicalSummary } from "@/data/pdsCanonicalSummary";
 import canonicalWording from "@/data/canonicalWording.json";
 import { getSystem } from "@/data/systems";
@@ -23,7 +25,7 @@ const architectureStages = [
   ["03", "Research Review", "Data timing, research quality, implementation assumptions, and operational readiness are reviewed before portfolio use."],
   ["04", "Portfolio Admission", "A sound research result does not automatically enter the portfolio; incremental portfolio usefulness is assessed separately."],
   ["05", "Portfolio Integration", "Approved providers are combined under a defined strategic allocation policy while each provider's identity and contribution remain traceable."],
-  ["06", "Adaptive Risk Control", "A bounded hybrid Adaptive layer can selectively reduce Core risk without replacing the underlying strategy engines."],
+  ["06", "Adaptive Risk Control", "Reinforcement learning and independent volatility confirmation guide a bounded reduction in Core risk without replacing the underlying investment strategies."],
   ["07", "Monitoring / Refresh", "Core, Adaptive, Preview, Dynamic FX, and provider states are refreshed and monitored under a common operating clock."],
 ] as const;
 
@@ -117,6 +119,11 @@ export default function PdsSystemPage() {
   if (!item) notFound();
 
   const state = pdsCanonicalSummary;
+  const version = getPublishedCoreVersion();
+  assertPdsCoreSummary(version, state);
+  const integrated = version.integrated;
+  const providerLabel = state.coreProviders.join(" + ").replace(/\bF2R\b/g, "MVAR");
+  const ready = version.integrated && version.lineage.decision_state === "TARGET_READY";
 
   return (
     <main>
@@ -129,10 +136,11 @@ export default function PdsSystemPage() {
           <h1 className="paper-title">{item.title}</h1>
           <div className="paper-subtitle">{item.subtitle}</div>
           <div className="paper-meta">
-            <span>{item.status}</span>
-            <span>Current Core providers · ADAA + F2R</span>
+            <span>{integrated ? "Public model portfolio" : item.status}</span>
+            <span>Core allocation · {providerLabel}</span>
             <span>{canonicalWording.pds.adaptiveRiskMeta}</span>
           </div>
+          {integrated ? <p className="body-copy">Model portfolio targets and performance follow the stated execution convention. The dashboard does not place trades or represent actual account holdings.</p> : null}
           <div className="actions">
             <Link
               className="btn primary"
@@ -145,11 +153,11 @@ export default function PdsSystemPage() {
             </Link>
             <a
               className="btn soft"
-              href="/resources/systems/pds/PDS_System_Documentation_v1.5.pdf"
+              href="/resources/systems/pds/PDS_System_Documentation_v2.0.pdf"
               target="_blank"
               rel="noopener noreferrer"
             >
-              System Documentation ↗
+              System Documentation (v2.0) ↗
             </a>
           </div>
         </div>
@@ -163,6 +171,7 @@ export default function PdsSystemPage() {
           <a href="#providers">Strategy Providers</a>
           <a href="#performance">Performance</a>
           <a href="#monitoring">Operations & Public Boundary</a>
+          <a href="#system-documentation">System Documentation</a>
           <a href="#methods">Quantitative Methods</a>
         </aside>
 
@@ -173,39 +182,38 @@ export default function PdsSystemPage() {
             <p className="lede">
               PDS sits above individual strategy engines. It evaluates providers, separates research credibility from portfolio
               usefulness, manages integration, forms portfolio-level decisions, and monitors whether each role remains justified.
-              The current Core combines ADAA and Forecast-to-Rank Allocation (F2R) as complementary providers, while PDS handles
-              portfolio integration, adaptive risk control, and monitoring at the system level.
+              {integrated ? "ADAA supplies the integrated USD Core. PDS applies portfolio-level Adaptive risk control and USD/KRW currency management, and monitors the resulting model portfolios." : "The current Core combines ADAA and Multi-View Asset Rotation (MVAR). PDS manages the combined portfolio, Adaptive risk control and currency exposure."}
             </p>
 
             <div className="pds-state-band">
               <div>
-                <span className="pds-state-label">Current Active Core</span>
-                <strong>ADAA + F2R</strong>
-                <small>Independent provider systems combined through a defined strategic allocation. Detailed current target construction is available in the PDS dashboard.</small>
+                <span className="pds-state-label">{integrated ? "Current Model Core" : "Current Active Core"}</span>
+                <strong>{providerLabel}</strong>
+                <small>{integrated ? "ADAA determines the USD Core allocation. See the dashboard for current target weights." : "Core combines independent strategies at predetermined weights. See the dashboard for current target weights."}</small>
               </div>
               <div>
                 <span className="pds-state-label">Adaptive Risk Control</span>
                 <strong>{state.adaptiveState && state.adaptiveRiskBudget !== null ? `${state.adaptiveState} · ${pct(state.adaptiveRiskBudget, 0)} risk budget` : "Unavailable"}</strong>
-                <small>{state.adaptiveState && state.adaptiveRiskBudget !== null ? "Adaptive risk control is a bounded hybrid layer that uses an RL signal alongside independent volatility confirmation; it is not a standalone alpha engine." : "Current Adaptive state is intentionally unavailable until the new holding month has an executable current-MTD clock; historical Adaptive evidence remains separate."}</small>
+                <small>{state.adaptiveState && state.adaptiveRiskBudget !== null ? "Adaptive combines a reinforcement learning (RL) signal with independent volatility confirmation to adjust Core exposure." : "Current Adaptive state is unavailable; consult the dashboard for the effective portfolio and next decision."}</small>
               </div>
               <div>
                 <span className="pds-state-label">Dynamic FX Overlay</span>
                 <strong>{pct(state.officialFxHedge, 0)} official hedge</strong>
-                <small>{state.previewFxAvailable && state.previewFxHedge !== null ? `Monthly USD/KRW implementation overlay; the current Preview hedge is ${pct(state.previewFxHedge, 0)} under the present monitoring state.` : "Monthly USD/KRW implementation overlay; the next Preview hedge is currently unavailable."}</small>
+                <small>{state.previewFxAvailable && state.previewFxHedge !== null ? `Monthly USD/KRW implementation overlay; the current Preview hedge is ${pct(state.previewFxHedge, 0)} under the present monitoring state.` : "Monthly USD/KRW implementation overlay; see the dashboard for the next hedge decision."}</small>
               </div>
             </div>
 
             <div className="metrics system-metrics pds-release-metrics">
-              <div className="metric"><div className="value">{state.officialSignal}</div><div className="label">Official signal</div></div>
+              <div className="metric"><div className="value">{state.officialSignal}</div><div className="label">{integrated ? "Effective signal" : "Official signal"}</div></div>
               <div className="metric"><div className="value">{state.holdingMonth}</div><div className="label">Current holding</div></div>
               <div className="metric"><div className="value">{state.markThrough}</div><div className="label">Market through</div></div>
-              <div className="metric"><div className="value">{state.previewAvailable && state.previewSignal && state.previewHolding ? `${state.previewSignal} → ${state.previewHolding}` : "Unavailable"}</div><div className="label">Preview signal → holding</div></div>
+              <div className="metric"><div className="value">{ready && version.integrated ? version.lineage.market_through.slice(0, 7) : state.previewAvailable && state.previewSignal && state.previewHolding ? `${state.previewSignal} → ${state.previewHolding}` : "Unavailable"}</div><div className="label">{ready ? "Target Ready · signal month" : "Preview signal → holding"}</div></div>
             </div>
 
             <div className="boundary-note">
               <b>Public dashboard:</b> the PDS dashboard shows the current decision, Adaptive state, Preview, portfolio detail,
-              performance, and Dynamic FX monitoring. Local paths, caches, credentials, and debug controls are excluded from the
-              public interface.
+              performance, and Dynamic FX monitoring. The portfolio targets and performance are presented together for
+              investment monitoring.
             </div>
             <div className="kicker pds-inline-kicker">Three operating layers</div>
             <h2>PDS Core, Adaptive Risk Control, and Dynamic FX</h2>
@@ -218,12 +226,12 @@ export default function PdsSystemPage() {
               <div className="system-role-card">
                 <div className="kicker">Core portfolio</div>
                 <h3>PDS Core</h3>
-                <p>Combines admitted strategy providers under a defined portfolio policy while preserving each provider's timing, identity, and research record.</p>
+                <p>{integrated ? "Uses the integrated ADAA USD portfolio as its underlying allocation." : "Combines the underlying strategies at predetermined weights."}</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">Adaptive risk control</div>
                 <h3>PDS Adaptive</h3>
-                <p>PDS Adaptive uses an RL signal inside a bounded hybrid controller with independent point-in-time volatility confirmation. It does not select securities or replace the Core allocation engines.</p>
+                <p>PDS Adaptive combines a frozen reinforcement learning (RL) policy, trained using Proximal Policy Optimization (PPO), with independent point-in-time volatility confirmation. The hybrid rule can reduce Core exposure and hold the residual in BIL. It does not select securities or generate a separate return forecast.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">{canonicalWording.pds.fxImplementationKicker}</div>
@@ -232,8 +240,7 @@ export default function PdsSystemPage() {
               </div>
             </div>
             <div className="evidence-note">
-              The frozen controller was trained under the previous Core parent definition and is currently applied to the revised
-              Core without automatic retraining. Historical prior-parent results are therefore not a current-Core Adaptive track record.
+              {integrated ? "The frozen controller was trained under the previous Core definition and is applied to the integrated Core without automatic retraining. Historical prior-parent results are therefore not a current-Core Adaptive track record." : "The frozen controller is operating under the previous portfolio definition. Applying it to the revised integrated Core requires a separate transfer assessment; the earlier Adaptive results do not establish a track record for the revised portfolio."}
               Current Adaptive state and risk budget remain visible in the public dashboard; low-level controller settings,
               seeds, and model artifacts remain internal.
             </div>
@@ -241,12 +248,13 @@ export default function PdsSystemPage() {
 
           <section className="prose-section" id="architecture">
             <div className="kicker">Decision architecture</div>
-            <h2>From independent providers to one portfolio decision</h2>
+            <h2>{integrated ? "From strategy decisions to portfolio monitoring" : "From investment strategies to one portfolio"}</h2>
+            <IntegratedPortfolioMap components={version.integrated ? version.components : undefined} />
             <div className="pds-architecture-flow" aria-label="PDS decision architecture">
               {architectureStages.map(([stage, title, copy]) => (
                 <div className="pds-architecture-stage" key={title}>
                   <span>{stage}</span>
-                  <div><strong>{title}</strong><p>{copy}</p></div>
+                  <div><strong>{title}</strong><p>{integrated && stage === "05" ? "ADAA combines the constituent allocation decisions into one USD Core. PDS uses that portfolio as the basis for Adaptive and currency management." : copy}</p></div>
                 </div>
               ))}
             </div>
@@ -272,34 +280,39 @@ export default function PdsSystemPage() {
           </section>
 
           <section className="prose-section" id="providers">
-            <div className="kicker">Current Active Core providers</div>
-            <h2>Complementary strategy systems inside the PDS portfolio process</h2>
+            <div className="kicker">{integrated ? "Current Active Core and independent strategy research" : "Strategies in the current Core"}</div>
+            <h2>Portfolio architecture and constituent strategy research</h2>
             <p className="body-copy">
-              ADAA and F2R are the strategy systems currently admitted to the Active Core. Each remains an independent Portfolio
-              Strategy System with its own models, research record, and operating history; PDS is responsible for portfolio-level
-              admission, integration, the current combined decision, and monitoring.
+              {integrated ? "ADAA combines seven constituent strategies, including MVAR and TFAA. Both retain independent research and performance records. PDS manages the integrated portfolio rather than allocating separately to those strategies." : "The current Core combines ADAA and MVAR. ADAA diversifies across allocation rules, while MVAR selects assets using forecast rankings. PDS manages portfolio-level risk and currency exposure."}
             </p>
             <div className="dual pds-provider-dual">
               <div className="dual-card">
-                <div className="kicker">Portfolio Strategy System</div>
+                <div className="kicker">Portfolio Architecture</div>
                 <h3>ADAA</h3>
-                <p>A multi-asset strategy built around Decision Diversification, combining complementary decision horizons, opportunity views, defensive responses, and persistence.</p>
+                {integrated ? <p>The integrated USD Core combines seven complementary allocation strategies. The ADAA page describes each constituent and its investment role.</p> : null}
+                <p>A portfolio allocation framework built around Decision Diversification, with a current multi-asset implementation combining complementary decision horizons, opportunity views, defensive responses, and persistence.</p>
                 <Link className="btn soft" href="/systems/adaa/">View ADAA</Link>
               </div>
               <div className="dual-card">
-                <div className="kicker">Portfolio Strategy System</div>
-                <h3>Forecast-to-Rank Allocation (F2R)</h3>
+                <div className="kicker">{integrated ? "Independent Strategy Research" : "Portfolio Strategy System"}</div>
+                <h3>Multi-View Asset Rotation (MVAR)</h3>
                 <p>A cross-asset forecasting system combining conventional supervised machine learning with Chronos-2 pretrained time-series forecasting before rank-based portfolio formation.</p>
-                <Link className="btn soft" href="/systems/f2r/">View F2R</Link>
+                <Link className="btn soft" href="/systems/mvar/">View MVAR</Link>
+              </div>
+              <div className="dual-card">
+                <div className="kicker">Independent Strategy Research</div>
+                <h3>TFAA</h3>
+                <p>Threefold Asset Allocation combines momentum-based selection with constrained minimum-variance portfolio sizing.</p>
+                <Link className="btn soft" href="/systems/tfaa/">View TFAA</Link>
               </div>
             </div>
           </section>
 
           <section className="prose-section" id="performance">
-            <div className="kicker">Live operational evidence</div>
-            <h2>Live Completed Performance</h2>
+            <div className="kicker">{integrated ? "Current portfolio evidence" : "Live operational evidence"}</div>
+            <h2>{integrated ? "Completed Performance · Current Portfolio" : "Live Completed Performance"}</h2>
             <p className="body-copy pds-live-performance-copy">
-              Updated with each canonical PDS release. The cumulative chart compares PDS Core + Dynamic FX with PDS Core over their common history beginning in May 2017. The longer current-definition Core / Dynamic FX reconstruction begins in December 2005 and remains available in the full dashboard. The second chart shows the latest 12 completed holding months for Core + Dynamic FX and Adaptive + Dynamic FX. Adaptive begins in May 2021. Current MTD is excluded throughout.
+              {integrated ? "The cumulative chart compares Core + Dynamic FX with USD Core over their available common completed history. The second chart compares the latest completed monthly returns of Core and Adaptive with Dynamic FX. The table shows the period covered by each portfolio; the full dashboard contains current MTD and allocation monitoring." : "The cumulative chart compares PDS Core + Dynamic FX with PDS Core over their common history beginning in May 2017. The longer historical simulation of Core with Dynamic FX begins in December 2005 and remains available in the full dashboard. The second chart shows the latest 12 completed holding months for Core + Dynamic FX and Adaptive + Dynamic FX. Adaptive begins in May 2021. Current MTD is excluded throughout."}
             </p>
             <LivePerformanceChart
               points={state.cumulativePath.map((row) => ({
@@ -309,7 +322,7 @@ export default function PdsSystemPage() {
               }))}
               primaryLabel="PDS Core + Dynamic FX"
               benchmarkLabel="PDS Core"
-              subtitle={`Common comparable history from May 2017 · completed through ${state.performance.find((row) => row.label === "PDS Core")?.supportEnd ?? state.completedThrough} · current MTD excluded`}
+              subtitle={integrated ? `Common comparable history from ${state.cumulativePath[0]?.holdingMonth} · completed through ${state.completedThrough} · current MTD excluded` : `Common comparable history from May 2017 · completed through ${state.performance.find((row) => row.label === "PDS Core")?.supportEnd ?? state.completedThrough} · current MTD excluded`}
             />
             <RecentMonthlyReturnsChart rows={state.recentMonthlyReturns} />
             <div className="evidence-table-wrap" role="region" aria-label="PDS four-portfolio cumulative performance summary" tabIndex={0}>
@@ -343,7 +356,7 @@ export default function PdsSystemPage() {
               </table>
             </div>
             <div className="boundary-note pds-adaptive-history-note">
-              <b>Adaptive history note:</b> Adaptive begins in May 2021. Observations through 2026-08-31 are certified historical evidence under the prior Core parent definition; later observations are forward monitoring of the same frozen controller without retraining. The cutoff is a provenance boundary, not the end of the performance series. Standalone ADAA and F2R histories remain separate.
+              <b>Adaptive history note:</b> {integrated ? "Historical returns use the current Core allocation and accepted data vintage throughout the simulation rather than combining results from different Core definitions. Previously issued model results are retained separately; the revised series is not an actual trading record. The dashboard explains the Adaptive risk rule and the period covered." : "Adaptive begins in May 2021. Results through 31 August 2026 use the earlier Core allocation. Subsequent observations use the same Adaptive risk-control model without retraining. Standalone ADAA and MVAR histories remain separate."}
             </div>
             <div className="actions">
               <Link className="btn primary" href="/systems/pds/dashboard/" target="_blank" rel="noopener noreferrer" data-sq-dashboard-app="true">
@@ -356,14 +369,14 @@ export default function PdsSystemPage() {
             <div className="kicker">Operations & monitoring</div>
             <h2>One operating clock, with private infrastructure kept out of the public view</h2>
             <p className="body-copy">
-              The public dashboard uses the same decision state, clocks, and portfolio data as the operating system. It omits
+              The public dashboard uses the model decision state, clocks, and portfolio data. It omits
               machine-specific infrastructure and private controls rather than maintaining a separate investment view. Current
               decision state, Adaptive state, Preview, portfolio weights, Dynamic FX monitoring, and performance follow the same
               data and clock conventions.
             </p>
             <div className="system-operating-list">
               <div><strong>On-demand refresh.</strong><span> The release workflow refreshes provider state, checks cross-system consistency, and rebuilds the public dashboard from the current system state.</span></div>
-              <div><strong>Provider separation.</strong><span> ADAA and F2R remain independent systems connected to PDS through defined interfaces rather than copied into PDS.</span></div>
+              <div><strong>Portfolio responsibilities.</strong><span>{integrated ? " ADAA supplies the integrated Core; independent strategy research and portfolio-level risk and FX controls retain distinct responsibilities." : " ADAA and MVAR retain distinct investment rules; PDS combines their allocations."}</span></div>
               <div><strong>Release checks.</strong><span> Release checks cover data consistency, clocks, identity, responsive layout, and private-environment boundaries before deployment.</span></div>
             </div>
             <div className="kicker pds-inline-kicker">Public and internal detail</div>
@@ -395,6 +408,19 @@ export default function PdsSystemPage() {
             </div>
           </section>
 
+          <section className="prose-section" id="system-documentation">
+            <div className="kicker">System documentation</div>
+            <h2>Integrated portfolio architecture and operating conventions</h2>
+            <p className="body-copy">The revised design uses ADAA as the sole USD Core allocation provider. Its seven constituent strategies include MVAR and TFAA; neither is a separate allocation on top of ADAA. Equity Alpha remains an independent investment strategy. PDS applies Adaptive risk control and the Dynamic FX overlay to the integrated Core.</p>
+            {!integrated ? <div className="boundary-note">The seven-strategy design is published. The operational dashboard and performance tables currently represent the previous portfolio definition, with market data through {state.markThrough}. They are not results of the revised integrated Core.</div> : null}
+            <div className="system-operating-list">
+              <div><strong>Portfolio views.</strong><span> Core and Adaptive are USD model portfolios. Core + Dynamic FX and Adaptive + Dynamic FX represent their currency-managed KRW implementations.</span></div>
+              <div><strong>Decision timing.</strong><span> Monthly signals use the completed common ETF close. A completed next target is distinguished from the effective portfolio until the first common trading-day execution close. Intramonth marks and previews are not completed performance.</span></div>
+              <div><strong>Risk and implementation.</strong><span> Adaptive adjusts exposure through a bounded hybrid controller combining reinforcement learning and volatility confirmation; Dynamic FX manages currency exposure on its own monthly decision clock. Transaction costs are modeled at 10 basis points per side for ETF trading; the currency overlay follows its separate cost convention.</span></div>
+              <div><strong>Evidence and refresh.</strong><span> Historical reconstructions under a new portfolio definition are not a live track record before adoption. Each published release binds portfolio identity, effective target, market cutoff and completed history. See the dashboard for available dated results.</span></div>
+            </div>
+            <p className="body-copy">Related documentation: <Link href="/systems/adaa/">ADAA architecture</Link> · <Link href="/research/adaa/">ADAA Foundation Research</Link> · <Link href="/systems/mvar/">MVAR</Link> · <Link href="/systems/tfaa/">TFAA</Link>. <a href="/resources/systems/pds/PDS_System_Documentation_v1.5.pdf" target="_blank" rel="noopener noreferrer">Previous System Documentation (v1.5) ↗</a> describes the previous architecture and is retained for historical reference.</p>
+          </section>
           <MethodsUsed researchSlug={item.methodsKey ?? item.slug} context="system" />
         </article>
       </div>

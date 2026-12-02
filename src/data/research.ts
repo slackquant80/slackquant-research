@@ -8,24 +8,24 @@ export const researchItems: ResearchItem[] = [
       "A Practical Architecture for Dynamic Asset Allocation When Strategy Choice Is Uncertain",
     stream: "investment",
     streamLabel: "Investment Research Series",
-    investmentTrack: "empirical",
-    investmentTrackLabel: "Empirical Research",
+    investmentTrack: "foundation",
+    investmentTrackLabel: "Foundation Research",
     status: "Public Working Paper",
-    publicVersion: "v1.34",
     ssrnId: "7251518",
-    dateLabel: "August 2026",
+    dateLabel: "Revised 30 November 2026",
     authorLine: "Sungkyu Lee",
     affiliation: "Graduate School of Computing, Yonsei University",
     featured: false,
     shortSummary:
-      "Historical performance and risk still guide strategy choice. ADAA adds a complementary check: whether the selected rules make genuinely different decisions and whether the portfolio depends too heavily on one historically best-performing rule or one precise set of weights.",
+      "Autonomous Dynamic Asset Allocation (ADAA) is a portfolio design framework. Historical performance and risk guide strategy choice; ADAA adds a complementary check: whether the selected rules make genuinely different decisions and whether the portfolio depends too heavily on one historically best-performing rule or one precise set of weights.",
     researchQuestion:
       "Among strategies worth considering on their own performance and risk merits, does combining them diversify the decisions that generate portfolio outcomes, and how dependent are the results on the chosen weights?",
     findings: [
       "Decision diversity is not guaranteed by strategy count. Several strategies can share the same underlying timing or momentum logic even when their names and holdings differ.",
       "The historical ADAA sleeves disagree in economically meaningful ways, but unevenly. The analysis makes redundancy visible instead of assuming diversification from labels.",
       "The practitioner weights sit inside a broad near-optimal region rather than at a unique optimum. The evidence favors robustness to weight uncertainty over precise weight estimates that are not supported by the sample.",
-      "Decision diversification complements rather than replaces conventional evaluation of historical performance, risk, and implementation. The evidence does not identify a universally superior rule or weight vector."
+      "Decision diversification complements rather than replaces conventional evaluation of historical performance, risk, and implementation. The evidence does not identify a universally superior rule or weight vector.",
+      "The November 2026 seven-strategy extension finds substantial overlap between HAA and TFAA; MVAR adds return potential but also drawdown risk. Neither a higher strategy count nor forecast integration guarantees better outcomes."
     ],
     tags: ["Asset Allocation", "Systematic Investing", "Decision Diversification"],
     selectedEvidence: [
@@ -33,11 +33,11 @@ export const researchItems: ResearchItem[] = [
         id: "decision-timing",
         title: "Return Correlation vs. Decision Timing",
         description:
-          "Return correlation does not fully describe decision diversification. The current sleeves can produce correlated return paths while still changing exposures at materially different times.",
+          "Return correlation does not fully describe decision diversification. The original five sleeves can produce correlated return paths while still changing exposures at materially different times.",
         imageUrl:
           "https://slackquant80.github.io/adaa-slackquant/assets/img/Figure_1_Return_Correlation_vs_Decision_Timing_v0.36.1.png",
         alt:
-          "ADAA figure comparing return correlation with disagreement in decision timing across the current strategy sleeves.",
+          "ADAA figure comparing return correlation with disagreement in decision timing across the strategies examined in the original study.",
         sourceLabel: "Public ADAA research · Figure 1"
       },
       {
@@ -69,15 +69,13 @@ export const researchItems: ResearchItem[] = [
       github:
         "https://github.com/slackquant80/adaa-decision-diversification",
       replication:
-        "https://github.com/slackquant80/adaa-decision-diversification/releases/tag/v1.1.4",
+        "https://github.com/slackquant80/adaa-decision-diversification/releases/tag/v1.2.0",
       archivalRelease:
-        "https://doi.org/10.5281/zenodo.22006841",
-      doi:
-        "https://doi.org/10.5281/zenodo.22006841",
+        "https://zenodo.org/records/24677470",
       researchDashboard:
         "https://slackquant80.github.io/adaa-slackquant/",
       operationalDashboard:
-        "https://research.slackquant.com/systems/adaa/dashboard/"
+        "/systems/adaa/dashboard/"
     }
   },
   {
@@ -254,14 +252,14 @@ export const researchItems: ResearchItem[] = [
     investmentTrack: "empirical",
     investmentTrackLabel: "Empirical Research",
     status: "Public Working Paper",
-    publicVersion: "v0.15",
+    publicVersion: "v0.16",
     ssrnId: "7460378",
     dateLabel: "September 2026",
     authorLine: "Sungkyu Lee",
     affiliation: "Graduate School of Computing, Yonsei University",
     featured: false,
     shortSummary:
-      "A forecasting model can add portfolio value without winning the average prediction-error contest. This study evaluates Chronos-2 inside a matched cross-asset Forecast-to-Rank process and asks which portfolio decisions actually change, how integration changes the result, and whether those changes earn their keep.",
+      "A forecasting model can add portfolio value without winning the average prediction-error contest. This historical study evaluates Chronos-2 inside a matched cross-asset Forecast-to-Rank process, with an emphasis on decision relevance rather than forecast accuracy alone.",
     researchQuestion:
       "When a new forecasting model does not minimize point-forecast error, can it still improve a cross-asset allocation process by changing economically relevant portfolio decisions, and how does the forecast-integration interface affect that value?",
     findings: [
@@ -316,28 +314,28 @@ export const researchItems: ResearchItem[] = [
       ssrn: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7460378",
       github: "https://github.com/slackquant80/f2r-model-adoption-replication",
       replication:
-        "https://github.com/slackquant80/f2r-model-adoption-replication/releases/tag/v1.1",
-      archivalRelease: "https://doi.org/10.5281/zenodo.22750810"
+        "https://github.com/slackquant80/f2r-model-adoption-replication/releases/tag/v1.2",
+      archivalRelease: "https://doi.org/10.5281/zenodo.23448501"
     }
   },
   {
     slug: "equity-alpha",
-    title: "What Do Additional Models Add to a Global Equity Portfolio?",
-    subtitle: "Evidence from ETF Selection, Regional Allocation, and Selective Tilts",
+    title: "Global Equity Alpha",
+    subtitle: "A Multi-Engine Approach to ETF Portfolio Construction",
     stream: "investment",
     streamLabel: "Investment Research Series",
-    investmentTrack: "empirical",
-    investmentTrackLabel: "Empirical Research",
+    investmentTrack: "strategy",
+    investmentTrackLabel: "Strategy Research",
     status: "Public Working Paper",
     ssrnId: "7622538",
     featured: true,
-    dateLabel: "October 2026",
+    dateLabel: "Revised 1 December 2026",
     authorLine: "Sungkyu Lee",
     affiliation: "Graduate School of Computing, Yonsei University",
     shortSummary:
-      "Does another model improve the portfolio already held? This study combines ML-based ETF selection, regional allocation, and selective tilts into one ACWI-benchmarked global equity portfolio, then measures what the additional layers contribute after overlapping holdings, active risk, and trading costs.",
+      "Global Equity Alpha seeks long-term excess returns relative to ACWI by combining machine-learning ETF selection, benchmark-aware regional allocation, and selective opportunities across themes, sectors, and styles. The tested portfolio combines the three engines before trading and evaluates their contribution after overlap, active risk, and costs.",
     researchQuestion:
-      "What do regional allocation and selective equity-ETF tilts add to a machine-learning primary selection portfolio when their holdings, costs, and benchmark-relative risks are evaluated together?",
+      "Can a systematic global equity ETF strategy combine distinct selection and allocation decisions to pursue benchmark-relative excess returns while managing active risk, and what does each engine contribute to the integrated portfolio?",
     findings: [
       "Across the common reconstructed daily history from 31 January 2019 to 31 August 2026, Global Equity Alpha reports 18.9% annualized growth versus 13.8% for ACWI, with 6.15% tracking error and a 0.819 information ratio.",
       "The complete portfolio's maximum relative drawdown versus ACWI is 8.10%, but active performance varies by market regime, including underperformance in 2022.",
@@ -370,14 +368,14 @@ export const researchItems: ResearchItem[] = [
     authorLine: "Sungkyu Lee",
     affiliation: "Graduate School of Computing, Yonsei University",
     shortSummary:
-      "Momentum has appeared across long historical samples and asset classes, but its payoffs depend on the signal and the portfolio position it creates. This Foundation paper connects evidence on return continuation, sharp reversals, and trend following to disciplined risk-off and re-entry decisions under an uncertain future market path.",
+      "Momentum has appeared across long historical samples and asset classes, but its payoffs depend on the signal and the portfolio position it creates. This Foundation paper distinguishes relative selection, directional risk management, and funded portfolio allocations. In a 1927–2026 long-only market-to-bills experiment, a fixed response to prolonged weakness preserved near-market compound growth while substantially reducing the worst historical drawdown.",
     researchQuestion:
       "What does the historical recurrence of momentum reveal across markets, and when can relative selection, own-trend exposure changes, or a funded trend sleeve improve a real investor's portfolio without assuming that future crises can be forecast?",
     findings: [
       "U.S. stock momentum averages +0.618% per month over January 1927–September 2026, but the mean falls to +0.208% per month in January 2000–September 2026. Recurrence does not imply a uniform premium.",
       "Author-constructed momentum rankings across twelve U.S. industries produce a +0.427 percentage-point gross average monthly winner–loser spread over 1,191 months; an illustrative turnover charge reduces it to +0.343 points, before financing and short-borrow costs.",
       "An independent analysis of AQR time-series momentum factors finds a +2.59% monthly average for the aggregate factor in 49 severe U.S. equity-market months, while the equity-index trend component averages −0.80%. Defensive payoffs are conditional and differ by market.",
-      "Precommitted own-trend rules may reduce risk exposure during a sustained decline and facilitate systematic re-entry, but they cannot foresee turning points or guarantee protection. Whether they add value depends on the mandate, funded alternative, costs, and full return path."
+      "A fixed 1927–September 2026 U.S. market-to-Treasury-bills absolute-momentum test nearly matches buy-and-hold CAGR (10.22% versus 10.26%) while reducing MDD (−44.50% versus −83.65%). Compared with the same 75.6% average equity weight held statically, the rule has higher full-sample CAGR and a smaller MDD; since 2010 the static allocation does better on both, and quick rebounds expose the rule’s opportunity cost."
     ],
     tags: [
       "Momentum",
@@ -409,16 +407,79 @@ export const researchItems: ResearchItem[] = [
         id: "industry-ranking",
         title: "Independent Industry-Ranking Evidence",
         description:
-          "Figure 6 implements monthly relative-momentum rankings across twelve provider-constructed U.S. industry portfolios, displaying subperiod variation rather than presenting a funded net-return strategy.",
+          "Figure 6 compares five non-overlapping periods of gross U.S. industry momentum. The 2020–September 2026 mean is +0.769 pp/month (81 months), although the nested 2024–September 2026 mean is −0.079 pp/month (33 months). Trading and financing costs are excluded.",
         imageUrl: "/research/momentum/figure-6-industry-momentum.svg",
-        alt: "Figure 6: monthly winner-minus-loser industry momentum spread across historical subperiods from 1927 to 2026.",
-        sourceLabel: "Paper Figure 6 · Author-constructed rankings on official French industry returns"
+        alt: "Figure 6: five non-overlapping U.S. industry momentum periods spanning July 1927 through September 2026; the last bar is +0.769 percentage points per month for 2020–September 2026 (81 months).",
+        sourceLabel: "Paper Figure 6 · Author calculations from Kenneth French 12 Industry Portfolios, September 2026 vintage"
+      },
+      {
+        id: "absolute-riskoff-century",
+        title: "Nearly a Century of Absolute Momentum and Drawdown Control",
+        description:
+          "Figure 7 compares cumulative wealth and underwater drawdowns for a fixed 12-month long-only U.S. market-to-Treasury-bills rule against buy and hold and an ex-post 75.6% market-exposure-matched static allocation. The risk-off rule nearly matches market CAGR while reducing the historical MDD, but can miss swift rebounds. Source: September 2026 French 3-factor vintage; one-way 10bp illustrative trading charge, not a historical ETF simulation.",
+        imageUrl: "/research/momentum/figure-7-absolute-riskoff.svg",
+        alt: "Figure 7: 1927–2026 historical log-wealth and own-peak drawdowns for a 12-month market-to-bills absolute-momentum rule, buy and hold, and average-exposure-matched static market/bills allocation.",
+        sourceLabel: "Paper Figure 7 · Original 1927–2026 author calculation from Kenneth French research market and one-month bill returns"
       }
     ],
     links: {
       ssrn: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7707479",
       github: "https://github.com/slackquant80/momentum-market-regularity-replication",
-      archivalRelease: "https://doi.org/10.5281/zenodo.24047812"
+      replication: "https://github.com/slackquant80/momentum-market-regularity-replication/releases/tag/v1.0.3",
+      archivalRelease: "https://doi.org/10.5281/zenodo.24268624",
+      doi: "https://doi.org/10.5281/zenodo.24268624"
+    }
+  },
+  {
+    slug: "rama",
+    title: "Threefold Asset Allocation (TFAA)",
+    subtitle: "Integrating Momentum and Risk-Based Portfolio Construction",
+    stream: "investment",
+    streamLabel: "Investment Research Series",
+    investmentTrack: "strategy",
+    investmentTrackLabel: "Strategy Research",
+    status: "Working Paper · SSRN review",
+    ssrnId: "7757240",
+    dateLabel: "November 2026",
+    authorLine: "Sungkyu Lee",
+    affiliation: "Graduate School of Computing, Yonsei University",
+    shortSummary: "The study examines market exposure, momentum-based asset selection and constrained minimum-variance sizing to manage portfolio risk.",
+    researchQuestion: "Can variance-based position sizing preserve the returns of momentum selection while reducing realized portfolio risk?",
+    findings: [
+      "Over 215 historical holding months, TFAA returned 9.44% per year net of 25 bp per traded dollar, versus 9.52% for the matched equal-weight rule.",
+      "Annualized volatility was 8.84% versus 9.75%, and daily maximum drawdown was 12.58% versus 16.40%; Calmar ratios were 0.75 and 0.58.",
+      "Diagonal covariance produced similar risk-adjusted results with less turnover in the mature sample. The evidence is retrospective; no independent out-of-sample test is reported."
+    ],
+    tags: ["Dynamic Asset Allocation", "Momentum", "Minimum Variance", "Risk Management"],
+    links: {
+      ssrn: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7757240",
+      operationalDashboard: "/systems/tfaa/dashboard/",
+    }
+  },
+  {
+    slug: "mvar",
+    title: "Multi-View Asset Rotation (MVAR)",
+    subtitle: "Combining Forecasts for Cross-Asset Allocation",
+    stream: "investment",
+    streamLabel: "Investment Research Series",
+    investmentTrack: "strategy",
+    investmentTrackLabel: "Strategy Research",
+    status: "Working Paper · SSRN review",
+    ssrnId: "7770281",
+    dateLabel: "November 2026",
+    authorLine: "Sungkyu Lee",
+    affiliation: "Graduate School of Computing, Yonsei University",
+    shortSummary: "MVAR combines heterogeneous forecasts as cross-asset ranks and allocates equally to the four highest-ranked ETFs. The study compares forecast-ranked selection with matched momentum alternatives.",
+    researchQuestion: "Can forecast-ranked asset selection improve upon or complement conventional momentum allocation after allowing for costs and risk?",
+    findings: [
+      "The historical model portfolio earned 16.85% annually net of 10 bp per traded dollar over 114 holding months, with 17.70% annualized volatility and a 21.97% daily maximum drawdown.",
+      "In the matched 110-month comparison at 25 bp, MVAR earned 17.01% annually versus 13.42% for multiple-horizon momentum and 12.43% for twelve-month momentum, but had higher volatility and deeper drawdown than multiple-horizon momentum.",
+      "The evidence supports a return-seeking role, not a separate downside hedge. Present-day forecasting technology and overlapping development samples preclude a claim of independent out-of-sample advantage."
+    ],
+    tags: ["Dynamic Asset Allocation", "Forecast Combination", "Machine Learning", "Portfolio Selection"],
+    links: {
+      ssrn: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7770281",
+      operationalDashboard: "/systems/mvar/dashboard/",
     }
   },
   {

@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from datetime import date
 import hashlib
+import importlib.util
 import io
 import json
 from pathlib import Path
@@ -16,6 +17,16 @@ META = "ADAA_HOSTED_INTAKE_PROPOSAL.json"
 FILES = frozenset(("app.R", "bundle_manifest.json", "www/index.html",
     "www/adaa-theme.css", "www/dashboard.js", "www/snapshot.js",
     "www/ADAA_Portfolio_Target_History.xlsx"))
+V2_CONTRACT = "ADAA_HOSTED_INTAKE_PROPOSAL_V2"
+V2_FILES = FILES | {"www/live_evidence.json"}
+
+def v2_module(filename="paired_core_admission.py"):
+    spec = importlib.util.spec_from_file_location("adaa_"+filename.removesuffix(".py"), Path(__file__).with_name(filename))
+    need(spec is not None and spec.loader is not None, "paired admission module missing")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
 FORBIDDEN = tuple(s.encode() for s in (
     "_local_private_data", "_local_runtime", "_local_cache",
     "c:\\sk_main", "c:/sk_main", "fred_api_key", "fred_key.r",
@@ -44,7 +55,8 @@ def unpack(path):
     with zipfile.ZipFile(path, allowZip64=False) as z:
         infos = z.infolist()
         names = [x.filename for x in infos]
-        need(len(names)==8 and len(set(names))==8 and set(names)==FILES|{META},
+        expected = V2_FILES if "www/live_evidence.json" in names else FILES
+        need(len(names)==len(expected)+1 and len(set(names))==len(names) and set(names)==expected|{META},
              "non-exact or duplicated transport inventory")
         total = 0
         for x in infos:
@@ -61,8 +73,10 @@ def unpack(path):
     return {k:v for k,v in files.items() if k!=META},obj(files[META])
 
 def verify(files, proposal, previous=None):
-    need(set(files)==FILES, "unexpected candidate files")
-    need(proposal.get("contract")==CONTRACT and
+    v2 = proposal.get("contract")==V2_CONTRACT
+    expected = V2_FILES if v2 else FILES
+    need(set(files)==expected, "unexpected candidate files")
+    need(proposal.get("contract") in (CONTRACT,V2_CONTRACT) and
          proposal.get("source_owner")=="slackquant80/research-multiasset" and
          proposal.get("stage")=="INTAKE_REVIEW_ONLY" and
          proposal.get("release_authorized") is False and
@@ -71,7 +85,7 @@ def verify(files, proposal, previous=None):
     need(re.fullmatch(r"[a-f0-9]{40}", str(proposal.get("source_commit",""))),
          "missing exact source commit")
     indexed = proposal.get("files")
-    need(isinstance(indexed,dict) and set(indexed)==FILES, "indexed inventory mismatch")
+    need(isinstance(indexed,dict) and set(indexed)==expected, "indexed inventory mismatch")
     for name, data in files.items():
         f = indexed[name]
         need(isinstance(f,dict) and f.get("sha256")==sha(data) and
@@ -80,46 +94,51 @@ def verify(files, proposal, previous=None):
             need(not any(v in data.lower() for v in FORBIDDEN),
                  "private/unsafe marker: "+name)
 
-    bundle = obj(files["bundle_manifest.json"])
-    need(bundle.get("bundle_id")=="ADAA_THIN_SHINY_PARALLEL_CANDIDATE_V1_0" and
-         bundle.get("status")=="PARALLEL_NOT_PRODUCTION" and
-         bundle.get("production_cutover_authorized") is False and
-         bundle.get("public_snapshot_validation")=="PASS_RAW_PARITY" and
-         set(bundle.get("files") or [])==FILES-{"bundle_manifest.json"},
-         "Thin validated non-production bundle contract mismatch")
-    smd5 = bundle.get("source_snapshot_md5")
-    need(isinstance(smd5,str) and re.fullmatch(r"[a-f0-9]{32}",smd5),
-         "missing source MD5")
+    if v2:
+        result = v2_module().check_adaa_v2_source(files, proposal, previous)
+    else:
+        need(previous is None or "portfolio_version_lineage" not in previous["snapshot_meta"], "V2 source downgrade")
+        bundle = obj(files["bundle_manifest.json"])
+        need(bundle.get("bundle_id")=="ADAA_THIN_SHINY_PARALLEL_CANDIDATE_V1_0" and
+             bundle.get("status")=="PARALLEL_NOT_PRODUCTION" and
+             bundle.get("production_cutover_authorized") is False and
+             bundle.get("public_snapshot_validation")=="PASS_RAW_PARITY" and
+             set(bundle.get("files") or [])==FILES-{"bundle_manifest.json"},
+             "Thin validated non-production bundle contract mismatch")
+        smd5 = bundle.get("source_snapshot_md5")
+        need(isinstance(smd5,str) and re.fullmatch(r"[a-f0-9]{32}",smd5),
+             "missing source MD5")
 
-    js = files["www/snapshot.js"].decode("utf-8-sig")
-    m = re.fullmatch(r"\s*window\.ADAA_SNAPSHOT\s*=\s*(\{.*\})\s*;\s*",js,re.S)
-    need(m, "snapshot.js not pure JSON assignment")
-    snap = obj(m.group(1).encode("utf-8"))
-    meta = snap.get("snapshot_meta"); clock = snap.get("decision_clock")
-    monitor = snap.get("decision_monitor")
-    need(isinstance(meta,dict) and isinstance(clock,dict) and
-         isinstance(monitor,dict) and isinstance(snap.get("performance"),dict),
-         "incomplete snapshot")
-    need(meta.get("contract_id")=="ADAA_VIEW_SNAPSHOT_V1_0" and
-         meta.get("snapshot_class")=="PUBLIC_SAFE" and
-         meta.get("validation_status")=="PASS_RAW_PARITY" and
-         meta.get("canonical_calculation_source")=="CANONICAL_ADAA_CALCULATION_AUTHORITY" and
-         meta.get("source_market_series_count")==19 and
-         meta.get("final_decision_asset_count")==18, "snapshot schema/asset mismatch")
-    need(meta.get("source_snapshot_md5")==smd5 and
-         meta.get("source_snapshot_id")=="ADAA_LOCAL_SOURCE_SNAPSHOT_MD5_"+smd5 and
-         proposal.get("source_snapshot_md5")==smd5, "source ID mismatch")
-    through = day(meta.get("market_data_through"))
-    need(clock.get("market_data_through")==through and
-         monitor.get("market_data_through")==through and
-         proposal.get("market_data_through")==through, "market clock mismatch")
-    official=meta.get("official_signal_month")
-    need(isinstance(official,str) and re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])",official)
-         and official <= through[:7] and clock.get("official_signal_month")==official,
-         "official clock mismatch")
-    if previous is not None:
-        need(through>=day(previous["snapshot_meta"]["market_data_through"]),
-             "public clock regression")
+        js = files["www/snapshot.js"].decode("utf-8-sig")
+        m = re.fullmatch(r"\s*window\.ADAA_SNAPSHOT\s*=\s*(\{.*\})\s*;\s*",js,re.S)
+        need(m, "snapshot.js not pure JSON assignment")
+        snap = obj(m.group(1).encode("utf-8"))
+        meta = snap.get("snapshot_meta"); clock = snap.get("decision_clock")
+        monitor = snap.get("decision_monitor")
+        need(isinstance(meta,dict) and isinstance(clock,dict) and
+             isinstance(monitor,dict) and isinstance(snap.get("performance"),dict),
+             "incomplete snapshot")
+        need(meta.get("contract_id")=="ADAA_VIEW_SNAPSHOT_V1_0" and
+             meta.get("snapshot_class")=="PUBLIC_SAFE" and
+             meta.get("validation_status")=="PASS_RAW_PARITY" and
+             meta.get("canonical_calculation_source")=="CANONICAL_ADAA_CALCULATION_AUTHORITY" and
+             meta.get("source_market_series_count")==19 and
+             meta.get("final_decision_asset_count")==18, "snapshot schema/asset mismatch")
+        need(meta.get("source_snapshot_md5")==smd5 and
+             meta.get("source_snapshot_id")=="ADAA_LOCAL_SOURCE_SNAPSHOT_MD5_"+smd5 and
+             proposal.get("source_snapshot_md5")==smd5, "source ID mismatch")
+        through = day(meta.get("market_data_through"))
+        need(clock.get("market_data_through")==through and
+             monitor.get("market_data_through")==through and
+             proposal.get("market_data_through")==through, "market clock mismatch")
+        official=meta.get("official_signal_month")
+        need(isinstance(official,str) and re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])",official)
+             and official <= through[:7] and clock.get("official_signal_month")==official,
+             "official clock mismatch")
+        if previous is not None:
+            need(through>=day(previous["snapshot_meta"]["market_data_through"]),
+                 "public clock regression")
+        need(all('portfolio_version_lineage' not in x for x in (meta,bundle,proposal)), 'partial V2 source lineage')
 
     html=files["www/index.html"].decode("utf-8-sig")
     dash=files["www/dashboard.js"].decode("utf-8-sig")
@@ -128,6 +147,8 @@ def verify(files, proposal, previous=None):
          and "ADAA" in html and "window.ADAA_SNAPSHOT" in dash
          and "ADAA_Portfolio_Target_History.xlsx" in dash,
          "ADAA browser renderer contract mismatch")
+    if v2:
+        need(all(x in dash for x in ("ADAA_VIEW_SNAPSHOT_V2_0","current_mtd_usd","Target_Ready")), "V2 USD/READY renderer not qualified")
     need("shiny::shinyApp" in app and "Intentionally empty" in app
          and "source acquisition" in app.lower(),
          "Shiny wrapper must be noncomputing")
@@ -139,6 +160,10 @@ def verify(files, proposal, previous=None):
              "[Content_Types].xml" in names and "xl/workbook.xml" in names
              and all("vbaproject" not in n.lower() and not n.lower().endswith(".exe") for n in names),
              "XLSX inventory invalid")
+    if v2:
+        match = re.fullmatch(r"\s*window\.ADAA_SNAPSHOT\s*=\s*(\{.*\})\s*;\s*",files["www/snapshot.js"].decode("utf-8-sig"),re.S)
+        v2_module("adaa_v2_aggregate_workbook.py").audit_workbook(book,json.loads(match.group(1)))
+        return result
     return {"market_data_through":through,"official_signal_month":official,
             "source_snapshot_md5":smd5,"source_commit":proposal["source_commit"],
             "files":len(files),"publication_authorized":False}
@@ -147,17 +172,19 @@ def verify_archive(path, previous=None):
     return verify(*unpack(path), previous=previous)
 
 def verify_assets_directory(path, previous=None):
-    """Verify exactly eight flat GitHub Release assets, with no ZIP transport."""
+    """Verify exact V1/V2 flat GitHub Release assets, with no ZIP transport."""
     need(path.is_dir() and not path.is_symlink(), "release asset directory unavailable or linked")
-    members = {Path(n).name: n for n in FILES}
-    names = set(members) | {META}
-    need(len(members)==len(FILES), "duplicate release asset basenames")
     actual = list(path.iterdir())
+    expected = V2_FILES if any(p.name=="live_evidence.json" for p in actual) else FILES
+    members = {Path(n).name: n for n in expected}
+    names = set(members) | {META}
+    need(len(members)==len(expected), "duplicate release asset basenames")
     need(len(actual)==len(names) and set(p.name for p in actual)==names,
          "unexpected release asset count/names")
     for p in actual:
         need(p.is_file() and not p.is_symlink() and 0 < p.stat().st_size <= 24*1024*1024,
              "release asset missing, linked, empty or oversize")
+    need(sum(p.stat().st_size for p in actual)<=48*1024*1024, "expanded-size cap")
     records = {full: (path / flat).read_bytes() for flat, full in members.items()}
     proposal = obj((path / META).read_bytes())
     return verify(records, proposal, previous)
@@ -170,7 +197,7 @@ def main():
     if (a.archive is None)==(a.assets_dir is None):
         p.error("specify exactly one candidate archive or --assets-dir")
     try: result=verify_assets_directory(a.assets_dir) if a.assets_dir else verify_archive(a.archive)
-    except (OSError,ValueError,UnicodeError,zipfile.BadZipFile) as e:
+    except (OSError,ValueError,UnicodeError,KeyError,TypeError,zipfile.BadZipFile) as e:
         print("ADAA_HOSTED_INTAKE_REVIEW_HOLD",str(e),file=sys.stderr); return 2
     print("ADAA_HOSTED_INTAKE_READONLY_PASS",json.dumps(result,sort_keys=True))
     print("NO_GIT_WRITE_NO_PUBLICATION=TRUE")

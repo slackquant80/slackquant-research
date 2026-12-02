@@ -21,6 +21,8 @@ PUBLIC_DASHBOARD_RECEIPT = APP / "public/assets/systems/pds/PDS_PUBLIC_DASHBOARD
 PUBLIC_PORTFOLIO_HISTORY_XLSX = APP / "public/assets/systems/pds/PDS_Portfolio_History_Current_Definition.xlsx"
 PDS_SYSTEM_DOCUMENTATION = APP / "public/resources/systems/pds/PDS_System_Documentation_v1.5.pdf"
 PDS_SYSTEM_DOCUMENTATION_SHA256 = "635c0b34badba7078cc01c3c72568aeb034665675eae2c730eef31b8fc29f2e0"
+PDS_REVISED_DOCUMENTATION = APP / "public/resources/systems/pds/PDS_System_Documentation_v2.0.pdf"
+PDS_REVISED_DOCUMENTATION_SHA256 = "1197ccc555af0c8aa595115002879803b2371248aa991815e120ba300aa3e53f"
 
 
 def need(path: Path) -> str:
@@ -266,6 +268,8 @@ def main() -> int:
         raise RuntimeError("PDS System Documentation v1.5 does not have a PDF signature")
     if hashlib.sha256(PDS_SYSTEM_DOCUMENTATION.read_bytes()).hexdigest() != PDS_SYSTEM_DOCUMENTATION_SHA256:
         raise RuntimeError("PDS System Documentation v1.5 PDF hash mismatch")
+    if not PDS_REVISED_DOCUMENTATION.is_file() or PDS_REVISED_DOCUMENTATION.read_bytes()[:5] != b"%PDF-" or hashlib.sha256(PDS_REVISED_DOCUMENTATION.read_bytes()).hexdigest() != PDS_REVISED_DOCUMENTATION_SHA256:
+        raise RuntimeError("PDS revised System Documentation v2.0 missing or hash mismatch")
     retired_doc = APP / "public/resources/systems/pds/PDS_System_Documentation_v1.4.pdf"
     if retired_doc.exists():
         raise RuntimeError("retired PDS System Documentation v1.4 remains publicly addressable")
@@ -283,20 +287,29 @@ def main() -> int:
         "canonicalWording.pds.fxImplementationKicker",
         "canonicalWording.pds.adaptiveRiskMeta",
         "Current Active Core",
-        "ADAA + F2R",
+        "const providerLabel = state.coreProviders.join",
+        "{providerLabel}",
+        "assertPdsCoreSummary(version, state)",
         "Dynamic FX Overlay",
+        "reinforcement learning (RL)",
+        "Proximal Policy Optimization (PPO)",
+        "independent point-in-time volatility confirmation",
         "Recent Completed Monthly Returns",
         "Latest 12 completed holding months",
         "Latest 12 completed holding months · {rows[0].holdingMonth} → {rows[rows.length - 1].holdingMonth}",
         "Adaptive history note:",
-        "The cutoff is a provenance boundary, not the end of the performance series",
+        "Results through 31 August 2026 use the earlier Core allocation.",
         "Common comparable history from May 2017",
         "Historical prior-parent results are therefore not a current-Core Adaptive track record",
-        "longer current-definition Core / Dynamic FX reconstruction begins in December 2005",
+        "longer historical simulation of Core with Dynamic FX begins in December 2005",
         "the PDS dashboard shows the current decision",
         "/systems/pds/dashboard/",
         "/resources/systems/pds/PDS_System_Documentation_v1.5.pdf",
-        "System Documentation ↗",
+        "Previous System Documentation (v1.5) ↗",
+        "/resources/systems/pds/PDS_System_Documentation_v2.0.pdf",
+        "System Documentation (v2.0) ↗",
+        'href="#system-documentation"',
+        'id="system-documentation"',
     ]:
         require(pds, tok, "PDS platform page")
 
@@ -323,7 +336,9 @@ def main() -> int:
     for tok in [
         'import { pdsCanonicalSummary } from "@/data/pdsCanonicalSummary";',
         "pdsCanonicalSummary.markThrough",
-        "Operational data through",
+        "pdsCanonicalSummary.completedThrough",
+        "Completed through",
+        "Market data through",
     ]:
         require(systems_page, tok, "Systems index PDS canonical-state binding")
     if "pdsPublicSnapshot" in systems_page or "pdsPublicSnapshot" in pds:
@@ -345,24 +360,44 @@ def main() -> int:
     required_dashboard = [
         "window.PDS_PUBLIC_SURFACE=true",
         "window.PDL_DATA=",
-        "PM Cockpit",
+        "Portfolio Decision System",
         "<h2>Adaptive</h2>",
         "<h2>Preview</h2>",
         "<h2>FX</h2>",
         "<h2>Performance</h2>",
         "<h2>Portfolio</h2>",
-        "Latest admissible FX observation",
+        "FX observation",
         "Public Operating View",
     ]
     for tok in required_dashboard:
         require(public_html, tok, "PDS canonical public dashboard")
-    for tok in [
-        "const integrityStrip=isPublicSurface?'':`<section class=\"panel section integrity-strip\">",
-        "${isPublicSurface?'':`<details class=\"audit-disclosure section\"><summary><span><b>Technical Preview audit</b>",
-        "${isPublicSurface?'':`<details class=\"audit-disclosure section\"><summary><span><b>FX technical audit</b>",
-        "isPublicSurface?'Public Operating View':'Research dashboard '",
-    ]:
-        require(public_html, tok, "PDS public reader-surface guard")
+    # V1 relies on conditional JavaScript suppression; V2 is a different,
+    # aggregate-only renderer. Select by the exact source artifact contract.
+    receipt = json.loads(need(PUBLIC_DASHBOARD_RECEIPT))
+    if receipt.get("artifact") == "PDS_PUBLIC_CANONICAL_MIRROR_V2":
+        from paired_core_admission import PDS_V2_SOURCE_PATHS, check_pds_v2_source
+        records = {name: (APP / name).read_bytes() for name in PDS_V2_SOURCE_PATHS}
+        line = check_pds_v2_source(records)
+        payload = dashboard_payload(public_html)
+        if payload.get("meta", {}).get("portfolio_version_lineage") != line:
+            raise RuntimeError("PDS V2 dashboard/source lineage mismatch")
+        for tok in ('<h2>Core</h2>', 'role="tablist"', 'role="tab"', 'role="tabpanel"',
+                    'href="PDS_Portfolio_History_Current_Definition.xlsx"'):
+            require(public_html, tok, "PDS V2 aggregate reader")
+        for tok in ("SHADOW ONLY", "SOURCE REVIEW · NOT LIVE", "source review only.",
+                    "SHADOW_INPUT_ONLY", "Technical Preview audit", "FX technical audit"):
+            if tok.casefold() in public_html.casefold():
+                raise RuntimeError(f"PDS V2 public reader contains private/review state: {tok}")
+    elif receipt.get("artifact") == "PDS_PUBLIC_CANONICAL_MIRROR_V1":
+        for tok in [
+            "const integrityStrip=isPublicSurface?'':`<section class=\"panel section integrity-strip\">",
+            "${isPublicSurface?'':`<details class=\"audit-disclosure section\"><summary><span><b>Technical Preview audit</b>",
+            "${isPublicSurface?'':`<details class=\"audit-disclosure section\"><summary><span><b>FX technical audit</b>",
+            "isPublicSurface?'Public Operating View':'Research dashboard '",
+        ]:
+            require(public_html, tok, "PDS public reader-surface guard")
+    else:
+        raise RuntimeError("PDS unknown canonical mirror contract")
     for forbidden in [
         "PDS_PUBLIC_SAFE_DELAYED_READ_MODEL",
         "Governed delayed public profile",
@@ -411,6 +446,35 @@ def main() -> int:
     summary = summary_obj(summary_text)
     if summary.get("contract") != "PDS_CANONICAL_PLATFORM_SUMMARY_V1":
         raise RuntimeError("PDS canonical platform summary contract mismatch")
+
+
+    # Provider architecture is a data contract, not a string on the system page.
+    binding_receipt = json.loads(need(APP / "public/data/systems/pds/PDS_PUBLIC_BINDING_RECEIPT.json"))
+    lineage_key = "portfolio_version_lineage"
+    lineage = data.get("meta", {}).get(lineage_key)
+    present = [lineage_key in obj for obj in (data.get("meta", {}), binding_receipt, receipt)]
+    if not any(present):
+        if (binding_receipt.get("active_core_public_identity") != "ADAA + F2R"
+            or summary.get("coreProviders") != ["ADAA", "F2R"]
+            or "coreVersionId" in summary or "coreSharedViewSha256" in summary):
+            raise RuntimeError("PDS_LEGACY_PROVIDER_SUMMARY_HOLD")
+    else:
+        if not all(present) or not isinstance(lineage, dict) or lineage != binding_receipt[lineage_key] or lineage != receipt[lineage_key]:
+            raise RuntimeError("PDS_V2_SUMMARY_LINEAGE_HOLD")
+        if (lineage.get("contract") != "SLACKQUANT_SHARED_CORE_LINEAGE_V2"
+            or lineage.get("architecture") != "ADAA_INTEGRATED_USD_V2"
+            or binding_receipt.get("active_core_public_identity") != "ADAA"
+            or type(lineage.get("separate_f2r_capital")) not in (int, float)
+            or lineage["separate_f2r_capital"] != 0 or lineage.get("adaa_fx_applied") is not False
+            or summary.get("coreProviders") != ["ADAA"]
+            or summary.get("coreVersionId") != lineage.get("version_id")
+            or summary.get("coreSharedViewSha256") != lineage.get("shared_view_sha256")):
+            raise RuntimeError("PDS_V2_PROVIDER_SUMMARY_HOLD")
+        if (summary.get("markThrough") != lineage.get("market_through")
+            or summary.get("officialSignal") != lineage.get("signal_period")
+            or summary.get("executionClose") != lineage.get("effective_execution_close")
+            or str(summary.get("completedThrough", ""))[:7] != lineage.get("completed_holding_month_cutoff")):
+            raise RuntimeError("PDS_V2_PROVIDER_CLOCK_HOLD")
 
     expected_scalar = canonical_clock(data)
     for key, value in expected_scalar.items():

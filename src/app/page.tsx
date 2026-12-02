@@ -2,22 +2,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { researchItems } from "@/data/research";
 import { quantitativeMethods } from "@/data/methods";
+import { quantumLabs } from "@/data/quantum";
 import { site } from "@/data/site";
-import { systemItems } from "@/data/systems";
+import { canonicalStrategyRoute, getRelatedSystem, systemItems } from "@/data/systems";
 import { methodsRootHref } from "@/lib/methodsHref";
+import { IntegratedPortfolioMap } from "@/components/IntegratedPortfolioMap";
+import { getPublishedCoreVersion } from "@/lib/liveSystemEvidence";
 
 export const metadata: Metadata = {
   title: "SlackQuant Research",
   description:
-    "Systematic investing, asset allocation, forecasting, financial data science, AI/ML, quantitative methods, and operational portfolio systems.",
+    site.description,
   alternates: { canonical: "/" },
 };
 
 export default function HomePage() {
+  const version = getPublishedCoreVersion();
   const investmentFeatured =
     researchItems.find((item) => item.stream === "investment" && item.featured) ??
     researchItems.find((item) => item.stream === "investment") ??
     researchItems[0];
+  const relatedFeaturedSystem = getRelatedSystem(investmentFeatured.slug);
   const featuredSystem =
     systemItems.find((item) => item.prominence === "flagship") ?? systemItems[0];
   const supportingSystems = systemItems.filter(
@@ -36,12 +41,9 @@ export default function HomePage() {
       <section className="hero">
         <div className="shell">
           <div className="eyebrow">Research platform</div>
-          <h1>Systematic investing, forecasting, and financial data science.</h1>
+          <h1>{site.tagline}</h1>
           <p className="hero-copy">
-            Investment and academic research, operational systems, and quantitative
-            methods across systematic investing, asset allocation, forecasting,
-            financial data science, and AI/ML. Where available, projects link directly
-            to papers, evidence, code, tools, documentation, and live interfaces.
+            Explore investment research and model portfolios for systematic investing, alongside academic work in economic forecasting, financial AI and quantum computing.
           </p>
           <div className="actions">
             <Link className="btn primary" href="/research/">
@@ -53,9 +55,22 @@ export default function HomePage() {
             <a className="btn soft" href={methodsRootHref}>
               Quantitative Methods
             </a>
-            <a className="btn soft ext" href={site.github} target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
+            <Link className="btn soft" href="/quantum/">
+              Quantum Lab
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-label="SlackQuant investment philosophy">
+        <div className="shell">
+          <div className="kicker">Investment philosophy</div>
+          <h2>Diversify the decisions, not just the assets.</h2>
+          <p className="hero-copy">ADAA combines complementary investment rules: what to own, when to take risk and how much to allocate. The objective is long-term return with disciplined risk management, without depending on a single decision rule.</p>
+          <IntegratedPortfolioMap compact components={version.integrated ? version.components : undefined} />
+          <div className="system-role-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))" }}>
+            <div className="system-role-card"><div className="kicker">Multi-asset investing</div><h3>ADAA</h3><p>{version.integrated ? "Seven constituent strategies form one integrated USD portfolio. PDS monitors the resulting portfolios and applies risk and currency controls." : "Seven complementary strategies define the revised research architecture. The live dashboard still reports the previous portfolio definition."}</p><Link className="btn soft" href="/systems/adaa/">Explore ADAA</Link></div>
+            <div className="system-role-card"><div className="kicker">Equity investing</div><h3>Equity Alpha</h3><p>A separate global equity strategy designed to generate benchmark-relative excess returns.</p><Link className="btn soft" href="/systems/equity-alpha/">Explore Equity Alpha</Link></div>
           </div>
         </div>
       </section>
@@ -79,33 +94,34 @@ export default function HomePage() {
                 ) : null}
                 <p className="feature-text">{investmentFeatured.shortSummary}</p>
                 <div className="actions">
-                  <Link className="btn primary" href={`/research/${investmentFeatured.slug}/`}>
+                  <Link className="btn primary" href={canonicalStrategyRoute(`/research/${investmentFeatured.slug}/`)}>
                     Read Research
                   </Link>
                   {investmentFeatured.links.ssrn ? (
                     <a
-                      className="btn soft ext"
+                      className="btn soft"
                       href={investmentFeatured.links.ssrn}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Open SSRN Record ↗
+                      Working Paper (SSRN) ↗
                     </a>
                   ) : null}
-                  <Link className="btn soft" href="/systems/equity-alpha/">
-                    Related System
-                  </Link>
+                  {relatedFeaturedSystem ? (
+                    <Link className="btn soft" href={canonicalStrategyRoute(`/systems/${relatedFeaturedSystem.slug}/`)}>
+                      Related System
+                    </Link>
+                  ) : null}
                 </div>
               </div>
               <aside className="feature-side">
                 <div>
-                  <div className="side-label">{investmentFeatured.status}</div>
+                  <div className="side-label">{investmentFeatured.investmentTrackLabel ?? investmentFeatured.streamLabel}</div>
                   <div className="side-number">
                     {investmentFeatured.ssrnId ?? investmentFeatured.publicVersion}
                   </div>
                   <div className="side-note">
-                    {investmentFeatured.ssrnId ? "SSRN working paper" : "Public research"}
-                    {" · "}{investmentFeatured.dateLabel}
+                    {investmentFeatured.status}{" · "}{investmentFeatured.dateLabel}
                   </div>
                 </div>
                 <div>
@@ -133,7 +149,7 @@ export default function HomePage() {
             <>
               <article className="home-system-feature">
                 <div className="home-system-feature-copy">
-                  <div className="kicker">Portfolio operating layer · Flagship</div>
+                  <div className="kicker">Portfolio monitoring and implementation</div>
                   <h2>{featuredSystem.title}</h2>
                   <div className="home-system-feature-subtitle">{featuredSystem.subtitle}</div>
                   <p>{featuredSystem.shortSummary}</p>
@@ -163,8 +179,8 @@ export default function HomePage() {
                   </div>
                   <div>
                     <span>Architecture</span>
-                    <strong>Portfolio operating layer independent of any single provider</strong>
-                    <small>The current provider mix can change without changing the role of PDS.</small>
+                    <strong>{version.integrated ? "ADAA-based portfolio monitoring" : "Portfolio operating layer"}</strong>
+                    <small>{version.integrated ? "Integrated USD Core, Adaptive risk control and Dynamic FX." : "The live Core uses the previous portfolio definition. The revised ADAA design is presented separately."}</small>
                   </div>
                 </aside>
               </article>
@@ -172,7 +188,7 @@ export default function HomePage() {
               {supportingSystems.length ? (
                 <div className="home-system-supporting" aria-label="Supporting SlackQuant systems">
                   {supportingSystems.map((system) => (
-                    <Link className={`home-system-mini ${system.systemGroup === "equity-alpha" ? "home-system-mini-equity-alpha" : ""}`} href={`/systems/${system.slug}/`} key={system.slug}>
+                    <Link className={`home-system-mini ${system.systemGroup === "equity-alpha" ? "home-system-mini-equity-alpha" : ""}`} href={canonicalStrategyRoute(`/systems/${system.slug}/`)} key={system.slug}>
                       <div className="kicker">{system.category}</div>
                       <h3>{system.title}</h3>
                       <p>{system.role}</p>
@@ -221,7 +237,7 @@ export default function HomePage() {
       <section className="section">
         <div className="shell">
           <div className="section-head">
-            <div className="section-title">Quantitative Methods</div>
+            <div className="section-title">Methods &amp; Experiments</div>
             <a className="section-link" href={methodsRootHref}>
               Open methods library &#8594;
             </a>
@@ -241,13 +257,13 @@ export default function HomePage() {
               </a>
             </article>
             <article className="stream">
-              <div className="kicker">Quantum Lab · Foundations I</div>
-              <h3>From qubit states to entanglement.</h3>
+              <div className="kicker">Quantum Lab</div>
+              <h3>Explore the foundations of quantum computing.</h3>
               <p>
-                Four compact experiments connect statevectors, phase interference,
+                The first four experiments connect statevectors, phase interference,
                 tensor products, and Bell states to reproducible NumPy and Qiskit
-                calculations. Each lesson distinguishes ideal simulation from
-                physical quantum hardware.
+                calculations. The lab develops the foundations for further quantum
+                information and machine-learning research; current results are ideal simulations.
               </p>
               <Link className="section-link strong-link" href="/quantum/">
                 Explore Quantum Lab &#8594;
@@ -276,13 +292,12 @@ export default function HomePage() {
               <div className="output-label">Methods Articles</div>
             </div>
             <div className="output-metric">
-              <div className="output-value">{publicRepositoryCount}</div>
-              <div className="output-label">Public Repositories</div>
+              <div className="output-value">{quantumLabs.length}</div>
+              <div className="output-label">Quantum Experiments</div>
             </div>
           </div>
           <p className="output-note">
-            Counts reflect the current public catalog across Research, Systems, and Quantitative Methods.
-            Repository links are deduplicated across research, deployment, and replication records.
+            Counts reflect the current public catalog across Research, Systems, Quantitative Methods, and Quantum Lab. The research and system records link to {publicRepositoryCount} distinct public repositories.
           </p>
         </div>
       </section>
@@ -290,11 +305,12 @@ export default function HomePage() {
       <section className="section">
         <div className="shell">
           <div className="section-head">
-            <div className="section-title">Public Research Releases</div>
+            <div className="section-title">Research Papers &amp; Working Papers</div>
+            <Link className="section-link" href="/research/">Browse research by category &#8594;</Link>
           </div>
           <div className="release-list">
             {[...researchItems].reverse().map((item) => (
-              <Link className="release release-link" href={`/research/${item.slug}/`} key={item.slug}>
+              <Link className="release release-link" href={canonicalStrategyRoute(`/research/${item.slug}/`)} key={item.slug}>
                 <div className="date">{item.dateLabel}</div>
                 <div>
                   <strong>{item.title}</strong>
@@ -325,9 +341,9 @@ export default function HomePage() {
           </div>
           <div className="about-copy">
             <p>
-              SlackQuant Research brings investment research, academic research,
-              operational systems, and a shared Quantitative Methods library into one
-              public platform while keeping the role of each resource clear.
+              SlackQuant Research connects investment and academic research with
+              computational methods, experiments, and operational systems. Published
+              evidence, educational material, and current model portfolios serve distinct purposes.
             </p>
             <div className="researcher-line">
               <span className="researcher-prefix">Research by</span>
@@ -342,4 +358,3 @@ export default function HomePage() {
     </main>
   );
 }
-

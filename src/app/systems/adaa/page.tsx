@@ -3,17 +3,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSystem } from "@/data/systems";
 import { MethodsUsed } from "@/components/MethodsUsed";
+import { IntegratedPortfolioMap, publishedDesignComponents } from "@/components/IntegratedPortfolioMap";
 import { LivePerformanceChart } from "@/components/LivePerformanceChart";
 import { LiveMonthlyReturnsChart } from "@/components/LiveMonthlyReturnsChart";
-import { getLiveSystemEvidence } from "@/lib/liveSystemEvidence";
-import { adaaPublishedEvidence } from "@/data/systemEvidence";
+import { getLiveSystemEvidence, getPublishedCoreVersion, assertAdaaCoreEvidence } from "@/lib/liveSystemEvidence";
 
 const item = getSystem("adaa");
 
 export const metadata: Metadata = {
-  title: "ADAA — Portfolio Strategy System",
+  title: "ADAA — Decision-Diversified Portfolio Architecture",
   description:
-    "Live multi-asset Portfolio Strategy System built around Decision Diversification, with complementary decision horizons, opportunity views, defensive responses, and persistence under a defined monthly decision and execution process.",
+    "Decision-diversified portfolio architecture with a live multi-asset implementation combining complementary allocation rules under a defined monthly decision and execution process.",
   alternates: { canonical: "/systems/adaa/" },
 };
 
@@ -24,6 +24,10 @@ function num(value: number, digits = 2) { return value.toFixed(digits); }
 export default function AdaaSystemPage() {
   if (!item) notFound();
   const liveEvidence = getLiveSystemEvidence("adaa");
+  const version = getPublishedCoreVersion();
+  assertAdaaCoreEvidence(version, liveEvidence);
+  const integrated = version.integrated;
+  const designComponents = version.integrated ? version.components : publishedDesignComponents;
   const dashboardHref = item.links.publicDashboard ?? item.links.liveDashboard;
   const dashboardIsFirstPartyApp = Boolean(item.links.publicDashboard);
 
@@ -38,10 +42,11 @@ export default function AdaaSystemPage() {
           <h1 className="paper-title">{item.title}</h1>
           <div className="paper-subtitle">{item.subtitle}</div>
           <div className="paper-meta">
-            <span>{item.status}</span>
+            <span>{integrated ? "Public model portfolio" : item.status}</span>
             <span>Monthly decision cycle</span>
-            <span>Official · Current MTD · Preview</span>
+            <span>{integrated ? "Effective · Current MTD · Preview / Ready" : "Official · Current MTD · Preview"}</span>
           </div>
+          {integrated ? <p className="body-copy">Model portfolio targets and performance follow the stated execution convention. The dashboard does not place trades or represent actual account holdings.</p> : null}
           <div className="actions">
             {dashboardHref ? (
               <a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app={dashboardIsFirstPartyApp ? "true" : undefined}>
@@ -54,8 +59,8 @@ export default function AdaaSystemPage() {
               </Link>
             ) : null}
             {item.links.ssrn ? (
-              <a className="btn soft ext" href={item.links.ssrn} target="_blank" rel="noopener noreferrer">
-                SSRN Paper
+              <a className="btn soft" href={item.links.ssrn} target="_blank" rel="noopener noreferrer">
+                Working Paper (SSRN) ↗
               </a>
             ) : null}
           </div>
@@ -68,6 +73,7 @@ export default function AdaaSystemPage() {
           <a href="#overview">System Role</a>
           <a href="#operating-state">Operating States</a>
           <a href="#architecture">Strategy Architecture</a>
+          <a href="#components">Strategy Components</a>
           <a href="#empirical-evidence">Empirical Evidence</a>
           <a href="#evidence">Research & Public Artifacts</a>
           <a href="#methods">Quantitative Methods</a>
@@ -78,7 +84,7 @@ export default function AdaaSystemPage() {
             <div className="kicker">System role</div>
             <h2>Decision Diversification for a live multi-asset portfolio</h2>
             <p className="lede">
-              ADAA is a live multi-asset Portfolio Strategy System built around Decision Diversification: diversify the
+              ADAA is a portfolio architecture with a live multi-asset implementation, built around Decision Diversification: diversify the
               decision process before relying on asset diversification alone. Complementary allocation perspectives carry
               different horizons, opportunity views, defensive responses, and persistence, so portfolio behavior is not
               tied to one rule, one model family, or one regime response.
@@ -86,11 +92,11 @@ export default function AdaaSystemPage() {
             <p className="body-copy">
               This is not a simple average of interchangeable rules. The design objective is to reduce dependence on any
               single decision path while retaining an interpretable, operationally disciplined monthly portfolio. The public
-              interface keeps the official decision, current mark-to-market drift, and provisional intramonth preview clearly separated.
+              interface distinguishes the executed target, market drift, provisional estimates, and completed signals awaiting execution.
             </p>
             <div className="metrics system-metrics">
               <div className="metric"><div className="value">Monthly</div><div className="label">Official decision cycle</div></div>
-              <div className="metric"><div className="value">3</div><div className="label">Separated operating states</div></div>
+              <div className="metric"><div className="value">{version.integrated ? version.components.length : 3}</div><div className="label">{integrated ? "Constituent strategies" : "Separated operating states"}</div></div>
               <div className="metric"><div className="value">Live</div><div className="label">Public operating interface</div></div>
               <div className="metric"><div className="value">Versioned</div><div className="label">Research record</div></div>
             </div>
@@ -98,37 +104,36 @@ export default function AdaaSystemPage() {
 
           <section className="prose-section" id="operating-state">
             <div className="kicker">Decision timing</div>
-            <h2>Three operating states, one decision process</h2>
+            <h2>{integrated ? "Effective portfolio, current mark and next target" : "Three operating states, one decision process"}</h2>
             <p className="body-copy">
-              The official month-end decision is the portfolio target. Current MTD shows how that portfolio has drifted
-              since execution, while Intramonth Preview estimates a possible next target from partial-month data. Keeping
-              these states separate makes the live interface useful for monitoring without blurring what is actionable.
+              {integrated ? "The effective target is the portfolio implemented under the model execution convention. Current MTD measures its marked return; current weights track market drift. Preview is provisional. Target Ready is a completed month-end target awaiting its scheduled common ETF close." : "The official month-end decision is the portfolio target. Current MTD shows how that portfolio has drifted since execution, while Intramonth Preview estimates a possible next target from partial-month data. Keeping these states separate makes the live interface useful for monitoring without blurring what is actionable."}
             </p>
             <div className="system-role-grid adaa-state-grid">
               <div className="system-role-card adaa-state-card official">
                 <div className="kicker">01 · Official</div>
-                <h3>Official Decision</h3>
-                <p>The latest completed month-end target, effective from the first common trading-day close after month-end.</p>
+                <h3>{integrated ? "Effective Target" : "Official Decision"}</h3>
+                <p>{integrated ? "The target implemented at the first common ETF trading-day close after its signal month. A new month-end signal does not replace it until execution." : "The latest completed month-end target, effective from the first common trading-day close after month-end."}</p>
               </div>
               <div className="system-role-card adaa-state-card current">
                 <div className="kicker">02 · Mark</div>
                 <h3>Current MTD</h3>
-                <p>Mark-to-market drift of the official portfolio since that execution point. It does not create a new target.</p>
+                <p>Marked portfolio return for the current holding month. Current weights separately reflect price-driven drift; neither creates a new target.</p>
               </div>
               <div className="system-role-card adaa-state-card preview">
-                <div className="kicker">03 · Provisional</div>
-                <h3>Intramonth Preview</h3>
-                <p>A provisional next-target estimate using the latest available month-to-date data. It may change before month-end and is not an executable target.</p>
+                <div className="kicker">{integrated ? "03 · Next decision" : "03 · Provisional"}</div>
+                <h3>{integrated ? "Preview or Target Ready" : "Intramonth Preview"}</h3>
+                <p>{integrated ? "Preview may change before month-end; Target Ready is a completed signal, not yet effective. Neither is a realized holding until the scheduled execution close." : "A provisional next-target estimate using the latest available month-to-date data. It may change before month-end and is not an executable target."}</p>
               </div>
             </div>
             <div className="boundary-note">
-              <b>Decision timing:</b> only the Official Decision defines the portfolio target. Current MTD and Intramonth Preview are monitoring views; the dashboard itself does not place trades.
+              <b>Decision timing:</b> {integrated ? "The executed target and subsequent market drift determine current holdings. Target Ready does not create new-month MTD. The dashboard does not place trades." : "only the Official Decision defines the portfolio target. Current MTD and Intramonth Preview are monitoring views; the dashboard itself does not place trades."}
             </div>
           </section>
 
           <section className="prose-section" id="architecture">
             <div className="kicker">Portfolio architecture</div>
             <h2>Diversify the decision process before diversifying the portfolio</h2>
+            <IntegratedPortfolioMap components={version.integrated ? version.components : undefined} />
             <p className="body-copy">
               ADAA treats allocation rules as decision engines with different jobs rather than interchangeable signals to
               average. Complementary perspectives respond at different speeds, emphasize different forms of cross-asset
@@ -153,19 +158,34 @@ export default function AdaaSystemPage() {
               </div>
             </div>
             <div className="evidence-note">
-              This System page exposes the Decision Diversification architecture and operating roles, not the exact construction
-              recipe. Detailed implementation, historical tests, and reproducibility materials remain in the versioned research record.
+              The portfolio is built around complementary investment decisions. The seven-strategy design is described below;
+              the research page documents the underlying design and historical evidence.
             </div>
             <div className="system-operating-list adaa-pds-relationship">
-              <div><strong>Relationship to PDS.</strong><span> ADAA remains an independent Portfolio Strategy System while currently serving as an admitted Active Core provider within the broader </span><Link href="/systems/pds/">Portfolio Decision System</Link><span>. That provider status is an operating state, not the definition of PDS.</span></div>
+              <div><strong>Relationship to PDS.</strong><span>{integrated ? " ADAA determines the USD Core allocation for the " : " ADAA is a systematic asset-allocation strategy used within the "}</span><Link href="/systems/pds/">Portfolio Decision System</Link><span>{integrated ? ". PDS applies Adaptive risk control and currency management to the ADAA portfolio." : ". The PDS overview describes how ADAA is used in the current portfolio."}</span></div>
             </div>
           </section>
 
+          <section className="prose-section" id="components">
+            <div className="kicker">Constituent decision engines</div>
+            <h2>Complementary strategies, one integrated portfolio</h2>
+            <p className="body-copy">The seven-strategy design combines published-rule adaptations and independent SlackQuant strategies in pursuit of competitive long-term returns and disciplined risk management. The faster momentum rules vary their selection and defensive decisions; LAA retains most of its strategic allocation, TFAA introduces risk-based sizing, and MVAR seeks return through forecast-ranked selection. PDS applies portfolio-level controls to the resulting single USD Core.</p>
+            <div className="evidence-note">Seven constituent strategies. The descriptions below explain their investment roles; individual strategy allocations are not disclosed. {!integrated ? "The operating dashboard still displays the previous portfolio definition." : ""}</div>
+            <div className="system-role-grid adaa-architecture-grid">
+              {designComponents.map(c => <div className="system-role-card" key={c.id}>
+                <div className="kicker">{c.origin}</div><h3>{c.id === "RAMA" ? "TFAA · Threefold Asset Allocation" : c.id === "F2R" ? "MVAR · Multi-View Asset Rotation" : c.id + (c.name === c.id ? "" : " · " + c.name)}</h3>
+                <p>{c.role}</p>
+                {c.system_url ? <Link className="btn soft" href={c.id === "RAMA" ? "/systems/tfaa/" : c.id === "F2R" ? "/systems/mvar/" : c.system_url}>System &amp; research</Link> : <Link className="btn soft" href="/research/adaa/">Research lineage</Link>}
+              </div>)}
+            </div>
+            <div className="boundary-note"><b>Monitoring:</b> {integrated ? "The ADAA dashboard reports aggregate holdings and completed USD returns." : "The current dashboard reports the previous portfolio definition. For the seven-strategy historical comparison, see the revised ADAA research."} MVAR and TFAA have separate performance records; those results should not be interpreted as their contributions to ADAA.</div>
+          </section>
+
           <section className="prose-section" id="empirical-evidence">
-            <div className="kicker">Live operational evidence</div>
-            <h2>Live Completed Performance</h2>
+            <div className="kicker">{integrated ? "Current portfolio evidence" : "Live operational evidence"}</div>
+            <h2>{integrated ? "Completed Performance · Current Portfolio" : "Live Completed Performance"}</h2>
             <p className="body-copy adaa-live-performance-copy">
-              Updated with each canonical ADAA release. For a Korean investor implementation, ADAA Core + Dynamic FX is the primary live series: the asset-allocation Core remains intact while the governed FX overlay manages currency exposure. The cumulative and recent-return charts compare that implementation directly with ADAA Core. The 60/40 SPY/IEF portfolio remains a secondary market reference in the summary table. Current MTD and Intramonth Preview are excluded throughout.
+              {integrated ? "Historical USD Core performance is reconstructed using the current allocation rules and the latest accepted data vintage. Previously issued model results are retained separately; revised historical returns are not a record of actual trades or an unchanged live track record. See PDS for currency-managed portfolios and Adaptive risk control. Current MTD and prospective targets are excluded." : " For a Korean investor implementation, ADAA Core + Dynamic FX is the primary live series: the asset-allocation Core remains intact while Dynamic FX manages currency exposure. The cumulative and recent-return charts compare that implementation directly with ADAA Core. The 60/40 SPY/IEF portfolio remains a secondary market reference in the summary table. Current MTD and Intramonth Preview are excluded throughout."}
             </p>
             <LivePerformanceChart
               points={liveEvidence.path}
@@ -180,7 +200,7 @@ export default function AdaaSystemPage() {
               subtitle={`Latest 12 completed holding months · ${liveEvidence.recentMonthly[0]?.month} → ${liveEvidence.recentMonthly[liveEvidence.recentMonthly.length - 1]?.month} · current MTD excluded`}
             />
             <div className="metrics system-metrics">
-              <div className="metric"><div className="value">{pct(liveEvidence.metrics.primary.cagr)}</div><div className="label">Core + Dynamic FX CAGR</div></div>
+              <div className="metric"><div className="value">{pct(liveEvidence.metrics.primary.cagr)}</div><div className="label">{integrated ? "USD Core CAGR" : "Core + Dynamic FX CAGR"}</div></div>
               <div className="metric"><div className="value">{num(liveEvidence.metrics.primary.sharpe)}</div><div className="label">Sharpe (Rf=0)</div></div>
               <div className="metric"><div className="value">{pct(liveEvidence.metrics.primary.mdd)}</div><div className="label">Maximum drawdown</div></div>
               <div className="metric"><div className="value">{pct(liveEvidence.metrics.primary.annVol)}</div><div className="label">Annualized volatility</div></div>
@@ -195,7 +215,7 @@ export default function AdaaSystemPage() {
                 </tbody>
               </table>
             </div>
-            <div className="evidence-note"><b>Implementation note:</b> ADAA Core + Dynamic FX is the investor-facing implementation shown here. ADAA Core isolates the underlying allocation engine; 60/40 SPY/IEF is retained as a secondary reference rather than the direct FX-overlay comparison.</div>
+            <div className="evidence-note"><b>Implementation note:</b> {integrated ? "ADAA performance is denominated in USD. See PDS for investor-currency implementation and the portfolio-level risk and reference comparisons." : "ADAA Core + Dynamic FX is the investor-facing implementation shown here. ADAA Core isolates the underlying allocation engine; 60/40 SPY/IEF is retained as a secondary reference rather than the direct FX-overlay comparison."}</div>
             <div className="actions">
               {dashboardHref ? (
                 <a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app={dashboardIsFirstPartyApp ? "true" : undefined}>
@@ -204,15 +224,7 @@ export default function AdaaSystemPage() {
               ) : null}
             </div>
 
-            <div className="research-snapshot-block">
-              <div className="kicker">Frozen research snapshot</div>
-              <h3>Published paper evidence remains citable and unchanged</h3>
-              <p className="body-copy">The public working paper remains the frozen research record. It is preserved below for reproducibility, but it is no longer the primary performance evidence on the live System page.</p>
-              <div className="metrics system-metrics research-snapshot-metrics">
-                {adaaPublishedEvidence.metrics.map(([value, label]) => <div className="metric" key={label}><div className="value">{value}</div><div className="label">{label}</div></div>)}
-              </div>
-              <div className="evidence-note">{adaaPublishedEvidence.sourceLabel}. {adaaPublishedEvidence.boundary}</div>
-            </div>
+            <div className="evidence-note">For historical research results, including the seven-strategy extension and original-study exhibits, see the <Link href="/research/adaa/">ADAA Foundation Research page</Link>.</div>
           </section>
 
           <section className="prose-section" id="evidence">
@@ -223,7 +235,7 @@ export default function AdaaSystemPage() {
                 <div className="kicker">Live operation</div>
                 <h3>ADAA Live System</h3>
                 <p>
-                  Before release, ADAA refreshes its market and FX inputs, recalculates the current state, and runs consistency
+                  Before release, ADAA refreshes its {integrated ? "market inputs" : "market and FX inputs"}, recalculates the current state, and runs consistency
                   checks. The public dashboard then displays that prepared state; it does not rerun the strategy or fetch source
                   data during a public session.
                 </p>
@@ -237,9 +249,7 @@ export default function AdaaSystemPage() {
                 <div className="kicker">Published research record</div>
                 <h3>Diversify the Decisions, Not Just the Assets</h3>
                 <p>
-                  Public Working Paper v1.34 documents the research question, historical evidence, robustness,
-                  implementation analysis, and Decision Diversification framework. That version remains citable as
-                  published while the live system continues to refresh.
+                  The current Foundation Research paper documents decision diversification, weight robustness and the seven-strategy extension. Its historical evidence remains separate from current portfolio operation.
                 </p>
                 {item.links.relatedResearch ? (
                   <Link className="btn soft" href={item.links.relatedResearch}>Open Research Page</Link>
@@ -247,14 +257,14 @@ export default function AdaaSystemPage() {
               </div>
             </div>
             <div className="system-operating-list adaa-evidence-list">
-              <div><strong>Published research.</strong><span> SSRN v1.34 and public replication v1.1.4 remain the citable record for the published study.</span></div>
+              <div><strong>Published research.</strong><span> The current SSRN paper and public evidence companion are linked below; original-study archives remain available on the research page.</span></div>
               <div><strong>Live dashboard.</strong><span> Market data are refreshed and the current strategy state is checked before release; the public application displays the prepared result.</span></div>
               <div><strong>Interpretation.</strong><span> The dashboard reports the current strategy state alongside the related research record; it is not a claim of guaranteed future performance.</span></div>
             </div>
             <div className="repro-links documentation-artifacts adaa-artifact-grid compact-artifact-grid">
               {item.links.ssrn ? (
                 <a className="artifact artifact-primary" href={item.links.ssrn} target="_blank" rel="noopener noreferrer">
-                  <span className="artifact-kicker">SSRN</span><strong>Public Working Paper v1.34</strong>
+                  <span className="artifact-kicker">SSRN</span><strong>Working Paper (SSRN)</strong>
                   <small>Citable research record for the Decision Diversification study.</small><span className="artifact-action">Open SSRN ↗</span>
                 </a>
               ) : null}
@@ -266,8 +276,8 @@ export default function AdaaSystemPage() {
               ) : null}
               {item.links.archivalRelease ? (
                 <a className="artifact" href={item.links.archivalRelease} target="_blank" rel="noopener noreferrer">
-                  <span className="artifact-kicker">ARCHIVE</span><strong>Persistent DOI</strong>
-                  <small>Archived replication record with a persistent identifier.</small><span className="artifact-action">Open DOI ↗</span>
+                  <span className="artifact-kicker">ARCHIVE</span><strong>Zenodo Archive</strong>
+                  <small>Latest archived research source snapshot; not operational code.</small><span className="artifact-action">Open Zenodo ↗</span>
                 </a>
               ) : null}
             </div>

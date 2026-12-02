@@ -14,9 +14,9 @@ const paperMetrics = [
 ] as const;
 
 export const metadata: Metadata = {
-  title: "What Do Additional Models Add to a Global Equity Portfolio?",
+  title: "Global Equity Alpha: A Multi-Engine Approach to ETF Portfolio Construction",
   description:
-    "Published Equity Alpha research on ETF selection, regional allocation, selective tilts, and ACWI-relative portfolio outcomes. SSRN 7622538.",
+    "Strategy research on Global Equity Alpha, multi-engine ETF portfolio construction, and ACWI-relative return and risk. SSRN 7622538.",
   alternates: { canonical: "/research/equity-alpha/" },
 };
 
@@ -26,19 +26,17 @@ export default function EquityAlphaResearchPage() {
 
   return (
     <main>
-      <ResearchPaperHero
-        item={item}
-        relatedSystem={{ href: "/systems/equity-alpha/", label: "Equity Alpha System" }}
-      />
+      <ResearchPaperHero item={item} />
 
       <div className="shell detail-layout">
         <aside className="toc">
           <strong>On this page</strong>
-          <a href="#overview">Overview</a>
+          <a href="#overview">Strategy Overview</a>
           <a href="#question">Research Question</a>
           <a href="#findings">Key Findings</a>
+          <a href="#architecture">Research Design</a>
           <a href="#evidence">Published Evidence</a>
-          <a href="#architecture">Portfolio Architecture</a>
+          <a href="#limitations">Robustness &amp; Limitations</a>
           <a href="#connection">Research &amp; System</a>
           <a href="#methods">Quantitative Methods</a>
           <a href="#citation">Citation</a>
@@ -46,12 +44,13 @@ export default function EquityAlphaResearchPage() {
 
         <div>
           <section className="prose-section" id="overview">
-            <h2>Overview</h2>
+            <h2>Strategy Overview</h2>
             <p className="lede">
-              More models do not automatically produce a better equity portfolio.
-              This research asks what regional and selective allocations contribute
-              after their positions are combined with a machine-learning ETF selection
-              engine and evaluated against ACWI.
+              Global Equity Alpha is a systematic equity ETF strategy designed to seek
+              long-term excess returns relative to ACWI. It combines primary ETF
+              selection, benchmark-aware regional allocation, and selective alpha
+              opportunities in one portfolio. The study tests what each engine adds
+              rather than assuming that more models necessarily improve results.
             </p>
             <p className="body-copy">
               The study examines one investable global equity ETF portfolio, not three
@@ -76,6 +75,44 @@ export default function EquityAlphaResearchPage() {
                 </div>
               ))}
             </div>
+          </section>
+
+          <section className="prose-section" id="architecture">
+            <h2>Research Design and Portfolio Architecture</h2>
+            <div className="method-grid">
+              <div className="method-card">
+                <div className="num">01 · PRIMARY</div>
+                <h3>ML ETF Selection</h3>
+                <p>
+                  The main return-seeking engine ranks historically eligible global equity ETFs using Ridge, Elastic Net and Chronos-2 forecasts. A smaller fixed-universe anchor retains a distinct selection process. Forecast ranks guide ETF selection rather than directly determining position size.
+                </p>
+              </div>
+              <div className="method-card">
+                <div className="num">02 · REGIONAL</div>
+                <h3>Regional Allocation</h3>
+                <p>
+                  Short- and medium-horizon momentum guide allocations among SPY, QQQ, VEA and EEM. Concentration controls moderate U.S. growth and international equity exposure; these ETFs are not four independent geographic risks.
+                </p>
+              </div>
+              <div className="method-card">
+                <div className="num">03 · SELECTIVE</div>
+                <h3>Selective Alpha</h3>
+                <p>
+                  Longer-horizon momentum portfolios and a separately forecast-ranked portfolio explore theme, sector, style and factor ETFs. Their holdings are combined by ticker rather than their scores being pooled into a single rank.
+                </p>
+              </div>
+            </div>
+            <p className="body-copy">
+              The historical specification tested in the paper assigns 75% to Primary selection,
+              20% to Regional allocation, and 5% to Selective Alpha. These are
+              capital allocations to the three components; their internal
+              ranking and portfolio weights are different quantities. This is a tested specification, not a claim of optimal or permanent weights. ETF
+              positions are merged by ticker before the final portfolio is
+              traded and evaluated.
+            </p>
+            <p className="body-copy">
+              Monthly signals use information available at the decision date and execute at the next trading-day close. The study charges 10 basis points per dollar bought or sold on the consolidated portfolio and measures performance daily. Its chronological model estimation is not an independent test of the portfolio architecture.
+            </p>
           </section>
 
           <section className="prose-section" id="evidence">
@@ -170,42 +207,17 @@ export default function EquityAlphaResearchPage() {
             </p>
           </section>
 
-          <section className="prose-section" id="architecture">
-            <h2>Portfolio Architecture</h2>
-            <div className="method-grid">
-              <div className="method-card">
-                <div className="num">01 · PRIMARY</div>
-                <h3>ML ETF Selection</h3>
-                <p>
-                  The main return-seeking engine ranks historically eligible
-                  global equity ETFs, with a separate static-universe anchor.
-                </p>
-              </div>
-              <div className="method-card">
-                <div className="num">02 · REGIONAL</div>
-                <h3>Regional Allocation</h3>
-                <p>
-                  A smaller, benchmark-aware allocation layer adjusts the
-                  geographic and U.S.-growth exposure of the unified portfolio.
-                </p>
-              </div>
-              <div className="method-card">
-                <div className="num">03 · SELECTIVE</div>
-                <h3>Selective Alpha</h3>
-                <p>
-                  A limited allocation to theme, sector, style, and factor ETFs
-                  combines longer-horizon momentum and separate ranking signals.
-                </p>
-              </div>
-            </div>
+          <section className="prose-section" id="limitations">
+            <h2>Robustness and Limitations</h2>
             <p className="body-copy">
-              The published configuration assigns 75% to Primary selection,
-              20% to Regional allocation, and 5% to Selective Alpha. These are
-              capital allocations to the three components; their internal
-              ranking and portfolio weights are different quantities. ETF
-              positions are merged by ticker before the final portfolio is
-              traded and evaluated.
+              The integrated history contains a limited number of monthly decisions. The architecture and capital allocations emerged from iterative research; the later-period and nearby-weight comparisons are sensitivity diagnostics, not independent out-of-sample confirmation. A holdout chosen after strategy selection would not remove that selection bias.
             </p>
+            <p className="body-copy">
+              Longer histories of individual components do not extend the integrated backtest. Chronos-2 was unavailable during part of the reconstructed sample, and historical inference dates alone do not exclude overlap with its pretraining data. The reported history should not be interpreted as contemporaneous live investment performance.
+            </p>
+            <div className="evidence-note">
+              <strong>Portfolio implications.</strong> Lower relative risk may partly reflect U.S. and Nasdaq-100 exposure rather than geographic alpha. The Selective sleeve&apos;s weaker later-period results warrant continued observation. Future decisions and net active performance, tracking error and relative drawdown should be assessed prospectively, without reoptimizing the same historical sample.
+            </div>
           </section>
 
           <section className="prose-section" id="connection">
@@ -214,8 +226,7 @@ export default function EquityAlphaResearchPage() {
               This page describes the published research record. The Equity
               Alpha System page explains the operating portfolio architecture
               and presents current completed-history evidence. Its live
-              dashboard separately identifies Official holdings, current
-              open-month performance, and next-period Preview positions.
+              dashboard separates effective holdings, open-month performance when available, and prospective portfolio decisions.
             </p>
             <div className="repro-links documentation-artifacts">
               <Link className="artifact artifact-primary" href="/systems/equity-alpha/">
@@ -224,12 +235,14 @@ export default function EquityAlphaResearchPage() {
                 <small>Portfolio structure, benchmark-relative risk, and live-system context.</small>
                 <span className="artifact-action">View System →</span>
               </Link>
-              <Link className="artifact" href="/dashboards/equity-alpha/">
-                <span className="artifact-kicker">PUBLIC DASHBOARD</span>
-                <strong>Global Equity Alpha Dashboard</strong>
-                <small>Completed performance, current month, Official portfolio, and Preview.</small>
-                <span className="artifact-action">View Dashboard →</span>
-              </Link>
+              {item.links.operationalDashboard ? (
+                <a className="artifact" href={item.links.operationalDashboard} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app="true">
+                  <span className="artifact-kicker">PUBLIC DASHBOARD</span>
+                  <strong>Global Equity Alpha Dashboard</strong>
+                  <small>Completed performance, current month, Official portfolio, and Preview.</small>
+                  <span className="artifact-action">Open Dashboard ↗</span>
+                </a>
+              ) : null}
             </div>
           </section>
 

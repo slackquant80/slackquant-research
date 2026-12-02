@@ -1,4 +1,4 @@
-# SlackQuant Research Dashboard — Application
+# SlackQuant Research — Platform Application
 
 ## Status
 
@@ -6,28 +6,20 @@
 
 Next.js App Router + React + TypeScript static export.
 
-## Current routes
+## Canonical public routes
 
-```text
-/
-/about/
-/research/
-/research/adaa/
-/research/protection-patience/
-/research/price-macro-decision/
-/research/beyond-average-accuracy/
-/research/second-opinion-portfolio/
-/systems/
-/systems/pds/
-/systems/pds/dashboard/
-/systems/adaa/
-/systems/adaa/dashboard/
-/systems/f2r/
-/systems/f2r/dashboard/
-/systems/equity-alpha/
-/systems/scenario-stress-lab/
-/methods/
-```
+The research and system registries and the generated sitemap are the route authorities. The current investment-system routes are:
+
+| Research | System | Dashboard |
+| --- | --- | --- |
+| `/research/adaa/` | `/systems/adaa/` | `/systems/adaa/dashboard/` |
+| — | `/systems/pds/` | `/systems/pds/dashboard/` |
+| `/research/tfaa/` | `/systems/tfaa/` | `/systems/tfaa/dashboard/` |
+| `/research/mvar/` | `/systems/mvar/` | `/systems/mvar/dashboard/` |
+| `/research/equity-alpha/` | `/systems/equity-alpha/` | `/dashboards/equity-alpha/` |
+| Technical white paper linked from system | `/systems/scenario-stress-lab/` | Standalone Streamlit service linked from system |
+
+The platform also includes `/research/`, `/systems/`, `/methods/`, `/quantum/` and `/about/`. Older route aliases remain for durable links; legacy storage identifiers are not public strategy names.
 
 ## PDS publication boundary
 
@@ -37,11 +29,11 @@ PDS publication has two current reader-facing outputs. The validated PDS dashboa
 
 After a governed PDS sync has updated this repository, use the canonical release gate below. Do not replace the release gate with a hand-picked subset of validators.
 
-## F2R static public dashboard
+## MVAR and TFAA public dashboards
 
-The F2R System page links the first-party, serverless static reader at `/systems/f2r/dashboard/`. It reads the bounded, source-owned public-safe F2R snapshot `public/data/systems/f2r/public_state.json` and performs no model forecasting, portfolio computation, vendor pricing, or operating execution. The legacy deployment `https://f2r-forecast-to-rank-allocation.streamlit.app` is retained as a rollback.
+MVAR uses the first-party static reader at `/systems/mvar/dashboard/`, backed by the approved source-owned snapshot `public/data/systems/f2r/public_state.json` and its completed-performance evidence. TFAA uses `/systems/tfaa/dashboard/`, backed by the approved derived-only artifact `public/assets/systems/rama/index.html`. The legacy storage identifiers are preserved for compatibility. Neither viewer reruns the investment models or fetches market prices.
 
-After the source-owned public-release review, use `python scripts/sync-f2r-static-state.py --source <approved-public-state.json> --check` and then `--write` to update only the F2R static data artifact. Completed-performance evidence is updated through the existing importer separately; the release gate requires both completed cutoffs to agree before publishing. Other systems and shared platform code remain unchanged during routine F2R refreshes.
+Source-owned calculation, qualification and artifact admission precede the existing `scripts/one-click-four-system-release.py` coordinator and canonical Pages validation. Use the existing scoped review/import paths; do not bypass approval, rights, clock or accounting checks or overwrite shared presentation source from a strategy runtime. A routine refresh can reuse qualified unchanged artifacts. The ADAA/PDS architecture is determined by admitted portfolio lineage, not a page label. Scenario Stress Lab retains its separate hosted deployment.
 
 ## Important boundaries
 
@@ -82,17 +74,7 @@ GitHub Actions runs the same gate as:
 npm run validate:release
 ```
 
-Do **not** reconstruct the release checklist manually from individual validator commands. The canonical gate performs, in order:
-
-1. rendered Methods navigation normalization;
-2. PDS publication source audit;
-3. Methods UI source audit;
-4. F2R documentation source audit;
-5. full platform source audit;
-6. TypeScript typecheck;
-7. production static build;
-8. platform, Methods, and F2R built-output audits; and
-9. the consolidated Systems / Methods / indexability gate against the built output.
+Do **not** reconstruct the release checklist manually from individual validator commands. The canonical gate performs source publication-boundary, PDS, Methods, MVAR documentation, Stress Lab and platform checks; typechecking and static production build; then the built-output, links, Methods and system-surface audits. The Pages workflow additionally runs scoped offline release regressions and actual hosted byte/data and desktop/mobile browser checks after deployment. The source code of the orchestrator defines the exact sequence.
 
 The orchestrator also verifies that the GitHub Pages workflow delegates to `npm run validate:release` rather than maintaining a second, drifting copy of the validation sequence. A failure means **do not push/deploy** until the owning contract is reconciled.
 

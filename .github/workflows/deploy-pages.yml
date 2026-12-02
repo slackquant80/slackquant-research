@@ -10,6 +10,7 @@ on:
       # Do not spend npm/Pages runner minutes to republish an identical site.
       - ".github/workflows/**"
       - "scripts/check-site-browser.mjs"
+      - "scripts/check-four-system-live-release.py"
       - "scripts/four-system-release-readiness.py"
       - "scripts/one-click-four-system-release.py"
       - "scripts/test-one-click-four-system-release.py"
@@ -47,6 +48,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -67,6 +70,8 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Canonical release validation
+        env:
+          SLACKQUANT_LINK_AUDIT_MODE: ${{ github.event_name == 'push' && 'editorial-change' || 'off' }}
         run: npm run validate:release
 
       - name: Offline four-system publication audit regression
@@ -131,11 +136,43 @@ jobs:
         run: python3 scripts/check-four-system-live-release.py --root . --source-sha "${GITHUB_SHA}"
 
 
+      - name: Verify RAMA public artifact byte parity (read-only)
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, time, urllib.request
+          p = pathlib.Path("public/assets/systems/rama/index.html")
+          expected = hashlib.sha256(p.read_bytes()).hexdigest()
+          url = "https://research.slackquant.com/assets/systems/rama/index.html"
+          for attempt in range(6):
+              try:
+                  req = urllib.request.Request(url, headers={"Cache-Control": "no-cache"})
+                  with urllib.request.urlopen(req, timeout=15) as response:
+                      actual = hashlib.sha256(response.read()).hexdigest()
+                  if actual == expected:
+                      print("RAMA_HOSTED_ARTIFACT_SHA256_PASS", expected)
+                      break
+              except Exception as exc:
+                  print("RAMA hosted retry:", type(exc).__name__)
+              time.sleep(5)
+          else:
+              raise SystemExit("RAMA_HOSTED_ARTIFACT_PARITY_HOLD")
+          PY
+
       - name: Setup Node 24 for postdeploy browser QA
         uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Provision Chrome for postdeploy browser QA
+        id: postdeploy_chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+          install-dependencies: true
       - name: Public desktop/mobile browser QA after actual deployment
+        timeout-minutes: 8
+        env:
+          CHROME_BIN: ${{ steps.postdeploy_chrome.outputs.chrome-path }}
         run: node scripts/check-site-browser.mjs --out browser-qa-results
 
   browser_audit:
@@ -148,6 +185,8 @@ jobs:
     steps:
       - name: Checkout browser QA implementation
         uses: actions/checkout@v6
+      - name: Verify current hosted model artifacts and dates (read-only)
+        run: python3 scripts/check-four-system-live-release.py --root . --source-sha "${GITHUB_SHA}"
       - name: Setup Node 24
         uses: actions/setup-node@v4
         with:

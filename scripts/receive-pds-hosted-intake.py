@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed, non-publishing receiver for the 19-file PDS review-only package.
+"""Fail-closed, non-publishing receiver for PDS V1 (19) or V2 (20) source files.
 
 Default mode is read-only verification. --apply-reviewed is ONLY for an
 isolated, review branch/worktree; it never commits, pushes, approves or deploys.
@@ -26,6 +26,9 @@ from pathlib import Path
 # Read-only validation imports existing platform binders dynamically.
 # Suppress importlib's normal __pycache__ writes, independent of caller environment.
 sys.dont_write_bytecode = True
+
+from paired_core_admission import (KEY, PDS_CLOCK_RECEIPT, PDS_V2_TRANSPORT,
+    PDS_V2_SOURCE_PATHS, check_pds_v2_source, seal_pds_v2_binding, check_lineage_transition)
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = "PDS_HOSTED_ARTIFACT_INTAKE_PROPOSAL_V1"
@@ -97,6 +100,9 @@ def receipt_clock(records: dict[str, bytes]) -> dict:
     export = json_obj(records[EXPORT_PREFIX + "public_export_manifest.json"], "source manifest")
     disclosure = json_obj(records[EXPORT_PREFIX + "public_disclosure_state.json"], "disclosure")
     receipt = json_obj(records[MIRROR_PREFIX + "PDS_PUBLIC_DASHBOARD_RECEIPT.json"], "mirror receipt")
+    v2 = PDS_CLOCK_RECEIPT in records
+    line = check_pds_v2_source(records) if v2 else None
+    require(v2 or all(KEY not in x for x in (export, disclosure, receipt)), "partial V2 source lineage")
     require(str(export.get("status", "")).startswith("PASS_PUBLIC_SAFE_EXPORT"), "source export not PASS")
     for key, value in {
         "no_private_leakage_scan": "PASS",
@@ -108,9 +114,9 @@ def receipt_clock(records: dict[str, bytes]) -> dict:
         "public_naming_lock": "F2R_PUBLIC_NAMING_LOCK_V1_PASS",
     }.items():
         require(export.get(key) == value, f"source release gate: {key}")
-    require(disclosure.get("public_component_identity") == "ADAA + F2R", "provider identity mismatch")
+    require(disclosure.get("public_component_identity") == ("ADAA" if v2 else "ADAA + F2R"), "provider identity mismatch")
     require(disclosure.get("intramonth_preview") == "PRIVATE_NOT_EXPORTED", "compatibility preview unexpectedly exported")
-    require(receipt.get("artifact") == "PDS_PUBLIC_CANONICAL_MIRROR_V1", "wrong canonical mirror")
+    require(receipt.get("artifact") == ("PDS_PUBLIC_CANONICAL_MIRROR_V2" if v2 else "PDS_PUBLIC_CANONICAL_MIRROR_V1"), "wrong canonical mirror")
     require(receipt.get("status") == "PASS", "canonical mirror not PASS")
     require(receipt.get("presentation_contract") == "RS03_CANONICAL_LOCAL_INFORMATION__PUBLIC_SANITIZED_MIRROR", "mirror presentation changed")
     require(receipt.get("public_policy") == "CANONICAL_LOCAL_INFORMATION__ENVIRONMENT_ONLY_SUPPRESSED", "mirror policy changed")
@@ -147,7 +153,8 @@ def receipt_clock(records: dict[str, bytes]) -> dict:
             "compatibility_released": rel, "compatibility_eligible": elig,
             "compatibility_completed": completed,
             "source_program_version": str(export.get("source_program_version") or ""),
-            "source_rs03_version": str(export.get("source_rs03_version") or "")}
+            "source_rs03_version": str(export.get("source_rs03_version") or ""),
+            **({KEY: line} if v2 else {})}
 
 
 def verify_archive(path: Path, app: Path) -> tuple[dict[str, bytes], dict]:
@@ -157,7 +164,11 @@ def verify_archive(path: Path, app: Path) -> tuple[dict[str, bytes], dict]:
     with zipfile.ZipFile(path) as z:
         infos = z.infolist()
         names = [x.filename for x in infos]
-        require(len(infos) == MAX_MEMBERS and len(names) == len(set(names)), "duplicate or unexpected archive member count")
+        v2 = PDS_CLOCK_RECEIPT in names
+        if v2:
+            expected = expected | {PDS_CLOCK_RECEIPT}
+            require(expected == PDS_V2_SOURCE_PATHS, "V2 source scope drift")
+        require(len(infos) == MAX_MEMBERS + int(v2) and len(names) == len(set(names)), "duplicate or unexpected archive member count")
         require(set(names) == expected | {META}, "PDS archive file-set mismatch")
         # Bound declared uncompressed sizes BEFORE inflating any archive member.
         # ZipFile.read verifies each member's CRC independently.
@@ -174,7 +185,7 @@ def verify_archive(path: Path, app: Path) -> tuple[dict[str, bytes], dict]:
             require(total <= MAX_TOTAL, "archive uncompressed size exceeds bound")
             records[name] = z.read(info)
     manifest = json_obj(records.pop(META), "transport manifest")
-    require(manifest.get("contract") == CONTRACT, "wrong intake contract")
+    require(manifest.get("contract") == (PDS_V2_TRANSPORT if v2 else CONTRACT), "wrong intake contract")
     require(manifest.get("release_authorized") is False and
             manifest.get("public_deployment_authorized") is False, "transport asserts release authority")
     require(manifest.get("stage") == "INTAKE_REVIEW_ONLY", "transport not in review-only stage")
@@ -193,6 +204,7 @@ def verify_archive(path: Path, app: Path) -> tuple[dict[str, bytes], dict]:
                 field["sha256"] == digest(records[name]) and
                 field.get("bytes") == len(records[name]), "intake tampering/size mismatch: " + name)
     clock = receipt_clock(records)
+    require((manifest.get(KEY) == clock.get(KEY) and KEY in manifest) if v2 else KEY not in manifest, "transport version lineage mismatch")
     supplied = manifest.get("clock")
     require(isinstance(supplied, dict), "transport clock absent")
     for key, source in {
@@ -296,6 +308,9 @@ def nonregression(app: Path, records: dict[str, bytes], clock: dict, *,
     old = app / MIRROR_PREFIX / "PDS_PUBLIC_DASHBOARD_RECEIPT.json"
     if old.is_file():
         prior = json_obj(old.read_bytes(), "current deployed mirror receipt")
+        if KEY in prior:
+            require(KEY in clock, "V2 source downgrade")
+            check_lineage_transition(prior[KEY], clock[KEY])
         last_signal = str(prior.get("official_signal_period") or "")
         last_mark = str(prior.get("official_mark_through") or "")
         if last_mark:
@@ -332,7 +347,7 @@ def material_changes(records: dict[str, bytes], app: Path) -> list[str]:
     All other transport files retain byte-exact comparisons; caller must
     separately verify ZIP signatures, inventory, provenance and clock first.
     """
-    expected = expected_paths(app)
+    expected = expected_paths(app) | ({PDS_CLOCK_RECEIPT} if PDS_CLOCK_RECEIPT in records else set())
     require(set(records) == expected, "material comparison received unexpected paths")
     changed = []
     receipt_name = MIRROR_PREFIX + "PDS_PUBLIC_DASHBOARD_RECEIPT.json"
@@ -352,7 +367,11 @@ def material_changes(records: dict[str, bytes], app: Path) -> list[str]:
     return changed
 
 
-def apply_to_review_workspace(records: dict[str, bytes], app: Path) -> None:
+def apply_to_review_workspace(records: dict[str, bytes], app: Path, *, paired=False) -> None:
+    v2 = PDS_CLOCK_RECEIPT in records
+    require(v2 == paired, "V2 apply requires paired ADAA/PDS review transaction")
+    if v2:
+        check_pds_v2_source(records)
     export_path = app / EXPORT_PREFIX
     mirror_path = app / MIRROR_PREFIX
     for name in sorted(MIRROR):
@@ -368,7 +387,18 @@ def apply_to_review_workspace(records: dict[str, bytes], app: Path) -> None:
     summary = app / "src/data/pdsCanonicalSummary.ts"
     subprocess.run([sys.executable, str(app / "scripts/bind-pds-canonical-summary.py"),
                     "--html", str(mirror_path / "Portfolio_Decision_System_Public.html"),
-                    "--output", str(summary)], check=True)
+                    "--output", str(summary), "--binding-receipt",
+                    str(app / "public/data/systems/pds/PDS_PUBLIC_BINDING_RECEIPT.json")], check=True)
+    if v2:
+        # Bind exact source bytes, never infer the clock from a legacy receipt.
+        for name, raw in records.items():
+            if name != PDS_CLOCK_RECEIPT:
+                require((app / name).read_bytes() == raw, "V2 receiver source copy mismatch: " + name)
+        (app / PDS_CLOCK_RECEIPT).write_bytes(records[PDS_CLOCK_RECEIPT])
+        receipt_path = export_path / "PDS_PUBLIC_BINDING_RECEIPT.json"
+        provisional = json_obj(receipt_path.read_bytes(), "provisional binding")
+        sealed = seal_pds_v2_binding(records, provisional, summary.read_bytes())
+        receipt_path.write_text(json.dumps(sealed, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     route = app / "src/app/systems/pds/dashboard/page.tsx"
     route_text = route.read_text(encoding="utf-8")
     hash16 = digest(records[MIRROR_PREFIX + "Portfolio_Decision_System_Public.html"])[:16]
@@ -387,11 +417,34 @@ def main() -> int:
                         help="modify only an isolated review workspace; does not deploy or authorize")
     parser.add_argument("--review-same-clock-html", action="store_true",
                         help="explicit manual DRAFT PR staging only; never bypasses released weights/FX checks")
+    parser.add_argument("--paired-adaa-assets", type=Path)
+    parser.add_argument("--paired-source-review", type=Path)
+    parser.add_argument("--expected-source-review-sha256")
+    parser.add_argument("--expected-source-commit")
+    parser.add_argument("--expected-adaa-manifest-sha256")
+    parser.add_argument("--expected-pds-zip-sha256")
     args = parser.parse_args()
     try:
         app = args.app_root.resolve()
         require((app / "scripts/validate-pds-publication.py").is_file(), "invalid platform workspace")
-        records, clock = verify_archive(args.bundle, app)
+        fields = (args.paired_adaa_assets, args.paired_source_review, args.expected_source_review_sha256,
+                  args.expected_source_commit, args.expected_adaa_manifest_sha256, args.expected_pds_zip_sha256)
+        paired = any(x is not None for x in fields)
+        require(not paired or all(x is not None for x in fields), "incomplete paired transport arguments")
+        if paired:
+            import paired_core_admission as gate
+            import paired_transport_assembly as transport
+            spec = importlib.util.spec_from_file_location("adaa_pair_receiver", app / "scripts/receive-adaa-hosted-intake.py")
+            require(spec is not None and spec.loader is not None, "ADAA source receiver missing")
+            ar = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(ar)
+            require(args.paired_source_review.is_file() and not args.paired_source_review.is_symlink() and args.paired_source_review.stat().st_size <= 1024*1024, "independent review receipt scope")
+            adaa, records, clock, line = transport.prepare_pair(gate, ar, sys.modules[__name__], app, args.paired_adaa_assets, args.bundle, args.paired_source_review.read_bytes(),
+                expected_review=args.expected_source_review_sha256, expected_commit=args.expected_source_commit,
+                expected_adaa_manifest=args.expected_adaa_manifest_sha256, expected_pds_zip=args.expected_pds_zip_sha256)
+        else:
+            records, clock = verify_archive(args.bundle, app)
+            require(not args.apply_reviewed or PDS_CLOCK_RECEIPT not in records, "V2 apply requires paired source inputs")
         nonregression(app, records, clock, review_same_clock_html=args.review_same_clock_html)
         with tempfile.TemporaryDirectory(prefix="pds_receiver_scan_") as tmp:
             source = Path(tmp)
@@ -403,12 +456,16 @@ def main() -> int:
             mod.scan_source(source)
         print("PDS_HOSTED_RECEIVER_CONTRACT_PASS", json.dumps(clock, sort_keys=True))
         if args.apply_reviewed:
-            apply_to_review_workspace(records, app)
+            if paired:
+                result = transport.stage_pair(gate, sys.modules[__name__], app, adaa, records, line)
+                print("ADAA_PDS_PAIRED_REVIEW_WORKSPACE_BOUND_PASS", json.dumps(result, sort_keys=True))
+            else:
+                apply_to_review_workspace(records, app)
             print("PDS_HOSTED_REVIEW_WORKSPACE_BOUND_PASS; NO_PUBLIC_RELEASE_AUTHORITY")
         else:
             print("READ_ONLY_RECEIVER_PASS; NO_WRITE_NO_DEPLOY_NO_GIT")
         return 0
-    except (OSError, ValueError, RuntimeError, zipfile.BadZipFile, subprocess.CalledProcessError) as exc:
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, zipfile.BadZipFile, subprocess.CalledProcessError) as exc:
         print("PDS_HOSTED_RECEIVER_HOLD:", type(exc).__name__, str(exc), file=sys.stderr)
         return 2
 

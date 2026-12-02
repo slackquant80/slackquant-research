@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ADAA | SlackQuant</title>
   <link rel="stylesheet" href="adaa-theme.css">
+  <style>@media(max-width:430px){#snapshot-status{display:block;font-size:10px;text-align:center;flex-shrink:0}}</style>
 </head>
 <body>
   <header class="topbar">
@@ -12,12 +13,13 @@
       <div class="brand">ADAA <span>| SlackQuant</span></div>
       <div class="subtitle">Autonomous Dynamic Asset Allocation</div>
     </div>
-    <div id="snapshot-status" class="snapshot-status">CURRENT DATA</div>
+    <div id="snapshot-status" class="snapshot-status">DATA UNAVAILABLE</div>
   </header>
 
   <nav class="tabs" aria-label="Dashboard sections">
     <button class="tab active" data-tab="monitor">Decision Monitor</button>
     <button class="tab" data-tab="overview">Strategy Overview</button>
+    <button class="tab" data-tab="components">Strategy Components</button>
     <button class="tab" data-tab="allocations">Allocation History</button>
   </nav>
 
@@ -29,11 +31,11 @@
       <div class="two-col">
         <article class="card table-card">
           <h2>Current Portfolio (%)</h2>
-          <p class="note">Official Target is the latest completed month-end decision. Current Weight shows how that target has moved with markets since execution. Preview Target is provisional and applies to the next holding month only.</p>
+          <p class="note">Official Target is the effective executed target. Current Weight reflects subsequent market drift. Preview is provisional; Target Ready is a completed signal awaiting its scheduled execution close.</p>
           <div id="portfolio-state"></div>
         </article>
         <article class="card">
-          <h2>Decision Timing &amp; Preview</h2>
+          <h2>Decision Timing &amp; Next Target</h2>
           <div id="decision-clock"></div>
         </article>
       </div>
@@ -41,55 +43,83 @@
 
     <section id="tab-overview" class="tab-panel">
       <div id="overview-kpis" class="kpi-grid overview-kpis"></div>
+      <article class="card" aria-label="ADAA investment process">
+        <h2>Seven Strategies, One Portfolio</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;text-align:center">
+          <div style="border:1px solid #c8d2df;border-radius:6px;padding:10px;min-width:0">
+            <strong>Established allocation rules</strong>
+            <p style="margin:8px 0 0;font-weight:600">HAA · BAA · ADM · FAA · LAA</p>
+          </div>
+          <div style="border:1px solid #c8d2df;border-radius:6px;padding:10px;min-width:0">
+            <strong>SlackQuant strategies</strong>
+            <p style="margin:8px 0 0;font-weight:600"><a href="/systems/tfaa/" target="_blank" rel="noopener">TFAA</a> · <a href="/systems/mvar/" target="_blank" rel="noopener">MVAR</a></p>
+          </div>
+        </div>
+        <div aria-hidden="true" style="text-align:center;padding:5px;font-size:18px">↓</div>
+        <div style="text-align:center;border:1px solid currentColor;border-radius:6px;padding:12px"><strong>ADAA · Integrated USD Core</strong><p class="note">One multi-asset ETF portfolio</p></div>
+        <div aria-hidden="true" style="text-align:center;padding:5px;font-size:18px">↓</div>
+        <div style="text-align:center;border:1px solid currentColor;border-radius:6px;padding:12px"><strong><a href="/systems/pds/" target="_blank" rel="noopener">PDS · Portfolio Monitoring</a></strong><p class="note">Core and Adaptive portfolios · Dynamic FX for KRW investors</p></div>
+        <p class="note">The diagram shows the roles of the strategies, not their capital weights. See Strategy Components for their investment approaches.</p>
+      </article>
       <div class="two-col overview-grid">
         <article class="card framework-card">
           <h2>Strategy Framework</h2>
           <div class="lead-title">Autonomous Dynamic Asset Allocation</div>
           <div class="lead-subtitle">Ensemble-Based Multi-Strategy Framework</div>
           <div class="lead-meta">Strategy research and design by Scott Lee</div>
-          <h3>Strategy Architecture</h3>
-          <h3>Signal Ensemble</h3>
+          <h3>Decision Diversification</h3>
+          <p class="note">ADAA combines seven allocation rules to reduce reliance on any one investment decision. Diversification does not guarantee protection against losses.</p>
+          <h3>Complementary Allocation Decisions</h3>
           <ul>
-            <li>Diversified broad-market risk signals assess changing market conditions.</li>
-            <li>Medium- and long-horizon momentum signals are evaluated alongside volatility and correlation measures.</li>
-            <li>A short-horizon dual-momentum component is designed to capture accelerating trends.</li>
+            <li>Market-risk filters and momentum rules respond to changing market conditions over different horizons.</li>
+            <li>TFAA combines momentum selection with risk-based position sizing; MVAR uses forecast-ranked cross-asset allocations.</li>
+            <li>Shorter-horizon momentum and persistent allocation rules provide distinct responses to changing market conditions.</li>
           </ul>
           <h3>Portfolio Construction &amp; Risk Management</h3>
           <ul>
-            <li>Complementary momentum sub-strategies are combined within an ensemble allocation framework.</li>
+            <li>Seven constituent strategies supply allocation decisions that are combined into a single ETF portfolio.</li>
             <li>A slow-moving allocation overlay helps reduce sensitivity to short-lived market reversals.</li>
-            <li>The USD/KRW hedge ratio adjusts dynamically based on a standardized USD/KRW signal.</li>
+            <li>ADAA constructs one integrated USD Core. Portfolio-level Adaptive risk control and investor-currency implementation are managed in PDS.</li>
           </ul>
           <h3>Data Sources</h3>
           <ul>
-            <li><a href="https://finance.yahoo.com/" target="_blank" rel="noopener">Yahoo Finance</a> — market and foreign-exchange data</li>
+            <li><a href="https://finance.yahoo.com/" target="_blank" rel="noopener">Yahoo Finance</a> — market data</li>
             <li><a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a> — U.S. macroeconomic series</li>
           </ul>
           <div class="disclaimer"><strong>Research use.</strong> Backtested results are hypothetical, include the stated transaction-cost assumption and may differ from live implementation.</div>
         </article>
         <article class="card performance-card">
           <h2>Performance Analytics</h2>
-          <div class="eyebrow">PRIMARY VIEW · DYNAMIC FX</div>
+          <div class="eyebrow">USD CORE · COMPLETED PERFORMANCE</div>
           <div id="performance-asof" class="performance-asof">Completed performance history through —</div>
           <div id="performance-chart" class="chart"></div>
-          <div class="note"><strong>Performance period.</strong> This dashboard shows ADAA’s standalone completed performance record. A longer historical reconstruction using the current ADAA definition may be shown elsewhere for cross-system comparison; it is a separate research series.</div>
+          <div class="note"><strong>Performance period.</strong> Historical USD Core returns are simulated using the current investment rules. They are not a live track record before adoption. Current MTD and prospective targets are excluded. Investor-currency results are available in PDS.</div>
         </article>
       </div>
 
       <div class="subtabs" id="performance-subtabs">
         <button class="subtab active" data-subtab="summary">Risk &amp; Return Summary</button>
         <button class="subtab" data-subtab="annual">Annual Returns</button>
-        <button class="subtab" data-subtab="dynamic">Monthly · Dynamic FX</button>
-        <button class="subtab" data-subtab="unhedged">Monthly · Unhedged</button>
-        <button class="subtab" data-subtab="hedged">Monthly · Fully Hedged</button>
+        <button class="subtab" data-subtab="monthly">Monthly Returns</button>
       </div>
       <article class="card result-card"><div id="performance-table"></div></article>
+    </section>
+
+    <section id="tab-components" class="tab-panel">
+      <article class="card">
+        <h2>Strategy Components</h2>
+        <p class="note">Complementary allocation decisions are combined into a single USD Core. The allocation combines established investment rules with strategies developed by SlackQuant. The descriptions explain each strategy’s investment approach, not its weight or contribution to returns.</p>
+        <div id="component-version" class="performance-asof"></div>
+        <div id="component-roster"></div>
+        <p class="note">The dashboard reports aggregate portfolio allocations and performance. MVAR and TFAA have their own standalone research and performance records. PDS monitors portfolio-level Adaptive risk and currency management.</p>
+        <p><a href="/systems/pds/" target="_blank" rel="noopener">Portfolio Decision System</a> · <a href="/research/adaa/" target="_blank" rel="noopener">ADAA research record</a></p>
+      </article>
     </section>
 
     <section id="tab-allocations" class="tab-panel">
       <article class="card table-card">
         <h2>Portfolio Target History (%)</h2>
-        <p class="note">Preview appears first when available and is excluded from realized performance. Official and historical target rows follow.</p>
+        <p class="note">Preview or Target Ready appears first and is excluded from realized performance until execution. Official and historical target rows follow.</p>
         <div class="table-actions">
           <label>Date order <select id="allocation-date-order"><option value="desc" selected>Newest first</option><option value="asc">Oldest first</option></select></label>
           <label>Rows <select id="allocation-page-size"><option>25</option><option>50</option><option>100</option><option value="all">All</option></select></label>

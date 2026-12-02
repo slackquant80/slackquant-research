@@ -6,7 +6,7 @@ import { methodsRootHref } from "@/lib/methodsHref";
 
 export const metadata: Metadata = {
   title: "Research",
-  description: "Public working papers and research releases in systematic investing, forecasting, financial data science, and AI/ML, with evidence and reproducibility links where available.",
+  description: "Public investment and academic research in systematic investing, economics, forecasting, financial data science, artificial intelligence, and computational methods, with evidence and reproducibility links where available.",
   alternates: { canonical: "/research/" },
 };
 
@@ -19,12 +19,17 @@ export default function ResearchPage() {
       <section className="index-hero">
         <div className="shell">
           <div className="eyebrow">Research</div>
-          <h1>A public portfolio of investment and academic research.</h1>
+          <h1>Investment principles, empirical evidence and computational research.</h1>
           <p className="hero-copy">
-            Browse working papers and research releases with direct links to
-            supporting evidence, code, research tools, and companion quantitative
-            methods where available.
+            Explore working papers, independent strategy research and academic studies,
+            with links to evidence, research tools, code and quantitative methods where available.
           </p>
+          <nav className="actions" aria-label="Research categories">
+            <a className="btn soft" href="#investment-foundation-heading">Foundation Research</a>
+            <a className="btn soft" href="#investment-empirical-heading">Empirical Research</a>
+            <a className="btn soft" href="#investment-strategy-heading">Strategy Research</a>
+            <a className="btn soft" href="#academic-research-heading">Academic Research</a>
+          </nav>
         </div>
       </section>
 
@@ -35,15 +40,33 @@ export default function ResearchPage() {
               <div className="kicker">Research stream 01</div>
               <h2 id="investment-research-heading">Investment Research Series</h2>
               <p>
-                Practitioner-oriented research on systematic investing, asset
-                allocation, robustness, and portfolio decision design.
+                Practitioner-oriented research on systematic investing, asset allocation, robustness, and portfolio decision design. Foundation Research develops investment principles and portfolio architectures, Empirical Research evaluates investment questions, and Strategy Research develops and tests independent investment strategies.
+              </p>
+              <p>
+                The multi-asset research program is organized around <Link href="/research/adaa/">Autonomous Dynamic Asset Allocation (ADAA)</Link> and its principle of decision diversification:
+                individual allocation strategies can be evaluated on their own merits, while ADAA combines complementary decisions in pursuit of long-term investment performance.
+                <Link href="/systems/adaa/"> Explore the current ADAA system</Link>. Equity Alpha addresses a separate equity-investment objective.
               </p>
             </div>
-            <div className="research-list">
-              {investmentResearch.map((item) => (
-                <ResearchCard key={item.slug} item={item} />
-              ))}
-            </div>
+            {([
+              ["foundation", "Foundation Research", "Investment principles, persistent market properties, and portfolio design frameworks."],
+              ["empirical", "Empirical Research", "Evidence on investment decisions, robustness, and economic trade-offs."],
+              ["strategy", "Strategy Research", "Independent investment strategies, their rules, and historical evaluation."],
+            ] as const).map(([track, title, description]) => {
+              const items = investmentResearch.filter((item) => item.investmentTrack === track);
+              if (!items.length) return null;
+              return (
+                <section className="research-stream-group" key={track} aria-labelledby={`investment-${track}-heading`}>
+                  <div className="research-stream-head">
+                    <h3 id={`investment-${track}-heading`}>{title}</h3>
+                    <p>{description}</p>
+                  </div>
+                  <div className="research-list">
+                    {items.map((item) => <ResearchCard key={item.slug} item={item} />)}
+                  </div>
+                </section>
+              );
+            })}
           </section>
 
           <section className="research-stream-group" aria-labelledby="academic-research-heading">
@@ -51,8 +74,8 @@ export default function ResearchPage() {
               <div className="kicker">Research stream 02</div>
               <h2 id="academic-research-heading">Academic Research</h2>
               <p>
-                Academic and technical research across macroeconomic forecasting,
-                financial data science, AI/ML, and empirical methodology.
+                Academic and technical research across economics, macroeconomic forecasting,
+                financial data science, artificial intelligence, and empirical and computational methodology.
               </p>
             </div>
             <div className="research-list">
@@ -74,6 +97,17 @@ export default function ResearchPage() {
             <a className="section-link strong-link" href={methodsRootHref}>
               Explore Quantitative Methods &#8594;
             </a>
+          </article>
+          <article className="stream quantitative-methods-card" aria-labelledby="quantum-lab-heading">
+            <div className="kicker">Computational experiments</div>
+            <h3 id="quantum-lab-heading">Quantum Lab</h3>
+            <p>
+              Reproducible foundations experiments in quantum computing and quantum information,
+              with analytic predictions, ideal circuit simulations, and explicit evidence boundaries.
+            </p>
+            <Link className="section-link strong-link" href="/quantum/">
+              Explore Quantum Lab &#8594;
+            </Link>
           </article>
         </div>
       </section>

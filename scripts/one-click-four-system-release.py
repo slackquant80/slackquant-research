@@ -13,11 +13,16 @@ import re
 import subprocess
 import sys
 import time
+from paired_core_admission import (admit as admit_paired_core, f2r_ready_market_floor,
+                                   f2r_completed_evidence, check_f2r_evidence_transition)
 
 HOST="slackquant80/slackquant-research"
 F2R="slackquant80/f2r-forecast-to-rank-allocation"
 F2R_SOURCE="src/dashboard/public_data/f2r_public_state.json"
 F2R_TARGET="public/data/systems/f2r/public_state.json"
+F2R_EVIDENCE="public/data/systems/f2r/live_evidence.json"
+RAMA_TARGET="public/assets/systems/rama/index.html"
+RAMA_RECEIVER="scripts/sync-rama-public-candidate.py"
 EQUITY="public/dashboards/equity-alpha/"
 EQUITY_PATHS={EQUITY+x for x in ("index.html","assets/app.js","assets/holdings-view.js",
  "assets/styles.css","data/dashboard_data.js","data/live_overlay.js",
@@ -100,6 +105,7 @@ SOURCE_ONLY_MAIN_CHANGES={
     "scripts/equity-standing-publication-policy.json",
     "scripts/test-equity-standing-policy.py",
     "scripts/verify_equity_intake_release.py",
+    "scripts/sync-rama-public-candidate.py",
 }
 def source_base_compatible(source_base,current_main,source_paths):
     if source_base==current_main: return True
@@ -119,13 +125,36 @@ def source_base_compatible(source_base,current_main,source_paths):
 def pinned_public_file(repo, path, commit):
     """Require exact Git blob identity, never a mutable working-tree file."""
     item=gh(f"repos/{repo}/contents/{path}?ref={commit}")
-    if item.get("encoding")!="base64" or not HEX40.fullmatch(item.get("sha","")):
+    if not HEX40.fullmatch(item.get("sha","")):
         raise Hold("SOURCE_OWNED_PUBLIC_FILE_PIN_UNAVAILABLE: "+path)
-    data=base64.b64decode(item["content"])
+    # Derived RAMA history will eventually exceed the Contents API's 1 MB
+    # inline payload limit. Preserve exact Git blob identity, not a download URL.
+    payload=item if item.get("encoding")=="base64" else gh(f"repos/{repo}/git/blobs/{item['sha']}")
+    if payload.get("encoding")!="base64":
+        raise Hold("SOURCE_OWNED_PUBLIC_FILE_PIN_UNAVAILABLE: "+path)
+    data=base64.b64decode(payload["content"])
     actual=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest()
     if actual!=item["sha"]:
         raise Hold("SOURCE_OWNED_PUBLIC_GIT_BLOB_MISMATCH: "+path)
     return data
+
+
+def f2r_rollover_evidence(raw, prior_state, prior_evidence):
+    """Preserve existing same-completed-close evidence; advance only as a pair."""
+    try:
+        data=json.loads(raw)
+        previous=json.loads(prior_state)
+        evidence=json.loads(prior_evidence)
+        old_cut=previous["completed_performance"]["support_end"]
+        new_cut=data["completed_performance"]["support_end"]
+        if evidence["completedThrough"]!=old_cut:
+            raise ValueError("F2R_PRIOR_EVIDENCE_CLOCK")
+        if new_cut==old_cut:
+            return prior_evidence
+        payload=f2r_completed_evidence(data,evidence)
+        return (json.dumps(payload,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
+    except (KeyError,ValueError,TypeError,UnicodeError) as exc:
+        raise Hold("F2R_COMPLETED_EVIDENCE_HOLD: "+str(exc)) from exc
 
 
 def validated_f2r_bytes(raw, platform_main):
@@ -134,13 +163,14 @@ def validated_f2r_bytes(raw, platform_main):
     """
     script="scripts/sync-f2r-static-state.py"
     state=F2R_TARGET
-    evidence="public/data/systems/f2r/live_evidence.json"
+    evidence=F2R_EVIDENCE
     with tempfile.TemporaryDirectory(prefix="sq_f2r_release_") as work:
         root=Path(work)
         for name in (script,state,evidence):
             target=root/name
             target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(pinned_public_file(HOST,name,platform_main))
+        (root/evidence).write_bytes(f2r_rollover_evidence(raw,(root/state).read_bytes(),(root/evidence).read_bytes()))
         approved=root/"source-approved-f2r-public-state.json"
         approved.write_bytes(raw)
         for action in ("--check","--write"):
@@ -197,15 +227,18 @@ def assert_common_market_clock(pds_tree, eq_tree, f2r_bytes):
             raise Hold("EQUITY_PUBLIC_BENCHMARK_INVALID")
         mtd=f2r["live_state"]["current_mtd"]
         preview=f2r["live_state"]["preview"]
-        if not mtd.get("available") or not preview.get("available"):
+        if mtd.get("available") is preview.get("available") is False:
+            f2r_clocks={"F2R_COMPLETED": f2r_ready_market_floor(f2r)}
+        elif mtd.get("available") and preview.get("available"):
+            f2r_clocks={"F2R_MTD":mtd["as_of_date"],"F2R_PREVIEW":preview["market_cutoff_date"]}
+        else:
             raise Hold("F2R_CURRENT_OR_PREVIEW_NOT_AVAILABLE")
         # PDS public_as_of_date is the KST PUBLICATION DATE (2026-11-11),
         # NOT the last completed NYSE close. Its immutable source-owned
         # dashboard receipt official_mark_through is the MARKET CLOCK (11-10).
         clocks={"PDS":pds_mark["official_mark_through"],
                 "PDS_PUBLIC_AS_OF":pds["public_as_of_date"],
-                "F2R_MTD":mtd["as_of_date"],
-                "F2R_PREVIEW":preview["market_cutoff_date"],
+                **f2r_clocks,
                 "EQUITY":equity["meta"]["marketDataThrough"]}
         for name, value in clocks.items():
             if not isinstance(value,str) or not re.fullmatch(
@@ -214,7 +247,7 @@ def assert_common_market_clock(pds_tree, eq_tree, f2r_bytes):
         floor=clocks["PDS"]
         if clocks["PDS_PUBLIC_AS_OF"] < floor:
             raise Hold("PDS_PUBLICATION_DATE_PRECEDES_SOURCE_MARK")
-        for name in ("F2R_MTD","F2R_PREVIEW","EQUITY"):
+        for name in (*f2r_clocks,"EQUITY"):
             if clocks[name]<floor:
                 raise Hold("PUBLIC_SOURCE_STALE_"+name+"_BELOW_PDS_"+floor)
     except (KeyError,ValueError,UnicodeError,TypeError) as exc:
@@ -284,7 +317,8 @@ def _accepted_review_paths(kind, changed):
                                   "src/data/pds")) for x in changed))
     if kind=="adaa":
         return ADAA_SNAPSHOT in changed and all(
-            x.startswith("public/assets/systems/adaa/") for x in changed)
+            x.startswith("public/assets/systems/adaa/") or
+            x=="public/data/systems/adaa/live_evidence.json" for x in changed)
     if kind=="equity":
         return EQUITY_OVERLAY in changed and set(changed).issubset(EQUITY_PATHS)
     return False
@@ -308,11 +342,34 @@ def _review_public_snapshot(kind, pr, current):
         raise Hold("SOURCE_REVIEW_FILE_LIST_TRUNCATED")
     paths={f["filename"] for f in modified
            if f.get("status") in ("modified","added")}
-    if len(paths)!=len(modified) or not _accepted_review_paths(kind,paths):
+    if len(paths)!=len(modified):
         return None
+    # A source-owned paired PR carries both systems in one immutable head.
+    # Validate the entire union before partitioning for the existing selector.
+    paired=_review_kind(pr.get("title",""))==("pds","adaa")
+    if paired:
+        ap={x for x in paths if x.startswith("public/assets/systems/adaa/") or
+            x=="public/data/systems/adaa/live_evidence.json"}
+        pp=paths-ap
+        if (kind not in ("pds","adaa") or
+            not _accepted_review_paths("pds",pp) or not _accepted_review_paths("adaa",ap)):
+            return None
+        all_paths=paths
+        paths=pp if kind=="pds" else ap
+    else:
+        if not _accepted_review_paths(kind,paths):
+            return None
+        all_paths=paths
     proposed=tree(HOST,pr["head"]["sha"])
-    if any(x not in proposed for x in paths):
+    if any(x not in proposed for x in all_paths):
         raise Hold("SOURCE_REVIEW_DELETED_BLOB_HOLD")
+    if paired:
+        # Reuse the exact existing V2 gate, not a new admission decision.
+        import paired_core_admission as pair_gate
+        merged={**current,**{x:proposed[x] for x in all_paths}}
+        state=pair_gate.read_state(merged,lambda blob:pinned_git_blob_bytes(HOST,blob))
+        if state.get("lineage") is None or state["lineage"].get("contract")!="SLACKQUANT_SHARED_CORE_LINEAGE_V2":
+            raise Hold("SOURCE_PAIRED_V2_LINEAGE_REQUIRED")
     desired={x:proposed[x] for x in paths}
     delta={x:v for x,v in desired.items() if current.get(x)!=v}
     if not delta:
@@ -415,13 +472,182 @@ def latest_merged_f2r_source(main_blob):
     raise Hold("F2R_LATEST_SOURCE_PUBLIC_STATE_NOT_APPROVED")
 
 
+
+# Only the existing source-owner bot intake and its exact independent CI may
+# advance F2R main under the operator's explicit routine release confirmation.
+F2R_REVIEW_FILES={F2R_SOURCE,"release_manifest.json",
+                  "src/dashboard/static/release_identity.json"}
+
+def f2r_market_floor(raw):
+    try:
+        state=json.loads(raw)
+        live=state["live_state"]
+        mtd=live["current_mtd"]
+        preview=live["preview"]
+        if mtd["available"] is preview["available"] is False:
+            return f2r_ready_market_floor(state)
+        dates=(mtd["as_of_date"],preview["market_cutoff_date"])
+        if not mtd["available"] or not preview["available"]:
+            return ""
+        if not all(isinstance(d,str) and re.fullmatch(r"20\d{2}-\d{2}-\d{2}",d)
+                   for d in dates):
+            raise ValueError("invalid F2R clock")
+        return min(dates)
+    except (KeyError,ValueError,TypeError) as exc:
+        raise Hold("F2R_SOURCE_CLOCK_PARSE_HOLD") from exc
+
+def f2r_exact_independent_ci(head, branch):
+    response=gh(f"repos/{F2R}/actions/workflows/f2r-public-review.yml/runs"
+                f"?event=workflow_dispatch&head_sha={head}&per_page=100")
+    runs=response.get("workflow_runs",[])
+    if len(runs)>=100 or response.get("total_count",0)>len(runs):
+        raise Hold("F2R_INDEPENDENT_CI_CENSUS_TRUNCATED")
+    exact=[x for x in runs if x.get("head_sha")==head
+           and x.get("head_branch")==branch
+           and x.get("event")=="workflow_dispatch"
+           and x.get("path")==".github/workflows/f2r-public-review.yml"
+           and (x.get("actor") or {}).get("login")=="github-actions[bot]"]
+    if not exact:
+        return False
+    if any(x.get("status")!="completed" for x in exact):
+        return False
+    latest=max(exact,key=lambda x:(x.get("run_number",0),x.get("run_attempt",0)))
+    if latest.get("conclusion")!="success":
+        raise Hold("F2R_INDEPENDENT_CI_FAILED")
+    jobs=gh(f"repos/{F2R}/actions/runs/{latest['id']}/jobs?filter=latest&per_page=100")
+    rows=jobs.get("jobs",[])
+    if len(rows)>=100 or jobs.get("total_count",0)>len(rows):
+        raise Hold("F2R_INDEPENDENT_JOB_CENSUS_TRUNCATED")
+    verified=[j for j in rows if j.get("name")=="frozen-release"
+              and j.get("head_sha")==head and j.get("conclusion")=="success"
+              and any(s.get("name")=="If release files change, require exact live-identity and accounting contract"
+                      and s.get("conclusion")=="success" for s in j.get("steps",[]))]
+    if len(verified)!=1:
+        raise Hold("F2R_STRICT_RELEASE_JOB_NOT_VERIFIED")
+    return True
+
+def ready_f2r_source(args, platform_main, required, deadline):
+    """Read-only unless a standing, dated, verified source release needs promotion."""
+    while True:
+        source_main=gh(f"repos/{F2R}/git/ref/heads/main")["object"]["sha"]
+        raw=pinned_public_file(F2R,F2R_SOURCE,source_main)
+        if f2r_market_floor(raw)>=required:
+            return source_main
+        if not (getattr(args,"stage",False) and getattr(args,"publish",False)
+                and getattr(args,"standing_operator_consent",False)
+                and getattr(args,"expected_market_close","")):
+            return source_main
+        assert_standing_operator_authority()
+        reviews=gh(f"repos/{F2R}/pulls?state=open&per_page=100")
+        if len(reviews)>=100:
+            raise Hold("F2R_OPEN_PR_CENSUS_TRUNCATED")
+        current=[]
+        for item in reviews:
+            if not item.get("title","").startswith("Review F2R frozen public intake:"):
+                continue
+            pr=pull(F2R,item["number"])
+            if ((pr.get("user") or {}).get("login")!="github-actions[bot]"
+                or pr.get("state")!="open" or pr["base"]["ref"]!="main"
+                or pr["base"]["sha"]!=source_main
+                or (pr["head"].get("repo") or {}).get("full_name")!=F2R
+                or not re.fullmatch(r"release/f2r-reviewed-\d+-\d+",pr["head"]["ref"])
+                or not re.search(r"Private candidate ZIP SHA256: [a-f0-9]{64}(?:\s|$)",
+                                 pr.get("body") or "")):
+                continue
+            head=pr["head"]["sha"]
+            if not HEX40.fullmatch(head):
+                raise Hold("F2R_REVIEW_HEAD_INVALID")
+            modified=gh(f"repos/{F2R}/pulls/{pr['number']}/files?per_page=100")
+            if (len(modified)!=len(F2R_REVIEW_FILES)
+                or {x["filename"] for x in modified}!=F2R_REVIEW_FILES
+                or any(x.get("status")!="modified" for x in modified)):
+                raise Hold("F2R_REVIEW_FILE_SCOPE_HOLD")
+            proposed=pinned_public_file(F2R,F2R_SOURCE,head)
+            if f2r_market_floor(proposed)==required:
+                current.append((pr,proposed))
+        if len(current)>1:
+            raise Hold("F2R_MULTIPLE_CURRENT_SOURCE_CANDIDATES")
+        if current:
+            pr,proposed=current[0]
+            head=pr["head"]["sha"]
+            if f2r_exact_independent_ci(head,pr["head"]["ref"]):
+                # Same source-owned sync guard as the later Pages overlay.
+                validated_f2r_bytes(proposed,platform_main)
+                if pr["draft"]:
+                    proc=subprocess.run(["gh","pr","ready",str(pr["number"]),
+                                         "--repo",F2R],capture_output=True,
+                                        text=False,timeout=40,check=False)
+                    if proc.returncode:
+                        raise Hold("F2R_PR_READY_PERMISSION_HOLD")
+                now=pull(F2R,pr["number"])
+                if (now["head"]["sha"]!=head or now["base"]["sha"]!=source_main
+                    or now.get("draft") or now.get("state")!="open"
+                    or now.get("mergeable") is not True
+                    or gh(f"repos/{F2R}/git/ref/heads/main")["object"]["sha"]!=source_main):
+                    raise Hold("F2R_REVIEW_HEAD_OR_BASE_CHANGED")
+                assert_standing_operator_authority()
+                merged=gh(f"repos/{F2R}/pulls/{pr['number']}/merge","PUT",
+                          {"sha":head,"merge_method":"squash",
+                           "commit_title":"Release reviewed F2R "+required})
+                if not merged.get("merged"):
+                    raise Hold("F2R_REVIEW_MERGE_REFUSED")
+                new_main=gh(f"repos/{F2R}/git/ref/heads/main")["object"]["sha"]
+                if (new_main!=merged.get("sha") or
+                    pinned_public_file(F2R,F2R_SOURCE,new_main)!=proposed):
+                    raise Hold("F2R_MERGED_SOURCE_IDENTITY_HOLD")
+                print("F2R_REVIEWED_SOURCE_PROMOTED "+new_main,flush=True)
+                return new_main
+        if time.monotonic()>=deadline:
+            raise Hold("F2R_CURRENT_REVIEW_NOT_READY_"+required)
+        time.sleep(min(15.0,max(0,deadline-time.monotonic())))
+
 def choose_current_inputs(args):
     main=gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]
     main_tree=tree(HOST,main)
     for path in (PDS_MARK,PDS_BINDING,ADAA_SNAPSHOT,EQUITY_OVERLAY,F2R_TARGET):
         if path not in main_tree:
             raise Hold("CURRENT_PUBLIC_SNAPSHOT_INCOMPLETE: "+path)
-    f2r_main=gh(f"repos/{F2R}/git/ref/heads/main")["object"]["sha"]
+    independent=getattr(args,"independent_only",False)
+    expected=getattr(args,"expected_market_close","") or ""
+    if independent and not expected:
+        raise Hold("INDEPENDENT_REQUIRED_MARKET_CLOSE_MISSING")
+    if expected and not re.fullmatch(r"20\d{2}-\d{2}-\d{2}",expected):
+        raise Hold("OPERATOR_REQUIRED_MARKET_CLOCK_INVALID")
+    # The source-owned PDS/ADAA/Equity review workflows run asynchronously.
+    # If owner Windows has validated a NEW common US close, do not quietly
+    # report NO_CHANGE while the public bot review is still being staged.
+    deadline=time.monotonic()+(args.wait_seconds if args.stage else 0)
+    published_eq_clock=_market_clock_from_blob(EQUITY_OVERLAY,main_tree[EQUITY_OVERLAY])
+    while True:
+        reviews=open_pulls()
+        if independent:
+            # Preserve the incumbent pair byte-for-byte; no legacy promotion or
+            # claim that its clock has advanced. Independent sources retain
+            # their existing receiver, rights, and exact market-clock checks.
+            pds, rp, adaa, ra={},[],{},[]
+        else:
+            pds, rp=reviewed_overlay("pds",main_tree,reviews)
+            adaa, ra=reviewed_overlay("adaa",main_tree,reviews)
+        if set(pds).intersection(adaa):
+            raise Hold("PDS_ADAA_CANDIDATE_PATH_CONFLICT")
+        desired_floor=_market_clock_from_blob(
+            PDS_MARK,pds.get(PDS_MARK,main_tree[PDS_MARK]))
+        adaa_close=_market_clock_from_blob(
+            ADAA_SNAPSHOT,adaa.get(ADAA_SNAPSHOT,main_tree[ADAA_SNAPSHOT]))
+        if adaa_close<desired_floor:
+            raise Hold("ADAA_SOURCE_STALE_BELOW_PDS_MARK_"+desired_floor)
+        eq, equity_reviews=reviewed_overlay("equity",main_tree,reviews)
+        desired_eq=_market_clock_from_blob(
+            EQUITY_OVERLAY,eq.get(EQUITY_OVERLAY,main_tree[EQUITY_OVERLAY]))
+        needed=(expected and (desired_eq<expected or (not independent and desired_floor<expected)))
+        waiting=(needed or desired_floor>desired_eq)
+        if not waiting:
+            break
+        if time.monotonic()>=deadline:
+            raise Hold("CURRENT_SOURCE_OWNED_REVIEW_NOT_READY_FOR_MARKET_CLOSE: "+
+                       (expected or desired_floor))
+        time.sleep(min(15.0,max(0,deadline-time.monotonic())))
+    f2r_main=ready_f2r_source(args,main,max(expected,desired_floor),deadline)
     f2r_tree=tree(F2R,f2r_main)
     source_blob=f2r_tree.get(F2R_SOURCE)
     if not source_blob:
@@ -438,37 +664,6 @@ def choose_current_inputs(args):
         state.get("completed_performance",{}).get("as_of_date") or
         len(state.get("live_state",{}).get("official",{}).get("holdings",[]))!=4):
         raise Hold("F2R_SOURCE_PUBLIC_CONTRACT_HOLD")
-    expected=getattr(args,"expected_market_close","") or ""
-    if expected and not re.fullmatch(r"20\d{2}-\d{2}-\d{2}",expected):
-        raise Hold("OPERATOR_REQUIRED_MARKET_CLOCK_INVALID")
-    # The source-owned PDS/ADAA/Equity review workflows run asynchronously.
-    # If owner Windows has validated a NEW common US close, do not quietly
-    # report NO_CHANGE while the public bot review is still being staged.
-    deadline=time.monotonic()+(args.wait_seconds if args.stage else 0)
-    published_eq_clock=_market_clock_from_blob(EQUITY_OVERLAY,main_tree[EQUITY_OVERLAY])
-    while True:
-        reviews=open_pulls()
-        pds, rp=reviewed_overlay("pds",main_tree,reviews)
-        adaa, ra=reviewed_overlay("adaa",main_tree,reviews)
-        if set(pds).intersection(adaa):
-            raise Hold("PDS_ADAA_CANDIDATE_PATH_CONFLICT")
-        desired_floor=_market_clock_from_blob(
-            PDS_MARK,pds.get(PDS_MARK,main_tree[PDS_MARK]))
-        adaa_close=_market_clock_from_blob(
-            ADAA_SNAPSHOT,adaa.get(ADAA_SNAPSHOT,main_tree[ADAA_SNAPSHOT]))
-        if adaa_close<desired_floor:
-            raise Hold("ADAA_SOURCE_STALE_BELOW_PDS_MARK_"+desired_floor)
-        eq, equity_reviews=reviewed_overlay("equity",main_tree,reviews)
-        desired_eq=_market_clock_from_blob(
-            EQUITY_OVERLAY,eq.get(EQUITY_OVERLAY,main_tree[EQUITY_OVERLAY]))
-        needed=(expected and (desired_floor<expected or desired_eq<expected))
-        waiting=(needed or desired_floor>desired_eq)
-        if not waiting:
-            break
-        if time.monotonic()>=deadline:
-            raise Hold("CURRENT_SOURCE_OWNED_REVIEW_NOT_READY_FOR_MARKET_CLOSE: "+
-                       (expected or desired_floor))
-        time.sleep(min(15.0,max(0,deadline-time.monotonic())))
     merged_pds={**main_tree,**pds,**adaa}
     merged_eq={**main_tree,**eq}
     # This audited source-owned sync is invoked only for a new F2R blob,
@@ -479,7 +674,8 @@ def choose_current_inputs(args):
         raw=pinned_public_file(HOST,F2R_TARGET,main)
     clocks=assert_common_market_clock(merged_pds,merged_eq,raw)
     if expected:
-        for key in ("PDS","F2R_MTD","F2R_PREVIEW","EQUITY"):
+        required_keys=(() if independent else ("PDS",)) + (("F2R_COMPLETED",) if "F2R_COMPLETED" in clocks else ("F2R_MTD","F2R_PREVIEW")) + ("EQUITY",)
+        for key in required_keys:
             if clocks[key]<expected:
                 raise Hold("CANDIDATE_BELOW_OPERATOR_REQUIRED_CLOSE_"+key+
                            ": required="+expected+" observed="+clocks[key])
@@ -488,24 +684,115 @@ def choose_current_inputs(args):
        "f2r":{"review":source_approved,"source_main":f2r_main,"blob":source_blob},
        "equity":equity_reviews,
     }
+    if independent: identity["mode"]="INDEPENDENT_ONLY_PAIR_UNCHANGED"
     changed={**pds,**adaa,**eq}
     if source_blob!=main_tree[F2R_TARGET]:
         changed[F2R_TARGET]=source_blob
+        prior_state=pinned_public_file(HOST,F2R_TARGET,main)
+        if json.loads(prior_state)["completed_performance"]["support_end"]!=state["completed_performance"]["support_end"]:
+            if F2R_EVIDENCE not in main_tree:
+                raise Hold("F2R_PRIOR_EVIDENCE_MISSING")
+            prior_evidence=pinned_public_file(HOST,F2R_EVIDENCE,main)
+            evidence=f2r_rollover_evidence(raw,prior_state,prior_evidence)
+            blob=hashlib.sha1(b"blob "+str(len(evidence)).encode()+b"\x00"+evidence).hexdigest()
+            if blob==main_tree[F2R_EVIDENCE]:
+                raise Hold("F2R_ROLLOVER_EVIDENCE_UNCHANGED")
+            changed[F2R_EVIDENCE]=blob
+            identity["f2r"]["completed_evidence_blob"]=blob
     return main,main_tree,changed,identity
 
 
+def rama_options(args):
+    values=[getattr(args,k,None) for k in
+            ("rama_candidate","rama_approval","rama_approval_sha256")]
+    requested=getattr(args,"rama_only",False) or getattr(args,"rama_operator_consent",False)
+    if (any(values) or requested) and not all(values):
+        raise Hold("RAMA_EXACT_APPROVAL_ARGUMENTS_REQUIRED")
+    if all(values) and not getattr(args,"rama_operator_consent",False):
+        raise Hold("RAMA_PER_RUN_OPERATOR_CONSENT_REQUIRED")
+    return values if all(values) else None
+
+
+def validated_rama_bytes(args, main, minimum):
+    """Use the existing exact-hash receiver; no model computation or rights issuance."""
+    import runpy
+    values=rama_options(args)
+    if values is None: raise Hold("RAMA_APPROVED_CANDIDATE_REQUIRED")
+    candidate,approval,approval_sha=values
+    if not re.fullmatch(r"[a-f0-9]{64}",approval_sha):
+        raise Hold("RAMA_APPROVAL_HASH_INVALID")
+    try:
+        with tempfile.TemporaryDirectory(prefix="sq_rama_release_") as tmp:
+            receiver=Path(tmp)/"receiver.py"
+            receiver.write_bytes(pinned_public_file(HOST,RAMA_RECEIVER,main))
+            ns=runpy.run_path(str(receiver))
+            old=ns["validate_state"](ns["embedded"](pinned_public_file(HOST,RAMA_TARGET,main)))
+            raw,state=ns["approved"](Path(candidate),Path(approval),approval_sha,existing_model_refresh=True)
+            if state["through"]<old["through"] or state["execution"]<old["execution"]:
+                raise Hold("RAMA_PUBLIC_CLOCK_REGRESSION")
+            if minimum and state["through"]<minimum:
+                raise Hold("RAMA_BELOW_REQUIRED_MARKET_CLOSE")
+            ident={"blob":hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\x00"+raw).hexdigest(),
+                   "sha256":hashlib.sha256(raw).hexdigest(),
+                   "approvalSha256":approval_sha,"marketThrough":state["through"],
+                   "completedThrough":state["execution"]}
+            return raw,ident
+    except Hold: raise
+    except Exception as exc:
+        raise Hold("RAMA_EXACT_RECEIVER_HOLD "+type(exc).__name__+": "+str(exc)[:160]) from exc
+
+
 def source_inputs(args):
-    """Compatibility accessor for offline source tests and reporting."""
-    return choose_current_inputs(args)
+    """Existing four-system selection plus an optional separately approved RAMA overlay."""
+    if not rama_options(args): return choose_current_inputs(args)
+    # Validate RAMA before incumbent source promotion to avoid a known early HOLD.
+    main=gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]
+    raw,rama=validated_rama_bytes(args,main,getattr(args,"expected_market_close","") or "")
+    if getattr(args,"rama_only",False):
+        selected=main
+        main_tree=tree(HOST,main)
+        updates={}
+        identity={"platform_main":main,"mode":"RAMA_ONLY"}
+    else:
+        selected,main_tree,updates,identity=choose_current_inputs(args)
+    if selected!=main or RAMA_TARGET not in main_tree or PDS_MARK not in main_tree:
+        raise Hold("RAMA_PLATFORM_BASE_CHANGED_OR_INITIAL_RELEASE_MISSING")
+    # Existing choose_current_inputs establishes the current PDS market floor.
+    floor=_market_clock_from_blob(PDS_MARK,updates.get(PDS_MARK,main_tree[PDS_MARK]))
+    if rama["marketThrough"]<floor: raise Hold("RAMA_BELOW_PDS_MARK")
+    identity["rama"]=rama
+    if main_tree[RAMA_TARGET]!=rama["blob"]:
+        updates[RAMA_TARGET]=rama["blob"]
+    return selected,main_tree,updates,identity
+
+
+def _check_paired_core(main_tree, updates):
+    # Source-owned receipts must describe one admitted portfolio version.
+    # A candidate overlay cannot activate its own admission policy.
+    cache = {}
+    def read_blob(sha):
+        if sha not in cache:
+            cache[sha] = pinned_git_blob_bytes(HOST, sha)
+        return cache[sha]
+    try:
+        return admit_paired_core(main_tree, updates, read_blob)
+    except (ValueError, KeyError, TypeError, UnicodeError) as exc:
+        raise Hold('PAIRED_CORE_ADMISSION_HOLD: '+str(exc)) from exc
 
 
 def stage(args):
     main,main_tree,updates,identity=source_inputs(args)
+    if getattr(args,"independent_only",False) and not set(updates)<=(EQUITY_PATHS|{F2R_TARGET,F2R_EVIDENCE,RAMA_TARGET}):
+        raise Hold("INDEPENDENT_ONLY_PATH_SCOPE")
+    if updates:
+        _check_paired_core(main_tree, updates)
     if not updates:
         # Explicit no-op: no PR, no new Actions and no Pages deployment.
         return None,identity,False
     ident=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()[:16]
-    branch="review/four-system-one-pages-"+ident
+    branch=("review/rama-one-pages-" if getattr(args,"rama_only",False)
+            else "review/independent-one-pages-" if getattr(args,"independent_only",False)
+            else "review/four-system-one-pages-")+ident
     matches=[x for x in open_pulls() if x["head"]["ref"]==branch]
     if len(matches)>1: raise Hold("DUPLICATE_COMBINED_RELEASE")
     if matches:
@@ -514,6 +801,11 @@ def stage(args):
             MARKER not in (combined.get("body") or "") or
             json.dumps(identity,sort_keys=True) not in (combined.get("body") or "")):
             raise Hold("EXISTING_COMBINED_REVIEW_BASE_OR_PROVENANCE_HOLD")
+        if "rama" in identity or F2R_EVIDENCE in updates or getattr(args,"independent_only",False):
+            reviewed=tree(HOST,combined["head"]["sha"])
+            actual={k:v for k,v in reviewed.items() if main_tree.get(k)!=v}
+            if actual!=updates or set(main_tree)-set(reviewed):
+                raise Hold("RAMA_EXISTING_COMBINED_REVIEW_TREE_HOLD" if "rama" in identity else "F2R_EXISTING_COMBINED_REVIEW_TREE_HOLD")
         return combined,identity,False
     if not args.stage:
         raise Hold("SOURCE_READY_NO_NEW_PR_REQUESTED")
@@ -537,22 +829,165 @@ def stage(args):
             "encoding":"base64"})
         if imported.get("sha")!=expected:
             raise Hold("F2R_PLATFORM_GIT_BLOB_IMPORT_PARITY_HOLD")
+    if F2R_EVIDENCE in updates:
+        if F2R_TARGET not in updates or identity.get("f2r",{}).get("completed_evidence_blob")!=updates[F2R_EVIDENCE]:
+            raise Hold("F2R_ATOMIC_COMPLETED_EVIDENCE_HOLD")
+        evidence=f2r_rollover_evidence(approved,pinned_public_file(HOST,F2R_TARGET,main),pinned_public_file(HOST,F2R_EVIDENCE,main))
+        expected=hashlib.sha1(b"blob "+str(len(evidence)).encode()+b"\x00"+evidence).hexdigest()
+        if expected!=updates[F2R_EVIDENCE]:
+            raise Hold("F2R_COMPLETED_EVIDENCE_BYTES_CHANGED")
+        imported=gh(f"repos/{HOST}/git/blobs","POST",{"content":base64.b64encode(evidence).decode("ascii"),"encoding":"base64"})
+        if imported.get("sha")!=expected:
+            raise Hold("F2R_COMPLETED_EVIDENCE_IMPORT_PARITY_HOLD")
+    if RAMA_TARGET in updates:
+        raw,rama=validated_rama_bytes(args,main,getattr(args,"expected_market_close","") or "")
+        if rama!=identity.get("rama") or rama["blob"]!=updates[RAMA_TARGET]:
+            raise Hold("RAMA_APPROVED_BYTES_CHANGED")
+        imported=gh(f"repos/{HOST}/git/blobs","POST",{
+            "content":base64.b64encode(raw).decode("ascii"),"encoding":"base64"})
+        if imported.get("sha")!=rama["blob"]:
+            raise Hold("RAMA_PLATFORM_GIT_BLOB_IMPORT_PARITY_HOLD")
     base_commit=gh(f"repos/{HOST}/git/commits/{main}")
     elements=[{"path":x,"mode":"100644","type":"blob","sha":sha}
               for x,sha in sorted(updates.items())]
     candidate_tree=gh(f"repos/{HOST}/git/trees","POST",
         {"base_tree":base_commit["tree"]["sha"],"tree":elements})["sha"]
     commit=gh(f"repos/{HOST}/git/commits","POST",
-        {"message":"Stage source-owned current four-system data only",
+        {"message":("Stage source-owned RAMA data only" if getattr(args,"rama_only",False)
+                    else "Stage independent source-owned updates; preserve pair" if getattr(args,"independent_only",False)
+                    else "Stage source-owned current five-system data only" if "rama" in identity
+                    else "Stage source-owned current four-system data only"),
          "tree":candidate_tree,"parents":[main]})["sha"]
     gh(f"repos/{HOST}/git/refs","POST",{"ref":"refs/heads/"+branch,"sha":commit})
     body=(MARKER+"\nPinned, current source evidence: "+json.dumps(identity,sort_keys=True)+
        "\nDRAFT: original source reviews, exact current clocks and one Pages CI "
        "MUST PASS prior to one public release. No model compute.")
     combined=gh(f"repos/{HOST}/pulls","POST",
-         {"title":"Reviewed current four-system one-Pages release "+ident,
+         {"title":("Reviewed current RAMA one-Pages release " if getattr(args,"rama_only",False)
+                   else "Reviewed independent one-Pages release " if getattr(args,"independent_only",False)
+                   else "Reviewed current five-system one-Pages release " if "rama" in identity
+                   else "Reviewed current four-system one-Pages release ")+ident,
           "head":branch,"base":"main","body":body,"draft":True})
     return combined,identity,True
+
+
+def _release_build_checks_satisfied(builds):
+    """Require a completed successful build; ignore only superseded SKIPPED copies.
+
+    Multiple pull_request runs may attach same-name build checks to one commit.
+    A skipped duplicate is neither a successful build nor a veto when another
+    completed build is SUCCESS. Pending, failed, cancelled, or unknown checks
+    must never authorize publication.
+    """
+    return (bool(builds)
+        and all(x.get("status")=="completed" and
+                x.get("conclusion") in ("success","skipped") for x in builds)
+        and any(x.get("conclusion")=="success" for x in builds))
+
+
+PAGES_WORKFLOW="deploy-pages.yml"
+PAGES_TRIGGER_GRACE_SECONDS=120
+PAGES_REQUIRED_DEPLOY_STEPS={
+    "Deploy to GitHub Pages",
+    "Verify live 4-system data bytes and source evidence (read-only)",
+    "Verify RAMA public artifact byte parity (read-only)",
+    "Public desktop/mobile browser QA after actual deployment",
+}
+
+
+def pages_runs(commit):
+    result=gh(f"repos/{HOST}/actions/workflows/{PAGES_WORKFLOW}/runs"
+              f"?head_sha={commit}&per_page=30")
+    rows=result.get("workflow_runs")
+    if not isinstance(rows,list) or len(rows)>=30 or result.get("total_count",len(rows))>len(rows):
+        raise Hold("PAGES_RUN_CENSUS_INCOMPLETE")
+    return [x for x in rows if x.get("head_sha")==commit and
+            x.get("event") in ("push","workflow_dispatch")]
+
+
+def pages_certified(run,commit):
+    if run.get("head_sha")!=commit or run.get("status")!="completed" or run.get("conclusion")!="success":
+        raise Hold("PAGES_DEPLOY_OR_POSTDEPLOY_QA_FAILED")
+    result=gh(f"repos/{HOST}/actions/runs/{run['id']}/jobs?per_page=100")
+    jobs=result.get("jobs")
+    if not isinstance(jobs,list) or len(jobs)>=100 or result.get("total_count",len(jobs))>len(jobs):
+        raise Hold("PAGES_JOB_CENSUS_INCOMPLETE")
+    for name in ("build","deploy"):
+        exact=[x for x in jobs if x.get("name")==name]
+        if len(exact)!=1 or exact[0].get("status")!="completed" or exact[0].get("conclusion")!="success":
+            raise Hold("PAGES_REQUIRED_JOB_NOT_CERTIFIED:"+name)
+        if name=="deploy":
+            steps=exact[0].get("steps",[])
+            if any(len([x for x in steps if x.get("name")==step and
+                        x.get("conclusion")=="success"])!=1 for step in PAGES_REQUIRED_DEPLOY_STEPS):
+                raise Hold("PAGES_REQUIRED_DEPLOY_STEPS_NOT_CERTIFIED")
+    return {"status":"PAGES_PUBLIC_AND_BROWSER_QA_PASS","commit":commit,
+            "run":run["id"],"event":run["event"]}
+
+
+def certify_independent_no_change(commit):
+    """Reuse an exact deployed ancestor only across these two non-site files.
+    Never dispatch, skip an unsuccessful run, or accept a changed site tree.
+    """
+    ignored={"scripts/one-click-four-system-release.py",
+             "scripts/test-one-click-four-system-release.py"}
+    current_tree=tree(HOST,commit)
+    candidate=commit
+    for _ in range(5):
+        runs=pages_runs(candidate)
+        if runs:
+            if len(runs)!=1:
+                raise Hold("INDEPENDENT_NO_CHANGE_DEPLOYMENT_NOT_CERTIFIED")
+            result=pages_certified(runs[0],candidate)
+            return {**result,"current_main":commit,
+                    "site_tree_equivalent":candidate!=commit}
+        obj=gh(f"repos/{HOST}/git/commits/{candidate}")
+        parents=obj.get("parents",[])
+        if len(parents)!=1 or not HEX40.fullmatch(parents[0].get("sha","")):
+            break
+        candidate=parents[0]["sha"]
+        prior=tree(HOST,candidate)
+        delta={k for k in set(current_tree)|set(prior)
+               if current_tree.get(k)!=prior.get(k)}
+        if not delta<=ignored:
+            break
+    raise Hold("INDEPENDENT_NO_CHANGE_DEPLOYMENT_NOT_CERTIFIED")
+
+
+def wait_for_pages(commit,wait_seconds,*,clock=None,pause=None):
+    """Only the fresh, approved merge may invoke this one-shot fallback.
+
+    Do not dispatch on an existing/pending/failed run, ambiguous API response,
+    changed main, or an old no-change request. An audit-only run cannot certify
+    deployment. A late push can race the fallback; never initiate a second one.
+    """
+    if not HEX40.fullmatch(commit):raise Hold("PAGES_MERGE_SHA_INVALID")
+    clock=clock or time.monotonic;pause=pause or time.sleep
+    start=clock();deadline=start+wait_seconds
+    dispatched=False
+    def lease():
+        if gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]!=commit:
+            raise Hold("PAGES_MAIN_CHANGED_AFTER_MERGE")
+    while clock()<deadline:
+        lease()
+        runs=pages_runs(commit)
+        if len(runs)>1:raise Hold("PAGES_MULTIPLE_EXACT_RUNS_REVIEW_REQUIRED")
+        if runs:
+            if runs[0].get("status")=="completed":
+                result=pages_certified(runs[0],commit);lease();return result
+        elif not dispatched and clock()-start>=PAGES_TRIGGER_GRACE_SECONDS:
+            # Recheck absence and main immediately before the single normal
+            # workflow dispatch. No new PR/commit or redundant retry.
+            lease()
+            if not pages_runs(commit):
+                dispatched=True
+                print("PAGES_MISSING_PUSH_TRIGGER_FALLBACK "+commit,flush=True)
+                gh(f"repos/{HOST}/actions/workflows/{PAGES_WORKFLOW}/dispatches",
+                   "POST",{"ref":"main","inputs":{"audit_only":"false"}})
+                lease()
+                deadline=max(deadline,clock()+wait_seconds)
+        pause(15)
+    raise Hold("PAGES_POSTDEPLOY_QA_NOT_YET_CERTIFIED")
 
 
 def publish(args,combined):
@@ -582,29 +1017,33 @@ def publish(args,combined):
         if any(x.get("conclusion") in ("failure","cancelled","timed_out",
                                       "action_required") for x in run):
             raise Hold("RELEASE_CI_FAILURE")
-        if builds and all(x["status"]=="completed" and
-                          x["conclusion"]=="success" for x in builds):
+        if _release_build_checks_satisfied(builds):
             break
         time.sleep(15)
     else: raise Hold("RELEASE_CI_UNCONFIRMED_NO_MERGE")
+    # Recheck the exact approved head against the current main tree immediately
+    # before publication, including existing combined review reuse.
+    if gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"] != main:
+        raise Hold('PAIRED_CORE_RELEASE_BASE_CHANGED')
+    base_tree = tree(HOST, main)
+    proposed_tree = tree(HOST, head)
+    if set(base_tree) - set(proposed_tree):
+        raise Hold('PAIRED_CORE_RELEASE_TREE_DELETIONS')
+    delta={k:v for k,v in proposed_tree.items() if base_tree.get(k)!=v}
+    if getattr(args,"independent_only",False) and not set(delta)<=(EQUITY_PATHS|{F2R_TARGET,F2R_EVIDENCE,RAMA_TARGET}):
+        raise Hold("INDEPENDENT_PREMERGE_PATH_SCOPE")
+    _check_paired_core(base_tree,delta)
+    try:
+        check_f2r_evidence_transition(base_tree, proposed_tree,
+            lambda sha:pinned_git_blob_bytes(HOST,sha))
+    except (KeyError,ValueError,TypeError,UnicodeError) as exc:
+        raise Hold('F2R_PREMERGE_EVIDENCE_HOLD: '+str(exc)) from exc
     merged=gh(f"repos/{HOST}/pulls/{combined['number']}/merge","PUT",
               {"sha":head,"merge_method":"squash",
                "commit_title":"Publish approved four-system Pages release"})
     if not merged.get("merged"): raise Hold("GITHUB_REFUSED_APPROVED_MERGE")
     commit=merged["sha"]
-    end=time.monotonic()+args.wait_seconds
-    while time.monotonic()<end:
-        runs=gh(f"repos/{HOST}/actions/workflows/deploy-pages.yml/runs"+
-                f"?head_sha={commit}&per_page=30").get("workflow_runs",[])
-        exact=[x for x in runs if x.get("head_sha")==commit and
-               x.get("event")=="push"]
-        if len(exact)==1 and exact[0]["status"]=="completed":
-            if exact[0]["conclusion"]!="success":
-                raise Hold("PAGES_DEPLOY_OR_POSTDEPLOY_QA_FAILED")
-            return {"status":"PAGES_PUBLIC_AND_BROWSER_QA_PASS",
-                    "commit":commit,"run":exact[0]["id"]}
-        time.sleep(15)
-    raise Hold("PAGES_POSTDEPLOY_QA_NOT_YET_CERTIFIED")
+    return wait_for_pages(commit,args.wait_seconds)
 
 
 def assert_standing_operator_authority():
@@ -631,10 +1070,18 @@ def main():
     p.add_argument("--standing-operator-consent",action="store_true",
                    help="Existing one-button Y authorizes routine release under ACTIVE owner policy")
     p.add_argument("--approved-head",default="")
+    p.add_argument("--rama-candidate",type=Path)
+    p.add_argument("--rama-approval",type=Path)
+    p.add_argument("--rama-approval-sha256")
+    p.add_argument("--rama-operator-consent",action="store_true")
+    p.add_argument("--rama-only",action="store_true")
+    p.add_argument("--independent-only",action="store_true",help="Update only eligible independent strategies; preserve incumbent ADAA/PDS")
     p.add_argument("--wait-seconds",type=int,default=900)
     p.add_argument("--expected-market-close",default="",
                    help="Source-owned PDS validated completed US market close")
     a=p.parse_args()
+    if a.independent_only and (a.rama_only or not a.expected_market_close):
+        p.error("independent-only requires an explicit market close and is not RAMA-only")
     if a.publish and not a.stage:
         p.error("publishing requires --stage")
     if a.approved_head and not HEX40.fullmatch(a.approved_head):
@@ -643,6 +1090,17 @@ def main():
     try:
         combined,identity,created=stage(a)
         if combined is None:
+            if a.independent_only and a.publish:
+                commit=identity["platform_main"]
+                if gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]!=commit:
+                    raise Hold("INDEPENDENT_NO_CHANGE_MAIN_CHANGED")
+                result=certify_independent_no_change(commit)
+                if gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]!=commit:
+                    raise Hold("INDEPENDENT_NO_CHANGE_MAIN_CHANGED")
+                print(json.dumps({"status":"INDEPENDENT_NO_CHANGE_EXISTING_DEPLOYMENT_CERTIFIED",
+                      "provenance":identity,"existing_deployment":result,
+                      "public_deployment":False,"actions_dispatched":False},sort_keys=True))
+                return 0
             print(json.dumps({"status":"NO_CHANGE_ALREADY_PUBLISHED",
                   "provenance":identity,"model_refreshed":False,
                   "actions_dispatched":False,"public_deployment":False},sort_keys=True))
@@ -651,7 +1109,11 @@ def main():
                 "head":combined["head"]["sha"],"created":created,
                 "provenance":identity,"public_deployment":False}
         if a.publish:
-            if a.standing_operator_consent:
+            if a.rama_only:
+                rama_options(a)
+                a.approved_head=combined["head"]["sha"]
+                print("RAMA_PER_RUN_OWNER_SCOPE "+a.approved_head,flush=True)
+            elif a.standing_operator_consent:
                 assert_standing_operator_authority()
                 a.approved_head=combined["head"]["sha"]
                 print("STANDING_OWNER_SCOPE_WITH_ONE_OPERATOR_CONFIRMATION "+

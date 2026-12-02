@@ -8,6 +8,8 @@ import re
 import sys
 import zipfile
 from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -21,12 +23,130 @@ def need(rel: str, *tokens: str) -> str:
             raise RuntimeError(f"{rel}: missing contract token: {token}")
     return s
 
+def audit_built_links(root: Path, *, probe_external: bool = False) -> None:
+    """Exhaustive static first-party destination and fragment audit."""
+    class Page(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.ids = set()
+            self.anchors = []
+            self.current = None
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if a.get("id"):
+                self.ids.add(a["id"])
+            if tag == "a":
+                if a.get("name"):
+                    self.ids.add(a["name"])
+                if a.get("href") is not None:
+                    self.current = [a["href"], a.get("class", "").split(), ""]
+                    self.anchors.append(self.current)
+
+        def handle_data(self, data):
+            if self.current is not None:
+                self.current[2] += data
+
+        def handle_endtag(self, tag):
+            if tag == "a":
+                self.current = None
+
+    origin = "https://research.slackquant.com"
+    pages = {}
+    for file in root.rglob("*.html"):
+        page = Page()
+        page.feed(file.read_text(encoding="utf-8-sig"))
+        pages[file] = page
+    urls, external, failures = set(), set(), []
+    for file, page in pages.items():
+        route = "/" + file.relative_to(root).as_posix()
+        if route.endswith("/index.html"):
+            route = route[:-10]
+        for href, classes, label in page.anchors:
+            if ("ext" in classes and "↗" in label) or "↗ ↗" in label:
+                failures.append(f"duplicate arrow: {route} {label.strip()}")
+            u = urlsplit(urljoin(origin + route, href.strip()))
+            urls.add(u.geturl())
+            if u.scheme not in ("http", "https"):
+                continue
+            if u.netloc != "research.slackquant.com":
+                external.add(u.geturl())
+                continue
+            target = root / unquote(u.path).lstrip("/")
+            candidates = [target, target / "index.html"]
+            if target.suffix == "":
+                candidates.append(target.with_suffix(".html"))
+            dest = next((f for f in candidates if f.is_file()), None)
+            if dest is None:
+                failures.append(f"missing destination: {route} -> {u.geturl()}")
+            elif u.fragment and dest in pages and unquote(u.fragment) not in pages[dest].ids:
+                failures.append(f"missing fragment: {route} -> {u.geturl()}")
+    print(f"STATIC_LINK_AUDIT pages={len(pages)} unique_links={len(urls)} external_inventory={len(external)} failures={len(failures)}")
+    if probe_external:
+        # One bounded, read-only network sweep of each distinct public destination.
+        # Do not treat a publisher's anti-bot response as a broken citation or rewrite URLs.
+        from concurrent.futures import ThreadPoolExecutor
+        from collections import Counter
+        from urllib.request import Request, urlopen
+        from urllib.error import HTTPError
+        def probe(url):
+            def attempt(method):
+                req = Request(url, method=method, headers={"User-Agent": "SlackQuant-LinkAudit/1.0", "Range": "bytes=0-1023"})
+                try:
+                    with urlopen(req, timeout=8) as response:
+                        return response.status, response.geturl(), ""
+                except HTTPError as exc:
+                    return exc.code, exc.geturl(), ""
+                except Exception as exc:
+                    return None, url, type(exc).__name__
+            status, final, error = attempt("HEAD")
+            if status in (403, 405, 406, 501):
+                status, final, error = attempt("GET")
+            if status is not None and 200 <= status < 400:
+                result = "HTTP_REACHABLE"
+            elif status in (404, 410):
+                result = "MISSING_CANDIDATE"
+            elif status in (401, 403, 429, 451):
+                result = "ACCESS_RESTRICTED"
+            else:
+                result = "UNVERIFIED"
+            return dict(url=url, final_url=final, status=status, disposition=result, error=error)
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            external_results = list(pool.map(probe, sorted(external)))
+        counts = Counter(x["disposition"] for x in external_results)
+        for item in external_results:
+            print("EXTERNAL_LINK " + json.dumps(item, ensure_ascii=True))
+        print("EXTERNAL_LINK_SUMMARY " + json.dumps(dict(total=len(external_results), **counts), sort_keys=True))
+        if any(x["disposition"] != "HTTP_REACHABLE" for x in external_results):
+            print("EXTERNAL_LINK_REVIEW_OPEN: inspect unavailable destinations before overall link acceptance.")
+    else:
+        print("External destinations inventoried; HTTP availability requires separate hosted checks.")
+    if failures:
+        raise RuntimeError("Built link audit:\n" + "\n".join(failures))
+
+
 def main() -> int:
     require_build = "--require-build" in sys.argv[1:]
+    from paired_core_admission import (PUBLIC_MODEL_POLICY, POLICY, ADAA_SNAPSHOT,
+        KEY, check_public_model_policy, git_blob_id)
+    if (ROOT / PUBLIC_MODEL_POLICY).is_file() and not (ROOT / POLICY).exists() and b'"'+KEY.encode()+b'"' in (ROOT / ADAA_SNAPSHOT).read_bytes():
+        scope={p.relative_to(ROOT).as_posix() for root in ('public/assets/systems/adaa','public/assets/systems/pds','public/data/systems/adaa','public/data/systems/pds') for p in (ROOT / root).rglob('*') if p.is_file()}
+        scope.update((PUBLIC_MODEL_POLICY,'src/data/pdsCanonicalSummary.ts','src/data/pdsPublicSnapshot.ts'))
+        pins=json.loads((ROOT / PUBLIC_MODEL_POLICY).read_text(encoding='utf-8'))['initial_blobs']
+        blobs={}
+        for p in scope:
+            raw=(ROOT / p).read_bytes()
+            if git_blob_id(raw)!=pins.get(p) and git_blob_id(raw.replace(b'\r\n',b'\n'))==pins.get(p):
+                raw=raw.replace(b'\r\n',b'\n')
+            blobs[p]=(git_blob_id(raw),raw)
+        by_sha={v[0]:v[1] for v in blobs.values()}
+        check_public_model_policy({p:v[0] for p,v in blobs.items()},by_sha.__getitem__)
+        print("PAIRED_PUBLIC_MODEL_SNAPSHOT_PASS")
+
 
     expected_research_slugs = {
         "adaa", "protection-patience", "price-macro-decision", "beyond-average-accuracy",
-        "second-opinion-portfolio", "equity-alpha", "momentum-market-regularity"
+        "second-opinion-portfolio", "equity-alpha", "momentum-market-regularity", "rama", "mvar"
     }
     research = need(
         "src/data/research.ts",
@@ -42,6 +162,28 @@ def main() -> int:
             f"expected={sorted(expected_research_slugs)} found={research_slugs}"
         )
 
+    # MVAR standalone study has its own confirmed SSRN record, not the model-adoption study.
+    mvar = research.split('slug: "mvar"', 1)[1].split('slug: "beyond-average-accuracy"', 1)[0]
+    for token in ('investmentTrack: "strategy"', 'ssrnId: "7770281"', 'abstract_id=7770281', 'operationalDashboard: "/systems/mvar/dashboard/"'):
+        if token not in mvar: raise RuntimeError("MVAR research identity missing: " + token)
+    need("src/app/research/mvar/page.tsx", "ResearchPaperHero", "16.85", "17.01", "13.42", "12.43", "25 bp", "10 bp", "MethodsUsed", "CitationBox", "independent out-of-sample")
+    need("src/app/systems/f2r/page.tsx", "STRATEGY RESEARCH", "Multi-View Asset Rotation (MVAR)", "View Research →", "/research/second-opinion-portfolio/")
+    need("src/data/systems.ts", 'relatedResearch: "/research/mvar/"', 'ssrnId: "7770281"')
+    # RAMA identity and frozen research versus operational model separation.
+    rama = research.split('slug: "rama"', 1)[1].split('slug: "beyond-average-accuracy"', 1)[0]
+    for token in ('investmentTrack: "strategy"', 'ssrnId: "7757240"', 'title: "Threefold Asset Allocation (TFAA)"'):
+        if token not in rama: raise RuntimeError("RAMA research identity missing: " + token)
+    need("src/app/research/rama/page.tsx", "ResearchPaperHero", "9.44%", "12.58%", "25 bp", "no independent out-of-sample test", "PeerRiskFigure", "Mature-period matched sizing controls", "MethodsUsed researchSlug={item.slug}")
+    need("src/app/systems/rama/page.tsx", "getSystem", "36 monthly returns", "10 bp", "data-sq-dashboard-app", "getRamaEvidence()", "Completed Model Performance", "LivePerformanceChart", "LiveMonthlyReturnsChart", "Recent Completed Monthly Returns", 'MethodsUsed researchSlug="rama-system"')
+    for rel in ("src/app/research/rama/page.tsx", "src/app/systems/rama/page.tsx"):
+        need(rel, 'rama-detail-layout', 'repro-links documentation-artifacts', 'TFAA Public Dashboard', 'artifact-kicker', 'artifact-action')
+    need("src/app/globals.css", ".rama-detail-layout .body-copy + .documentation-artifacts", ".rama-detail-layout .rama-universe-table")
+    need("src/lib/ramaEvidence.ts", "public/assets/systems/rama/index.html", "RAMA_PUBLIC_WORKSPACE_V1", "SLACKQUANT_LIVE_BILATERAL_10BP_PER_SIDE_V1", "calendarPerformance", "cal.monthly.slice(-12)", "holdingCompletedThrough:d.execution", "calendar month native parity")
+    need("src/data/systems.ts", 'relatedResearch: "/research/tfaa/"')
+    rama_registry = need("src/data/systems.ts").split('slug: "rama"',1)[1].split('slug: "equity-alpha"',1)[0]
+    if 'status: "Public live"' not in rama_registry: raise RuntimeError("RAMA hosted service status mismatch")
+    need("src/app/systems/page.tsx", "rama: getRamaEvidence().completedThrough")
+    need("src/components/SystemCard.tsx", 'item.evidenceLabel === "Working Paper"', 'Working Paper (SSRN)')
     # Momentum Foundation is public working-paper research, not peer-reviewed journal publication.
     momentum_page = need(
         "src/app/research/momentum-market-regularity/page.tsx",
@@ -66,7 +208,7 @@ def main() -> int:
         asset_path = ROOT / "public" / "research" / "momentum" / asset
         if not asset_path.is_file() or b"<svg" not in asset_path.read_bytes()[:500]:
             raise RuntimeError(f"Missing public source-verified Momentum SVG: {asset}")
-    if "selectedEvidence:" not in momentum_record or "zenodo.24047812" not in momentum_record:
+    if "selectedEvidence:" not in momentum_record or "zenodo.24268624" not in momentum_record:
         raise RuntimeError("Momentum exhibit metadata or separate software archive link missing")
 
 
@@ -74,8 +216,8 @@ def main() -> int:
     equity_paper = need(
         "src/app/research/equity-alpha/page.tsx",
         'getResearch("equity-alpha")',
-        'href: "/systems/equity-alpha/"',
-        'href="/dashboards/equity-alpha/"',
+        "<ResearchPaperHero item={item} />",
+        "href={item.links.operationalDashboard}",
         "Published Evidence",
         "31 August 2026",
         "What Each Additional Layer Changes",
@@ -87,13 +229,12 @@ def main() -> int:
         'aria-label="Published Equity Alpha component contribution comparison"',
     )
     equity_research = research.split('slug: "equity-alpha"', 1)[1].split('slug: "momentum-market-regularity"', 1)[0]
-    for required in ("7622538", "October 2026", 'status: "Public Working Paper"'):
+    for required in ("7622538", "Revised 1 December 2026", 'investmentTrack: "strategy"', 'investmentTrackLabel: "Strategy Research"', 'title: "Global Equity Alpha"', 'subtitle: "A Multi-Engine Approach to ETF Portfolio Construction"', 'status: "Public Working Paper"'):
         if required not in equity_research:
             raise RuntimeError(f"Equity Alpha published paper binding missing: {required}")
     if "github:" in equity_research or "archivalRelease:" in equity_research:
         raise RuntimeError("Equity Alpha must not invent a public replication or archive")
-    if "/systems/equity-alpha/" not in equity_paper:
-        raise RuntimeError("Equity Alpha research-to-system link missing")
+    need("src/data/systems.ts", 'relatedResearch: "/research/equity-alpha/"')
     if 'affiliation: "Graduate School of Computing, Yonsei University"' not in equity_research:
         raise RuntimeError("Equity Alpha author affiliation must match published paper")
     need("src/data/methods.ts", '"equity-alpha": [', '"equity-alpha-system": [')
@@ -107,7 +248,7 @@ def main() -> int:
         raise RuntimeError("Equity Alpha research/system separation missing")
 
 
-    expected_system_slugs = {"pds", "adaa", "f2r", "equity-alpha", "scenario-stress-lab"}
+    expected_system_slugs = {"pds", "adaa", "f2r", "rama", "equity-alpha", "scenario-stress-lab"}
     systems = need(
         "src/data/systems.ts",
         *[f'slug: "{slug}"' for slug in sorted(expected_system_slugs)],
@@ -159,8 +300,9 @@ def main() -> int:
         'item.stream === "investment" && item.featured',
         "investmentFeatured.ssrnId",
         "investmentFeatured.researchQuestion",
-        "Open SSRN Record",
-        'href="/systems/equity-alpha/"',
+        "Working Paper (SSRN)",
+        "getRelatedSystem(investmentFeatured.slug)",
+        "relatedFeaturedSystem.slug",
         'Explore Academic Research',
         'href="/research/#academic-research-heading"',
         '{[...researchItems].reverse().map((item) => (',
@@ -202,7 +344,7 @@ def main() -> int:
     equity_alpha = need(
         "src/app/systems/equity-alpha/page.tsx",
         "Open Dashboard ↗",
-        "Three independent decision layers, one unified portfolio",
+        "Three distinct decision layers, one unified portfolio",
         "Primary alpha engine",
         "Regional Momentum Allocation",
         "Selective Alpha",
@@ -240,7 +382,7 @@ def main() -> int:
     )
     need(
         "src/app/systems/page.tsx",
-        "Three-layer system architecture",
+        "System architecture",
         "Clear roles. Distinct strategy domains.",
         "Multi-Asset Strategies",
         "Equity Alpha Strategies",
@@ -305,9 +447,7 @@ def main() -> int:
         raise RuntimeError("Equity Alpha reader page must not expose an internal-style Public Scope section")
     need(
         "src/components/ExternalLinkPolicy.tsx",
-        '"/systems/pds/dashboard/"',
-        '"/systems/adaa/dashboard/"',
-        '"/dashboards/equity-alpha/"',
+        "getFirstPartyDashboardPaths()",
         'anchor.dataset.sqDashboardApp === "true"',
         'secureNewTabAnchor(anchor)',
     )
@@ -329,7 +469,7 @@ def main() -> int:
     )
     need(
         "src/components/ResearchPaperHero.tsx",
-        "Open SSRN Record",
+        "Working Paper (SSRN)",
         "Replication Repository",
         "Research Dashboard",
         "paper-hero-actions",
@@ -347,21 +487,21 @@ def main() -> int:
             raise RuntimeError(f"bespoke research-detail hero remains: {rel}")
     need(
         "src/app/research/adaa/page.tsx",
-        'label: "ADAA System"',
+        "<ResearchPaperHero item={item} />",
     )
     need(
         "src/app/research/price-macro-decision/page.tsx",
-        'label: "F2R System"',
+        'relatedSystem={{ href: "/systems/mvar/", label: "Related MVAR System" }}',
     )
     need(
         "src/app/research/second-opinion-portfolio/page.tsx",
-        'label: "F2R System"',
-        "10.5281/zenodo.22750810",
+        "<ResearchPaperHero item={item} />",
+        "10.5281/zenodo.23448501",
     )
     need(
         "src/data/research.ts",
         'ssrnId: "7460378"',
-        'https://doi.org/10.5281/zenodo.22750810',
+        'https://doi.org/10.5281/zenodo.23448501',
     )
     # F2R_MODEL_ADOPTION_SELECTED_EXHIBITS_GATE_V1
     need(
@@ -397,13 +537,15 @@ def main() -> int:
         "canonicalWording.pds.fxImplementationKicker",
         "canonicalWording.pds.adaptiveRiskMeta",
         "Current Active Core",
-        "ADAA + F2R",
+        "const providerLabel = state.coreProviders.join",
+        "{providerLabel}",
+        "assertPdsCoreSummary(version, state)",
         "Dynamic FX Overlay",
         "Recent Completed Monthly Returns",
         "Live Completed Performance",
         "Latest 12 completed holding months · {rows[0].holdingMonth} → {rows[rows.length - 1].holdingMonth}",
         "Adaptive history note:",
-        "The cutoff is a provenance boundary, not the end of the performance series",
+        "Subsequent observations use the same Adaptive risk-control model without retraining.",
         "the PDS dashboard shows the current decision",
         "Research review & portfolio admission",
     )
@@ -411,7 +553,7 @@ def main() -> int:
         if forbidden in pds:
             raise RuntimeError(f"PDS platform landing regression: {forbidden}")
     for required in (
-        "portfolio integration, adaptive risk control, and monitoring at the system level.",
+        "Adaptive risk control and currency exposure.",
         "the PDS dashboard shows the current decision",
     ):
         if required not in pds:
@@ -439,7 +581,9 @@ def main() -> int:
         "src/app/systems/page.tsx",
         'import { pdsCanonicalSummary } from "@/data/pdsCanonicalSummary";',
         "pdsCanonicalSummary.markThrough",
-        "Operational data through",
+        "pdsCanonicalSummary.completedThrough",
+        "Completed through",
+        "Market data through",
     )
     # PDS_LEGACY_READER_NO_IMPORT_GATE_V1
     legacy_snapshot = need(
@@ -466,13 +610,13 @@ def main() -> int:
     public_dashboard = need(
         "public/assets/systems/pds/Portfolio_Decision_System_Public.html",
         "window.PDS_PUBLIC_SURFACE=true",
-        "PM Cockpit",
+        "Portfolio Decision System",
         "<h2>Adaptive</h2>",
         "<h2>Preview</h2>",
         "<h2>FX</h2>",
         "<h2>Performance</h2>",
         "<h2>Portfolio</h2>",
-        "Latest admissible FX observation",
+        "FX observation",
     )
     for forbidden in ("DELAYED PUBLIC", "_LOCAL_PRIVATE_DATA", "_LOCAL_RUNTIME", "_LOCAL_CACHE", "MACRO_FORECAST_ALLOCATION", "MFA_PRICE_ONLY", "Latest raw FX observation"):
         if forbidden.casefold() in public_dashboard.casefold():
@@ -484,19 +628,22 @@ def main() -> int:
     # F2R_CURRENT_ARCHITECTURE_GATE_V2_1
     f2r = need(
         "src/app/systems/f2r/page.tsx",
+        "Multi-View Asset Rotation (MVAR)",
         "Conventional supervised models and Chronos-2 produce distinct forecasts",
         "Heterogeneous forecasts, one common ranking process",
         "Public disclosure names the forecasting technologies and the decision architecture.",
         "Live operational evidence",
         "Live Completed Performance",
-        "Updated with each F2R release.",
+        "Updated with each MVAR release.",
         "Performance boundary:",
         "LivePerformanceChart",
         "Recent 12 completed months",
-        "Frozen research snapshot",
+        "Historical research evidence",
         "f2rPublishedEvidence",
         "/resources/systems/f2r/F2R_System_Documentation_v2.1.pdf",
-        "System Documentation ↗",
+        "Previous System Documentation (v2.1) ↗",
+        "/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf",
+        "System Documentation (v3.0) ↗",
     )
     for forbidden in ("252-session", "C3_REX_SCORE_CHRONOS20", "C3_REX", "exact contribution weight"):
         if forbidden in f2r:
@@ -505,8 +652,8 @@ def main() -> int:
         "src/data/systemEvidence.ts",
         "112 historical signal dates · March 2017 → June 2026",
         "Research performance path · May 1, 2017 → August 3, 2026",
-        "not a live F2R performance period",
-        "current Official, Preview, and completed production performance",
+        "not the current MVAR performance record",
+        "See the MVAR dashboard for current targets and historical model returns.",
     )
     # LIVE_EVIDENCE_CANONICAL_PROVIDER_PATH_GATE_V1
     live_sync = need(
@@ -557,10 +704,24 @@ def main() -> int:
         if payload.get("schema") != "SLACKQUANT_LIVE_EVIDENCE_V1" or payload.get("system") != expected_system:
             raise RuntimeError(f"{expected_system} live evidence schema/system mismatch")
         if slug == "adaa":
-            if payload.get("primaryLabel") != "ADAA Core + Dynamic FX" or payload.get("benchmarkLabel") != "ADAA Core":
-                raise RuntimeError("ADAA live evidence must present Core + Dynamic FX as primary and ADAA Core as the direct comparison")
-            if payload.get("referenceLabel") != "60/40 SPY/IEF" or not (payload.get("metrics") or {}).get("reference"):
-                raise RuntimeError("ADAA live evidence must retain 60/40 SPY/IEF as a metrics-only secondary reference")
+            # Bind evidence identity to the actual admitted snapshot and PDS
+            # mirror, not a textual label alone. Preserve legacy checks.
+            from paired_core_admission import KEY, check_adaa_v2_snapshot
+            snap_text = need("public/assets/systems/adaa/snapshot.js")
+            match = re.fullmatch(r'\s*window\.ADAA_SNAPSHOT\s*=\s*(\{.*\})\s*;\s*', snap_text, re.S)
+            if match is None:
+                raise RuntimeError("ADAA public snapshot parse failed")
+            snap = json.loads(match.group(1))
+            line = snap["snapshot_meta"].get(KEY)
+            if line is not None or KEY in receipt:
+                if not isinstance(line, dict) or line != receipt.get(KEY):
+                    raise RuntimeError("ADAA/PDS public evidence lineage mismatch")
+                check_adaa_v2_snapshot(snap, payload, line)
+            else:
+                if payload.get("primaryLabel") != "ADAA Core + Dynamic FX" or payload.get("benchmarkLabel") != "ADAA Core":
+                    raise RuntimeError("ADAA live evidence must present Core + Dynamic FX as primary and ADAA Core as the direct comparison")
+                if payload.get("referenceLabel") != "60/40 SPY/IEF" or not (payload.get("metrics") or {}).get("reference"):
+                    raise RuntimeError("ADAA live evidence must retain 60/40 SPY/IEF as a metrics-only secondary reference")
         completed = str(payload.get("completedThrough", ""))
         support_end = str(payload.get("supportEnd", ""))
         if not completed or completed != support_end:
@@ -603,10 +764,13 @@ def main() -> int:
         "Core + Dynamic FX CAGR",
         "ADAA Core + Dynamic FX",
         "60/40 SPY/IEF",
-        "Frozen research snapshot",
-        "adaaPublishedEvidence",
-        "not the exact construction",
-        "Before release, ADAA refreshes its market and FX inputs",
+        "For historical research results, including the seven-strategy extension",
+        "ADAA Foundation Research page",
+        "IntegratedPortfolioMap components={version.integrated ? version.components : undefined}",
+        "Seven constituent strategies.",
+        "Before release, ADAA refreshes its",
+        "market and FX inputs",
+        "market inputs",
         "The public dashboard then displays that prepared state",
         "it does not rerun the strategy or fetch source",
         "data during a public session",
@@ -636,14 +800,14 @@ def main() -> int:
         "ADAA practitioner gross CAGR",
         "Selected hybrid CAGR",
         "58 / 112",
-        "retrospective technology counterfactual",
+        "These retrospective comparisons belong to the model-adoption study",
     )
 
     need(
         "src/app/systems/pds/page.tsx",
         "PDS Core, Adaptive Risk Control, and Dynamic FX",
         "Chronos-2 pretrained time-series forecasting",
-        "ADAA and F2R are the strategy systems currently admitted to the Active Core.",
+        "The current Core combines ADAA and MVAR.",
     )
 
     # Methods mirror.
@@ -714,6 +878,9 @@ def main() -> int:
             "out/systems/equity-alpha/index.html",
             "out/research/equity-alpha/index.html",
             "out/research/momentum-market-regularity/index.html",
+            "out/research/rama/index.html",
+            "out/research/mvar/index.html",
+            "out/systems/rama/index.html",
             "out/dashboards/equity-alpha/index.html",
             "out/dashboards/equity-alpha/assets/app.js",
             "out/dashboards/equity-alpha/assets/styles.css",
@@ -727,18 +894,52 @@ def main() -> int:
         for rel in required_out:
             if not (ROOT / rel).is_file():
                 raise RuntimeError(f"built route/artifact missing: {rel}")
+        # All four peer destinations must survive static export; RAMA's
+        # operational link is conditional on the qualified public artifact.
+        for rel in ("out/index.html", "out/research/index.html", "out/systems/index.html", "out/about/index.html", "out/quantum/index.html", "out/research/rama/index.html", "out/systems/rama/index.html"):
+            rendered = (ROOT / rel).read_text(encoding="utf-8-sig")
+            if 'href="/quantum/"' not in rendered or "Quantum Lab" not in rendered:
+                raise RuntimeError(f"built Quantum Lab navigation missing: {rel}")
+        if (ROOT / "src/app/systems/rama/dashboard/page.tsx").is_file():
+            dashboard_href = 'href="/systems/tfaa/dashboard/"'
+            for rel in ("out/research/rama/index.html", "out/systems/rama/index.html", "out/systems/index.html"):
+                rendered = (ROOT / rel).read_text(encoding="utf-8-sig")
+                tags = re.findall(r"<a\b[^>]*>", rendered)
+                if not any(dashboard_href in tag and 'data-sq-dashboard-app="true"' in tag and 'target="_blank"' in tag for tag in tags):
+                    raise RuntimeError(f"built RAMA dashboard link missing or not marked: {rel}")
+            for rel in ("out/research/rama/index.html", "out/systems/rama/index.html"):
+                rendered = (ROOT / rel).read_text(encoding="utf-8-sig")
+                # The linked-card variant needs its shared layout container; its
+                # inline spans have no independent vertical styling.
+                groups = re.findall(r'<div\b[^>]*class="[^"]*repro-links documentation-artifacts[^"]*"[^>]*>(.*?)</div>', rendered, re.S)
+                if not any(group.count('class="artifact-kicker"') == 2
+                           and group.count('class="artifact-action"') == 2
+                           and "TFAA Public Dashboard" in group for group in groups):
+                    raise RuntimeError(f"built RAMA documentation-card structure missing: {rel}")
+            for rel in ("out/systems/rama/dashboard/index.html", "out/assets/systems/rama/index.html"):
+                if not (ROOT / rel).is_file():
+                    raise RuntimeError(f"built RAMA dashboard artifact missing: {rel}")
         built_f2r_doc = ROOT / "out/resources/systems/f2r/F2R_System_Documentation_v2.1.pdf"
         if not built_f2r_doc.is_file() or built_f2r_doc.read_bytes()[:5] != b"%PDF-":
             raise RuntimeError("built F2R System Documentation v2.1 PDF missing or invalid")
 
+        for rel, digest in [("/resources/systems/pds/PDS_System_Documentation_v2.0.pdf", "1197ccc555af0c8aa595115002879803b2371248aa991815e120ba300aa3e53f"), ("/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf", "06a1d3dc7460b3d4b46529799c7d0995fb0f8d82e1ccaffd50356b8ca488c03f")]:
+            current_doc = ROOT / ("out" + rel)
+            if not current_doc.is_file() or hashlib.sha256(current_doc.read_bytes()).hexdigest() != digest:
+                raise RuntimeError(f"Built current system documentation missing or mismatched: {rel}")
         built_pds = (ROOT / "out/systems/pds/index.html").read_text(encoding="utf-8-sig", errors="replace")
+        if "/resources/systems/pds/PDS_System_Documentation_v2.0.pdf" not in built_pds or "System Documentation (v2.0)" not in built_pds:
+            raise RuntimeError("Current PDS v2.0 documentation link missing")
         for token in ["Recent Completed Monthly Returns", "Core + Dynamic FX", "Adaptive + Dynamic FX"]:
             if token not in built_pds:
                 raise RuntimeError(f"built PDS recent-month chart missing token: {token}")
 
+    if require_build:
+        audit_built_links(ROOT / "out", probe_external="--probe-external" in sys.argv[1:])
+
     print("PLATFORM_FULL_REAUDIT_PASS")
-    print("Research=7 Systems=5 Methods=26 / exact registry sets=PASS")
-    print("External/new-tab policy=PASS; duplicate-arrow scan=PASS")
+    print(f"Research={len(expected_research_slugs)} Systems=6 Methods=26 / exact registry sets=PASS")
+    print("External/new-tab source contract=PASS; rendered arrow scan is in browser QA")
 
     for stale in [
         "public/methods/80_DATA_RESEARCH_DESIGN/QM021_POINT_IN_TIME_DYNAMIC_UNIVERSE",
@@ -750,7 +951,7 @@ def main() -> int:
     print("Methods whole-host first-party navigation=PASS")
     print("PDS current operational platform / four-portfolio summary / current dashboard=PASS")
     print("F2R v2.1 / Chronos-2 architecture-visible / recipe-protected=PASS")
-    print("PDS / ADAA / F2R / Equity Alpha system-page editorial positioning + three-layer taxonomy=PASS")
+    print("System-page editorial positioning + portfolio architecture taxonomy=PASS")
     print("About research links / shared research-detail hero=PASS")
     if require_build:
         print("Built routes / sitemap / robots=PASS")
@@ -758,6 +959,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
-
-

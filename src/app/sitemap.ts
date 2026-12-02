@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { MetadataRoute } from "next";
 import { researchItems } from "@/data/research";
-import { systemItems } from "@/data/systems";
+import { canonicalStrategyRoute, getFirstPartyDashboardPaths, systemItems } from "@/data/systems";
 import { quantumLabs } from "@/data/quantum";
 
 export const dynamic = "force-static";
@@ -37,8 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about/",
     "/research/",
     "/systems/",
-    "/systems/pds/dashboard/",
-    "/systems/adaa/dashboard/",
+    ...getFirstPartyDashboardPaths(),
     "/methods/",
     "/quantum/",
     ...quantumLabs.map((lab) => "/quantum/" + lab.slug + "/"),
@@ -47,5 +46,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...collectMethodArticleRoutes(),
   ];
 
-  return [...new Set(routes)].map((route) => ({ url: `${siteUrl}${route}` }));
+  return [...new Set(routes.map(canonicalStrategyRoute))].map((route) => ({ url: `${siteUrl}${route}` }));
 }

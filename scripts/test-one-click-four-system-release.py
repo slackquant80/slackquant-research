@@ -15,6 +15,75 @@ mod=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 
 class ReleaseSafety(unittest.TestCase):
+    def test_independent_source_selection_keeps_old_pair_and_reuses_public_data(self):
+        main="a"*40
+        source="b"*40
+        base={mod.PDS_MARK:"c"*40,mod.PDS_BINDING:"d"*40,
+              mod.ADAA_SNAPSHOT:"e"*40,mod.EQUITY_OVERLAY:"f"*40,
+              mod.F2R_TARGET:source}
+        args=SimpleNamespace(stage=True,publish=False,wait_seconds=60,
+                             expected_market_close="2026-12-01",independent_only=True)
+        def clock(path,blob):
+            return "2026-12-01" if path==mod.EQUITY_OVERLAY else "2026-11-27"
+        raw=json.dumps({"schema_version":"2.0","completed_performance":
+                        {"support_end":"2026-11-30","as_of_date":"2026-11-30"},
+                        "live_state":{"official":{"holdings":[{}, {}, {}, {}]}}}).encode()
+        def reviewed(kind,current,reviews):
+            self.assertEqual(kind,"equity")
+            return {},[]
+        with patch.object(mod,"gh",return_value={"object":{"sha":main}}),\
+             patch.object(mod,"tree",side_effect=[base,{mod.F2R_SOURCE:source}]),\
+             patch.object(mod,"open_pulls",return_value=[]),\
+             patch.object(mod,"_market_clock_from_blob",side_effect=clock),\
+             patch.object(mod,"reviewed_overlay",side_effect=reviewed),\
+             patch.object(mod,"ready_f2r_source",return_value="b"*40) as ready,\
+             patch.object(mod,"pinned_public_file",return_value=raw),\
+             patch.object(mod,"assert_common_market_clock",return_value={
+                 "PDS":"2026-11-27","F2R_MTD":"2026-12-01",
+                 "F2R_PREVIEW":"2026-12-01","EQUITY":"2026-12-01"}):
+            selected,original,updates,identity=mod.choose_current_inputs(args)
+        self.assertEqual((selected,original,updates),(main,base,{}))
+        self.assertEqual(identity["mode"],"INDEPENDENT_ONLY_PAIR_UNCHANGED")
+        self.assertEqual(ready.call_args.args[2],"2026-12-01")
+
+    def test_independent_stage_cannot_change_pair(self):
+        args=SimpleNamespace(independent_only=True)
+        with patch.object(mod,"source_inputs",return_value=(
+                "a"*40,{mod.PDS_MARK:"b"*40},{mod.PDS_MARK:"c"*40},{})),\
+             patch.object(mod,"_check_paired_core",side_effect=AssertionError("no gate/write")):
+            with self.assertRaisesRegex(mod.Hold,"INDEPENDENT_ONLY_PATH_SCOPE"):
+                mod.stage(args)
+
+    def test_independent_no_change_reuses_deployed_code_only_parent(self):
+        main,prior="a"*40,"b"*40
+        name="scripts/one-click-four-system-release.py"
+        with patch.object(mod,"tree",side_effect=[
+                 {name:"new","public/a":"same"},{name:"old","public/a":"same"}]),\
+             patch.object(mod,"pages_runs",side_effect=[[],[{"id":17}]]),\
+             patch.object(mod,"gh",return_value={"parents":[{"sha":prior}]}),\
+             patch.object(mod,"pages_certified",return_value={"commit":prior,"run":17}) as cert:
+            result=mod.certify_independent_no_change(main)
+        self.assertEqual(result["current_main"],main)
+        self.assertTrue(result["site_tree_equivalent"])
+        cert.assert_called_once_with({"id":17},prior)
+
+    def test_independent_no_change_never_reuses_changed_site_or_failed_run(self):
+        main,prior="a"*40,"b"*40
+        with patch.object(mod,"tree",side_effect=[{"public/a":"new"},{"public/a":"old"}]),\
+             patch.object(mod,"pages_runs",return_value=[]),\
+             patch.object(mod,"gh",return_value={"parents":[{"sha":prior}]}),\
+             patch.object(mod,"pages_certified") as cert:
+            with self.assertRaisesRegex(mod.Hold,"INDEPENDENT_NO_CHANGE_DEPLOYMENT_NOT_CERTIFIED"):
+                mod.certify_independent_no_change(main)
+            cert.assert_not_called()
+        with patch.object(mod,"tree",return_value={}),\
+             patch.object(mod,"pages_runs",return_value=[{"id":18}]),\
+             patch.object(mod,"pages_certified",side_effect=mod.Hold("FAILED")),\
+             patch.object(mod,"gh") as api:
+            with self.assertRaisesRegex(mod.Hold,"FAILED"):
+                mod.certify_independent_no_change(main)
+            api.assert_not_called()
+
     def test_unmerged_f2r_does_not_authorize_new_source_blob(self):
         with patch.object(mod,"gh",return_value=[
                 {"number":15,"merged_at":None},
@@ -22,12 +91,132 @@ class ReleaseSafety(unittest.TestCase):
             with self.assertRaisesRegex(mod.Hold,"F2R_LATEST_SOURCE_PUBLIC_STATE_NOT_APPROVED"):
                 mod.latest_merged_f2r_source("a"*40)
 
+
+    def test_f2r_stale_without_standing_consent_is_read_only(self):
+        args=SimpleNamespace(stage=True,publish=False,expected_market_close="2026-11-11")
+        with patch.object(mod,"gh",return_value={"object":{"sha":"a"*40}}) as gh,\
+             patch.object(mod,"pinned_public_file",return_value=self.f2r_fixture()),\
+             patch.object(mod,"assert_standing_operator_authority",
+                          side_effect=AssertionError("no authorization")):
+            self.assertEqual(mod.ready_f2r_source(args,"b"*40,"2026-11-11",0),"a"*40)
+        self.assertEqual(gh.call_count,1)
+
+    def test_f2r_exact_ci_ignores_unrelated_head_and_duplicate_pr_event(self):
+        good={"head_sha":"a"*40,"head_branch":"release/f2r-reviewed-123-1",
+              "event":"workflow_dispatch","path":".github/workflows/f2r-public-review.yml",
+              "actor":{"login":"github-actions[bot]"},"id":9,
+              "status":"completed","conclusion":"success"}
+        job={"name":"frozen-release","head_sha":"a"*40,"conclusion":"success",
+             "steps":[{"name":"If release files change, require exact live-identity and accounting contract",
+                       "conclusion":"success"}]}
+        with patch.object(mod,"gh",side_effect=[
+                {"workflow_runs":[{**good,"event":"pull_request","conclusion":"action_required"},
+                                  {**good,"head_sha":"b"*40},good]},
+                {"jobs":[job]}]):
+            self.assertTrue(mod.f2r_exact_independent_ci("a"*40,good["head_branch"]))
+        with patch.object(mod,"gh",return_value={"workflow_runs":[
+                {**good,"conclusion":"failure"}]}):
+            with self.assertRaisesRegex(mod.Hold,"F2R_INDEPENDENT_CI_FAILED"):
+                mod.f2r_exact_independent_ci("a"*40,good["head_branch"])
+        with patch.object(mod,"gh",return_value={"workflow_runs":[
+                {**good,"status":"in_progress"}]}):
+            self.assertFalse(mod.f2r_exact_independent_ci("a"*40,good["head_branch"]))
+
+    def test_f2r_standing_promotes_only_exact_review_after_ci(self):
+        old,head,new,platform=("a"*40,"b"*40,"c"*40,"d"*40)
+        fresh=json.loads(self.f2r_fixture())
+        fresh["live_state"]["current_mtd"]["as_of_date"]="2026-11-11"
+        fresh["live_state"]["preview"]["market_cutoff_date"]="2026-11-11"
+        fresh=json.dumps(fresh).encode()
+        args=SimpleNamespace(stage=True,publish=True,standing_operator_consent=True,
+                             expected_market_close="2026-11-11")
+        pr={"number":30,"title":"Review F2R frozen public intake: test",
+            "state":"open","draft":True,"mergeable":True,
+            "user":{"login":"github-actions[bot]"},
+            "base":{"ref":"main","sha":old},
+            "head":{"sha":head,"ref":"release/f2r-reviewed-123-1",
+                    "repo":{"full_name":mod.F2R}},
+            "body":"Private candidate ZIP SHA256: "+"e"*64}
+        writes=[]
+        def fake_gh(path,method="GET",data=None):
+            if path.endswith("/git/ref/heads/main"):
+                return {"object":{"sha":new if writes else old}}
+            if "pulls?state=open" in path:
+                return [pr]
+            if "/files?" in path:
+                return [{"filename":p,"status":"modified"} for p in mod.F2R_REVIEW_FILES]
+            if path.endswith("/merge") and method=="PUT":
+                self.assertEqual(data["sha"],head)
+                self.assertEqual(data["merge_method"],"squash")
+                writes.append(path)
+                return {"merged":True,"sha":new}
+            raise AssertionError(path)
+        def file(repo,path,ref):
+            return self.f2r_fixture() if ref==old else fresh
+        with patch.object(mod,"gh",side_effect=fake_gh),\
+             patch.object(mod,"pull",side_effect=[pr,{**pr,"draft":False}]),\
+             patch.object(mod,"pinned_public_file",side_effect=file),\
+             patch.object(mod,"f2r_exact_independent_ci",return_value=True),\
+             patch.object(mod,"assert_standing_operator_authority",return_value=True),\
+             patch.object(mod,"validated_f2r_bytes",return_value=fresh) as validate,\
+             patch.object(mod.subprocess,"run",return_value=SimpleNamespace(returncode=0)):
+            self.assertEqual(mod.ready_f2r_source(args,platform,"2026-11-11",0),new)
+        validate.assert_called_once_with(fresh,platform)
+        self.assertEqual(len(writes),1)
+
+    def test_f2r_pending_ci_never_merges(self):
+        old,head="a"*40,"b"*40
+        fresh=json.loads(self.f2r_fixture())
+        fresh["live_state"]["current_mtd"]["as_of_date"]="2026-11-11"
+        fresh["live_state"]["preview"]["market_cutoff_date"]="2026-11-11"
+        pr={"number":30,"title":"Review F2R frozen public intake: test",
+            "state":"open","draft":True,"user":{"login":"github-actions[bot]"},
+            "base":{"ref":"main","sha":old},
+            "head":{"sha":head,"ref":"release/f2r-reviewed-123-1",
+                    "repo":{"full_name":mod.F2R}},
+            "body":"Private candidate ZIP SHA256: "+"e"*64}
+        args=SimpleNamespace(stage=True,publish=True,standing_operator_consent=True,
+                             expected_market_close="2026-11-11")
+        with patch.object(mod,"gh",side_effect=[
+                {"object":{"sha":old}},[pr],
+                [{"filename":p,"status":"modified"} for p in mod.F2R_REVIEW_FILES]]) as gh,\
+             patch.object(mod,"pull",return_value=pr),\
+             patch.object(mod,"pinned_public_file",side_effect=[
+                 self.f2r_fixture(),json.dumps(fresh).encode()]),\
+             patch.object(mod,"f2r_exact_independent_ci",return_value=False),\
+             patch.object(mod,"assert_standing_operator_authority",return_value=True),\
+             patch.object(mod.subprocess,"run",side_effect=AssertionError("no mutation")):
+            with self.assertRaisesRegex(mod.Hold,"F2R_CURRENT_REVIEW_NOT_READY"):
+                mod.ready_f2r_source(args,"c"*40,"2026-11-11",0)
+        self.assertEqual(gh.call_count,3)
+
     def test_absent_equity_never_stages(self):
         args=SimpleNamespace(pds_adaa_pr=75,f2r_pr=15,stage=True)
         with patch.object(mod,"source_inputs",side_effect=mod.Hold("EQUITY_MISSING")),\
              patch.object(mod,"gh",side_effect=AssertionError("no mutations")):
             with self.assertRaisesRegex(mod.Hold,"EQUITY_MISSING"):
                 mod.stage(args)
+
+    def test_release_ci_accepts_one_success_and_a_superseded_skipped_build(self):
+        checks=[{"name":"build","status":"completed","conclusion":"success"},
+                {"name":"build","status":"completed","conclusion":"skipped"}]
+        self.assertTrue(mod._release_build_checks_satisfied(checks))
+
+    def test_release_ci_requires_real_success_not_only_skipped(self):
+        checks=[{"name":"build","status":"completed","conclusion":"skipped"}]
+        self.assertFalse(mod._release_build_checks_satisfied(checks))
+
+    def test_release_ci_rejects_pending_duplicate(self):
+        checks=[{"name":"build","status":"completed","conclusion":"success"},
+                {"name":"build","status":"in_progress","conclusion":None}]
+        self.assertFalse(mod._release_build_checks_satisfied(checks))
+
+    def test_release_ci_rejects_cancelled_or_failed_build_even_with_success(self):
+        passed={"name":"build","status":"completed","conclusion":"success"}
+        for bad in ("cancelled","failure","timed_out","action_required"):
+            with self.subTest(bad=bad):
+                self.assertFalse(mod._release_build_checks_satisfied(
+                    [passed,{"name":"build","status":"completed","conclusion":bad}]))
 
     def test_publish_requires_exact_approved_head(self):
         args=SimpleNamespace(approved_head="c"*40,wait_seconds=60)
@@ -65,6 +254,7 @@ class ReleaseSafety(unittest.TestCase):
                 return {"number":80,"head":{"sha":"2"*40},"base":{"sha":main}}
             raise AssertionError("unexpected request: "+path)
         with patch.object(mod,"source_inputs",return_value=source),\
+             patch.object(mod,"_check_paired_core",return_value={"architecture":"isolated stage fixture"}),\
              patch.object(mod,"open_pulls",return_value=[]),\
              patch.object(mod,"gh",side_effect=fake_gh):
             result,_,created=mod.stage(args)
@@ -105,6 +295,7 @@ class ReleaseSafety(unittest.TestCase):
                 return {"number":100,"head":{"sha":"2"*40},"base":{"sha":main}}
             raise AssertionError("Unexpected request "+path)
         with patch.object(mod,"source_inputs",return_value=source),\
+             patch.object(mod,"_check_paired_core",return_value={"architecture":"isolated stage fixture"}),\
              patch.object(mod,"pinned_public_file",return_value=raw),\
              patch.object(mod,"open_pulls",return_value=[]),\
              patch.object(mod,"gh",side_effect=fake_gh):
@@ -120,11 +311,20 @@ class ReleaseSafety(unittest.TestCase):
                 {mod.F2R_TARGET:expected},{"f2r":{"review":19,
                 "source_main":"b"*40,"blob":expected}})
         with patch.object(mod,"source_inputs",return_value=source),\
+             patch.object(mod,"_check_paired_core",return_value={"architecture":"isolated stage fixture"}),\
              patch.object(mod,"pinned_public_file",return_value=raw),\
              patch.object(mod,"open_pulls",return_value=[]),\
              patch.object(mod,"gh",return_value={"sha":"0"*40}):
             with self.assertRaisesRegex(mod.Hold,
                     "F2R_PLATFORM_GIT_BLOB_IMPORT_PARITY_HOLD"):
+                mod.stage(SimpleNamespace(stage=True))
+
+    def test_missing_pair_receipts_blocks_before_staging_writes(self):
+        source=("a"*40,{}, {mod.F2R_TARGET:"b"*40}, {"platform_main":"a"*40})
+        with patch.object(mod,"source_inputs",return_value=source),\
+             patch.object(mod,"gh",side_effect=AssertionError("no writes")),\
+             patch.object(mod,"open_pulls",side_effect=AssertionError("no PR census")):
+            with self.assertRaisesRegex(mod.Hold,"PAIRED_CORE_ADMISSION_HOLD"):
                 mod.stage(SimpleNamespace(stage=True))
 
     def test_no_delta_has_no_pr_no_actions_no_deploy(self):
@@ -445,6 +645,173 @@ class ReleaseSafety(unittest.TestCase):
                           side_effect=["2026-11-11","2026-11-10"]):
             with self.assertRaisesRegex(mod.Hold,"SOURCE_REVIEW_TARGET_CHANGED"):
                 mod._review_public_snapshot("pds",pr,current)
+
+
+    def test_rama_real_published_artifact_exact_refresh_receiver(self):
+        import tempfile
+        import runpy
+        root=SOURCE.parent.parent
+        ns=runpy.run_path(str(SOURCE.parent/"sync-rama-public-candidate.py"))
+        html=(root/mod.RAMA_TARGET).read_bytes()
+        body=html.decode("utf-8").split("<script>const D=",1)[1]
+        d,end=json.JSONDecoder().raw_decode(body)
+        state=body[:end].encode("utf-8")
+        artifacts={"index.html":hashlib.sha256(html).hexdigest(),
+                   "public_state.json":hashlib.sha256(state).hexdigest()}
+        receipt={"schema":"RAMA_PUBLIC_WORKSPACE_V1","status":"HOLD_PUBLIC_APPROVAL",
+                 "candidate":"a"*64,"marketThrough":d["through"],
+                 "completedThrough":d["execution"],"artifacts":artifacts}
+        approval={"schema":receipt["schema"],"status":"APPROVED_PUBLIC_RELEASE",
+                  "candidate":receipt["candidate"],"artifacts":artifacts,
+                  "rights":"APPROVED","ssrnId":"7757240",
+                  "venue":"NOT_APPLICABLE_TO_EXISTING_MODEL_REFRESH",
+                  "basis":"OPERATOR_CONFIRMED_THIS_RUN","scope":"RAMA_DERIVED_WORKSPACE_ONLY"}
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp); (p/"index.html").write_bytes(html)
+            (p/"public_state.json").write_bytes(state)
+            (p/"PRIVATE_REVIEW_RECEIPT.json").write_text(json.dumps(receipt),encoding="utf-8")
+            ap=p/"approval.json"
+            def write(a):
+                raw=json.dumps(a).encode("utf-8");ap.write_bytes(raw)
+                return hashlib.sha256(raw).hexdigest()
+            h=write(approval)
+            actual,parsed=ns["approved"](p,ap,h,existing_model_refresh=True)
+            self.assertEqual(actual,html)
+            self.assertEqual(parsed,d)
+            with self.assertRaises(Exception):
+                ns["approved"](p,ap,h)
+            with self.assertRaises(Exception):
+                ns["approved"](p,ap,"0"*64,existing_model_refresh=True)
+            for changes in ({"rights":"PENDING"},{"basis":"STANDING"},
+                            {"scope":"RAW_PRICES"},{"venue":"VERIFIED"}):
+                bad=write({**approval,**changes})
+                with self.assertRaises(Exception):
+                    ns["approved"](p,ap,bad,existing_model_refresh=True)
+            original=write({**approval,"venue":"VERIFIED"})
+            self.assertEqual(ns["approved"](p,ap,original)[0],html)
+            h=write(approval)
+            (p/"index.html").write_bytes(html+b" ")
+            with self.assertRaises(Exception):
+                ns["approved"](p,ap,h,existing_model_refresh=True)
+
+    def test_rama_requires_complete_per_run_approval(self):
+        args=SimpleNamespace(rama_candidate=Path("candidate"),rama_approval=Path("approval"),
+                             rama_approval_sha256="a"*64)
+        with self.assertRaisesRegex(mod.Hold,"RAMA_PER_RUN_OPERATOR_CONSENT_REQUIRED"):
+            mod.rama_options(args)
+        args.rama_operator_consent=True
+        self.assertEqual(mod.rama_options(args)[2],"a"*64)
+        args.rama_approval=None
+        with self.assertRaisesRegex(mod.Hold,"RAMA_EXACT_APPROVAL_ARGUMENTS_REQUIRED"):
+            mod.rama_options(args)
+
+    def test_rama_standalone_does_not_invoke_incumbent_sources(self):
+        args=SimpleNamespace(rama_only=True,rama_operator_consent=True,
+            rama_candidate=Path("candidate"),rama_approval=Path("approval"),
+            rama_approval_sha256="a"*64,expected_market_close="2026-11-25")
+        old="b"*40; new="c"*40; main="d"*40
+        base={mod.PDS_MARK:"e"*40,mod.RAMA_TARGET:old,"src/app/page.tsx":"f"*40}
+        approved={"blob":new,"marketThrough":"2026-11-25"}
+        with patch.object(mod,"gh",return_value={"object":{"sha":main}}),\
+             patch.object(mod,"tree",return_value=base),\
+             patch.object(mod,"validated_rama_bytes",return_value=(b"data",approved)),\
+             patch.object(mod,"_market_clock_from_blob",return_value="2026-11-25"),\
+             patch.object(mod,"choose_current_inputs",side_effect=AssertionError("incumbent refresh")):
+            actual,_,updates,identity=mod.source_inputs(args)
+        self.assertEqual(actual,main)
+        self.assertEqual(updates,{mod.RAMA_TARGET:new})
+        self.assertEqual(identity["rama"],approved)
+
+    def test_rama_stale_fails_and_equal_blob_is_no_change(self):
+        args=SimpleNamespace(rama_only=True,rama_operator_consent=True,
+            rama_candidate=Path("candidate"),rama_approval=Path("approval"),
+            rama_approval_sha256="a"*64,expected_market_close="")
+        main="b"*40; blob="c"*40
+        base={mod.PDS_MARK:"d"*40,mod.RAMA_TARGET:blob}
+        approved={"blob":blob,"marketThrough":"2026-11-25"}
+        with patch.object(mod,"gh",return_value={"object":{"sha":main}}),\
+             patch.object(mod,"tree",return_value=base),\
+             patch.object(mod,"validated_rama_bytes",return_value=(b"data",approved)),\
+             patch.object(mod,"_market_clock_from_blob",return_value="2026-11-25"):
+            self.assertEqual(mod.stage(args)[0],None)
+        with patch.object(mod,"gh",return_value={"object":{"sha":main}}),\
+             patch.object(mod,"tree",return_value=base),\
+             patch.object(mod,"validated_rama_bytes",return_value=(b"data",approved)),\
+             patch.object(mod,"_market_clock_from_blob",return_value="2026-11-26"):
+            with self.assertRaisesRegex(mod.Hold,"RAMA_BELOW_PDS_MARK"):
+                mod.source_inputs(args)
+
+    def test_rama_combined_requires_exact_base(self):
+        args=SimpleNamespace(rama_operator_consent=True,rama_candidate=Path("candidate"),
+            rama_approval=Path("approval"),rama_approval_sha256="a"*64)
+        with patch.object(mod,"gh",return_value={"object":{"sha":"b"*40}}),\
+             patch.object(mod,"validated_rama_bytes",return_value=(b"data",{"blob":"c"*40})),\
+             patch.object(mod,"choose_current_inputs",return_value=("d"*40,{}, {}, {})):
+            with self.assertRaisesRegex(mod.Hold,"RAMA_PLATFORM_BASE_CHANGED"):
+                mod.source_inputs(args)
+
+    def test_missing_pages_push_fallback_once_and_exact_deploy(self):
+        commit="a"*40
+        now=[0];calls=[];dispatched=[False]
+        run={"head_sha":commit,"event":"workflow_dispatch","status":"completed","conclusion":"success","id":17}
+        def api(path,method="GET",data=None):
+            calls.append((path,method,data))
+            if "/git/ref/heads/main" in path:return {"object":{"sha":commit}}
+            if path.endswith("/dispatches"):
+                dispatched[0]=True
+                self.assertEqual(data,{"ref":"main","inputs":{"audit_only":"false"}})
+                return {}
+            if "/jobs?" in path:return {"jobs":[{"name":"build","status":"completed","conclusion":"success"},
+                {"name":"deploy","status":"completed","conclusion":"success","steps":[{"name":x,"conclusion":"success"} for x in mod.PAGES_REQUIRED_DEPLOY_STEPS]}]}
+            if "/runs?" in path:return {"workflow_runs":[run] if dispatched[0] else []}
+            raise AssertionError(path)
+        with patch.object(mod,"gh",side_effect=api):
+            out=mod.wait_for_pages(commit,180,clock=lambda:now[0],pause=lambda n:now.__setitem__(0,now[0]+n))
+        self.assertEqual(out["event"],"workflow_dispatch")
+        self.assertEqual(sum(m=="POST" for _,m,_ in calls),1)
+        self.assertGreaterEqual(now[0],mod.PAGES_TRIGGER_GRACE_SECONDS)
+
+    def test_pages_existing_push_no_fallback(self):
+        commit="a"*40
+        run={"head_sha":commit,"event":"push","status":"completed","conclusion":"success","id":18}
+        with patch.object(mod,"gh",return_value={"object":{"sha":commit}}) as api,\
+             patch.object(mod,"pages_runs",return_value=[run]),\
+             patch.object(mod,"pages_certified",return_value={"status":"PASS","run":18}):
+            self.assertEqual(mod.wait_for_pages(commit,180)["run"],18)
+            self.assertTrue(all(x.args[0].endswith("/main") for x in api.call_args_list))
+
+    def test_pages_pending_or_failed_never_dispatch(self):
+        commit="a"*40
+        for status,conclusion in [("in_progress",None),("completed","failure")]:
+            now=[0]
+            run={"head_sha":commit,"event":"push","status":status,"conclusion":conclusion,"id":18}
+            with patch.object(mod,"gh",return_value={"object":{"sha":commit}}) as api,\
+                 patch.object(mod,"pages_runs",return_value=[run]):
+                with self.assertRaises(mod.Hold):
+                    mod.wait_for_pages(commit,180,clock=lambda:now[0],pause=lambda n:now.__setitem__(0,now[0]+n))
+                self.assertTrue(all(x.args[0].endswith("/main") for x in api.call_args_list))
+
+    def test_pages_main_movement_or_ambiguous_runs_hold(self):
+        commit="a"*40
+        with patch.object(mod,"gh",return_value={"object":{"sha":"b"*40}}),\
+             patch.object(mod,"pages_runs") as runs:
+            with self.assertRaisesRegex(mod.Hold,"PAGES_MAIN_CHANGED"):
+                mod.wait_for_pages(commit,180)
+            runs.assert_not_called()
+        with patch.object(mod,"gh",return_value={"object":{"sha":commit}}),\
+             patch.object(mod,"pages_runs",return_value=[{},{}]):
+            with self.assertRaisesRegex(mod.Hold,"PAGES_MULTIPLE"):
+                mod.wait_for_pages(commit,180)
+
+    def test_pages_audit_only_success_is_not_deployment(self):
+        commit="a"*40
+        run={"head_sha":commit,"event":"workflow_dispatch","status":"completed","conclusion":"success","id":19}
+        with patch.object(mod,"gh",return_value={"jobs":[{"name":"build","status":"completed","conclusion":"skipped"},{"name":"deploy","status":"completed","conclusion":"skipped"}]}):
+            with self.assertRaisesRegex(mod.Hold,"PAGES_REQUIRED_JOB"):
+                mod.pages_certified(run,commit)
+        with patch.object(mod,"gh",return_value={"jobs":[{"name":"build","status":"completed","conclusion":"success"},{"name":"deploy","status":"completed","conclusion":"success","steps":[]}]}):
+            with self.assertRaisesRegex(mod.Hold,"PAGES_REQUIRED_DEPLOY_STEPS"):
+                mod.pages_certified(run,commit)
 
     def test_no_commands_triggered_by_import(self):
         self.assertEqual(mod.MARKER,"SLACKQUANT_ONE_PAGES_FOUR_SYSTEM_V1")

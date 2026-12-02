@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { SystemCard } from "@/components/SystemCard";
+import { IntegratedPortfolioMap } from "@/components/IntegratedPortfolioMap";
 import { systemGroupDefinitions, systemItems, systemLayerDefinitions } from "@/data/systems";
 import { pdsCanonicalSummary } from "@/data/pdsCanonicalSummary";
-import { getLiveSystemEvidence } from "@/lib/liveSystemEvidence";
+import { getLiveSystemEvidence, getPublishedCoreVersion } from "@/lib/liveSystemEvidence";
 import { getEquityAlphaEvidence } from "@/lib/equityAlphaEvidence";
+import { getRamaEvidence } from "@/lib/ramaEvidence";
 
 export const metadata: Metadata = {
   title: "Systems",
   description:
-    "Operational investment systems from SlackQuant, organized into portfolio operating, investment strategy, and risk & analytics layers.",
+    "Operational investment systems from SlackQuant, organized into portfolio operations, portfolio architecture, investment strategies, and risk & scenario analysis.",
   alternates: { canonical: "/systems/" },
 };
 
@@ -26,9 +28,12 @@ function formatPdsPublicDate(isoDate: string) {
 export default function SystemsPage() {
   // Only a published-data cutoff is release-bound; descriptions and layouts remain static.
   // Every system owns its own clock: a refresh never re-dates another system.
+  const version = getPublishedCoreVersion();
   const publishedThrough: Record<string, string> = {
+    pds: pdsCanonicalSummary.completedThrough,
     adaa: getLiveSystemEvidence("adaa").completedThrough,
     f2r: getLiveSystemEvidence("f2r").completedThrough,
+    rama: getRamaEvidence().completedThrough,
     "equity-alpha": getEquityAlphaEvidence().supportEnd,
   };
   return (
@@ -36,27 +41,28 @@ export default function SystemsPage() {
       <section className="index-hero systems-index-hero">
         <div className="shell">
           <div className="eyebrow">Systems</div>
-          <h1>Investment systems, organized by operating role.</h1>
+          <h1>From investment decisions to portfolio implementation.</h1>
           <p className="hero-copy">
-            SlackQuant separates portfolio operating infrastructure, investment strategy engines, and risk & analytics systems.
-            Strategy engines are further grouped by opportunity domain—multi-asset and equity alpha—while related research remains
-            independently versioned under Research.
+            Explore portfolio operations, allocation architecture, independent multi-asset and equity strategies, and stress analysis.
+            Each system has a distinct role and its own data and performance dates.
           </p>
+          <nav className="actions" aria-label="System categories">
+            {systemLayerDefinitions.map(layer => <a className="btn soft" href={`#layer-${layer.key}`} key={layer.key}>{layer.title}</a>)}
+          </nav>
         </div>
       </section>
 
       <section className="section">
         <div className="shell">
           <div className="research-stream-head systems-stream-head">
-            <div className="kicker">Three-layer system architecture</div>
+            <div className="kicker">System architecture</div>
             <h2>Clear roles. Distinct strategy domains.</h2>
             <p>
-              The hierarchy distinguishes where a system sits in the investment process from the market domain in which a strategy operates.
-              Portfolio Operations handles integration and portfolio-level decisions; Investment Strategies generate positions; Risk & Analytics supports diagnosis
-              and stress interpretation.
+              Investment strategies generate allocations. ADAA combines complementary multi-asset decisions, PDS manages portfolio-level risk and currency exposure, and the Stress Lab examines portfolio behavior under joint market stress.
             </p>
           </div>
 
+          <IntegratedPortfolioMap components={version.integrated ? version.components : undefined} />
           <div className="systems-layer-stack">
             {systemLayerDefinitions.map((layer) => {
               const families = systemGroupDefinitions.filter((group) => layer.groupKeys.includes(group.key));
@@ -64,11 +70,11 @@ export default function SystemsPage() {
               if (!layerItems.length) return null;
 
               return (
-                <section className={`systems-layer systems-layer-${layer.key}`} key={layer.key}>
+                <section id={`layer-${layer.key}`} className={`systems-layer systems-layer-${layer.key}`} key={layer.key} style={{ scrollMarginTop: "110px" }}>
                   <div className="systems-layer-head">
                     <div className="kicker">{layer.kicker}</div>
                     <h2>{layer.title}</h2>
-                    <p>{layer.description}</p>
+                    <p>{version.integrated && layer.key === "portfolio-operating" ? "PDS monitors the integrated ADAA USD Core and applies portfolio-level Adaptive risk control and currency management." : version.integrated && layer.key === "portfolio-architecture" ? "ADAA combines seven complementary allocation strategies into the USD Core, including independent SlackQuant strategies MVAR and TFAA." : layer.description}</p>
                   </div>
 
                   <div className="systems-family-stack">
@@ -94,7 +100,7 @@ export default function SystemsPage() {
                                   item.slug === "pds" && pdsCanonicalSummary.markThrough
                                     ? {
                                         ...item,
-                                        dateLabel: `Operational data through ${formatPdsPublicDate(pdsCanonicalSummary.markThrough)}`,
+                                        dateLabel: `Completed through ${pdsCanonicalSummary.completedThrough} · Market data through ${formatPdsPublicDate(pdsCanonicalSummary.markThrough)}`,
                                       }
                                     : publishedThrough[item.slug]
                                     ? { ...item, dateLabel: `Completed through ${publishedThrough[item.slug]}` }
@@ -113,8 +119,7 @@ export default function SystemsPage() {
           </div>
 
           <p className="systems-rollout-note">
-            The three layers describe operating roles, not performance ranking. Multi-Asset Strategies and Equity Alpha Strategies are peer families
-            inside the Investment Strategy Layer; PDS remains the portfolio operating layer, while the Stress Lab remains a risk & analytics system.
+            {version.integrated ? "MVAR and TFAA are constituents of ADAA and retain their standalone systems. Equity Alpha and the Stress Lab have separate investment and analytical roles." : "These roles are not performance rankings or a claim that every strategy is currently used in ADAA or PDS. Multi-Asset Strategies and Equity Alpha Strategies are peer investment domains; the Stress Lab supports analysis across portfolios."}
           </p>
         </div>
       </section>

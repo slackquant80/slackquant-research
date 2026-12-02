@@ -18,7 +18,8 @@ a:focus-visible,.btn:focus-visible{outline:3px solid rgba(29,79,102,.32);outline
 .site-header{position:sticky;top:0;z-index:10;background:rgba(247,247,243,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{font-weight:720;letter-spacing:-.025em;font-size:19px}
-.nav-links{display:flex;gap:28px;align-items:center;font-size:14px;color:#34383c}
+.nav-links{display:flex;gap:28px;row-gap:8px;align-items:center;flex-wrap:wrap;min-width:0;font-size:14px;color:#34383c}
+.nav-links a{white-space:nowrap}
 .nav-links a:hover{color:var(--accent)}
 .ext::after{content:" ↗";font-size:.85em}
 .hero,.about-hero,.index-hero{padding:100px 0 82px;border-bottom:1px solid var(--line)}
@@ -2192,3 +2193,33 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:64px;li
   margin-top:48px;
 }
 /* /SYSTEM_DETAIL_VERTICAL_RHYTHM_V1 */
+
+/* RAMA detail pages: use the shared documentation-card layout and preserve
+   the spacing and readable column widths of the existing strategy pages. */
+.rama-detail-layout .body-copy + .documentation-artifacts,
+.rama-detail-layout .body-copy + .system-role-grid,
+.rama-detail-layout .body-copy + .evidence-table-wrap,
+.rama-detail-layout .system-role-grid + .evidence-note,
+.rama-detail-layout .body-copy + .evidence-note,
+.rama-detail-layout .evidence-table-wrap + .evidence-note {margin-top:22px}
+.rama-detail-layout .documentation-artifacts .artifact {min-width:0;overflow-wrap:break-word}
+.rama-detail-layout .rama-two-column {grid-template-columns:repeat(2,minmax(0,1fr))}
+.rama-detail-layout .rama-compact-table {min-width:340px}
+.rama-detail-layout .rama-universe-table {min-width:440px}
+.rama-detail-layout .rama-universe-table td {white-space:normal;text-align:left}
+.rama-detail-layout .rama-universe-table th {text-align:left}
+@media(max-width:760px){.rama-detail-layout .rama-two-column {grid-template-columns:minmax(0,1fr)}}
+
+/* Source-owned dashboards: shared publication context, approved artifact unchanged. */
+.sq-publication-frame{position:fixed;inset:0;z-index:2147483000;height:100dvh;display:flex;flex-direction:column;background:#101b28;color:#edf3f9;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.sq-publication-head{flex:none;padding:9px 18px 10px;border-bottom:1px solid #33485c;background:#142332}
+.sq-publication-title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 16px;font-size:12px;line-height:1.35}
+.sq-publication-title a{color:#b9d9ed;text-decoration:underline;text-underline-offset:3px}
+.sq-publication-title span{color:#e5c78b;font-weight:600}
+.sq-publication-clocks{display:flex;flex-wrap:wrap;gap:7px 25px;margin-top:8px}
+.sq-publication-clocks>div{min-width:0;flex:1 1 130px}
+.sq-publication-clocks small{display:block;color:#bbcad8;font-size:10px;line-height:1.25}
+.sq-publication-clocks strong{display:block;color:#f1f6fb;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.4}
+.sq-publication-body{flex:1;min-height:0;min-width:0}
+.sq-publication-body iframe{display:block;width:100%;height:100%;border:0;background:#f3f6fa}
+@media(max-width:600px){.sq-publication-head{padding:8px 12px}.sq-publication-clocks{gap:5px 12px}.sq-publication-clocks>div{flex:1 1 100px}.sq-publication-clocks strong{font-size:12px}}
