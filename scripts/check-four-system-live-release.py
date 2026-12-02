@@ -14,13 +14,18 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
-from paired_core_admission import check_f2r_completed_pair, f2r_ready_market_floor
+from paired_core_admission import (KEY, check_adaa_v2_snapshot, check_f2r_completed_pair,
+                                  f2r_ready_market_floor)
 
 BASE = "https://research.slackquant.com"
 F2R_SOURCE = ("https://raw.githubusercontent.com/slackquant80/"
               "f2r-forecast-to-rank-allocation/main/src/dashboard/public_data/f2r_public_state.json")
 PUBLIC_FILES = {
     "pds": "assets/systems/pds/PDS_PUBLIC_DASHBOARD_RECEIPT.json",
+    "pds_html": "assets/systems/pds/Portfolio_Decision_System_Public.html",
+    "pds_binding": "data/systems/pds/PDS_PUBLIC_BINDING_RECEIPT.json",
+    "adaa_html": "assets/systems/adaa/index.html",
+    "tfaa_html": "assets/systems/rama/index.html",
     "adaa": "assets/systems/adaa/snapshot.js",
     "adaa_evidence": "data/systems/adaa/live_evidence.json",
     "f2r": "data/systems/f2r/public_state.json",
@@ -92,9 +97,23 @@ def audit(raw: dict[str, bytes], source_f2r: bytes) -> dict:
 
     require(pds.get("status") == "PASS" and
             pds.get("official_mark_through"), "PDS_PUBLIC_RECEIPT_HOLD")
-    require(pds.get("preview_source_through") and
-            pds["preview_source_through"] <= pds["official_mark_through"],
-            "PDS_PREVIEW_SOURCE_CLOCK_HOLD")
+    integrated = pds.get("artifact") == "PDS_PUBLIC_CANONICAL_MIRROR_V2"
+    if integrated:
+        line = pds[KEY]
+        require(line == adaa["snapshot_meta"].get(KEY) and
+                line["market_through"] == pds["official_mark_through"] and
+                line["signal_period"] == pds["official_signal_period"],
+                "PAIRED_PUBLIC_MODEL_CLOCK_HOLD")
+        check_adaa_v2_snapshot(adaa, ae, line)
+        binding = json_object(raw["pds_binding"])
+        require(binding.get(KEY) == line and
+                binding.get("authority") == "PUBLIC_RESEARCH_NO_PORTFOLIO_AUTHORITY" and
+                pds.get("html_sha256") == digest(raw["pds_html"]),
+                "PAIRED_PUBLIC_MODEL_BINDING_HOLD")
+    else:
+        require(pds.get("preview_source_through") and
+                pds["preview_source_through"] <= pds["official_mark_through"],
+                "PDS_PREVIEW_SOURCE_CLOCK_HOLD")
 
     am, ac = adaa["snapshot_meta"], adaa["decision_clock"]
     require(am["validation_status"] == "PASS_RAW_PARITY" and
@@ -106,8 +125,9 @@ def audit(raw: dict[str, bytes], source_f2r: bytes) -> dict:
     require(len(adaa_rows) == len({x["Asset"] for x in adaa_rows}) and
             abs(sum(float(x["Official_Target"]) for x in adaa_rows) - 1.0) < 1e-8,
             "ADAA_OFFICIAL_WEIGHTS_INVALID")
-    require(abs(sum(float(x["Preview_Target"]) for x in adaa_rows) - 1.0) < 1e-8,
-            "ADAA_PREVIEW_WEIGHTS_INVALID")
+    if not integrated:
+        require(abs(sum(float(x["Preview_Target"]) for x in adaa_rows) - 1.0) < 1e-8,
+                "ADAA_PREVIEW_WEIGHTS_INVALID")
 
     require(raw["f2r"] == source_f2r,
             "F2R_SOURCE_AND_SLACKQUANT_FALLBACK_BYTE_DRIFT")

@@ -10,6 +10,7 @@ on:
       # Do not spend npm/Pages runner minutes to republish an identical site.
       - ".github/workflows/**"
       - "scripts/check-site-browser.mjs"
+      - "scripts/check-four-system-live-release.py"
       - "scripts/four-system-release-readiness.py"
       - "scripts/one-click-four-system-release.py"
       - "scripts/test-one-click-four-system-release.py"
@@ -184,6 +185,8 @@ jobs:
     steps:
       - name: Checkout browser QA implementation
         uses: actions/checkout@v6
+      - name: Verify current hosted model artifacts and dates (read-only)
+        run: python3 scripts/check-four-system-live-release.py --root . --source-sha "${GITHUB_SHA}"
       - name: Setup Node 24
         uses: actions/setup-node@v4
         with:

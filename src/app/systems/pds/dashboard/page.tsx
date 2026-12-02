@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PdsDashboardReader } from "@/components/PdsDashboardReader";
 import { DashboardPublicationFrame } from "@/components/DashboardPublicationFrame";
 import { pdsCanonicalSummary } from "@/data/pdsCanonicalSummary";
 import { getPublishedCoreVersion } from "@/lib/liveSystemEvidence";
@@ -22,7 +23,7 @@ export default function PdsDashboardPage() {
       {label:"Completed performance",value:state.completedThrough},
       {label:"Execution close",value:state.executionClose},
       {label:"Holding month",value:state.holdingMonth}
-    ]}><iframe
+    ]}><PdsDashboardReader
       src={`/assets/systems/pds/Portfolio_Decision_System_Public.html?v=${encodeURIComponent(dashboardVersion)}`}
       title="Portfolio Decision System Public Dashboard"
     /></DashboardPublicationFrame>
