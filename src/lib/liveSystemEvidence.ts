@@ -158,6 +158,29 @@ export function assertPdsCoreSummary(version: PublishedCoreVersion, state: {
 // Display-only comparison with the existing, source-owned USD reference.
 // Do not modify the ADAA evidence, admission receipt or underlying model paths.
 // Missing or unaligned references suppress only the optional comparison.
+// Display only: the integrated ADAA and PDS publish the same USD Core ledger.
+export function getAdaaReferenceMetrics(evidence: LiveSystemEvidence): {label:string; metrics:LiveEvidenceMetrics}[] {
+  if (!getAdaaDisplayComparison(evidence)) return [];
+  try {
+    const raw=fs.readFileSync(path.join(process.cwd(),"public/data/systems/pds/public_core_performance_summary.csv"),"utf8");
+    const lines=raw.trim().split(/\r?\n/);
+    if(lines.shift()!=="series_id,display_name,months,start_holding_month,end_holding_month,start_date,end_date,days,cagr,ann_vol,sharpe_rf0,max_drawdown,calmar,cumulative_return,terminal_wealth,series_role")return [];
+    const ids=["PDS_ACTIVE_CORE","SPY_AGG_60_40","BIL_CASH"];
+    const rows=new Map<string,LiveEvidenceMetrics>();
+    for(const line of lines){
+      const f=line.split(","),id=f[0];
+      if(!ids.includes(id))continue;
+      if(rows.has(id)||Number(f[2])!==evidence.path.length-1||f[3]!==evidence.path[1].date.slice(0,7)||f[4]!==evidence.supportEnd.slice(0,7)||f[6]!==evidence.supportEnd||!f.slice(8,15).every(v=>v!==""&&Number.isFinite(Number(v))))return [];
+      const [cagr,annVol,sharpe,mdd,calmar,cumulativeReturn]=f.slice(8,14).map(Number);
+      rows.set(id,{cagr,annVol,sharpe,mdd,calmar,cumulativeReturn});
+    }
+    const core=rows.get(ids[0]);
+    if(!core||ids.some(id=>!rows.has(id)))return [];
+    if(!(Object.keys(core) as (keyof LiveEvidenceMetrics)[]).every(k=>Math.abs(core[k]-evidence.metrics.primary[k])<=1e-9*Math.max(1,Math.abs(core[k]))))return [];
+    return [{label:"SPY / AGG 60 / 40 · USD",metrics:rows.get(ids[1])!},{label:"BIL cash · USD",metrics:rows.get(ids[2])!}];
+  }catch{return [];}
+}
+
 export function getAdaaDisplayComparison(evidence: LiveSystemEvidence): {
   path: LiveEvidencePoint[]; recentMonthly: LiveEvidenceMonthlyRow[]; label: string;
 } | null {
