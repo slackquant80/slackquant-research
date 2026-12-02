@@ -101,8 +101,11 @@
     const initial=p.path[0].primary;
     const series=[{label:'ADAA Core · USD',style:'line-unhedged',values:p.path.map(z=>z.primary/initial)},...benchmarks];
     const values=series.flatMap(s=>s.values), W=Math.max(320,host.clientWidth||800), H=Math.max(220,host.clientHeight-45||300);
-    const lo=Math.min(...values),hi=Math.max(...values),span=Math.max(hi-lo,.00001),x=i=>48+(W-60)*i/Math.max(p.path.length-1,1),y=v=>15+(H-45)*(1-(v-lo)/span);
-    const ticks=Array.from({length:5},(_,i)=>lo+span*i/4).map(v=>'<line class="chart-grid" x1="48" x2="'+(W-12)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="chart-label" x="3" y="'+(y(v)+4)+'">'+v.toFixed(2)+'x</text>').join('');
+    const lo=Math.min(...values),hi=Math.max(...values),rough=Math.max((hi-lo)/5,.000001),mag=10**Math.floor(Math.log10(rough));
+    const step=([1,2,5,10].find(n=>n*mag>=rough)??10)*mag,lower=Math.floor(lo/step+1e-10),upper=Math.max(lower+1,Math.ceil(hi/step-1e-10));
+    const axisLo=lower*step,axisHi=upper*step,span=axisHi-axisLo,decimals=Math.min(6,Math.max(1,Math.ceil(-Math.log10(step))));
+    const x=i=>48+(W-60)*i/Math.max(p.path.length-1,1),y=v=>15+(H-45)*(1-(v-axisLo)/span);
+    const ticks=Array.from({length:upper-lower+1},(_,i)=>(lower+i)*step).map(v=>'<line class="chart-grid" x1="48" x2="'+(W-12)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="chart-label" x="41" text-anchor="end" y="'+(y(v)+4)+'">'+v.toFixed(decimals)+'x</text>').join('');
     const count=W<520?4:7,indices=[...new Set(Array.from({length:count},(_,i)=>Math.round(i*(p.path.length-1)/(count-1))))];
     const labels=indices.map(i=>'<text class="chart-label" x="'+x(i)+'" y="'+(H-5)+'" text-anchor="'+(i===0?'start':i===p.path.length-1?'end':'middle')+'">'+esc(p.path[i].date.slice(0,7))+'</text>').join('');
     const legend=series.map(s=>'<span><i class="legend-dot '+s.style+'"></i>'+esc(s.label)+'</span>').join('');
