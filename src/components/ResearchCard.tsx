@@ -39,6 +39,9 @@ export function ResearchCard({ item }: { item: ResearchItem }) {
               Replication Repository ↗
             </a>
           ) : null}
+          {item.links.operationalDashboard ? (
+            <a href={item.links.operationalDashboard} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app="true">Current Model Dashboard ↗</a>
+          ) : null}
           {related ? (
             <Link href={canonicalStrategyRoute(`/systems/${related.slug}/`)}>View System →</Link>
           ) : null}

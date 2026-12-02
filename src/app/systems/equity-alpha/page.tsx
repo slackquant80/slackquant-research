@@ -127,12 +127,12 @@ export default function EquityAlphaSystemPage() {
             <div className="kicker">Operating clocks</div>
             <h2>Completed history, current performance, Official, and Preview are kept distinct</h2>
             <p className="body-copy">
-              Monthly targets are formed at month-end and traded at the next trading-day close, with 10 basis points charged per dollar bought or sold on the consolidated portfolio. Completed history is distinct from open-month performance. A new target is not an executed holding before its execution close; current MTD is reported only when the relevant valuation is available.
+              Monthly targets are formed at month-end and implemented in the model at the next trading-day close, with 10 basis points charged per dollar bought or sold on the consolidated portfolio. Completed history is distinct from open-month performance. A new target is not an executed holding before its execution close; current MTD is reported only when the relevant valuation is available.
             </p>
             <div className="equity-alpha-clock-grid">
               <div><span>Completed performance</span><strong>Closed daily history</strong><small>Realized daily path used for performance statistics.</small></div>
               <div><span>Official portfolio</span><strong>Current holding month</strong><small>Signal and holding month are shown explicitly.</small></div>
-              <div><span>Current MTD / YTD</span><strong>Latest available closes</strong><small>Returns use the latest available market closes; a pending first execution is not a zero return.</small></div>
+              <div><span>Current MTD / YTD</span><strong>Latest available closes</strong><small>MTD starts at the preceding calendar month-end close; YTD starts at the preceding year-end close. Unavailable valuations are not zero returns.</small></div>
               <div><span>Preview</span><strong>Not executed</strong><small>Proposed next-period targets, separate from executed holdings.</small></div>
             </div>
           </section>
@@ -141,7 +141,7 @@ export default function EquityAlphaSystemPage() {
             <div className="kicker">Benchmark & risk</div>
             <h2>ACWI anchors the active-risk view</h2>
             <p className="body-copy">
-              The strategy is evaluated against ACWI using active return, tracking error, information ratio, relative wealth, and relative drawdown alongside absolute return and drawdown. The dashboard can also combine Global Alpha with an ACWI core; that control changes the investor-level risk profile and investable weights, not the underlying model selections.
+              The strategy is evaluated against ACWI using active return, tracking error, information ratio, relative wealth, and relative drawdown alongside absolute return and drawdown. The dashboard can also combine Global Alpha with an ACWI core. This hypothetical allocation changes model portfolio weights and benchmark-relative risk, not the underlying strategy selections or any actual account.
             </p>
           </section>
 
