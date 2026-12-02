@@ -1136,9 +1136,12 @@ def certify_independent_no_change(commit):
     for _ in range(5):
         runs=pages_runs(candidate)
         if runs:
-            if len(runs)!=1:
+            # Explicit same-byte test deployments may add successful runs to
+            # this exact SHA. All must certify; never hide a failed/pending run.
+            if len({r["id"] for r in runs})!=len(runs):
                 raise Hold("INDEPENDENT_NO_CHANGE_DEPLOYMENT_NOT_CERTIFIED")
-            result=pages_certified(runs[0],candidate)
+            certified=[pages_certified(r,candidate) for r in runs]
+            result=max(certified,key=lambda r:r["run"])
             return {**result,"current_main":commit,
                     "site_tree_equivalent":candidate!=commit}
         obj=gh(f"repos/{HOST}/git/commits/{candidate}")
@@ -1161,6 +1164,42 @@ def certify_independent_no_change(commit):
         if not delta<=ignored:
             break
     raise Hold("INDEPENDENT_NO_CHANGE_DEPLOYMENT_NOT_CERTIFIED")
+
+
+def replay_current_pages(commit,wait_seconds,*,clock=None,pause=None):
+    """Explicit operator test: deploy the exact approved current site once.
+    No financial change, dummy commit, new PR or rerun of a failed workflow.
+    """
+    if not HEX40.fullmatch(commit):raise Hold("PAGES_REPLAY_SHA_INVALID")
+    clock=clock or time.monotonic;pause=pause or time.sleep
+    def lease():
+        if gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]!=commit:
+            raise Hold("PAGES_REPLAY_MAIN_CHANGED")
+    lease()
+    # Exact prior deployment or reviewed non-site-only ancestor must certify.
+    certify_independent_no_change(commit)
+    prior=pages_runs(commit)
+    if any(r.get("status")!="completed" or r.get("conclusion")!="success" for r in prior):
+        raise Hold("PAGES_REPLAY_EXISTING_RUN_UNCERTIFIED")
+    known={r["id"] for r in prior}
+    lease()
+    if {r["id"] for r in pages_runs(commit)}!=known:
+        raise Hold("PAGES_REPLAY_CONCURRENT_RUN")
+    gh(f"repos/{HOST}/actions/workflows/{PAGES_WORKFLOW}/dispatches",
+       "POST",{"ref":"main","inputs":{"audit_only":"false"}})
+    end=clock()+wait_seconds
+    while clock()<end:
+        lease()
+        fresh=[r for r in pages_runs(commit) if r["id"] not in known]
+        if len(fresh)>1:raise Hold("PAGES_REPLAY_AMBIGUOUS_RUN")
+        if fresh:
+            run=fresh[0]
+            if run.get("event")!="workflow_dispatch":
+                raise Hold("PAGES_REPLAY_UNEXPECTED_TRIGGER")
+            if run.get("status")=="completed":
+                result=pages_certified(run,commit);lease();return result
+        pause(15)
+    raise Hold("PAGES_REPLAY_NOT_YET_CERTIFIED")
 
 
 def wait_for_pages(commit,wait_seconds,*,clock=None,pause=None):
@@ -1276,6 +1315,8 @@ def main():
     p.add_argument("--f2r-pr",type=int,default=15)
     p.add_argument("--stage",action="store_true")
     p.add_argument("--publish",action="store_true")
+    p.add_argument("--replay-current-pages",action="store_true",
+                   help="Explicit same-close test: deploy once even if reviewed site bytes are unchanged")
     p.add_argument("--standing-operator-consent",action="store_true",
                    help="Existing one-button Y authorizes routine release under ACTIVE owner policy")
     p.add_argument("--approved-head",default="")
@@ -1297,6 +1338,8 @@ def main():
     if a.paired_head_file and (a.rama_only or not a.expected_market_close or not re.fullmatch(r"[a-f0-9]{64}",a.paired_head_sha256)): p.error("invalid paired release arguments")
     if a.independent_only and (a.rama_only or not a.expected_market_close):
         p.error("independent-only requires an explicit market close and is not RAMA-only")
+    if a.replay_current_pages and (not a.stage or not a.publish or not a.standing_operator_consent or a.rama_only or not a.expected_market_close):
+        p.error("explicit replay requires the full approved operator release path")
     if a.publish and not a.stage:
         p.error("publishing requires --stage")
     if a.approved_head and not HEX40.fullmatch(a.approved_head):
@@ -1305,6 +1348,15 @@ def main():
     try:
         combined,identity,created=stage(a)
         if combined is None:
+            if a.replay_current_pages:
+                if getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False) or a.independent_only:
+                    raise Hold("PAGES_REPLAY_SOURCE_NOT_FULLY_QUALIFIED")
+                assert_standing_operator_authority()
+                result=replay_current_pages(identity["platform_main"],a.wait_seconds)
+                print(json.dumps({"status":"EXPLICIT_SAME_CLOSE_PAGES_REPLAY_PASS",
+                    "provenance":identity,"deployment":result,
+                    "public_deployment":True,"actions_dispatched":True},sort_keys=True))
+                return 0
             if a.independent_only and a.publish:
                 commit=identity["platform_main"]
                 if gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]!=commit:
