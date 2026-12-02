@@ -458,6 +458,36 @@ function restorePerformanceCharts(doc:Document) {
     const period=doc.createElement("p");period.className="pds-chart-period";period.textContent="Completed allocations: "+dates[0]+" to "+dates[dates.length-1];svg.after(period);
   }
 }
+// Restore allocation-control history from the published execution-date table.
+function restoreDecisionCharts(doc:Document) {
+  const specs=[
+    {id:"adaptive-decisions",headers:"Signal|Execution|State|Risk budget",title:"Adaptive risk budget · execution history",note:"Executed risk-budget decisions, not provisional targets. The budget controls exposure; it is not realized volatility."},
+    {id:"fx-decisions",headers:"Signal|Execution|Z-score|Hedge",title:"Dynamic FX hedge · execution history",note:"Executed hedge targets. Actual hedge exposure can drift between decisions; the current exposure is shown separately."}
+  ];
+  for(const spec of specs){
+    const table=doc.getElementById(spec.id) as HTMLTableElement|null;
+    if(!table?.tBodies[0]||tableHeaders(table).join("|")!==spec.headers||table.dataset.historyChart)continue;
+    const rows=Array.from(table.tBodies[0].rows).map(r=>({date:cellText(r.cells[1]),raw:cellText(r.cells[3])})).sort((a,b)=>a.date.localeCompare(b.date));
+    if(rows.length<2||rows.some((r,i)=>!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||!Number.isFinite(Date.parse(r.date))||!/^\d+(?:\.\d+)?%$/.test(r.raw)||Number.parseFloat(r.raw)>100||(i>0&&r.date===rows[i-1].date)))continue;
+    const first=Date.parse(rows[0].date),last=Date.parse(rows[rows.length-1].date);
+    if(last<=first)continue;
+    const ns="http://www.w3.org/2000/svg",svg=doc.createElementNS(ns,"svg");
+    svg.setAttribute("viewBox","0 0 790 240");svg.setAttribute("width","100%");svg.setAttribute("role","img");svg.setAttribute("aria-label",spec.title);
+    const left=72,right=762,top=18,bottom=202;
+    const x=(d:string)=>left+(right-left)*(Date.parse(d)-first)/(last-first);
+    const y=(v:number)=>bottom-(bottom-top)*v/100;
+    const path=doc.createElementNS(ns,"path");path.setAttribute("fill","none");path.setAttribute("stroke","#2563eb");path.setAttribute("stroke-width","2.5");
+    path.setAttribute("d",rows.map((r,i)=>(i?"H "+x(r.date)+" V "+y(Number.parseFloat(r.raw)):"M "+x(r.date)+" "+y(Number.parseFloat(r.raw)))).join(" "));
+    svg.append(path);
+    for(const v of [0,25,50,75,100]){svgGrid(svg,left,right,y(v),path);svgLabel(svg,left-10,y(v)+4,v+"%","end");}
+    const section=doc.createElement("div");section.style.margin="12px 0 18px";
+    const title=doc.createElement("h3");title.textContent=spec.title;
+    const note=doc.createElement("p");note.className="pds-reader-context";note.textContent=spec.note;
+    section.append(title,svg,note);addCalendarAxis(svg,rows.map(r=>r.date),left,right,228);
+    const target=table.closest(".table-wrap")??table;target.before(section);table.dataset.historyChart="true";
+  }
+}
+
 function arrangePreview(doc:Document) {
   const panel=doc.querySelector<HTMLElement>("#panel-2"),data=readerData(doc),n=data?.cockpit?.next_target,e=data?.cockpit?.effective,clock=data?.meta?.portfolio_version_lineage;
   if(!panel||!n||!clock||!["PENDING_SOURCE_PREVIEW","TARGET_READY","PREVIEW"].includes(n.status??"")||panel.querySelector(".pds-preview-summary"))return;
@@ -627,6 +657,7 @@ export function PdsDashboardReader({ src, title }: { src: string; title: string 
     arrangeCore(doc);
     arrangePreview(doc);
     restorePerformanceCharts(doc);
+    restoreDecisionCharts(doc);
     markReturnCells(doc);
     annotateCompletedAnnual(doc);
   }

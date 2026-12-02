@@ -134,8 +134,10 @@ function polishTfaa(doc:Document,w:ChartWindow,through:string,completedThrough:s
   for(const row of Array.from(doc.querySelectorAll("#comparison tbody tr"))){
     const cell=row.querySelector("td:first-child");if(cell)cell.textContent=normalize(cell.textContent??"");
   }
+  if(doc.documentElement.dataset.sqTfaaReader==="true")return true;
   const original=w.chart;
   w.chart=function(id,series,fmt){original.call(w,id,series,fmt);polishTfaaChart(doc,id,series);};
+  doc.documentElement.dataset.sqTfaaReader="true";
   w.drawCharts();
   return true;
 }
