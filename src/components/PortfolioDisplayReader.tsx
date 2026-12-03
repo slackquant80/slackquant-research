@@ -74,12 +74,51 @@ function addAdaaAllocation(doc:Document,w:ChartWindow){
   doc.head.append(style);
 }
 
+// Keep the completed performance comparison prominent without changing the
+// source-owned chart, benchmark series, tables or model calculations.
+function arrangeAdaaOverview(doc:Document) {
+  const overview=doc.getElementById("tab-overview"),grid=overview?.querySelector<HTMLElement>(".overview-grid");
+  const performance=grid?.querySelector<HTMLElement>(".performance-card"),framework=grid?.querySelector<HTMLElement>(".framework-card");
+  const architecture=overview?.querySelector<HTMLElement>('article[aria-label="ADAA investment process"]');
+  const tabs=doc.getElementById("performance-subtabs"),table=doc.getElementById("performance-table")?.closest<HTMLElement>("article");
+  if(!overview||!grid||!performance||!framework||!architecture||!tabs||!table||overview.dataset.sqOverviewLayout)return;
+  overview.dataset.sqOverviewLayout="true";
+  performance.classList.add("sq-adaa-performance-wide");
+  // Move the existing nodes, preserving their IDs, tab controls and event listeners.
+  tabs.before(performance);
+  overview.append(architecture,grid);
+  grid.classList.add("sq-adaa-framework-wide");
+  const style=doc.createElement("style");
+  style.textContent=`
+    #tab-overview[data-sq-overview-layout] .sq-adaa-performance-wide{margin-top:12px;padding:18px 20px}
+    #tab-overview[data-sq-overview-layout] .sq-adaa-performance-wide .chart{height:clamp(320px,36vw,480px)}
+    #tab-overview[data-sq-overview-layout] .sq-adaa-performance-wide .chart-line.line-unhedged{stroke-width:2.6}
+    #tab-overview[data-sq-overview-layout] .sq-adaa-performance-wide .chart-line:not(.line-unhedged){stroke-width:1.8}
+    #tab-overview[data-sq-overview-layout] .sq-adaa-performance-wide .legend{font-size:12px;gap:8px 18px}
+    #tab-overview[data-sq-overview-layout] .result-card{margin-bottom:12px}
+    #tab-overview[data-sq-overview-layout] .sq-adaa-framework-wide{display:block;margin-top:12px}
+    #tab-overview[data-sq-overview-layout] .sq-adaa-framework-wide ul{max-width:100ch}
+    #tab-overview[data-sq-overview-layout] #performance-table td{font-variant-numeric:tabular-nums}
+    #allocation-history th:first-child,#allocation-history td:first-child,#portfolio-state th:first-child,#portfolio-state td:first-child{position:sticky;left:0;background:#fff;z-index:1}
+    #allocation-history th:first-child,#portfolio-state th:first-child{background:#eef3f8;z-index:2}
+    #allocation-history tr.adaa-preview-row td:first-child{background:#fff9ed}
+    @media(max-width:767px){
+      #tab-overview[data-sq-overview-layout] .sq-adaa-performance-wide{padding:12px}
+      #tab-overview[data-sq-overview-layout] .sq-adaa-performance-wide .chart{height:320px}
+      #tab-overview[data-sq-overview-layout] .sq-adaa-performance-wide .legend{font-size:11px;gap:5px 10px}
+      #tab-overview[data-sq-overview-layout] .sq-adaa-performance-wide .chart-label{font-size:11px}
+    }
+  `;
+  doc.head.append(style);
+}
+
 function polishAdaa(doc:Document,w:ChartWindow) {
   const snapshot=w.ADAA_SNAPSHOT,path=snapshot?.performance?.path;
   if(!path?.length||!snapshot?.decision_monitor)return false;
   const primary=doc.getElementById("kpi-primary"),clock=doc.getElementById("decision-clock");
   if(!primary||!clock)return false;
   addAdaaAllocation(doc,w);
+  arrangeAdaaOverview(doc);
   const mtd=Array.from(primary.querySelectorAll<HTMLElement>(".kpi")).find(n=>n.querySelector(".kpi-label")?.textContent==="Current MTD · USD");
   const ytd=Array.from(clock.querySelectorAll<HTMLElement>(".contract-row")).find(n=>n.querySelector("span")?.textContent==="Current YTD · USD");
   if(mtd&&ytd&&!primary.querySelector("[data-current-ytd]")){
