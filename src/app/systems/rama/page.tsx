@@ -45,7 +45,7 @@ export default function RamaSystemPage() {
           <div className="paper-meta"><span>{item.status}</span><span>Latest finalized signal {evidence.latestSignal}</span><span>{evidence.targetReady ? "Target ready · not executed" : "Effective target"}</span><span>Completed through {evidence.completedThrough}</span><span>Global10 · USD</span></div>
           <div className="actions">
             {dashboardHref ? <a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app="true">Open Dashboard ↗</a> : null}
-            {item.links.relatedResearch ? <Link className="btn soft" href={item.links.relatedResearch}>View Related Research</Link> : null}
+            {item.links.relatedResearch ? <Link className="btn soft" href={item.links.relatedResearch}>View Research</Link> : null}
             {item.links.ssrn ? <a className="btn soft" href={item.links.ssrn} target="_blank" rel="noopener noreferrer">Working Paper (SSRN) ↗</a> : null}
           </div>
         </div>
@@ -91,7 +91,7 @@ export default function RamaSystemPage() {
               <tbody>{evidence.rows.map(r => <tr key={r.label}><th scope="row">{r.label}</th><td>{pct(r.cumulativeReturn)}</td><td>{pct(r.cagr)}</td><td>{pct(r.annVol)}</td><td>{num(r.sharpe)}</td><td>{pct(r.mdd)}</td><td>{num(r.calmar)}</td></tr>)}</tbody>
             </table></div>
             <div className="evidence-note"><strong>Performance basis.</strong> Historical results are based on model simulations; no independent forward test is reported. Risk statistics use daily net returns through the last completed calendar month; CAGR uses elapsed time. The 60/40 reference (SPY and IEF) is shown in the table and full dashboard.</div>
-            {dashboardHref ? <div className="actions"><a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app="true">Open Full TFAA Dashboard ↗</a></div> : null}
+            {dashboardHref ? <div className="actions"><a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app="true">Open Dashboard ↗</a></div> : null}
             <div className="research-snapshot-block">
               <div className="kicker">Working paper evidence</div><h3>Historical sizing comparison at 25 bp</h3>
               <p className="body-copy">The working paper covers 215 holding periods from 1 August 2008 to 1 July 2026. Volatility and Sharpe use monthly returns; maximum drawdown uses daily valuations. The main comparison deducts 25 bp per dollar bought or sold from gross returns. The dashboard uses 10 bp per dollar bought or sold, charged to portfolio value at the execution close.</p>

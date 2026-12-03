@@ -241,7 +241,7 @@ def main() -> int:
     equity_system = need(
         "src/app/systems/equity-alpha/page.tsx",
         'href="/research/equity-alpha/"',
-        "Read Published Research",
+        "View Research",
         "SSRN 7622538",
     )
     if "Research and Operational System" not in equity_paper:
@@ -286,7 +286,7 @@ def main() -> int:
         'href="/systems/pds/dashboard/"',
         'target="_blank"',
         'data-sq-dashboard-app="true"',
-        "Open PDS Dashboard ↗",
+        "Open Dashboard ↗",
     )
     # Home editorial contract: Equity Alpha alone is Featured Research.
     # Academic Research remains discoverable in Research Streams, releases,

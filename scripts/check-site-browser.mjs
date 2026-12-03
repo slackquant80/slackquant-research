@@ -171,6 +171,14 @@ async function run(){
       result.checks.push('CURRENT_SYSTEM_DOCUMENTATION_BYTES_PASS');
     }
     if(route==='/')need(s.links.some(x=>x.includes('/systems/')),'HOME_SYSTEMS_LINK_MISSING');
+    if(!selftest&&['/','/systems/','/systems/pds/','/systems/adaa/','/systems/mvar/','/systems/tfaa/','/systems/equity-alpha/','/systems/scenario-stress-lab/'].includes(route)){
+      const ctas=await c.eval(`(()=>[...document.querySelectorAll('a.btn,a.artifact,a[data-sq-dashboard-app="true"],.card-artifact-links a')].filter(a=>a.getClientRects().length).map(a=>({label:(a.querySelector('.artifact-action')?.innerText||a.innerText).trim().replace(/[↗→]$/,'').trim(),path:new URL(a.href).pathname,dashboard:a.dataset.sqDashboardApp==='true'})))()`);
+      const stale=ctas.filter(a=>['View Related Research','Read Published Research','Read Research','Open Research Page','View Prior Research','View Repository','View System Architecture','Open Current Stress Lab Dashboard','Open PDS Dashboard','Open Full PDS Dashboard','Open Full ADAA Dashboard','Open Full MVAR Dashboard','Open Full TFAA Dashboard','Open Full Equity Alpha Dashboard'].includes(a.label));
+      need(!stale.length,'PUBLIC_CTA_LABEL_VARIANT_'+JSON.stringify(stale));
+      const dashboards=ctas.filter(a=>a.dashboard);
+      need(dashboards.every(a=>a.label==='Open Dashboard'),'PUBLIC_DASHBOARD_CTA_LABEL_'+JSON.stringify(dashboards));
+      result.checks.push('PUBLIC_CTA_LABEL_PARITY');
+    }
     if(!selftest&&['/','/systems/','/systems/adaa/','/systems/pds/'].includes(route)){
       const map=await c.eval('(()=>{const f=document.querySelector("figure[data-architecture-state]");return f?{state:f.dataset.architectureState,text:f.innerText}:null})()');
       need(map&&['HAA','BAA','ADM','FAA','LAA','TFAA','MVAR','ADAA','Portfolio Decision System'].every(x=>map.text.includes(x)),'ARCHITECTURE_MAP_MISSING_OR_INCOMPLETE');

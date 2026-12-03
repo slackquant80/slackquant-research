@@ -58,7 +58,7 @@ export default function AdaaSystemPage() {
             ) : null}
             {item.links.relatedResearch ? (
               <Link className="btn soft" href={item.links.relatedResearch}>
-                View Related Research
+                View Research
               </Link>
             ) : null}
             {item.links.ssrn ? (
@@ -216,7 +216,7 @@ export default function AdaaSystemPage() {
             <div className="actions">
               {dashboardHref ? (
                 <a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app={dashboardIsFirstPartyApp ? "true" : undefined}>
-                  Open Full ADAA Dashboard ↗
+                  Open Dashboard ↗
                 </a>
               ) : null}
             </div>
@@ -249,7 +249,7 @@ export default function AdaaSystemPage() {
                   The Foundation Research paper examines decision diversification, robustness to strategy weights and the seven-strategy extension. Its research experiments are distinct from the model portfolio and performance history published on the dashboard.
                 </p>
                 {item.links.relatedResearch ? (
-                  <Link className="btn soft" href={item.links.relatedResearch}>Open Research Page</Link>
+                  <Link className="btn soft" href={item.links.relatedResearch}>View Research</Link>
                 ) : null}
               </div>
             </div>
@@ -274,7 +274,7 @@ export default function AdaaSystemPage() {
               {item.links.archivalRelease ? (
                 <a className="artifact" href={item.links.archivalRelease} target="_blank" rel="noopener noreferrer">
                   <span className="artifact-kicker">ARCHIVE</span><strong>{publicArtifactLabels.archive}</strong>
-                  <small>Latest archived research source snapshot; not operational code.</small><span className="artifact-action">{publicArtifactLabels.openArchive} ↗</span>
+                  <small>Archived source for the latest research revision.</small><span className="artifact-action">{publicArtifactLabels.openArchive} ↗</span>
                 </a>
               ) : null}
             </div>

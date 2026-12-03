@@ -200,7 +200,7 @@ export default function ScenarioStressLabPage() {
             {item.links.liveDashboard ? (
               <div className="actions">
                 <a className="btn primary" href={item.links.liveDashboard} target="_blank" rel="noopener noreferrer">
-                  Open Current Stress Lab Dashboard ↗
+                  Open Dashboard ↗
                 </a>
               </div>
             ) : null}

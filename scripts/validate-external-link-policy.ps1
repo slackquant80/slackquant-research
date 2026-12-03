@@ -74,7 +74,7 @@ foreach ($token in @(
     throw "Home PDS dashboard policy missing: $token"
   }
 }
-if (-not $homePage.Contains("Open PDS Dashboard $arrow")) {
+if (-not $homePage.Contains("Open Dashboard $arrow")) {
   throw "Home PDS dashboard label missing the single new-tab arrow"
 }
 

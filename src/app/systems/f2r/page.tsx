@@ -51,7 +51,7 @@ export default function F2rSystemPage() {
               </a>
             ) : null}
             {item.links.relatedResearch ? (
-              <Link className="btn soft" href={item.links.relatedResearch}>View Related Research</Link>
+              <Link className="btn soft" href={item.links.relatedResearch}>View Research</Link>
             ) : null}
             {item.links.ssrn ? <a className="btn soft" href={item.links.ssrn} target="_blank" rel="noopener noreferrer">Working Paper (SSRN) ↗</a> : null}
             <a
@@ -165,7 +165,7 @@ export default function F2rSystemPage() {
             <div className="actions">
               {dashboardHref ? (
                 <a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app={dashboardIsFirstPartyApp ? "true" : undefined}>
-                  Open Full MVAR Dashboard ↗
+                  Open Dashboard ↗
                 </a>
               ) : null}
             </div>
@@ -204,7 +204,7 @@ export default function F2rSystemPage() {
                   <span className="artifact-kicker">PUBLIC DATA SOURCE</span>
                   <strong>GitHub Repository</strong>
                   <small>Public model-portfolio data and supporting documentation.</small>
-                  <span className="artifact-action">View Repository ↗</span>
+                  <span className="artifact-action">Open Repository ↗</span>
                 </a>
               ) : null}
             </div>
@@ -247,7 +247,7 @@ export default function F2rSystemPage() {
                 <span className="artifact-kicker">INFORMATION-SET RESEARCH</span>
                 <strong>The Decision Value of Price and Macro Information</strong>
                 <small>Matched price-versus-macro comparison with explicit information-timing controls.</small>
-                <span className="artifact-action">View Prior Research →</span>
+                <span className="artifact-action">View Research →</span>
               </Link>
             </div>
           </section>
