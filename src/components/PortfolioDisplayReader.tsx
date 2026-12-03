@@ -197,6 +197,75 @@ function polishAdaaComponentCopy(doc:Document) {
   const last=links?.lastChild;if(last?.nodeType===3&&last.textContent?.trim()==="·")last.remove();
 }
 
+
+function refineAdaaNarrative(doc:Document) {
+  const monitor=doc.getElementById("tab-monitor"),clock=doc.getElementById("decision-clock"),primary=doc.getElementById("kpi-primary");
+  if(!monitor||!clock||!primary||monitor.dataset.sqNarrative==="true"||!doc.getElementById("component-roster"))return;
+  monitor.dataset.sqNarrative="true";
+  const copy=(selector:string,from:string,to:string)=>{
+    for(const el of Array.from(doc.querySelectorAll(selector)))if(el.textContent?.trim()===from)el.textContent=to;
+  };
+  const kpi=(label:string)=>Array.from(primary.querySelectorAll(".kpi")).find(el=>el.querySelector(".kpi-label")?.textContent===label);
+  const value=(el:Element|undefined)=>el?.querySelector(".kpi-value")?.textContent?.trim();
+  const row=(label:string)=>Array.from(clock.querySelectorAll(".contract-row")).find(el=>el.querySelector("span")?.textContent===label);
+  const rowValue=(label:string)=>row(label)?.querySelector("strong")?.textContent?.trim();
+  const meta=doc.getElementById("clock-meta");
+  const metaItems=Array.from(meta?.querySelectorAll(".clock-meta-value")??[]);
+  if(metaItems.length===3&&["Effective execution","Market close","Next scheduled execution"].every((label,i)=>metaItems[i].textContent?.trim()===rowValue(label)))meta?.remove();
+  const signal=kpi("Official Signal"),market=kpi("Market Through"),mtd=kpi("Current MTD · USD"),next=kpi("Next Target"),state=value(next);
+  if(value(signal)&&value(signal)===rowValue("Effective signal"))row("Effective signal")?.remove();
+  if(value(market)&&value(market)===rowValue("Market close"))row("Market close")?.remove();
+  const mtdDate=rowValue("Current MTD through");
+  if(mtdDate&&mtd?.querySelector(".kpi-sub")?.textContent?.trim().endsWith(mtdDate))row("Current MTD through")?.remove();
+  if(state&&clock.querySelector(".badge.preview")?.textContent?.trim()===state&&value(signal))clock.querySelector(".status-row")?.remove();
+  copy("#kpi-primary .kpi-label","Official Signal","Effective Signal");
+  copy("#kpi-primary .kpi-sub","Effective target","Signal month");
+  copy("#kpi-primary .kpi-label","Completed Through","Completed Performance Through");
+  copy("#kpi-primary .kpi-label","Market Through","Market Data Through");
+  copy("#kpi-primary .kpi-sub","Waiting for unemployment-rate information","Awaiting LAA unemployment data");
+  const secondary=doc.getElementById("kpi-secondary"),stats=Array.from(secondary?.querySelectorAll(".kpi")??[]);
+  if(stats.length===3&&stats.every(el=>el.querySelector(".kpi-label")?.textContent&&el.querySelector(".kpi-value")?.textContent)){
+    const block=doc.createElement("div");block.className="sq-adaa-compact-metrics";
+    const h=doc.createElement("h3");h.textContent="Completed performance · USD";block.append(h);
+    const grid=doc.createElement("div");grid.className="contract-grid";
+    for(const stat of stats){const r=doc.createElement("div");r.className="contract-row";const l=doc.createElement("span"),v=doc.createElement("strong");l.textContent=stat.querySelector(".kpi-label")!.textContent;v.textContent=stat.querySelector(".kpi-value")!.textContent;r.append(l,v);grid.append(r);}
+    block.append(grid);clock.append(block);secondary?.remove();
+  }
+  const table=doc.querySelector<HTMLTableElement>("#portfolio-state table"),head=table?.tHead?.rows[0];
+  if(head&&head.cells.length===5&&head.cells[1].textContent==="Official Target"&&["Preview","Target Ready"].includes(head.cells[3].textContent??"")){
+    head.cells[1].textContent="Effective Target";
+    const rows=Array.from(table!.tBodies[0].rows);
+    const pending=state==="PENDING"&&rows.length>0&&rows.every(r=>r.cells.length===5&&r.cells[3].textContent?.trim()==="—"&&r.cells[4].textContent?.trim()==="—");
+    if(pending){for(const r of Array.from(table!.rows))for(const i of [3,4])r.cells[i].hidden=true;}
+    else{head.cells[3].textContent=state==="TARGET READY"?"Next Target":"Indicative Target";head.cells[4].textContent="Change (pp)";for(const r of rows){const cell=r.cells[4];if(cell&&/^[+-]?\d+(?:\.\d+)?%$/.test(cell.textContent?.trim()??""))cell.textContent=cell.textContent!.trim().replace(/%$/," pp");}}
+    const note=table!.closest("article")?.querySelector("p.note");if(note?.textContent?.startsWith("Official Target is the effective executed target."))note.textContent="Effective Target is the allocation in force under the model execution rule. Current Weight reflects subsequent price-driven drift. "+(pending?"Indicative weights are not yet available.":"Indicative targets may change; finalized targets take effect at the scheduled execution close.");
+  }
+  const reason=clock.querySelector(".preview-reason");
+  if(reason?.textContent?.startsWith("Preview pending:"))reason.textContent="The next indicative allocation is pending the unemployment-rate data required by LAA. The effective allocation remains in force.";
+  else if(reason?.textContent?.startsWith("The completed next target"))reason.textContent="The finalized next target takes effect at the scheduled common ETF trading close. Until then, the existing allocation remains in force.";
+  else if(reason?.textContent?.startsWith("The next target remains provisional"))reason.textContent="The next allocation is indicative and may change before the month-end signal is finalized.";
+  const note=clock.querySelector("p.note");if(note?.textContent?.startsWith("Current MTD:"))note.textContent="MTD and YTD measure returns from the previous month-end and year-end closes, respectively, to the latest valid valuation. YTD includes MTD when available. Completed performance excludes the current incomplete month. All returns here are in USD; see PDS for currency-managed portfolios.";
+  copy('#tab-overview article[aria-label="ADAA investment process"] strong',"Established allocation rules","Adapted published strategies");
+  copy('#tab-overview article[aria-label="ADAA investment process"] a',"PDS · Portfolio Monitoring","PDS · Portfolio Decision System");
+  copy('#tab-overview article[aria-label="ADAA investment process"] .note',"The diagram shows the roles of the strategies, not their capital weights. See Strategy Components for their investment approaches.","The seven strategies provide allocation decisions for one USD Core portfolio. The diagram does not show their capital weights; see Strategy Components for their investment rules.");
+  copy("#tab-overview .framework-card p","ADAA combines seven allocation rules to reduce reliance on any one investment decision. Diversification does not guarantee protection against losses.","ADAA diversifies the allocation decision itself, not just the assets held. Combining strategies with different signals, investment horizons and allocation rules reduces dependence on any single rule. It does not eliminate the risk of loss.");
+  copy("#tab-overview .framework-card h3","Complementary Allocation Decisions","Complementary Strategies");
+  copy("#tab-overview .framework-card li","Market-risk filters and momentum rules respond to changing market conditions over different horizons.","HAA and BAA combine momentum with defensive signals to adjust exposure. ADM emphasizes accelerating momentum; FAA considers momentum, volatility and correlation.");
+  copy("#tab-overview .framework-card li","TFAA combines momentum selection with risk-based position sizing; MVAR uses forecast-ranked cross-asset allocations.","TFAA combines a canary filter, relative momentum and minimum-variance position sizing. MVAR uses machine-learning forecasts to rank cross-asset opportunities.");
+  copy("#tab-overview .framework-card li","Shorter-horizon momentum and persistent allocation rules provide distinct responses to changing market conditions.","LAA retains most of its strategic allocation, providing a slower-moving complement to the more responsive strategies.");
+  copy("#tab-overview .framework-card h3","Portfolio Construction & Risk Management","Portfolio Construction & Execution");
+  copy("#tab-overview .framework-card li","Seven constituent strategies supply allocation decisions that are combined into a single ETF portfolio.","The seven strategy allocations are combined into a single long-only ETF target portfolio.");
+  copy("#tab-overview .framework-card li","A slow-moving allocation overlay helps reduce sensitivity to short-lived market reversals.","Signals are reviewed at month-end. The new target takes effect at the next common ETF trading close; weights drift with market prices between rebalances.");
+  copy("#tab-overview .framework-card li","ADAA constructs one integrated USD Core. Portfolio-level Adaptive risk control and investor-currency implementation are managed in PDS.","ADAA determines the USD Core allocation. PDS applies portfolio-level Adaptive risk control and a dynamic FX overlay for KRW investors; these controls are not included in ADAA's USD Core returns.");
+  copy("#tab-overview .framework-card .disclaimer","Research use. Backtested results are hypothetical, include the stated transaction-cost assumption and may differ from live implementation.","Research use. Backtested results include modelled transaction costs and do not represent actual account performance.");
+  copy("#tab-overview .performance-card > .note","Performance period. Historical USD Core returns are simulated using the current investment rules. They are not a live track record before adoption. Current MTD and prospective targets are excluded. Investor-currency results are available in PDS.","Performance period. Historical USD Core returns are simulated using the current rules, not actual account returns. Current MTD and prospective targets are excluded. Currency-managed results are available in PDS.");
+  copy("#tab-components > article > p.note","Complementary allocation decisions are combined into a single USD Core. The allocation combines established investment rules with strategies developed by SlackQuant. The descriptions explain each strategy’s investment approach, not its weight or contribution to returns.","ADAA combines five adaptations of published allocation rules with two independently developed strategies, TFAA and MVAR, into one USD Core portfolio. The table describes each investment approach, not its allocation weight or contribution to returns.");
+  copy("#component-roster td","Persistent, slow-moving allocation complement","Mostly stable strategic allocation");
+  copy("#component-roster td","Machine-learning forecast ranking and return enhancement","Machine-learning forecasts for cross-asset ranking");
+  copy("#tab-allocations > article > p.note","Preview or Target Ready appears first and is excluded from realized performance until execution. Official and historical target rows follow.","Indicative or finalized next targets appear first, when available. They do not affect model performance until execution. Effective and historical targets follow.");
+  const style=doc.createElement("style");style.textContent="#tab-monitor[data-sq-narrative] .two-col{align-items:start}#tab-monitor[data-sq-narrative] .sq-adaa-compact-metrics{margin-top:14px;padding-top:12px;border-top:1px solid #d7e0e9}#tab-monitor[data-sq-narrative] .sq-adaa-compact-metrics h3{font-size:13px;margin:0 0 7px}#tab-monitor[data-sq-narrative] #portfolio-state [hidden]{display:none!important}";doc.head.append(style);
+}
+
 function polishAdaa(doc:Document,w:ChartWindow) {
   const snapshot=w.ADAA_SNAPSHOT,path=snapshot?.performance?.path;
   if(!path?.length||!snapshot?.decision_monitor)return false;
@@ -223,6 +292,7 @@ function polishAdaa(doc:Document,w:ChartWindow) {
       const style=doc.createElement("style");style.textContent="@media(min-width:1101px){#kpi-primary{grid-template-columns:repeat(6,minmax(0,1fr))}#kpi-primary .kpi{padding:13px 12px}#kpi-primary .kpi-value{font-size:22px}.overview-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}";doc.head.append(style);
     }
   }
+  refineAdaaNarrative(doc);
   return true;
 }
 function polishAdaaAxes(doc:Document,w:ChartWindow) {
