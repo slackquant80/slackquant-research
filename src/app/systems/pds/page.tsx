@@ -358,7 +358,7 @@ export default function PdsSystemPage() {
             </div>
             <div className="actions">
               <Link className="btn primary" href="/systems/pds/dashboard/" target="_blank" rel="noopener noreferrer" data-sq-dashboard-app="true">
-                Open Full PDS Dashboard ↗
+                Open Dashboard ↗
               </Link>
             </div>
           </section>

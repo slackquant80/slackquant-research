@@ -286,7 +286,7 @@ def main() -> int:
         'href="/systems/pds/dashboard/"',
         'target="_blank"',
         'data-sq-dashboard-app="true"',
-        "Open PDS Dashboard ↗",
+        "Open Dashboard ↗",
     )
     # Home editorial contract: Equity Alpha alone is Featured Research.
     # Academic Research remains discoverable in Research Streams, releases,

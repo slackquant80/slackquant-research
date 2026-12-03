@@ -95,7 +95,7 @@ export default function HomePage() {
                 <p className="feature-text">{investmentFeatured.shortSummary}</p>
                 <div className="actions">
                   <Link className="btn primary" href={canonicalStrategyRoute(`/research/${investmentFeatured.slug}/`)}>
-                    Read Research
+                    View Research
                   </Link>
                   {investmentFeatured.links.ssrn ? (
                     <a
@@ -161,10 +161,10 @@ export default function HomePage() {
                       rel="noopener noreferrer"
                       data-sq-dashboard-app="true"
                     >
-                      Open PDS Dashboard ↗
+                      Open Dashboard ↗
                     </Link>
                     <Link className="btn inverse-soft" href="/systems/pds/">
-                      View System Architecture
+                      View System
                     </Link>
                   </div>
                 </div>

@@ -58,7 +58,7 @@ export default function EquityAlphaSystemPage() {
             ) : null}
             {item.links.relatedResearch ? (
               <Link className="btn soft" href={item.links.relatedResearch}>
-                Read Published Research
+                View Research
               </Link>
             ) : null}
           </div>
@@ -229,7 +229,7 @@ export default function EquityAlphaSystemPage() {
                   rel="noopener noreferrer"
                   data-sq-dashboard-app="true"
                 >
-                  Open Full Equity Alpha Dashboard ↗
+                  Open Dashboard ↗
                 </a>
               </div>
             ) : null}
@@ -263,7 +263,7 @@ export default function EquityAlphaSystemPage() {
                 <span className="artifact-kicker">PUBLISHED WORKING PAPER</span>
                 <strong>Global Equity Alpha</strong>
                 <small>Research design, historical evidence, limitations and citation.</small>
-                <span className="artifact-action">Read Research →</span>
+                <span className="artifact-action">View Research →</span>
               </Link>
               {item.links.ssrn ? (
                 <a className="artifact" href={item.links.ssrn} target="_blank" rel="noopener noreferrer">
