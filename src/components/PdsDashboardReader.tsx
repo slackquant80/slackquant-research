@@ -1167,7 +1167,8 @@ function arrangePreview(doc:Document) {
   const heading=doc.createElement("h3");heading.textContent=pending?"Next allocation not yet available":ready?"Next allocation finalized; not yet effective":"Indicative next allocation; not yet effective";
   const facts=doc.createElement("div");facts.className="pds-preview-facts";
   const pct=(v:number|undefined|null)=>typeof v==="number"&&Number.isFinite(v)?(100*v).toFixed(2)+"%":"—";
-  const items=[["Next execution close",pending?"Not finalized":n.execution??"—"],["Next Adaptive state",pending?"Pending":n.state??"—"],["Next risk budget",pending?"Pending":pct(n.risk_budget)]];
+  const items=[["Next Adaptive state",pending?"Pending":n.state??"—"],["Next risk budget",pending?"Pending":pct(n.risk_budget)]];
+  if(ready&&typeof n.execution==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(n.execution))items.unshift(["Next scheduled execution",n.execution]);
   if(pending&&n.pending_dependency==="UNRATE_LAA_INFORMATION_STATE"){
     const market=clock.market_through??"";
     if(/^\d{4}-\d{2}-\d{2}$/.test(market)){
