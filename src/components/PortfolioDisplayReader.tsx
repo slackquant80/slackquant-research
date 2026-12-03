@@ -371,7 +371,9 @@ function polishAdaa(doc:Document,w:ChartWindow) {
   const snapshot=w.ADAA_SNAPSHOT,path=snapshot?.performance?.path;
   if(!path?.length||!snapshot?.decision_monitor)return false;
   const primary=doc.getElementById("kpi-primary"),clock=doc.getElementById("decision-clock");
-  if(!primary||!clock)return false;
+  // Wait for the source script to populate the monitor before marking the reader applied.
+  // The snapshot can load before dashboard.js during iframe hydration.
+  if(!primary?.querySelector(".kpi")||!clock?.querySelector(".contract-row")||!doc.querySelector("#portfolio-state table"))return false;
   addAdaaAllocation(doc,w);
   arrangeAdaaOverview(doc);
   polishAdaaComponentCopy(doc);
@@ -614,6 +616,7 @@ export function PortfolioDisplayReader({src,title,kind,through="",completedThrou
       if(host){observer.current?.disconnect();const refresh=()=>{polishAdaaAxes(doc,w);arrangeAdaaMonthlyReturns(doc);};observer.current=new MutationObserver(refresh);observer.current.observe(host,{childList:true,subtree:true});const table=doc.getElementById("performance-table");if(table)observer.current.observe(table,{childList:true,subtree:true});refresh();}
     }else if(!polishTfaa(doc,w,through,completedThrough,ready))return;
     applied.current=doc;
+    doc.documentElement.dataset.sqPortfolioReaderReady=kind;
   }
   useEffect(()=>{apply();return()=>{observer.current?.disconnect();applied.current=null;};},[src]);
   return <iframe ref={frame} src={src} title={title} loading="eager" referrerPolicy="no-referrer" onLoad={apply}/>;
