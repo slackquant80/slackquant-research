@@ -334,7 +334,7 @@ const styles = `
 /* Keep narrow charts tall enough to inspect daily observations. */
 .f2r-chart[data-compact="true"] .f2r-axis-label{font-size:10px}
 .f2r-chart[data-compact="true"] .f2r-axis-secondary{display:none}
-.f2r-table td{color:inherit}
+.f2r-table{color:#eef4f6}
 .f2r-secondary-status{align-items:start}
 @media(min-width:1200px){.f2r-static .f2r-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:550px){.f2r-tabs{flex-wrap:wrap;gap:2px}.f2r-tabs button{padding:10px 7px;font-size:12px}}
