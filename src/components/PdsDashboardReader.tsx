@@ -210,6 +210,76 @@ main .pds-reader-portfolio-grid{gap:12px}
 main .card>:last-child:not(.table-wrap){margin-bottom:0}
 @media(max-width:820px){main{--pds-card-gap:12px}}
 
+
+/* Cohesive institutional workspace palette; presentation only. Keep the native
+   chart series, labels, table structure, controls and data unchanged. */
+:root{
+  --bg:#edf2f6;--panel:#ffffff;--panel2:#f5f8fb;--text:#172b3b;--muted:#536b7d;
+  --line:#dce5ec;--border:#ccd9e3;--nav:#0b1c29;--nav2:#112b3c;--nav3:#1c3b4b;
+  --accent:#247c8d;--accent2:#e4f2f3;--soft:#e8eff4;
+  --good:#087c60;--bad:#b13b46;--shadow:0 2px 8px rgba(22,45,61,.045);
+}
+body{background:var(--bg);color:var(--text)}
+.app-shell .sidebar{background:linear-gradient(180deg,#0d2130,#0a1925);border-right:1px solid #243c4b}
+.sidebar .brand-lockup{border-bottom-color:#2a414f}
+.sidebar .brand-name{color:#f1f6fa;letter-spacing:-.025em}
+.sidebar .brand-sub{color:#9db2c0;letter-spacing:.035em}
+.sidebar .brand-mark:before{border-color:#6fb7cf}
+.sidebar .brand-mark:after{border-color:#6bd1bd}
+.sidebar .side-nav{background:transparent;box-shadow:none}
+.sidebar .side-nav button{color:#b9ccd8;font-weight:600;padding-block:11px}
+.sidebar .side-nav button:before{border-color:#688d9f}
+.sidebar .side-nav button:hover{background:#162f40;color:#f4f9fc}
+.sidebar .side-nav button[aria-selected=true]{background:#1a394a;box-shadow:inset 3px 0 #65c9ba;color:#f4fafc}
+.sidebar .side-nav button[aria-selected=true]:before{background:#65c9ba;border-color:#65c9ba}
+.sidebar .side-nav button:focus-visible{outline-color:#65c9ba}
+.sidebar .side-bottom{color:#9db2c0;border-top-color:#2a414f}
+main h2,.pds-reader-core .pagehead h2{font-size:25px;font-weight:700;color:#183346;letter-spacing:-.035em}
+main .eyebrow{font-size:10px;color:#587386;letter-spacing:.08em}
+main .card{border-color:var(--line);padding:18px;border-radius:11px;background:var(--panel)}
+main .card h3{font-size:15px;font-weight:680;letter-spacing:-.015em;color:#203b4c;margin-bottom:12px}
+main .kpi{border-color:var(--line);border-radius:10px;padding:13px 15px}
+main .kpi span{font-size:11px;line-height:1.35;font-weight:550}
+main .kpi b{font-size:22px;letter-spacing:-.025em;color:#17384a}
+main .pds-reader-summary .kpi{background:#f9fcfd;border-top:0;box-shadow:inset 0 2px #4c9caa,var(--shadow)}
+main .pds-reader-summary .kpi b{font-size:23px}
+main .table-wrap{border-color:var(--line);border-radius:8px}
+main table{color:#203746}
+main th{background:#eaf0f5;color:#405c70;font-weight:650;font-size:10px}
+main td{font-size:12px;border-bottom-color:#e6edf2}
+main tbody tr:nth-child(even){background:#f7fafc}
+main tbody tr:hover{background:#edf5f8}
+.pds-reader-overview #overview th{background:#eaf0f5;color:#405c70;font-size:10px;font-weight:650}
+.pds-reader-overview #overview td{font-size:12px}
+.pds-reader-overview #overview th:first-child,.pds-reader-recent table th:first-child,.pds-history-table table th:first-child{background:#eaf0f5}
+.pds-reader-overview #overview tbody tr:nth-child(even) td:first-child,.pds-reader-recent table tbody tr:nth-child(even) td:first-child{background:#f7fafc}
+.pds-reader-overview #overview tbody tr:hover td:first-child,.pds-reader-recent table tbody tr:hover td:first-child{background:#edf5f8}
+main .legend{font-size:11px;gap:8px 16px;line-height:1.5}
+main svg.chart text{fill:#536b7d}
+main svg.chart .pds-axis-grid{stroke:#dce5ec;stroke-dasharray:3 4}
+main .pds-reader-position-card{background:#f5f8fb;border-color:#dce5ec;padding:12px}
+main .pds-reader-position-card h4{font-size:12px;font-weight:650;color:#28485a}
+main .pds-pos-track{height:8px;background:#e1eaf0}
+main .pds-pos-track i{background:#397c98}
+main .pds-reader-position-card .pds-pos[data-asset="BIL"] i{background:#93a8b7}
+main .pds-reader-context,main .note{color:var(--muted);font-size:11px;line-height:1.55}
+main .node{background:#f4f8fb;border-color:var(--line);color:#284657}
+main .node.focus{background:#e8f4f5;border-color:#9dc6ce}
+main .arrow{color:#7794a5}
+@media(max-width:820px){
+  .app-shell .sidebar{border-right:0;border-bottom:1px solid #243c4b}
+  .sidebar .side-nav button{padding-block:8px}
+  main h2,.pds-reader-core .pagehead h2{font-size:22px}
+  main .card{padding:14px}
+  main .card h3{font-size:14px}
+}
+@media(max-width:520px){
+  main .pds-reader-summary .kpi{padding:10px 8px}
+  main .pds-reader-summary .kpi span{font-size:10px}
+  main .pds-reader-summary .kpi b{font-size:16px}
+  main .pds-reader-overview #overview td{font-size:11px}
+}
+
 `;
 
 function cellText(cell: HTMLTableCellElement | undefined): string {
