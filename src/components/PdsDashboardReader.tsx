@@ -526,6 +526,63 @@ main #panel-3 #fx-current tbody td:nth-child(n+2){font-variant-numeric:tabular-n
 @media(max-width:1500px){main #panel-3 .pds-fx-compare{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:950px){main #panel-2 .pds-preview-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){main #panel-3 .pds-fx-compare .pds-chart-tick{font-size:19px}main #panel-2 .pds-preview-fact{padding:9px}main #panel-3 .pds-fx-clock{font-size:11px}}
+
+/* Final detail views: reader-only presentation; preserve all native rows/series. */
+main #panel-4 .pds-detail-section,main #panel-5 .pds-detail-section{font-size:12px;font-weight:650;letter-spacing:.045em;text-transform:uppercase;color:#a7c4ce;margin:25px 0 10px;padding-bottom:7px;border-bottom:1px solid #304754}
+main #panel-4 .pds-detail-section:first-of-type{margin-top:18px}
+main #panel-4>.card,main #panel-5>.card{margin-bottom:16px}
+main #panel-4 .card h3,main #panel-5 .card h3{font-size:15px;margin-bottom:14px}
+main #panel-4 .pds-detail-label,main #panel-5 .pds-detail-label{font-size:12px;font-weight:650;line-height:1.4;color:#b9cdd8;margin:18px 0 9px}
+main #panel-4 .pds-detail-label:first-of-type{margin-top:4px}
+main #panel-4 .pds-performance-reference .table-wrap+.table-wrap{margin-top:18px}
+main #panel-4 .pds-performance-reference .pds-reader-context{margin-bottom:16px}
+main #panel-4 .pds-performance-reference .pds-chart-period{margin-bottom:18px}
+main #panel-4 .card svg.chart,main #panel-5 .card svg.chart{margin-top:0}
+main #panel-4 .card .legend,main #panel-5 .pds-portfolio-history .legend{margin:4px 0 12px;gap:7px 16px}
+main #panel-4 .pds-chart-focus{padding:10px 12px;line-height:1.65;gap:3px 16px}
+main #panel-4 .pds-chart-period{margin:8px 0 0}
+main #panel-4 table th,main #panel-4 table td{padding:10px 11px}
+main #panel-4 table th:not(:first-child),main #panel-4 table td:not(:first-child){text-align:right}
+main #panel-4 table :is(th,td):first-child{white-space:normal;min-width:118px}
+main #panel-4 :is(#common-metrics,#native-metrics,#reference-metrics,#trailing) :is(th,td):first-child{min-width:185px}
+main #panel-4 :is(#common-metrics,#native-metrics,#reference-metrics) :is(th,td):nth-child(2),
+main #panel-4 :is(#common-metrics,#native-metrics,#reference-metrics) :is(th,td):nth-child(3){text-align:center;white-space:nowrap}
+main #panel-4 :is(#annual,#monthly,#reference-annual,#reference-monthly) td{white-space:nowrap}
+main #panel-4 table td.pds-unavailable-period{color:#91a4b1;font-size:10.5px;font-weight:450;white-space:normal;line-height:1.4}
+main #panel-4 .pds-common-chart polyline:is([stroke="#64748b"],[stroke="#be185d"]){stroke-dasharray:5 3;stroke-width:1.6;opacity:.82}
+main #panel-4 .pds-common-chart polyline{vector-effect:non-scaling-stroke}
+main #panel-5 .pds-portfolio-targets table{table-layout:fixed}
+main #panel-5 .pds-portfolio-targets :is(th,td):not(:first-child){text-align:right;padding-right:22px}
+main #panel-5 .pds-portfolio-targets td:first-child{font-weight:650}
+main #panel-5 .pds-portfolio-targets td.pds-weight-active{color:#dceeea;font-weight:650}
+main #panel-5 table td.pds-weight-zero{color:#91a4b1;font-weight:450}
+main #panel-5 .pds-portfolio-history .pds-history-table{margin:0 0 16px}
+main #panel-5 .pds-portfolio-history .pds-chart-period{margin:7px 0 15px}
+main #panel-5 .pds-portfolio-history tr.pds-official-weight-row td{background:#193440;color:#dceeea}
+main #panel-5 .pds-portfolio-history tr.pds-official-weight-row td.pds-weight-zero{color:#9caeb8}
+main #panel-5 .pds-portfolio-history table[id^="hist-"] :is(th,td):nth-child(n+4){text-align:right}
+main #panel-5 .pds-portfolio-history table[id$="-groups"] :is(th,td):nth-child(n+3){text-align:right}
+main #panel-5 svg.chart polygon[fill="#2563eb"]{fill:#718ba4}
+main #panel-5 svg.chart polygon[fill="#0f766e"]{fill:#398c8b}
+main #panel-5 svg.chart polygon[fill="#d97706"]{fill:#b39a6b}
+main #panel-5 svg.chart polygon[fill="#7c3aed"]{fill:#81769d}
+main #panel-5 .legend span:is([style*="#2563eb" i],[style*="rgb(37, 99, 235)"]){color:#a8bcd0!important}
+main #panel-5 .legend span:is([style*="#0f766e" i],[style*="rgb(15, 118, 110)"]){color:#76c1bc!important}
+main #panel-5 .legend span:is([style*="#d97706" i],[style*="rgb(217, 119, 6)"]){color:#d2b98a!important}
+main #panel-5 .legend span:is([style*="#7c3aed" i],[style*="rgb(124, 58, 237)"]){color:#b5abc9!important}
+main #panel-5 .pds-workbook-link{display:inline-flex;align-items:center;padding:9px 14px;border:1px solid #426371;border-radius:7px;text-decoration:none;font-weight:600}
+main #panel-5 .pds-workbook-link:hover{background:#1b3341}
+main #panel-2 .pds-preview-summary:not([data-state="PENDING_SOURCE_PREVIEW"]) .pds-preview-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+main #panel-2 .pds-preview-fx-grid .pds-fx-indicative b{color:#f2bd70}
+@media(max-width:820px){
+ main #panel-4 table th,main #panel-4 table td{padding:9px 8px}
+ main #panel-4 .pds-detail-section,main #panel-5 .pds-detail-section{margin-top:20px}
+ main #panel-2 .pds-preview-summary:not([data-state="PENDING_SOURCE_PREVIEW"]) .pds-preview-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ main #panel-2 .pds-preview-summary:not([data-state="PENDING_SOURCE_PREVIEW"]) .pds-preview-facts{grid-template-columns:minmax(0,1fr)}
+ main #panel-4 .pds-chart-focus{gap:3px 9px}
+}
 `;
 
 function cellText(cell: HTMLTableCellElement | undefined): string {
@@ -1004,7 +1061,9 @@ function renderFxDecisionHistory(doc:Document,table:HTMLTableElement,rows:{date:
   const key=doc.createElement("div");key.className="pds-fx-decision-key";
   for(const v of [10,50,90]){const label=doc.createElement("span"),mark=doc.createElement("i");mark.style.background=color(v);label.append(mark,doc.createTextNode(v+"% hedge target"));key.append(label);}
   const note=doc.createElement("p");note.className="pds-reader-context";note.textContent="Monthly executed hedge targets. Actual hedge exposure may drift between executions.";
-  section.append(svg,key,note);addCalendarAxis(svg,rows.map(r=>r.date),left,right,208);target.before(section);
+  section.append(svg,key,note);addCalendarAxis(svg,rows.map(r=>r.date),left,right,208);
+  const period=section.querySelector(".pds-chart-period");if(period)period.textContent="Executed decisions: "+rows[0].date+" to "+rows[rows.length-1].date;
+  add("circle",{cx:x(rows[rows.length-1].date),cy:y(values[values.length-1]),r:3.1,fill:color(values[values.length-1])});target.before(section);
   for(const row of Array.from(table.tBodies[0]?.rows??[])){const v=Number.parseFloat(cellText(row.cells[3]));row.cells[3].classList.add(v===10?"pds-fx-low":v===90?"pds-fx-high":"pds-fx-mid");}
   table.dataset.historyChart="true";return true;
 }
@@ -1075,8 +1134,9 @@ function arrangePreview(doc:Document) {
   }
   if(typeof n.fx?.hedge_ratio==="number"&&Number.isFinite(n.fx.hedge_ratio)){
     const fx=doc.createElement("article");fx.className="card pds-preview-fx";const h=doc.createElement("h3");h.textContent="FX hedge preview";const body=doc.createElement("div");body.className="pds-preview-fx-grid";
-    for(const [label,value] of [["Effective hedge target",pct(e?.fx?.hedge_ratio)],[ready?"Next hedge target":"Indicative next hedge",pct(n.fx.hedge_ratio)]]){const k=doc.createElement("div");k.className="kpi";const l=doc.createElement("span");l.textContent=label;const b=doc.createElement("b");b.textContent=value;k.append(l,b);body.append(k);}
-    const desc=doc.createElement("p");desc.className="pds-reader-context";desc.textContent="FX observation: "+(n.fx.observation_date??"—")+(n.fx_prospective_execution?" · Prospective execution: "+n.fx_prospective_execution:"")+". The indicative hedge is not yet effective.";fx.append(h,body,desc);panel.append(fx);
+    const fxReady=n.fx.state_type==="TARGET_READY";
+    for(const [label,value] of [["Effective hedge target",pct(e?.fx?.hedge_ratio)],[fxReady?"Next hedge target":"Indicative next hedge",pct(n.fx.hedge_ratio)]]){const k=doc.createElement("div");k.className="kpi";if(label==="Indicative next hedge")k.classList.add("pds-fx-indicative");const l=doc.createElement("span");l.textContent=label;const b=doc.createElement("b");b.textContent=value;k.append(l,b);body.append(k);}
+    const desc=doc.createElement("p");desc.className="pds-reader-context";desc.textContent="FX observation: "+(n.fx.observation_date??"—")+(n.fx_prospective_execution?" · Prospective execution: "+n.fx_prospective_execution:"")+(fxReady?". The finalized hedge target is not yet effective.":". The indicative hedge is not yet effective.");fx.append(h,body,desc);panel.append(fx);
   }
 }
 
@@ -1257,13 +1317,13 @@ function arrangeRemainingViews(doc:Document){
   const c=readerData(doc)?.cockpit,fx=c?.next_target?.fx,effective=c?.effective?.fx;
   if(panel&&fx&&effective){
     const next=findKpi(doc,"#panel-3","Next Preview hedge"),z=findKpi(doc,"#panel-3","Next Z-score");
-    const label=next?.querySelector("span");if(label&&fx.state_type==="PREVIEW")label.textContent="Indicative next hedge";
-    const zlabel=z?.querySelector("span");if(zlabel&&fx.state_type==="PREVIEW")zlabel.textContent="Indicative next Z-score";
+    const label=next?.querySelector("span");if(label)label.textContent=fx.state_type==="TARGET_READY"?"Next hedge target":"Indicative next hedge";
+    const zlabel=z?.querySelector("span");if(zlabel)zlabel.textContent=fx.state_type==="TARGET_READY"?"Next target Z-score":"Indicative next Z-score";
     if(fx.state_type==="PREVIEW"){next?.classList.add("pds-fx-next");z?.classList.add("pds-fx-next");}
     const clock=panel.querySelector<HTMLElement>(":scope > p.muted:last-of-type");
     if(clock?.textContent?.startsWith("Latest FX observation used:")&&effective.observation_date&&fx.observation_date){
       const dates=doc.createElement("div");dates.className="pds-fx-clock";
-      for(const [label,value] of [["Effective observation",effective.observation_date],["Preview observation",fx.observation_date],["Prospective execution",c?.next_target?.fx_prospective_execution]]){if(!value)continue;const item=doc.createElement("span");const b=doc.createElement("b");b.textContent=value;item.append(doc.createTextNode(label+": "),b);dates.append(item);}
+      for(const [label,value] of [["Effective observation",effective.observation_date],[fx.state_type==="TARGET_READY"?"Next target observation":"Preview observation",fx.observation_date],["Prospective execution",c?.next_target?.fx_prospective_execution]]){if(!value)continue;const item=doc.createElement("span");const b=doc.createElement("b");b.textContent=value;item.append(doc.createTextNode(label+": "),b);dates.append(item);}
       clock.replaceWith(dates);
     }
   }
@@ -1350,6 +1410,74 @@ function annotateCompletedAnnual(doc:Document) {
     table.closest(".table-wrap")?.after(note);table.dataset.periodNote="true";
   }
 }
+
+function arrangePerformanceAndPortfolio(doc:Document) {
+  const heading=(text:string,cls:string,level:"h3"|"h4"="h4")=>{
+    const h=doc.createElement(level);h.className=cls;h.textContent=text;return h;
+  };
+  const card=(id:string)=>doc.getElementById(id)?.closest<HTMLElement>("article.card");
+  const label=(node:Element|null|undefined,text:string)=>{if(node)node.before(heading(text,"pds-detail-label"));};
+  const legendAbove=(svg:SVGSVGElement)=>{
+    let n=svg.nextElementSibling;
+    while(n&&(n.classList.contains("pds-chart-focus")||n.classList.contains("pds-chart-period")))n=n.nextElementSibling;
+    if(n?.classList.contains("legend"))svg.before(n);
+  };
+  const p=doc.getElementById("panel-4");
+  if(p&&!p.querySelector(".pds-detail-section")){
+    const common=card("common-metrics"),native=card("native-metrics"),annual=card("annual"),reference=card("reference-metrics");
+    const charts=Array.from(p.querySelectorAll<SVGSVGElement>('svg[aria-label="wealth on identical daily dates"],svg[aria-label="drawdown on identical daily dates"]')).filter(svg=>!reference?.contains(svg));
+    if(common&&charts.length===2){
+      const first=charts[0].closest("article.card");
+      if(first){first.before(common);common.before(heading("Common-period comparison","pds-detail-section","h3"));}
+      for(const svg of charts){svg.closest("article.card")?.classList.add("pds-common-chart");legendAbove(svg);}
+    }
+    if(native)native.before(heading("Portfolio performance","pds-detail-section","h3"));
+    if(annual)annual.before(heading("Calendar return history","pds-detail-section","h3"));
+    if(reference){
+      reference.classList.add("pds-performance-reference");
+      reference.before(heading("USD benchmark comparison","pds-detail-section","h3"));
+      for(const svg of Array.from(reference.querySelectorAll<SVGSVGElement>("svg.chart"))){
+        const kind=svg.getAttribute("aria-label")?.startsWith("drawdown")?"Drawdown":"Cumulative wealth";
+        legendAbove(svg);const legend=svg.previousElementSibling;label(legend?.classList.contains("legend")?legend:svg,kind);
+      }
+      for(const [id,title] of [["reference-metrics","Performance metrics"],["reference-annual","Calendar-year returns"],["reference-monthly","Monthly returns"]]){
+        label(doc.getElementById(id)?.closest(".table-wrap"),title);
+      }
+    }
+    for(const cell of Array.from(p.querySelectorAll<HTMLTableCellElement>("td")))if(cellText(cell)==="Not available for this period")cell.classList.add("pds-unavailable-period");
+  }
+  const portfolio=doc.getElementById("panel-5");
+  if(portfolio&&!portfolio.querySelector(".pds-detail-section")){
+    const targets=card("portfolio-targets"),history=card("hist-core");
+    if(targets)targets.before(heading("Effective portfolio targets","pds-detail-section","h3"));
+    if(history)history.before(heading("Allocation history","pds-detail-section","h3"));
+    const download=portfolio.querySelector('a[download]');download?.classList.add("pds-workbook-link");
+    for(const kind of ["core","adaptive","blend"]){
+      const h=card("hist-"+kind),table=doc.getElementById("hist-"+kind),wrap=table?.closest(".table-wrap");
+      const svg=h?.querySelector<SVGSVGElement>('svg[aria-label="Asset class allocation through time"]');
+      if(!h||!wrap||!svg)continue;
+      const period=svg.nextElementSibling,legend=period?.classList.contains("pds-chart-period")?period.nextElementSibling:period;
+      const anchor=wrap.previousElementSibling?.classList.contains("pds-filter-bar")?wrap.previousElementSibling:wrap;
+      // Move chart with its existing legend/period, not its source geometry or values.
+      if(legend?.classList.contains("legend")&&period?.classList.contains("pds-chart-period")){
+        anchor.before(legend,svg,period);
+      }
+      label(anchor,"ETF target weights");
+      label(doc.getElementById("hist-"+kind+"-groups")?.closest(".table-wrap"),"Asset-class target weights");
+    }
+    for(const table of Array.from(portfolio.querySelectorAll<HTMLTableElement>("table"))){
+      const start=table.id==="portfolio-targets"?1:table.id.endsWith("-groups")?2:3;
+      for(const row of Array.from(table.tBodies[0]?.rows??[])){
+        if(cellText(row.cells[0])==="OFFICIAL")row.classList.add("pds-official-weight-row");
+        for(let i=start;i<row.cells.length;i++){
+          const cell=row.cells[i],v=cellText(cell);if(!/^\d+(?:\.\d+)?%$/.test(v))continue;
+          cell.classList.add(Number.parseFloat(v)===0?"pds-weight-zero":"pds-weight-active");
+        }
+      }
+    }
+  }
+}
+
 export function PdsDashboardReader({ src, title }: { src: string; title: string }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [presentation, setPresentation] = useState<{src:string;status:"ready"|"error"} | null>(null);
@@ -1381,6 +1509,7 @@ export function PdsDashboardReader({ src, title }: { src: string; title: string 
       arrangeRemainingViews(doc);
       markReturnCells(doc);
       annotateCompletedAnnual(doc);
+      arrangePerformanceAndPortfolio(doc);
       style.dataset.ready="true";
       setPresentation({src,status:"ready"});
     } catch(error) {
