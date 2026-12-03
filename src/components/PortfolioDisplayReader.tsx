@@ -113,6 +113,31 @@ function arrangeAdaaOverview(doc:Document) {
     #allocation-history th:first-child,#allocation-history td:first-child,#portfolio-state th:first-child,#portfolio-state td:first-child{position:sticky;left:0;background:#fff;z-index:1}
     #allocation-history th:first-child,#portfolio-state th:first-child{background:#eef3f8;z-index:2}
     #allocation-history tr.adaa-preview-row td:first-child{background:#fff9ed}
+    #component-roster table{table-layout:fixed;width:100%}
+    #component-roster :is(th,td){text-align:left;white-space:normal;overflow-wrap:anywhere;vertical-align:top;line-height:1.45}
+    #component-roster th:first-child{width:26%}
+    #component-roster th:nth-child(2){width:25%}
+    #component-roster p a,#tab-components a,#tab-overview a{color:#2457a6}
+    .sq-adaa-calendar{min-width:0}
+    .sq-adaa-calendar label{display:block;margin:0 0 10px;font-size:12px;font-weight:650;color:#475467}
+    .sq-adaa-calendar select{margin-left:6px;padding:6px 8px;max-width:100%;border:1px solid #cfd9e6;border-radius:6px;background:#fff;color:#172033;font:inherit}
+    .sq-adaa-calendar #sq-adaa-month-matrix{width:100%;min-width:730px;table-layout:fixed}
+    .sq-adaa-calendar #sq-adaa-month-matrix :is(th,td){padding:8px 5px;font-variant-numeric:tabular-nums}
+    .sq-adaa-calendar #sq-adaa-month-matrix :is(th,td):first-child{position:sticky;left:0;width:55px;text-align:left;background:#eef3f8;z-index:1}
+    .sq-adaa-calendar details{margin-top:12px}
+    .sq-adaa-calendar summary{cursor:pointer;color:#2457a6;font-size:12px}
+    .sq-adaa-calendar details[open] .table-wrap{margin-top:9px;max-height:420px}
+    @media(max-width:767px){
+      #portfolio-state table{table-layout:fixed;width:100%}
+      #portfolio-state :is(th,td){white-space:normal;overflow-wrap:anywhere;padding:7px 3px;font-size:11px}
+      #portfolio-state th:first-child{width:14%}
+      #component-roster :is(th,td){padding:8px 5px;font-size:11px}
+      #component-roster th:first-child{width:27%}
+      #component-roster th:nth-child(2){width:27%}
+      .sq-adaa-calendar label{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+      .sq-adaa-calendar select{margin-left:0}
+    }
+
     @media(max-width:767px){
       #tab-overview[data-sq-overview-layout] .sq-adaa-performance-wide{padding:12px}
       #tab-overview[data-sq-overview-layout] .sq-adaa-performance-wide .chart{height:320px}
@@ -123,6 +148,55 @@ function arrangeAdaaOverview(doc:Document) {
   doc.head.append(style);
 }
 
+
+/** Calendar presentation copies published monthly cells; the original comparison is retained. */
+function arrangeAdaaMonthlyReturns(doc:Document) {
+  const host=doc.getElementById("performance-table");
+  if(!host||!doc.querySelector('#performance-subtabs [data-subtab="monthly"].active')||host.querySelector("[data-sq-monthly-calendar]"))return;
+  const table=host.querySelector("table"),wrap=table?.closest(".table-wrap");
+  if(!table?.tHead?.rows[0]||!table.tBodies[0]||!wrap)return;
+  const headers=Array.from(table.tHead.rows[0].cells).map(c=>c.textContent?.trim()??"");
+  if(headers[0]!=="Holding month"||headers[1]!=="ADAA Core"||new Set(headers).size!==headers.length)return;
+  const rows=new Map<string,HTMLTableRowElement>();
+  for(const row of Array.from(table.tBodies[0].rows)){
+    const month=row.cells[0]?.textContent?.trim()??"";
+    if(!/^\d{4}-(?:0[1-9]|1[0-2])$/.test(month)||rows.has(month)||row.cells.length!==headers.length||!Array.from(row.cells).slice(1).every(c=>/^[+-]?\d+(?:\.\d+)?%$/.test(c.textContent?.trim()??"")))return;
+    rows.set(month,row);
+  }
+  if(!rows.size)return;
+  const years=[...new Set([...rows.keys()].map(m=>m.slice(0,4)))].sort().reverse();
+  const root=doc.createElement("div");root.dataset.sqMonthlyCalendar="true";root.className="sq-adaa-calendar";
+  const label=doc.createElement("label");label.textContent="Portfolio / benchmark ";
+  const select=doc.createElement("select");select.setAttribute("aria-label","Monthly return series");
+  headers.slice(1).forEach((name,i)=>{const opt=doc.createElement("option");opt.value=String(i+1);opt.textContent=name;select.append(opt);});
+  label.append(select);
+  const matrixWrap=doc.createElement("div");matrixWrap.className="table-wrap";
+  const matrix=doc.createElement("table");matrix.id="sq-adaa-month-matrix";
+  const h=matrix.createTHead().insertRow();
+  for(const name of ["Year","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]){const th=doc.createElement("th");th.scope="col";th.textContent=name;h.append(th);}
+  const body=matrix.createTBody();matrixWrap.append(matrix);
+  const note=doc.createElement("p");note.className="note";note.textContent="Completed calendar months only. — indicates no completed observation. Annual totals are in Annual Returns.";
+  const detail=doc.createElement("details");const summary=doc.createElement("summary");summary.textContent="Compare all series by month";detail.append(summary);
+  const render=()=>{
+    const col=Number(select.value);body.replaceChildren();matrix.setAttribute("aria-label",headers[col]+" monthly returns by year");
+    for(const year of years){
+      const tr=body.insertRow(),th=doc.createElement("th");th.scope="row";th.textContent=year;tr.append(th);
+      for(let m=1;m<=12;m++){
+        const month=year+"-"+String(m).padStart(2,"0"),source=rows.get(month)?.cells[col],td=tr.insertCell();
+        td.dataset.period=month;td.textContent=source?.textContent?.trim()??"—";
+        if(source){for(const cls of ["positive","negative"])if(source.classList.contains(cls))td.classList.add(cls);}
+      }
+    }
+  };
+  select.addEventListener("change",render);render();
+  wrap.before(root);root.append(label,matrixWrap,note,detail);detail.append(wrap);
+}
+
+function polishAdaaComponentCopy(doc:Document) {
+  const links=doc.querySelector("#component-roster > p");
+  const last=links?.lastChild;if(last?.nodeType===3&&last.textContent?.trim()==="·")last.remove();
+}
+
 function polishAdaa(doc:Document,w:ChartWindow) {
   const snapshot=w.ADAA_SNAPSHOT,path=snapshot?.performance?.path;
   if(!path?.length||!snapshot?.decision_monitor)return false;
@@ -130,6 +204,7 @@ function polishAdaa(doc:Document,w:ChartWindow) {
   if(!primary||!clock)return false;
   addAdaaAllocation(doc,w);
   arrangeAdaaOverview(doc);
+  polishAdaaComponentCopy(doc);
   const mtd=Array.from(primary.querySelectorAll<HTMLElement>(".kpi")).find(n=>n.querySelector(".kpi-label")?.textContent==="Current MTD · USD");
   const ytd=Array.from(clock.querySelectorAll<HTMLElement>(".contract-row")).find(n=>n.querySelector("span")?.textContent==="Current YTD · USD");
   if(mtd&&ytd&&!primary.querySelector("[data-current-ytd]")){
@@ -274,7 +349,7 @@ export function PortfolioDisplayReader({src,title,kind,through="",completedThrou
     if(kind==="adaa"){
       if(!polishAdaa(doc,w))return;
       const host=doc.getElementById("performance-chart");
-      if(host){observer.current?.disconnect();observer.current=new MutationObserver(()=>polishAdaaAxes(doc,w));observer.current.observe(host,{childList:true,subtree:true});polishAdaaAxes(doc,w);}
+      if(host){observer.current?.disconnect();const refresh=()=>{polishAdaaAxes(doc,w);arrangeAdaaMonthlyReturns(doc);};observer.current=new MutationObserver(refresh);observer.current.observe(host,{childList:true,subtree:true});const table=doc.getElementById("performance-table");if(table)observer.current.observe(table,{childList:true,subtree:true});refresh();}
     }else if(!polishTfaa(doc,w,through,completedThrough,ready))return;
     applied.current=doc;
   }
