@@ -606,6 +606,18 @@ main #panel-2 .pds-preview-tables .pds-preview-delta{min-width:0}
  main #panel-2 .pds-preview-tables .card{padding:10px}
  main #panel-2 .pds-preview-tables table :is(th,td){font-size:10px;padding-inline:3px}
 }
+
+/* Compact current-value tables fit narrow phones; long history tables retain scroll. */
+@media(max-width:520px){
+ main #panel-5 #portfolio-targets{min-width:0;width:100%;table-layout:fixed}
+ main #panel-5 .pds-portfolio-targets :is(th,td){padding:8px 7px;font-size:11px;white-space:normal}
+ main #panel-5 .pds-portfolio-targets :is(th,td):not(:first-child){padding-right:8px}
+ main #panel-3 #fx-current{min-width:0;width:100%;table-layout:fixed}
+ main #panel-3 #fx-current :is(th,td){padding:8px 3px;font-size:11px;white-space:normal;overflow-wrap:normal}
+ main #panel-3 #fx-current td{white-space:nowrap}
+ main #panel-3 #fx-current th{line-height:1.3}
+}
+@media(max-width:360px){main #panel-3 #fx-current :is(th,td){font-size:10px;padding-inline:2px}}
 `;
 
 function cellText(cell: HTMLTableCellElement | undefined): string {
