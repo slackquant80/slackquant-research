@@ -334,6 +334,12 @@ async function run(){
 
       }
       if(route==='/systems/adaa/dashboard/'){
+        let readerReady=false;
+        for(let attempt=0;attempt<25&&!readerReady;attempt++){
+          readerReady=await c.eval('document.querySelector("iframe")?.contentDocument?.documentElement?.dataset.sqPortfolioReaderReady==="adaa"');
+          if(!readerReady)await pause(200);
+        }
+        need(readerReady,'ADAA_READER_NOT_READY');result.checks.push('ADAA_READER_READY');
         const hasComponents=await c.eval('!!document.querySelector("iframe").contentDocument.querySelector("button[data-tab=components]")');
         const design=results.find(x=>x.route==='/systems/adaa/'&&x.viewport===mode.name);
         const integrated=design?.architectureState==='active';
@@ -475,6 +481,9 @@ async function run(){
           const clock=await c.eval('(()=>[...document.querySelectorAll(".f2r-summary>div")].find(x=>x.querySelector("small")?.textContent.trim()==="COMPLETED THROUGH")?.querySelector("strong")?.textContent.trim()||"")()');
           need(series.length===2&&series.every(z=>z.date===clock&&z.end.includes(z.date)&&z.end.includes(z.kind==='growth'?z.value.toFixed(2)+'×':(100*z.value).toFixed(1)+'%')),'MVAR_CHART_ENDPOINT_LABEL_PARITY');
           result.checks.push('MVAR_CHART_ENDPOINT_LABEL_PARITY');
+          const returnColors=await c.eval('(()=>{const p=document.querySelector(".f2r-return-positive"),n=document.querySelector(".f2r-return-negative"),m=document.querySelector(".f2r-return-empty");return {positive:p?getComputedStyle(p).color:null,negative:n?getComputedStyle(n).color:null,missing:m?getComputedStyle(m).color:null}})()');
+          need((!returnColors.positive||returnColors.positive==="rgb(158, 217, 193)")&&(!returnColors.negative||returnColors.negative==="rgb(239, 172, 170)")&&(!returnColors.missing||returnColors.missing==="rgb(100, 120, 135)"),'MVAR_RETURN_COLORS');result.checks.push('MVAR_RETURN_COLORS');
+
           const inspection=await c.eval(`(async()=>{let blob=null;const create=URL.createObjectURL,click=HTMLAnchorElement.prototype.click;try{URL.createObjectURL=b=>{blob=b;return 'blob:qa'};HTMLAnchorElement.prototype.click=()=>{};[...document.querySelectorAll(".f2r-downloads button")].find(b=>b.textContent.includes("daily wealth")).click();const rows=(await blob.text()).trim().split(/\\r?\\n/).slice(1).map(r=>r.split(",").map(v=>v.replace(/^"|"$/g,"")));const charts=[...document.querySelectorAll(".f2r-chart[data-series]")];let ok=rows.length>1&&charts.length===2;for(const chart of charts){const svg=chart.querySelector("svg"),focus=chart.querySelector(".f2r-chart-focus"),col=chart.dataset.series==="growth"?1:2;ok&&=Number(chart.dataset.observations)===rows.length&&!!svg.querySelector(".f2r-chart-hit");for(const [key,i] of [["Home",0],["ArrowRight",1],["End",rows.length-1],["ArrowLeft",rows.length-2]]){svg.dispatchEvent(new KeyboardEvent("keydown",{key,bubbles:true}));await new Promise(r=>setTimeout(r,35));ok&&=focus.dataset.date===rows[i][0]&&Number(focus.dataset.value)===Number(rows[i][col]);}}return {ok,observations:rows.length,charts:charts.length}}finally{URL.createObjectURL=create;HTMLAnchorElement.prototype.click=click}})()`);
           need(inspection.ok,'MVAR_DAILY_INSPECTION_PARITY '+JSON.stringify(inspection));console.log('MVAR_DAILY_INSPECTION_PASS',mode.name,JSON.stringify(inspection));result.checks.push('MVAR_DAILY_INSPECTION_PARITY');
 
