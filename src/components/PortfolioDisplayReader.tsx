@@ -95,8 +95,19 @@ function arrangeAdaaOverview(doc:Document) {
     #tab-overview[data-sq-overview-layout] .sq-adaa-performance-wide .chart-line.line-unhedged{stroke-width:2.6}
     #tab-overview[data-sq-overview-layout] .sq-adaa-performance-wide .chart-line:not(.line-unhedged){stroke-width:1.8}
     #tab-overview[data-sq-overview-layout] .sq-adaa-performance-wide .legend{font-size:12px;gap:8px 18px}
-    #tab-overview[data-sq-overview-layout] .result-card{margin-bottom:12px}
-    #tab-overview[data-sq-overview-layout] .sq-adaa-framework-wide{display:block;margin-top:12px}
+    main{--adaa-card-gap:16px}
+    .kpi-grid{gap:12px;margin-bottom:var(--adaa-card-gap)}
+    .clock-meta{margin:0 0 var(--adaa-card-gap)}
+    .two-col{gap:var(--adaa-card-gap)}
+    #tab-overview[data-sq-overview-layout] .result-card{margin-bottom:0}
+    #tab-overview[data-sq-overview-layout] .result-card+article.card{margin-top:var(--adaa-card-gap)}
+    #tab-overview[data-sq-overview-layout] .sq-adaa-framework-wide{display:block;margin-top:var(--adaa-card-gap)}
+    .card>.note:last-child,.card>.disclaimer:last-child{margin-bottom:0}
+    @media(max-width:767px){
+      main{--adaa-card-gap:12px}
+      .kpi-grid{gap:10px}
+      .two-col>.card+.card{margin-top:var(--adaa-card-gap)}
+    }
     #tab-overview[data-sq-overview-layout] .sq-adaa-framework-wide ul{max-width:100ch}
     #tab-overview[data-sq-overview-layout] #performance-table td{font-variant-numeric:tabular-nums}
     #allocation-history th:first-child,#allocation-history td:first-child,#portfolio-state th:first-child,#portfolio-state td:first-child{position:sticky;left:0;background:#fff;z-index:1}
@@ -230,6 +241,12 @@ function polishTfaa(doc:Document,w:ChartWindow,through:string,completedThrough:s
   if(doc.documentElement.dataset.sqTfaaReader==="true")return true;
   const style=doc.createElement("style");
   style.textContent=`
+    .wrap{--tfaa-card-gap:16px}
+    .page>.grid,.page>.block{margin-bottom:var(--tfaa-card-gap)}
+    .page>.grid{gap:var(--tfaa-card-gap)}
+    .page>.panel+.panel:not(.block){margin-top:var(--tfaa-card-gap)}
+    .panel>p:last-child,.panel>.note:last-child{margin-bottom:0}
+    @media(max-width:850px){.wrap{--tfaa-card-gap:12px}}
     #overview-wealth svg,#wealth svg,#drawdown svg{max-width:100%}
     #comparison td,#annual td,#recent td{font-variant-numeric:tabular-nums}
     #comparison th:first-child,#comparison td:first-child,#annual th:first-child,#annual td:first-child{position:sticky;left:0;background:#142333;z-index:1}
