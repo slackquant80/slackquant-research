@@ -34,6 +34,15 @@ class SequentialMarketRelease(unittest.TestCase):
         self.prs={}
         self.heads={}
         self.contents={}
+        # Completed history is unchanged throughout these three synthetic
+        # market dates. Include its retained evidence in every platform tree,
+        # just as the real public tree does; the expected overlay excludes it.
+        evidence_blob="a0"*20
+        for tree in self.blobs:
+            tree[m.F2R_EVIDENCE]=evidence_blob
+        self.contents[evidence_blob]=json.dumps({
+            "completedThrough":"2026-10-30","supportEnd":"2026-10-30"
+        }).encode()
         for epoch in (1,2):
             base=self.shas[epoch-1]
             for kind,number in (("pds",epoch*100+1),
