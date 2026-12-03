@@ -2296,3 +2296,19 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:64px;li
  .research-list .card-action-row{align-items:flex-start;flex-direction:column}
  .systems-layer-stack{gap:30px}.systems-layer+.systems-layer{padding-top:30px}
 }
+
+
+/* PDS publication header: preserve the five clocks and existing resource links. */
+.sq-publication-frame:has(iframe[title="Portfolio Decision System Public Dashboard"]) .sq-publication-head{background:#0c1d29;border-bottom-color:#304652;padding:12px 20px 11px}
+.sq-publication-frame:has(iframe[title="Portfolio Decision System Public Dashboard"]) .sq-publication-title{font-size:12px;line-height:1.45}
+.sq-publication-frame:has(iframe[title="Portfolio Decision System Public Dashboard"]) .sq-publication-title a{color:#b9d6e4;text-decoration-thickness:1px}
+.sq-publication-frame:has(iframe[title="Portfolio Decision System Public Dashboard"]) .sq-publication-title span{color:#9cd4c8}
+.sq-publication-frame:has(iframe[title="Portfolio Decision System Public Dashboard"]) .sq-publication-clocks{margin-top:9px;gap:8px 20px}
+.sq-publication-frame:has(iframe[title="Portfolio Decision System Public Dashboard"]) .sq-publication-clocks small{font-size:11px;color:#a9bfcb}
+.sq-publication-frame:has(iframe[title="Portfolio Decision System Public Dashboard"]) .sq-publication-clocks strong{font-size:15px;color:#eff6f8;font-weight:650;letter-spacing:.01em}
+@media(max-width:600px){
+  .sq-publication-frame:has(iframe[title="Portfolio Decision System Public Dashboard"]) .sq-publication-head{padding:9px 12px}
+  .sq-publication-frame:has(iframe[title="Portfolio Decision System Public Dashboard"]) .sq-publication-clocks{gap:6px 12px}
+  .sq-publication-frame:has(iframe[title="Portfolio Decision System Public Dashboard"]) .sq-publication-clocks small{font-size:10px}
+  .sq-publication-frame:has(iframe[title="Portfolio Decision System Public Dashboard"]) .sq-publication-clocks strong{font-size:12px}
+}
