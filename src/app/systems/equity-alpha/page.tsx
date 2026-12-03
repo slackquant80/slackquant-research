@@ -98,8 +98,8 @@ export default function EquityAlphaSystemPage() {
 
           <section className="prose-section" id="architecture">
             <div className="kicker">Portfolio architecture</div>
-            <h2>Different decision paths are combined before implementation</h2>
-            <div className="f2r-process-grid">
+            <h2>ETF selection and portfolio construction</h2>
+            <div className="f2r-process-grid equity-decision-flow">
               <div className="system-role-card">
                 <div className="kicker">01 · ML ETF Selection</div>
                 <h3>Primary alpha engine</h3>
@@ -112,20 +112,20 @@ export default function EquityAlphaSystemPage() {
               </div>
               <div className="system-role-card">
                 <div className="kicker">03 · Selective Alpha</div>
-                <h3>Targeted Theme / Sector / Style sleeve</h3>
+                <h3>Theme, sector and style</h3>
                 <p>A smaller sleeve combines portfolios selected by longer-horizon momentum and forecast rankings across themes, sectors, styles and factors.</p>
               </div>
-              <div className="system-role-card">
+              <div className="system-role-card equity-decision-output">
                 <div className="kicker">04 · Unified Final Portfolio</div>
                 <h3>One ETF, one final target weight</h3>
-                <p>Overlapping ETF selections are merged first. Turnover, transaction costs, and realized performance are then calculated from the unified portfolio rather than from three separately traded sleeves.</p>
+                <p>Overlapping ETF selections are consolidated into final weights. Turnover, transaction costs and performance are calculated on the combined portfolio.</p>
               </div>
             </div>
           </section>
 
           <section className="prose-section" id="clocks">
             <div className="kicker">Operating clocks</div>
-            <h2>Completed history, current performance, Official, and Preview are kept distinct</h2>
+            <h2>Portfolio decisions and valuation dates</h2>
             <p className="body-copy">
               Monthly targets are formed at month-end and implemented in the model at the next trading-day close, with 10 basis points charged per dollar bought or sold on the consolidated portfolio. Completed history is distinct from open-month performance. A new target is not an executed holding before its execution close; current MTD is reported only when the relevant valuation is available.
             </p>
@@ -149,7 +149,7 @@ export default function EquityAlphaSystemPage() {
             <div className="kicker">Live operational evidence</div>
             <h2>Live Completed Performance</h2>
             <p className="body-copy">
-              Updated with each canonical Equity Alpha release. The figures below show completed daily performance for the 100% Global Equity Alpha portfolio against {evidence.benchmarkLabel}, using the same completed-history authority as the public dashboard. Current MTD and Preview remain separate operating states and are excluded here.
+              Completed daily performance of the 100% Global Equity Alpha portfolio against {evidence.benchmarkLabel}, excluding current MTD.
             </p>
 
             <LivePerformanceChart

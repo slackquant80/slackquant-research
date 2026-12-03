@@ -90,7 +90,7 @@ export default function RamaSystemPage() {
               <thead><tr><th>Series</th><th>Cumulative</th><th>CAGR</th><th>Volatility</th><th>Sharpe</th><th>Daily MDD</th><th>Calmar</th></tr></thead>
               <tbody>{evidence.rows.map(r => <tr key={r.label}><th scope="row">{r.label}</th><td>{pct(r.cumulativeReturn)}</td><td>{pct(r.cagr)}</td><td>{pct(r.annVol)}</td><td>{num(r.sharpe)}</td><td>{pct(r.mdd)}</td><td>{num(r.calmar)}</td></tr>)}</tbody>
             </table></div>
-            <div className="evidence-note"><strong>Performance basis.</strong> Historical model portfolio returns are not actual investor returns or an independent forward test. Risk statistics use daily net returns through the last completed calendar month; CAGR uses elapsed time. The 60/40 reference (SPY and IEF) is shown in the table and full dashboard.</div>
+            <div className="evidence-note"><strong>Performance basis.</strong> Historical results are based on model simulations; no independent forward test is reported. Risk statistics use daily net returns through the last completed calendar month; CAGR uses elapsed time. The 60/40 reference (SPY and IEF) is shown in the table and full dashboard.</div>
             {dashboardHref ? <div className="actions"><a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app="true">Open Full TFAA Dashboard ↗</a></div> : null}
             <div className="research-snapshot-block">
               <div className="kicker">Working paper evidence</div><h3>Historical sizing comparison at 25 bp</h3>
@@ -107,7 +107,7 @@ export default function RamaSystemPage() {
               <div className="system-role-card adaa-state-card current"><div className="kicker">02 · Mark</div><h3>Current MTD and drift</h3><p>Model valuations and marked weights through {evidence.through}. Drift does not create a new target.</p></div>
               <div className="system-role-card adaa-state-card preview"><div className="kicker">03 · Next decision</div><h3>Preview or Target Ready</h3><p>{evidence.targetReady ? `Finalized signal ${evidence.latestSignal} awaits execution${evidence.readyExecution ? ` at the ${evidence.readyExecution} close` : ""}. The effective target remains unchanged until execution.` : "Intramonth estimates are provisional until month-end. A finalized target becomes effective only at its next execution close."}</p></div>
             </div>
-            <div className="boundary-note"><strong>Model portfolio.</strong> The dashboard reports model allocations and performance, not executed account trades. Calendar-month and year-to-date returns are distinct from execution-to-execution holding-period returns.</div>
+            <div className="boundary-note"><strong>Return periods.</strong> Calendar-month and year-to-date returns are distinct from execution-to-execution holding-period returns.</div>
           </section>
           <AllocationFrameworkContext kind="momentum" integrated={integrated} />
           <section className="prose-section" id="evidence">
