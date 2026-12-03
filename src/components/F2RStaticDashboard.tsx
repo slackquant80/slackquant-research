@@ -283,4 +283,19 @@ const styles = `
 @media(max-width:850px){.f2r-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.f2r-secondary-status{grid-template-columns:1fr}.f2r-section-heading{align-items:flex-start;flex-direction:column;gap:6px}}
 @media(max-width:550px){.f2r-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.f2r-summary>div{padding:12px}.f2r-section-heading h2{font-size:22px}.f2r-primary-holdings .f2r-holdings{grid-template-columns:repeat(2,minmax(0,1fr))}.f2r-freshness{font-size:11px}.f2r-hero h1{font-size:29px}.f2r-static{padding-inline:12px}}
 
+/* Keep the monitoring cards and portfolio identities legible on narrow screens. */
+.f2r-summary strong,.f2r-metric strong,.f2r-table td{font-variant-numeric:tabular-nums}
+.f2r-matrix-scroll th:first-child,.f2r-matrix-scroll td:first-child{position:sticky;left:0;z-index:1;background:#101d28;box-shadow:1px 0 0 #324656}
+.f2r-matrix-scroll th:first-child{background:#183041;z-index:2}
+.f2r-tabs button:focus-visible,.f2r-export:focus-visible{outline:2px solid #79cde7;outline-offset:-2px}
+@media(min-width:851px) and (max-width:1120px){.f2r-summary{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:550px){
+  .f2r-secondary-status .f2r-holdings{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .f2r-summary strong{font-size:15px}
+  .f2r-chart{padding:12px}
+  .f2r-title-row{align-items:flex-start;flex-wrap:wrap;gap:8px}
+  .f2r-decision-label{white-space:normal}
+}
+
+
 `;
