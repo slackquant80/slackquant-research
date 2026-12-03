@@ -503,6 +503,29 @@ main #panel-1 .pds-adaptive-pending-note{margin:-5px 0 15px;font-size:12px;color
   main #panel-1 .pds-adaptive-control .pds-risk-fact strong{font-size:14px}
   main #panel-1 .pds-risk-event-list{font-size:11px}
 }
+/* Preview/FX only: keep the accepted Core and Adaptive views untouched. */
+main #panel-2 .pds-preview-facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+main #panel-2 .pds-preview-fact{padding:12px}
+main #panel-2 .pds-preview-summary[data-state="PENDING_SOURCE_PREVIEW"] .pds-preview-fact strong{color:#f2bd70}
+main #panel-2 .pds-preview-fx-grid .kpi:last-child{border-top-color:#bda16e}
+main #panel-3 .pds-fx-compare{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+main #panel-3 .pds-fx-compare svg.chart{margin:8px 0 0}
+main #panel-3 .pds-fx-compare .pds-chart-tick{font-size:15px}
+main #panel-3 .pds-fx-compare svg.chart polyline{vector-effect:non-scaling-stroke}
+main #panel-3 .pds-fx-compare .legend{font-size:13px;gap:12px}
+main #panel-3 .pds-fx-clock{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 15px;color:#a3b8c5;font-size:12px}
+main #panel-3 .pds-fx-clock b{color:#dce8ee;font-weight:600}
+main #panel-3 .pds-fx-decision-key{display:flex;flex-wrap:wrap;gap:8px 20px;margin:8px 0 10px;color:#a3b8c5;font-size:12px}
+main #panel-3 .pds-fx-decision-key span{display:inline-flex;align-items:center;gap:6px}
+main #panel-3 .pds-fx-decision-key i{display:inline-block;width:19px;height:3px;border-radius:2px}
+main #panel-3 .pds-fx-low{color:#82b0e9}
+main #panel-3 .pds-fx-mid{color:#65c9ba}
+main #panel-3 .pds-fx-high{color:#f2bd70}
+main #panel-3 .pds-fx-next b{color:#f2bd70}
+main #panel-3 #fx-current tbody td:nth-child(n+2){font-variant-numeric:tabular-nums}
+@media(max-width:1500px){main #panel-3 .pds-fx-compare{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:950px){main #panel-2 .pds-preview-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){main #panel-3 .pds-fx-compare .pds-chart-tick{font-size:19px}main #panel-2 .pds-preview-fact{padding:9px}main #panel-3 .pds-fx-clock{font-size:11px}}
 `;
 
 function cellText(cell: HTMLTableCellElement | undefined): string {
@@ -746,8 +769,8 @@ function addExposureBars(doc: Document, weights: HTMLElement) {
 // native plotted coordinates before replacing them; never change portfolio data.
 type ReaderPoint = { date:string; wealth:number; drawdown:number };
 type ReaderSeries = { completed_daily?:ReaderPoint[];metrics?:{terminal?:number} };
-type ReaderNext = { status?:string; execution?:string|null; state?:string|null; risk_budget?:number|null; core?:Record<string,number>|null; adaptive?:Record<string,number>|null; fx?:{hedge_ratio?:number; observation_date?:string}; pending_dependency?:string; fx_prospective_execution?:string };
-type ReaderData = { meta?:{portfolio_version_lineage?:{market_through?:string;effective_execution_close?:string;signal_period?:string}}; cockpit?:{assets?:string[];full?:Record<string,ReaderSeries>;common?:Record<string,ReaderSeries>;blend?:Record<string,ReaderSeries>;references?:{full?:Record<string,ReaderSeries>};next_target?:ReaderNext;effective?:{core?:Record<string,number>;adaptive?:Record<string,number>;core_drift?:Record<string,number>;adaptive_drift?:Record<string,number>;state?:string;risk_budget?:number;fx?:{hedge_ratio?:number}};fx_comparison?:Record<string,{completed_daily?:{date:string;unhedged:number;fixed_net:number;dynamic_net:number}[]}>;history?:Record<string,{status:string;holding_period:string}[]>} };
+type ReaderNext = { status?:string; execution?:string|null; state?:string|null; risk_budget?:number|null; core?:Record<string,number>|null; adaptive?:Record<string,number>|null; fx?:{hedge_ratio?:number; observation_date?:string; state_type?:string}; pending_dependency?:string; fx_prospective_execution?:string };
+type ReaderData = { meta?:{portfolio_version_lineage?:{market_through?:string;effective_execution_close?:string;signal_period?:string}}; cockpit?:{assets?:string[];full?:Record<string,ReaderSeries>;common?:Record<string,ReaderSeries>;blend?:Record<string,ReaderSeries>;references?:{full?:Record<string,ReaderSeries>};next_target?:ReaderNext;effective?:{core?:Record<string,number>;adaptive?:Record<string,number>;core_drift?:Record<string,number>;adaptive_drift?:Record<string,number>;state?:string;risk_budget?:number;fx?:{hedge_ratio?:number; observation_date?:string}};fx_comparison?:Record<string,{completed_daily?:{date:string;unhedged:number;fixed_net:number;dynamic_net:number}[]}>;history?:Record<string,{status:string;holding_period:string}[]>} };
 function readerData(doc:Document):ReaderData|undefined {
   return (doc.defaultView as unknown as {PDL_DATA?:ReaderData})?.PDL_DATA;
 }
@@ -959,6 +982,33 @@ function renderAdaptiveRiskHistory(doc:Document,table:HTMLTableElement,rows:{dat
   table.dataset.historyChart="true";return true;
 }
 
+function renderFxDecisionHistory(doc:Document,table:HTMLTableElement,rows:{date:string;raw:string}[]):boolean{
+  const target=table.closest(".table-wrap");if(!target)return false;
+  const values=rows.map(r=>Number.parseFloat(r.raw));
+  if(!values.every(v=>[10,50,90].includes(v)))return false;
+  const first=Date.parse(rows[0].date),last=Date.parse(rows[rows.length-1].date);if(last<=first)return false;
+  const color=(v:number)=>v===10?"#82b0e9":v===90?"#f2bd70":"#65c9ba";
+  const ns="http://www.w3.org/2000/svg",svg=doc.createElementNS(ns,"svg");
+  svg.setAttribute("viewBox","0 0 790 218");svg.setAttribute("class","chart pds-decision-chart");svg.setAttribute("role","img");svg.setAttribute("aria-label","Monthly executed FX hedge targets");
+  const left=60,right=765,top=23,bottom=180;
+  const x=(date:string)=>left+(right-left)*(Date.parse(date)-first)/(last-first),y=(v:number)=>bottom-(bottom-top)*v/100;
+  const add=(tag:string,attrs:Record<string,string|number>)=>{const el=doc.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));svg.append(el);return el;};
+  for(const v of [10,50,90]){add("line",{x1:left,x2:right,y1:y(v),y2:y(v),class:"pds-axis-grid"});svgLabel(svg,left-9,y(v)+4,v+"%","end");}
+  for(let i=0;i<rows.length-1;i++){
+    const a=x(rows[i].date),b=x(rows[i+1].date),v=values[i],next=values[i+1];
+    if(v!==50)add("rect",{x:a,y:Math.min(y(v),y(50)),width:b-a,height:Math.abs(y(v)-y(50)),fill:color(v),"fill-opacity":.13});
+    add("path",{d:"M "+a+" "+y(v)+" H "+b,stroke:color(v),"stroke-width":2.4,fill:"none","vector-effect":"non-scaling-stroke"});
+    if(v!==next)add("path",{d:"M "+b+" "+y(v)+" V "+y(next),stroke:color(next),"stroke-width":2.4,fill:"none","vector-effect":"non-scaling-stroke"});
+  }
+  const section=doc.createElement("div");section.className="pds-decision-section";
+  const key=doc.createElement("div");key.className="pds-fx-decision-key";
+  for(const v of [10,50,90]){const label=doc.createElement("span"),mark=doc.createElement("i");mark.style.background=color(v);label.append(mark,doc.createTextNode(v+"% hedge target"));key.append(label);}
+  const note=doc.createElement("p");note.className="pds-reader-context";note.textContent="Monthly executed hedge targets. Actual hedge exposure may drift between executions.";
+  section.append(svg,key,note);addCalendarAxis(svg,rows.map(r=>r.date),left,right,208);target.before(section);
+  for(const row of Array.from(table.tBodies[0]?.rows??[])){const v=Number.parseFloat(cellText(row.cells[3]));row.cells[3].classList.add(v===10?"pds-fx-low":v===90?"pds-fx-high":"pds-fx-mid");}
+  table.dataset.historyChart="true";return true;
+}
+
 function restoreDecisionCharts(doc:Document) {
   const specs=[
     {id:"adaptive-decisions",headers:"Signal|Execution|State|Risk budget",title:"Adaptive risk budget · execution history",note:"Executed risk-budget decisions, not provisional targets. The budget controls exposure; it is not realized volatility."},
@@ -972,6 +1022,7 @@ function restoreDecisionCharts(doc:Document) {
     const first=Date.parse(rows[0].date),last=Date.parse(rows[rows.length-1].date);
     if(last<=first)continue;
     if(spec.id==="adaptive-decisions"&&renderAdaptiveRiskHistory(doc,table,rows))continue;
+    if(spec.id==="fx-decisions"&&renderFxDecisionHistory(doc,table,rows))continue;
     const ns="http://www.w3.org/2000/svg",svg=doc.createElementNS(ns,"svg");
     svg.setAttribute("viewBox","0 0 790 240");svg.setAttribute("width","100%");svg.setAttribute("role","img");svg.setAttribute("aria-label",spec.title);svg.setAttribute("class","chart pds-decision-chart");
     const left=72,right=762,top=18,bottom=202;
@@ -999,17 +1050,17 @@ function arrangePreview(doc:Document) {
   const heading=doc.createElement("h3");heading.textContent=pending?"Next allocation not yet available":ready?"Next allocation finalized; not yet effective":"Indicative next allocation; not yet effective";
   const facts=doc.createElement("div");facts.className="pds-preview-facts";
   const pct=(v:number|undefined|null)=>typeof v==="number"&&Number.isFinite(v)?(100*v).toFixed(2)+"%":"—";
-  const items=[["Market data through",clock.market_through??"—"],["Effective signal month",clock.signal_period??"—"],["Effective execution close",clock.effective_execution_close??"—"],["Next execution close",pending?"Not finalized":n.execution??"—"],["Next Adaptive state",pending?"Pending":n.state??"—"],["Next risk budget",pending?"Pending":pct(n.risk_budget)]];
+  const items=[["Next execution close",pending?"Not finalized":n.execution??"—"],["Next Adaptive state",pending?"Pending":n.state??"—"],["Next risk budget",pending?"Pending":pct(n.risk_budget)]];
   if(pending&&n.pending_dependency==="UNRATE_LAA_INFORMATION_STATE"){
     const market=clock.market_through??"";
     if(/^\d{4}-\d{2}-\d{2}$/.test(market)){
       const previous=new Date(market.slice(0,7)+"-01T00:00:00Z");previous.setUTCMonth(previous.getUTCMonth()-1);
-      if(Number.isFinite(previous.getTime()))items.splice(3,0,["Awaiting U.S. unemployment rate (LAA)",previous.toISOString().slice(0,7)]);
+      if(Number.isFinite(previous.getTime()))items.unshift(["Awaiting U.S. unemployment rate (LAA)",previous.toISOString().slice(0,7)]);
     }
   }
   for(const [label,value] of items){const item=doc.createElement("div");item.className="pds-preview-fact";const small=doc.createElement("small");small.textContent=label;const strong=doc.createElement("strong");strong.textContent=value;item.append(small,strong);facts.append(item);}
   const note=doc.createElement("p");note.className="pds-reader-context";
-  note.textContent=pending?(n.pending_dependency==="UNRATE_LAA_INFORMATION_STATE"?"Awaiting the prior-month U.S. unemployment rate used by LAA. ":"Awaiting the source portfolio preview. ")+"Next Core and Adaptive weights are not yet available. The effective portfolios remain unchanged.":ready?"The completed signal determines the next targets. The effective portfolio remains in force until the scheduled execution close.": "The next weights may change before month-end. They are not final and do not replace the effective portfolio.";
+  note.textContent=pending?(n.pending_dependency==="UNRATE_LAA_INFORMATION_STATE"?"LAA requires the prior-month U.S. unemployment observation. ":"Awaiting the source portfolio preview. ")+"Core and Adaptive remain on their effective allocations until the next decision is executed.":ready?"The completed signal determines the next targets. The effective portfolio remains in force until the scheduled execution close.": "The next weights may change before month-end. They are not final and do not replace the effective portfolio.";
   summary.append(state,heading,facts,note);if(original){original.before(summary);original.hidden=true;}else panel.querySelector("h2")?.after(summary);
   const cards=["preview-core","preview-adaptive"].map(id=>doc.getElementById(id)?.closest<HTMLElement>("article.card"));
   if(!pending&&cards.every(Boolean)){
@@ -1023,9 +1074,9 @@ function arrangePreview(doc:Document) {
     panel.append(grid);
   }
   if(typeof n.fx?.hedge_ratio==="number"&&Number.isFinite(n.fx.hedge_ratio)){
-    const fx=doc.createElement("article");fx.className="card pds-preview-fx";const h=doc.createElement("h3");h.textContent="FX hedge · separate next indication";const body=doc.createElement("div");body.className="pds-preview-fx-grid";
+    const fx=doc.createElement("article");fx.className="card pds-preview-fx";const h=doc.createElement("h3");h.textContent="FX hedge preview";const body=doc.createElement("div");body.className="pds-preview-fx-grid";
     for(const [label,value] of [["Effective hedge target",pct(e?.fx?.hedge_ratio)],[ready?"Next hedge target":"Indicative next hedge",pct(n.fx.hedge_ratio)]]){const k=doc.createElement("div");k.className="kpi";const l=doc.createElement("span");l.textContent=label;const b=doc.createElement("b");b.textContent=value;k.append(l,b);body.append(k);}
-    const desc=doc.createElement("p");desc.className="pds-reader-context";desc.textContent="FX observation: "+(n.fx.observation_date??"—")+(n.fx_prospective_execution?" · Prospective execution: "+n.fx_prospective_execution:"")+". The next indication is not the effective hedge."+(pending?" Core and Adaptive previews are still pending.":"");fx.append(h,body,desc);panel.append(fx);
+    const desc=doc.createElement("p");desc.className="pds-reader-context";desc.textContent="FX observation: "+(n.fx.observation_date??"—")+(n.fx_prospective_execution?" · Prospective execution: "+n.fx_prospective_execution:"")+". The indicative hedge is not yet effective.";fx.append(h,body,desc);panel.append(fx);
   }
 }
 
@@ -1202,6 +1253,19 @@ function arrangeRemainingViews(doc:Document){
   const note=panel?.querySelector<HTMLElement>(":scope > p.muted");
   if(note&&note.textContent?.includes("not actual forward/NDF accounting")){
     note.textContent="Monthly hedge targets are fixed until the next execution; current hedge exposure may drift. "+note.textContent;
+  }
+  const c=readerData(doc)?.cockpit,fx=c?.next_target?.fx,effective=c?.effective?.fx;
+  if(panel&&fx&&effective){
+    const next=findKpi(doc,"#panel-3","Next Preview hedge"),z=findKpi(doc,"#panel-3","Next Z-score");
+    const label=next?.querySelector("span");if(label&&fx.state_type==="PREVIEW")label.textContent="Indicative next hedge";
+    const zlabel=z?.querySelector("span");if(zlabel&&fx.state_type==="PREVIEW")zlabel.textContent="Indicative next Z-score";
+    if(fx.state_type==="PREVIEW"){next?.classList.add("pds-fx-next");z?.classList.add("pds-fx-next");}
+    const clock=panel.querySelector<HTMLElement>(":scope > p.muted:last-of-type");
+    if(clock?.textContent?.startsWith("Latest FX observation used:")&&effective.observation_date&&fx.observation_date){
+      const dates=doc.createElement("div");dates.className="pds-fx-clock";
+      for(const [label,value] of [["Effective observation",effective.observation_date],["Preview observation",fx.observation_date],["Prospective execution",c?.next_target?.fx_prospective_execution]]){if(!value)continue;const item=doc.createElement("span");const b=doc.createElement("b");b.textContent=value;item.append(doc.createTextNode(label+": "),b);dates.append(item);}
+      clock.replaceWith(dates);
+    }
   }
 }
 
