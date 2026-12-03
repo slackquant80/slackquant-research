@@ -280,6 +280,92 @@ main .arrow{color:#7794a5}
   main .pds-reader-overview #overview td{font-size:11px}
 }
 
+
+/* Core: match the restrained dark visual language of Equity Alpha. Scope all
+   workspace colors to the visible Core tab; other tabs retain their current UI. */
+body:has(.pds-reader-core:not([hidden])){background:#09151e;color:#e4edf2}
+.pds-reader-core{
+  --panel:#10212c;--panel2:#142a36;--text:#e4edf2;--muted:#a3b8c5;--line:#263e4b;--soft:#203642;
+  --accent:#61d1b8;--good:#75dcb9;--bad:#ff969c;--shadow:0 4px 14px rgba(0,0,0,.13);
+  color:var(--text);
+}
+.pds-reader-core .pagehead{padding:2px 0 5px}
+.pds-reader-core .pagehead h2{font-size:29px;color:#edf5f8;font-weight:720;letter-spacing:-.032em}
+.pds-reader-core .eyebrow{font-size:11px;color:#9eb5c3;letter-spacing:.09em;margin-bottom:5px}
+main .pds-reader-core .card{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);padding:19px;border-radius:12px}
+main .pds-reader-core .card h3{font-size:16px;color:#e2edf2;font-weight:650;letter-spacing:-.015em;margin:0 0 14px}
+main .pds-reader-core .pds-reader-summary{gap:12px}
+main .pds-reader-core .pds-reader-summary .kpi{background:linear-gradient(145deg,#142d39,#10222d);border:1px solid #2b4552;border-radius:11px;box-shadow:inset 0 2px #4d9b9b,var(--shadow);padding:15px 17px}
+main .pds-reader-core .pds-reader-summary .kpi:first-child{box-shadow:inset 0 2px #65c9ba,var(--shadow)}
+main .pds-reader-core .pds-reader-summary .kpi span{font-size:12px;line-height:1.4;color:#a9c1ce;font-weight:550;margin-bottom:4px}
+main .pds-reader-core .pds-reader-summary .kpi b{font-size:27px;color:#f0f7fa;line-height:1.2;font-weight:720;font-variant-numeric:tabular-nums}
+main .pds-reader-core .table-wrap{border:1px solid var(--line);border-radius:9px}
+main .pds-reader-core table{background:#10212c;color:#dce8ee}
+main .pds-reader-core table th{background:#1a303d;color:#a9c0ce;border-bottom:1px solid #304955;font-size:11px;font-weight:650;letter-spacing:0;text-transform:none;line-height:1.3}
+main .pds-reader-core table td{font-size:12px;color:#dce8ee;border-bottom-color:#263c48;padding-block:10px;font-variant-numeric:tabular-nums}
+main .pds-reader-core table tbody tr:nth-child(even){background:#142632}
+main .pds-reader-core table tbody tr:hover{background:#1b3341}
+main .pds-reader-core table td.pds-reader-positive{color:var(--good)}
+main .pds-reader-core table td.pds-reader-negative{color:var(--bad)}
+main .pds-reader-core #overview td{font-size:13px}
+main .pds-reader-core #overview th{font-size:11px}
+main .pds-reader-core #overview td:first-child{font-weight:650}
+main .pds-reader-core #overview td:nth-child(3),main .pds-reader-core #overview td:nth-child(4){font-weight:750;background:#19333e}
+main .pds-reader-core #overview th:nth-child(3),main .pds-reader-core #overview th:nth-child(4){background:#23424c;color:#c2dfdf}
+main .pds-reader-core #overview td:first-child,main .pds-reader-core .pds-reader-recent table td:first-child{background:#10212c}
+main .pds-reader-core #overview th:first-child,main .pds-reader-core .pds-reader-recent table th:first-child{background:#1a303d}
+main .pds-reader-core #overview tbody tr:nth-child(even) td:first-child,main .pds-reader-core .pds-reader-recent table tbody tr:nth-child(even) td:first-child{background:#142632}
+main .pds-reader-core #overview tbody tr:hover td:first-child,main .pds-reader-core .pds-reader-recent table tbody tr:hover td:first-child{background:#1b3341}
+main .pds-reader-core .pds-reader-context,main .pds-reader-core .muted,main .pds-reader-core .note,main .pds-reader-core small{color:var(--muted);font-size:12px;line-height:1.55}
+main .pds-reader-core .pds-reader-context{max-width:none;margin-top:11px}
+main .pds-reader-core svg.chart{margin-top:-12px}
+main .pds-reader-core svg.chart text{fill:#a3b8c5}
+main .pds-reader-core svg.chart .pds-axis-grid{stroke:#304754;stroke-dasharray:3 4}
+main .pds-reader-core svg.chart path[stroke="#aebaca"]{stroke:#526d7c}
+main .pds-reader-core svg.chart polyline[stroke="#2563eb"]{stroke:#78aaff}
+main .pds-reader-core svg.chart polyline[stroke="#0f766e"]{stroke:#52d3a7}
+main .pds-reader-core svg.chart polyline[stroke="#d97706"]{stroke:#f2bd70}
+main .pds-reader-core svg.chart polyline[stroke="#7c3aed"]{stroke:#b5a0ff}
+main .pds-reader-core :is(.legend,.pds-chart-focus) span:is([style*="#2563eb" i],[style*="rgb(37, 99, 235)"]){color:#78aaff!important}
+main .pds-reader-core :is(.legend,.pds-chart-focus) span:is([style*="#0f766e" i],[style*="rgb(15, 118, 110)"]){color:#52d3a7!important}
+main .pds-reader-core :is(.legend,.pds-chart-focus) span:is([style*="#d97706" i],[style*="rgb(217, 119, 6)"]){color:#f2bd70!important}
+main .pds-reader-core :is(.legend,.pds-chart-focus) span:is([style*="#7c3aed" i],[style*="rgb(124, 58, 237)"]){color:#b5a0ff!important}
+main .pds-reader-core .pds-chart-focus{color:var(--muted);background:#142a36;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;gap:5px 14px;min-height:0}
+main .pds-reader-core .pds-chart-focus b{color:#dce8ee}
+main .pds-reader-core .pds-chart-period{color:var(--muted);font-size:11px;margin:6px 0}
+main .pds-reader-core .legend{font-size:12px;margin-top:8px;gap:6px 15px}
+main .pds-reader-core .pds-reader-monitor-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+main .pds-reader-core .pds-reader-position-card{background:#142a36;border:1px solid #2b4552;border-radius:9px;padding:12px}
+main .pds-reader-core .pds-reader-position-card h4{color:#dce8ee;font-size:13px;font-weight:650;line-height:1.35}
+main .pds-reader-core .pds-pos-track{background:#29414e;height:8px}
+main .pds-reader-core .pds-pos-track i{background:#60b4d2}
+main .pds-reader-core .pds-reader-position-card .pds-pos[data-asset="BIL"] i{background:#93aab9}
+main .pds-reader-core .pds-reader-position-card .pds-pos strong{color:#e4edf2}
+main .pds-reader-core .pds-reader-exposure-bar{height:15px}
+main .pds-reader-core .pds-reader-exposure-row>strong,main .pds-reader-core .pds-reader-exposure-legend{color:#b5c9d4;font-size:12px}
+main .pds-reader-core .pds-reader-recent th{white-space:normal}
+main .pds-reader-core .pds-reader-book-detail summary{color:#b5d7e3;font-size:12px;padding:9px 0}
+main .pds-reader-core .node{background:#142a36;border-color:#2b4552;color:#dce8ee}
+main .pds-reader-core .node.focus{background:#183b43;border-color:#407c80}
+main .pds-reader-core .arrow{color:#84a0b0}
+main .pds-reader-core .unavailable{background:#302b22;color:#f2d09a;border-left-color:#e1b26a}
+@media(max-width:1180px){main .pds-reader-core .pds-reader-monitor-grid{grid-template-columns:1fr}}
+@media(max-width:820px){
+  .pds-reader-core .pagehead h2{font-size:25px}
+  main .pds-reader-core .card{padding:14px}
+  main .pds-reader-core .pds-reader-summary .kpi{padding:12px}
+  main .pds-reader-core .pds-reader-summary .kpi b{font-size:22px}
+}
+@media(max-width:520px){
+  main .pds-reader-core .pds-reader-summary{gap:7px}
+  main .pds-reader-core .pds-reader-summary .kpi{padding:10px 7px}
+  main .pds-reader-core .pds-reader-summary .kpi span{font-size:10px;min-height:28px}
+  main .pds-reader-core .pds-reader-summary .kpi b{font-size:16px}
+  main .pds-reader-core #overview td{font-size:11px}
+  main .pds-reader-core .pds-chart-focus,main .pds-reader-core .legend{font-size:11px}
+  main .pds-reader-core svg.chart{margin-top:0}
+}
+
 `;
 
 function cellText(cell: HTMLTableCellElement | undefined): string {
@@ -295,9 +381,9 @@ function findKpi(doc: Document, panel: string, label: string): HTMLElement | und
 }
 function addMonitoringSummary(doc: Document, panel: HTMLElement, overview: HTMLElement) {
   const sources = [
-    ["#panel-1", "Effective state", "Adaptive state"],
-    ["#panel-1", "Effective risk budget", "Adaptive risk budget"],
-    ["#panel-3", "Effective hedge target", "FX hedge target"],
+    ["#panel-1", "Effective state", "Effective adaptive state"],
+    ["#panel-1", "Effective risk budget", "Effective risk budget"],
+    ["#panel-3", "Effective hedge target", "Effective FX hedge target"],
   ];
   const values = sources.map(([id, source, label]) => ({
     label, value: findKpi(doc, id, source)?.querySelector("b")?.textContent?.trim()
@@ -789,14 +875,14 @@ function restoreWorkspace(doc: Document) {
   });
 }
 
-function positionCard(doc:Document,title:string,weights:Record<string,number>):HTMLElement|null {
+function positionCard(doc:Document,title:string,weights:Record<string,number>,display:Record<string,string>={}):HTMLElement|null {
   const rows=Object.entries(weights);
   if(!rows.length||rows.some(([a,w])=>!/^[A-Z0-9]+$/.test(a)||!Number.isFinite(w)||w<0)||Math.abs(rows.reduce((s,r)=>s+r[1],0)-1)>1e-7)return null;
   const card=doc.createElement("div");card.className="pds-reader-position-card";const h=doc.createElement("h4");h.textContent=title;card.append(h);
   for(const [asset,weight] of rows.filter(r=>r[1]>1e-10).sort((a,b)=>b[1]-a[1])){
     const row=doc.createElement("div");row.className="pds-pos";row.dataset.asset=asset;
     const ticker=doc.createElement("span");ticker.textContent=asset;const track=doc.createElement("span");track.className="pds-pos-track";const fill=doc.createElement("i");fill.style.width=(weight*100)+"%";track.append(fill);
-    const value=doc.createElement("strong");value.textContent=(weight*100).toFixed(2)+"%";row.append(ticker,track,value);card.append(row);
+    const value=doc.createElement("strong");value.textContent=display[asset]??(weight*100).toFixed(2)+"%";row.append(ticker,track,value);card.append(row);
   }
   return card;
 }
@@ -804,11 +890,21 @@ function restoreCurrentPortfolioCards(doc:Document,weights:HTMLElement){
   const e=readerData(doc)?.cockpit?.effective,table=doc.getElementById("core-book"),wrap=table?.closest(".table-wrap");
   if(!e?.core||!e.adaptive||!e.core_drift||!e.adaptive_drift||!wrap)return;
   const pairs:[string,Record<string,number>,Record<string,number>][]=[["Core",e.core,e.core_drift],["Adaptive",e.adaptive,e.adaptive_drift]];
+  // Keep the source table’s display rounding; bar widths still use the exact weights.
+  const book=table as HTMLTableElement;
+  const display=(column:number,weights:Record<string,number>):Record<string,string>=>{
+    if(tableHeaders(book).join("|")!=="ETF|Core target|Core drift|Adaptive target|Adaptive drift")return {};
+    return Object.fromEntries(Array.from(book.tBodies[0]?.rows??[]).flatMap(row=>{
+      const asset=cellText(row.cells[0]),value=cellText(row.cells[column]);
+      return Number.isFinite(weights[asset])&&/^\d+(?:\.\d+)?%$/.test(value)&&Math.abs(Number.parseFloat(value)-100*weights[asset])<=0.0050001?[[asset,value]]:[];
+    }));
+  };
   const grid=doc.createElement("div");grid.className="pds-reader-portfolio-grid";
   for(const [label,target,drift] of pairs){
     const same=Object.keys(target).length===Object.keys(drift).length&&Object.keys(target).every(k=>Math.abs(target[k]-drift[k])<1e-10);
-    const a=positionCard(doc,label+(same?" · target & current weight":" · effective target"),target);
-    const b=same?null:positionCard(doc,label+" · current weight",drift);
+    const column=label==="Core"?1:3;
+    const a=positionCard(doc,label+(same?" · target & current weight":" · effective target"),target,display(column,target));
+    const b=same?null:positionCard(doc,label+" · current weight",drift,display(column+1,drift));
     if(!a||(!same&&!b))return;grid.append(a);if(b)grid.append(b);
   }
   const detail=doc.createElement("details");detail.className="pds-reader-book-detail";const summary=doc.createElement("summary");summary.textContent="Full ETF target and current-weight table";detail.append(summary);
@@ -881,8 +977,8 @@ function arrangeCore(doc: Document) {
     const headingGroup = doc.createElement("div");
     const eyebrow = doc.createElement("div");
     eyebrow.className = "eyebrow";
-    eyebrow.textContent = "PDS · Portfolio monitoring";
-    heading.textContent = "PM Cockpit";
+    eyebrow.textContent = "Portfolio Decision System";
+    heading.textContent = "Portfolio Overview";
     heading.before(head);
     headingGroup.append(eyebrow, heading);
     head.append(headingGroup);
