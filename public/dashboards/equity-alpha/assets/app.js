@@ -298,8 +298,9 @@ function metricCards(m){
 
 function liveProfile(a){
  const cur=L.currentPerformance||{};if(cur.alphaMtd==null||cur.benchmarkMtd==null)return null;a=clamp(Number(a),0,1);
- const rows=D.performanceRows||[],last=rows.length?rows[rows.length-1]:null,rate=Number(D.profileConfig?.allocationCostBpsPerSide??10)/10000;let cost=0;
- if(last){const pa=Number(last.alphaNetReturn),pb=Number(last.benchmarkReturn),den=a*(1+pa)+(1-a)*(1+pb),pre=den>0?a*(1+pa)/den:a;cost=2*Math.abs(a-pre)*rate}
+ const last=buildProfile(1).monthly.at(-1),rate=Number(D.profileConfig?.allocationCostBpsPerSide??10)/10000;let cost=0;
+ // Match the investor-level calendar-month reallocation used in buildProfile.
+ if(a>0&&a<1){if(!last||last.endDate!==L.meta?.mtdBaselineDate||![last.portfolio,last.benchmark].every(v=>Number.isFinite(v)&&v>-1))return null;const pa=last.portfolio,pb=last.benchmark,den=a*(1+pa)+(1-a)*(1+pb),pre=a*(1+pa)/den;cost=2*Math.abs(a-pre)*rate}
  const mtd=a*Number(cur.alphaMtd)+(1-a)*Number(cur.benchmarkMtd)-cost,bm=Number(cur.benchmarkMtd),yr=Number(String(L.meta?.holdingMonth||'').slice(0,4));let fy=1,fb=1;
  currentProfile().monthly.forEach(r=>{if(Number(String(r.month).slice(0,4))===yr){fy*=1+r.portfolio;fb*=1+r.benchmark}});fy*=1+mtd;fb*=1+bm;
  return {mtd,benchmarkMtd:bm,activeMtd:mtd-bm,ytd:fy-1,benchmarkYtd:fb-1,activeYtd:fy-fb,allocationCost:cost};
