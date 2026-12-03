@@ -14,7 +14,8 @@ import subprocess
 import sys
 import time
 from paired_core_admission import (admit as admit_paired_core, f2r_ready_market_floor,
-                                   f2r_completed_evidence, check_f2r_evidence_transition)
+                                   f2r_completed_evidence, check_f2r_evidence_transition,
+                                   f2r_check_bounded_same_cutoff_revision, F2R_PROJECTED_AUTHORITY)
 
 HOST="slackquant80/slackquant-research"
 F2R="slackquant80/f2r-forecast-to-rank-allocation"
@@ -142,7 +143,7 @@ def pinned_public_file(repo, path, commit):
 
 
 def f2r_rollover_evidence(raw, prior_state, prior_evidence):
-    """Preserve existing same-completed-close evidence; advance only as a pair."""
+    """Project changed source-reviewed completed evidence atomically, including bounded same-cutoff revisions."""
     try:
         data=json.loads(raw)
         previous=json.loads(prior_state)
@@ -152,8 +153,14 @@ def f2r_rollover_evidence(raw, prior_state, prior_evidence):
         if evidence["completedThrough"]!=old_cut:
             raise ValueError("F2R_PRIOR_EVIDENCE_CLOCK")
         if new_cut==old_cut:
-            return prior_evidence
+            if data['completed_performance']==previous['completed_performance']:
+                return prior_evidence
+            if evidence.get('sourceAuthority')!=F2R_PROJECTED_AUTHORITY:
+                raise ValueError("F2R_SAME_CUTOFF_EVIDENCE_REVIEW_REQUIRED")
+            f2r_check_bounded_same_cutoff_revision(previous,data)
         payload=f2r_completed_evidence(data,evidence)
+        if payload==evidence:
+            return prior_evidence
         return (json.dumps(payload,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
     except (KeyError,ValueError,TypeError,UnicodeError) as exc:
         raise Hold("F2R_COMPLETED_EVIDENCE_HOLD: "+str(exc)) from exc
@@ -373,6 +380,13 @@ def _review_public_snapshot(kind, pr, current):
         if state.get("lineage") is None or state["lineage"].get("contract")!="SLACKQUANT_SHARED_CORE_LINEAGE_V2":
             raise Hold("SOURCE_PAIRED_V2_LINEAGE_REQUIRED")
     desired={x:proposed[x] for x in paths}
+    # Keep the admitted #184 reader against the identified older source
+    # renderer. This exact presentation-only compatibility rule does not
+    # override a new source renderer or any source-owned financial bytes.
+    app=EQUITY+"assets/app.js"
+    if (kind=="equity" and desired.get(app)=="c45664626b76e286782dbc1021786de140cb2822"
+            and current.get(app)=="0cf8543d64671e015408cd6247a8c3a8ea99c6b7"):
+        desired[app]=current[app]
     delta={x:v for x,v in desired.items() if current.get(x)!=v}
     if not delta:
         return None
@@ -804,14 +818,12 @@ def choose_current_inputs(args):
     if source_blob!=main_tree[F2R_TARGET]:
         changed[F2R_TARGET]=source_blob
         prior_state=pinned_public_file(HOST,F2R_TARGET,main)
-        if json.loads(prior_state)["completed_performance"]["support_end"]!=state["completed_performance"]["support_end"]:
-            if F2R_EVIDENCE not in main_tree:
-                raise Hold("F2R_PRIOR_EVIDENCE_MISSING")
-            prior_evidence=pinned_public_file(HOST,F2R_EVIDENCE,main)
-            evidence=f2r_rollover_evidence(raw,prior_state,prior_evidence)
+        if F2R_EVIDENCE not in main_tree:
+            raise Hold("F2R_PRIOR_EVIDENCE_MISSING")
+        prior_evidence=pinned_public_file(HOST,F2R_EVIDENCE,main)
+        evidence=f2r_rollover_evidence(raw,prior_state,prior_evidence)
+        if evidence!=prior_evidence:
             blob=hashlib.sha1(b"blob "+str(len(evidence)).encode()+b"\x00"+evidence).hexdigest()
-            if blob==main_tree[F2R_EVIDENCE]:
-                raise Hold("F2R_ROLLOVER_EVIDENCE_UNCHANGED")
             changed[F2R_EVIDENCE]=blob
             identity["f2r"]["completed_evidence_blob"]=blob
     return main,main_tree,changed,identity

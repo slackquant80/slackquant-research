@@ -313,6 +313,59 @@ def check_f2r_completed_pair(state, evidence):
     return cut
 
 
+def f2r_check_bounded_same_cutoff_revision(previous, current):
+    """Bounded revision of already source-reviewed public history only.
+
+    This is a public evidence projection rule, not a raw-data vintage or
+    source-approval exception. Dates, model definition and issued targets
+    stay exact. Larger or structurally different revisions require review.
+    """
+    from math import isfinite
+    tol = 0.05 / 10000
+    p, q = previous['completed_performance'], current['completed_performance']
+    series = {'growth_series': 'growth', 'drawdown_series': 'drawdown',
+              'monthly_returns': 'return', 'annual_returns': 'return'}
+    varied = set(series) | {'metrics'}
+    need(previous['schema_version'] == current['schema_version'] == '2.0'
+         and previous['system'] == current['system']
+         and previous['live_state']['official'] == current['live_state']['official']
+         and p['support_end'] == q['support_end']
+         and {k:v for k,v in p.items() if k not in varied}
+             == {k:v for k,v in q.items() if k not in varied},
+         'F2R_SAME_CUTOFF_REVISION_IDENTITY')
+    def number(x):
+        return type(x) in (int,float) and isfinite(x)
+    for key, value in series.items():
+        before, after = p[key], q[key]
+        need(len(before) == len(after) and bool(before), 'F2R_SAME_CUTOFF_REVISION_SUPPORT')
+        prev_a = prev_b = 1.
+        for a, b in zip(before, after):
+            need({k:v for k,v in a.items() if k != value}
+                 == {k:v for k,v in b.items() if k != value},
+                 'F2R_SAME_CUTOFF_REVISION_SUPPORT')
+            x, y = a[value], b[value]
+            need(number(x) and number(y), 'F2R_SAME_CUTOFF_REVISION_NUMBER')
+            if key == 'growth_series':
+                need(x > 0 and y > 0 and abs(y/x-1) <= tol
+                     and abs(y/prev_b-x/prev_a) <= tol,
+                     'F2R_SAME_CUTOFF_REVISION_MATERIAL')
+                prev_a, prev_b = x, y
+            else:
+                need(abs(y-x) <= tol, 'F2R_SAME_CUTOFF_REVISION_MATERIAL')
+    need(set(p['metrics']) == set(q['metrics']), 'F2R_SAME_CUTOFF_REVISION_METRICS')
+    for key, x in p['metrics'].items():
+        y = q['metrics'][key]
+        need(number(x) and number(y), 'F2R_SAME_CUTOFF_REVISION_NUMBER')
+        if key in ('daily_observations','months','positive_months'):
+            need(x == y, 'F2R_SAME_CUTOFF_REVISION_METRICS')
+        elif key == 'terminal_wealth':
+            need(x > 0 and y > 0 and abs(y/x-1) <= tol,
+                 'F2R_SAME_CUTOFF_REVISION_MATERIAL')
+        else:
+            need(abs(y-x) <= tol, 'F2R_SAME_CUTOFF_REVISION_MATERIAL')
+    return 'BOUNDED_SOURCE_REVIEWED_REVISION'
+
+
 def check_f2r_evidence_transition(main, proposed, read_blob):
     """Before public merge, independently reread exact candidate-tree blobs."""
     paths=(F2R_PUBLIC_STATE,F2R_PUBLIC_EVIDENCE)
@@ -325,8 +378,16 @@ def check_f2r_evidence_transition(main, proposed, read_blob):
     new=check_f2r_completed_pair(new_state,new_evidence)
     need(new>=old,'F2R_PAIR_CLOCK_REGRESSION')
     if new==old:
-        need(main[F2R_PUBLIC_EVIDENCE]==proposed[F2R_PUBLIC_EVIDENCE],'F2R_SAME_CUTOFF_EVIDENCE_REVIEW_REQUIRED')
-        return 'SAME_COMPLETED_CLOSE'
+        if old_state['completed_performance'] == new_state['completed_performance']:
+            need(main[F2R_PUBLIC_EVIDENCE]==proposed[F2R_PUBLIC_EVIDENCE],
+                 'F2R_SAME_CUTOFF_EVIDENCE_REVIEW_REQUIRED')
+            return 'SAME_COMPLETED_CLOSE'
+        need(old_evidence['sourceAuthority']==new_evidence['sourceAuthority']==F2R_PROJECTED_AUTHORITY,
+             'F2R_SAME_CUTOFF_EVIDENCE_REVIEW_REQUIRED')
+        f2r_check_bounded_same_cutoff_revision(old_state,new_state)
+        need(new_evidence==f2r_completed_evidence(new_state,old_evidence),
+             'F2R_PAIR_SOURCE_PROJECTION_MISMATCH')
+        return 'BOUNDED_SAME_CUTOFF_REVISION'
     need(all(main[k]!=proposed[k] for k in paths),'F2R_PAIR_ATOMIC_ROLLOVER_REQUIRED')
     need(new_evidence['sourceAuthority']==F2R_PROJECTED_AUTHORITY,'F2R_PAIR_PROJECTED_AUTHORITY_REQUIRED')
     need(new_evidence==f2r_completed_evidence(new_state,old_evidence),'F2R_PAIR_SOURCE_PROJECTION_MISMATCH')
