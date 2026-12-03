@@ -61,6 +61,70 @@ async function tab(port){
  const info=await response.json(),c=new CDP(info.webSocketDebuggerUrl);await c.ready();
  for(const n of ['Page.enable','Runtime.enable','Log.enable','Network.enable'])await c.send(n);return c;
 }
+// Exercise the real hosted reader in a browser-only document copy. No fixture
+// is published, written to the canonical asset, or sent to a strategy runtime.
+async function checkPdsPreviewStates(c,mode){
+ const facts=await c.eval(`(async()=>{
+  const frame=document.querySelector("iframe"),nativeUrl=frame.src;
+  const source=await fetch(nativeUrl).then(r=>{if(!r.ok)throw Error("FIXTURE_SOURCE_HTTP");return r.text()});
+  const original=structuredClone(frame.contentWindow.PDL_DATA);
+  const assets=original.cockpit.assets,eff=original.cockpit.effective;
+  if(!Array.isArray(assets)||assets.length<2||!eff.core||!eff.adaptive)throw Error("FIXTURE_SOURCE_SCHEMA");
+  const fmt=v=>(100*v).toFixed(2)+"%";
+  const donor=[...assets].sort((a,b)=>eff.core[b]-eff.core[a])[0],receiver=assets.find(a=>a!==donor);
+  const shift=Math.min(.02,eff.core[donor]/2);
+  if(!(shift>0))throw Error("FIXTURE_SOURCE_WEIGHT");
+  const core={...eff.core,[donor]:eff.core[donor]-shift,[receiver]:eff.core[receiver]+shift};
+  const reduced=Object.fromEntries(assets.map(a=>[a,.6*core[a]+(a==="BIL"?.4:0)]));
+  const wait=async predicate=>{for(let i=0;i<80;i++){if(predicate())return;await new Promise(r=>setTimeout(r,100))}throw Error("FIXTURE_READER_TIMEOUT")};
+  const results=[];
+  try{
+   for(const status of ["PREVIEW","TARGET_READY"]){
+    const ready=status==="TARGET_READY",risk=ready?.6:1,adaptive=ready?reduced:core;
+    const d=new DOMParser().parseFromString(source,"text/html");
+    const panel=d.querySelector("#panel-2"),dataScript=[...d.scripts].find(x=>x.textContent.trim().startsWith("window.PDL_DATA="));
+    if(!panel||!dataScript)throw Error("FIXTURE_NATIVE_SCHEMA");
+    const data=structuredClone(original);
+    const execution=ready?"2099-01-04":null;
+    data.cockpit.next_target={...data.cockpit.next_target,status,execution,core,adaptive,state:ready?"DEFENSIVE":"NORMAL",risk_budget:risk,pending_dependency:null,fx:{state_type:ready?"TARGET_READY":"PREVIEW",hedge_ratio:.9,zscore:2.1,observation_date:"2098-12-31"},fx_prospective_execution:"2099-01-04"};
+    dataScript.textContent="window.PDL_DATA="+JSON.stringify(data).replace(/</g,"\\u003c")+";";
+    panel.replaceChildren();
+    const heading=d.createElement("h2");heading.textContent="Preview";panel.append(heading);
+    const note=d.createElement("p");note.textContent="TEST FIXTURE ONLY";panel.append(note);
+    const expected={};
+    for(const [kind,book] of [["core",core],["adaptive",adaptive]]){
+     const prior=eff[kind],id="preview-"+kind,article=d.createElement("article"),h=d.createElement("h3"),wrap=d.createElement("div"),table=d.createElement("table");
+     article.className="card";h.textContent=kind==="core"?"Core Preview":"Adaptive Preview";wrap.className="table-wrap";table.id=id;
+     const header=table.createTHead().insertRow();for(const name of ["ETF","Effective target","Preview target","Delta (pp)"]){const th=d.createElement("th");th.textContent=name;header.append(th)}
+     const tbody=table.createTBody();expected[id]=[];
+     for(const a of assets){const delta=100*(book[a]-prior[a]),values=[a,fmt(prior[a]),fmt(book[a]),(delta>0?"+":"")+delta.toFixed(2)+" pp"];expected[id].push(values);const row=tbody.insertRow();for(const v of values){const td=row.insertCell();td.textContent=v;td.dataset.raw=v;}}
+     wrap.append(table);article.append(h,wrap);panel.append(article);
+    }
+    frame.srcdoc="<!doctype html>"+d.documentElement.outerHTML;
+    await wait(()=>frame.contentDocument?.URL==="about:srcdoc"&&frame.contentDocument?.getElementById("pds-reader-style")?.dataset.ready==="true"&&frame.contentDocument?.querySelector(".pds-preview-summary")?.dataset.state===status);
+    const rendered=frame.contentDocument;rendered.querySelector('[aria-controls="panel-2"]').click();
+    const p=rendered.querySelector("#panel-2"),grid=p.querySelector(".pds-preview-tables");
+    const fields=Object.fromEntries([...p.querySelectorAll(".pds-preview-fact")].map(el=>[el.querySelector("small").textContent,el.querySelector("strong").textContent]));
+    const tables=Object.entries(expected).map(([id,rows])=>{const table=p.querySelector("#"+id);const actual=[...table.tBodies[0].rows].map(r=>[...r.cells].map(c=>c.textContent.trim()));const raw=[...table.tBodies[0].rows].map(r=>[...r.cells].map(c=>c.dataset.raw));const changed=rows.filter(r=>Math.abs(parseFloat(r[3]))>0).length;return {id,count:actual.length,parity:JSON.stringify(actual)===JSON.stringify(rows)&&JSON.stringify(raw)===JSON.stringify(rows),bars:table.querySelectorAll(".pds-preview-delta i").length,changed,visible:!!table.getClientRects().length}});
+    const fx=[...p.querySelectorAll(".pds-preview-fx .kpi")].map(k=>[k.querySelector("span").textContent,k.querySelector("b").textContent]);
+    results.push({status,fields,tables,fx,grid:!!grid&&grid.children.length===2,columns:grid?rendered.defaultView.getComputedStyle(grid).gridTemplateColumns.split(" ").length:0,overflow:rendered.documentElement.scrollWidth>rendered.defaultView.innerWidth+16,visible:!p.hidden&&!!p.getClientRects().length,assetCount:assets.length});
+   }
+  }finally{
+   frame.removeAttribute("srcdoc");
+   await wait(()=>frame.contentDocument?.URL!=="about:srcdoc"&&frame.contentDocument?.getElementById("pds-reader-style")?.dataset.ready==="true");
+  }
+  return results;
+ })()`);
+ for(const row of facts){
+  const ready=row.status==="TARGET_READY";
+  need(row.visible&&row.grid&&!row.overflow&&row.columns===(mode.name==="mobile"?1:2),"PDS_PREVIEW_FIXTURE_LAYOUT "+JSON.stringify(row));
+  need(row.fields["Next Adaptive state"]===(ready?"DEFENSIVE":"NORMAL")&&row.fields["Next risk budget"]===(ready?"60.00%":"100.00%")&&row.fields["Next execution close"]===(ready?"2099-01-04":"—"),"PDS_PREVIEW_FIXTURE_STATE "+JSON.stringify(row));
+  need(row.tables.length===2&&row.tables.every(t=>t.count===row.assetCount&&t.parity&&t.visible&&t.changed===t.bars),"PDS_PREVIEW_FIXTURE_TABLE_PARITY "+JSON.stringify(row));
+  need(row.fx.length===2&&row.fx[1][0]===(ready?"Next hedge target":"Indicative next hedge")&&row.fx[1][1]==="90.00%","PDS_PREVIEW_FIXTURE_FX "+JSON.stringify(row));
+  console.log("PDS_PREVIEW_FIXTURE_PASS "+mode.name+" "+row.status+" "+JSON.stringify({assets:row.assetCount,columns:row.columns,tables:row.tables.map(t=>({id:t.id,count:t.count,bars:t.bars}))}));
+ }
+ return facts;
+}
 async function run(){
  await mkdir(out,{recursive:true});const chrom=await browser(),results=[];let failed=0;
  try{for(const mode of viewports){const c=await tab(chrom.port);
@@ -336,6 +400,10 @@ async function run(){
           }
           result.checks.push('PDS_TAB_'+name+'_active');
           await pause(120);
+        }
+        if(design.architectureState==='active'){
+          result.previewFixture=await checkPdsPreviewStates(c,mode);
+          result.checks.push('PDS_PREVIEW_NONPUBLIC_ACTIVE_AND_READY_FIXTURES');
         }
       }
     }
