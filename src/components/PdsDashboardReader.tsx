@@ -1290,7 +1290,9 @@ export function PdsDashboardReader({ src, title }: { src: string; title: string 
   const frame = useRef<HTMLIFrameElement>(null);
   function applyReaderStyle() {
     const doc = frame.current?.contentDocument;
-    if (!doc?.head || doc.getElementById("pds-reader-style")) return;
+    // The native snapshot parses the panels before its embedded data script.
+    // Never mark the reader initialized while that script is still loading.
+    if (!doc?.head || doc.readyState !== "complete" || doc.getElementById("pds-reader-style")) return;
     if (!doc.querySelector('#panel-0[role="tabpanel"]')) return;
     const style = doc.createElement("style");
     style.id = "pds-reader-style";

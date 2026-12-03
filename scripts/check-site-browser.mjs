@@ -315,6 +315,16 @@ async function run(){
           const args=JSON.stringify([name,legacyKey]);
           const facts=await c.eval('(([name,key])=>{const d=document.querySelector("iframe").contentDocument;const find=()=>[...d.querySelectorAll("[role=tab]")].find(x=>x.innerText.trim()===name)||[...d.querySelectorAll("button[data-page]")].find(x=>x.dataset.page===key&&x.innerText.trim().replace(/^[^A-Za-z]+/,"").trim()===name);const b=find();if(!b)return {found:false};b.click();const a=find();if(!a)return {found:true,active:false};const modern=a.getAttribute("role")==="tab";const panel=modern?d.getElementById(a.getAttribute("aria-controls")):d.querySelector("main")||d.querySelector(".main")||d.body;return {found:true,active:modern?a.getAttribute("aria-selected")==="true":a.classList.contains("active"),visible:!!panel&&!panel.hidden&&panel.getClientRects().length>0,chars:(panel?.innerText||"").trim().length}})('+args+')');
           need(facts.found&&facts.active&&facts.visible&&facts.chars>60,'PDS_TAB_NOT_ACTIVE_'+name+'_'+JSON.stringify(facts));
+          if(name==='Core'&&design.architectureState==='active'){
+            const enhanced=await c.eval('(()=>{const d=document.querySelector("iframe").contentDocument;const c=d.querySelector("#panel-0");return {data:!!d.defaultView.PDL_DATA?.cockpit,chart:c?.querySelector("svg[data-reader-chart=true]")?.querySelectorAll(".pds-chart-tick").length||0,ytd:[...c.querySelectorAll("#overview th")].some(x=>x.textContent.trim()==="Current YTD")}})()');
+            need(enhanced.data&&enhanced.chart>4&&enhanced.ytd,'PDS_CORE_READER_ENHANCEMENT_MISSING '+JSON.stringify(enhanced));
+            result.checks.push('PDS_CORE_READER_ENHANCEMENT');
+          }
+          if(name==='Adaptive'&&design.architectureState==='active'){
+            const enhanced=await c.eval('(()=>{const d=document.querySelector("iframe").contentDocument,n=d.defaultView.PDL_DATA?.cockpit?.next_target,p=d.querySelector("#panel-1");const k=[...p.querySelectorAll(".kpi")].find(x=>x.querySelector("span")?.textContent.trim()==="Next risk budget");return {chart:!!p.querySelector(".pds-adaptive-control svg"),pending:n?.status==="PENDING_SOURCE_PREVIEW"&&n.risk_budget==null,budget:k?.querySelector("b")?.textContent.trim()}})()');
+            need(enhanced.chart&&(!enhanced.pending||enhanced.budget==="Pending"),'PDS_ADAPTIVE_READER_ENHANCEMENT_MISSING '+JSON.stringify(enhanced));
+            result.checks.push('PDS_ADAPTIVE_READER_ENHANCEMENT');
+          }
           result.checks.push('PDS_TAB_'+name+'_active');
           await pause(120);
         }
