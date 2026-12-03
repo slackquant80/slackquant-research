@@ -195,10 +195,6 @@ svg.chart .pds-axis-tick{fill:var(--muted);font-size:10px}
   .pds-reader-position-card .pds-pos{font-size:12px}
 }
 
-.pds-reader-research-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:12px;font-weight:600}
-.pds-reader-research-links a{color:#2457a6;text-decoration:none}
-.pds-reader-research-links a:hover,.pds-reader-research-links a:focus-visible{text-decoration:underline}
-
 `;
 
 function cellText(cell: HTMLTableCellElement | undefined): string {
@@ -788,13 +784,6 @@ function arrangeCore(doc: Document) {
   weights.classList.add("pds-reader-weights");
   architecture.classList.add("pds-reader-architecture");
   architecture.insertBefore(flow, architecture.querySelector("h3")?.nextSibling ?? null);
-  // Direct navigation from the integrated portfolio to its underlying strategy.
-  const links=doc.createElement("nav");links.className="pds-reader-research-links";links.setAttribute("aria-label","Related strategy dashboards");
-  for(const [href,label] of [["/systems/adaa/dashboard/","ADAA Core dashboard"],["/systems/tfaa/dashboard/","TFAA dashboard"],["/systems/mvar/dashboard/","MVAR dashboard"]]){
-    const link=doc.createElement("a");link.href=href;link.textContent=label;link.target="_blank";link.rel="noopener";links.append(link);
-  }
-  architecture.append(links);
-
   addRiskColumns(doc);
   restoreCalendarYtd(doc);
   reorderOverview(doc);
