@@ -26,7 +26,7 @@
     {
       "key": "CREDIT_REIT_LED_STRESS",
       "label": "Credit / REIT-led stress",
-      "current": 0,
+      "current": 0.0,
       "historical": 0.028,
       "gap": -0.028
     },
@@ -34,14 +34,14 @@
       "key": "COMMODITY_UP_DURATION_DOWN",
       "label": "Commodity-up / duration-down",
       "current": 0.016,
-      "historical": 0,
+      "historical": 0.0,
       "gap": 0.016
     },
     {
       "key": "EQUITY_BOND_JOINT_SELLOFF",
       "label": "Equity-bond joint selloff",
       "current": 0.004,
-      "historical": 0,
+      "historical": 0.0,
       "gap": 0.004
     },
     {
@@ -54,9 +54,9 @@
     {
       "key": "OTHER_TAIL",
       "label": "Other tail",
-      "current": 0,
-      "historical": 0,
-      "gap": 0
+      "current": 0.0,
+      "historical": 0.0,
+      "gap": 0.0
     }
   ],
   "distributionMetrics": {
