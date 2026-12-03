@@ -349,6 +349,7 @@ async function run(){
           const key=JSON.stringify(name);
           const ok=await c.eval('(()=>{const d=document.querySelector("iframe").contentDocument;const b=d.querySelector("button[data-tab="+'+key+'+"]");if(!b)return false;b.click();return b.classList.contains("active")})()');
           need(ok,'ADAA_TAB_NOT_ACTIVATED_'+name);result.checks.push('ADAA_TAB_'+name+'_active');
+          if(name==='monitor'&&integrated&&mode.name==='mobile'){const fits=await c.eval('(()=>{const w=document.querySelector("iframe").contentDocument.querySelector("#portfolio-state .table-wrap");return !!w&&w.scrollWidth<=w.clientWidth+2})()');need(fits,'ADAA_MONITOR_MOBILE_TABLE_OVERFLOW');result.checks.push('ADAA_MONITOR_MOBILE_TABLE_FIT');}
           if(name==='overview'&&integrated){
             let referenceReady=false;
             for(let attempt=0;attempt<20&&!referenceReady;attempt++){
@@ -357,11 +358,16 @@ async function run(){
             }
             need(referenceReady,'ADAA_USD_REFERENCE_CHART_MISSING');
             result.checks.push('ADAA_USD_REFERENCE_CHART_RESTORED');
+            const calendar=await c.eval(`(async()=>{const d=document.querySelector("iframe").contentDocument;d.querySelector('[data-subtab="monthly"]').click();await new Promise(r=>setTimeout(r,100));const root=d.querySelector('[data-sq-monthly-calendar]'),matrix=root?.querySelector('#sq-adaa-month-matrix'),select=root?.querySelector('select'),original=root?.querySelector('details table');if(!root||!matrix||!select||!original)return {ok:false};const rows=new Map([...original.tBodies[0].rows].map(r=>[r.cells[0].textContent.trim(),r]));let ok=select.options.length===3&&matrix.tHead.rows[0].cells.length===13,matches=0;for(let col=1;col<=select.options.length;col++){select.value=String(col);select.dispatchEvent(new d.defaultView.Event('change'));for(const row of matrix.tBodies[0].rows){const year=row.cells[0].textContent.trim();for(let m=1;m<=12;m++){const key=year+'-'+String(m).padStart(2,'0'),cell=row.cells[m];ok&&=cell.dataset.period===key&&cell.textContent.trim()===(rows.get(key)?.cells[col].textContent.trim()??'—');if(rows.has(key))matches++;}}}d.querySelector('[data-subtab="annual"]').click();await new Promise(r=>setTimeout(r,50));ok&&=!!d.querySelector('#performance-table table')&&!d.querySelector('[data-sq-monthly-calendar]');d.querySelector('[data-subtab="summary"]').click();return {ok,matches,expected:rows.size*3}})()`);
+            need(calendar.ok&&calendar.matches===calendar.expected,'ADAA_MONTHLY_CALENDAR_PARITY '+JSON.stringify(calendar));console.log('ADAA_MONTHLY_CALENDAR_PASS',mode.name,JSON.stringify(calendar));result.checks.push('ADAA_MONTHLY_CALENDAR_PARITY');
+
           }
           if(name==='components'){
             const roster=await c.eval('document.querySelector("iframe").contentDocument.body.innerText');
             need(['HAA','BAA','ADM','FAA','LAA','TFAA','MVAR'].every(x=>roster.includes(x)),'ADAA_COMPONENT_ROSTER_MISSING');
             result.checks.push('ADAA_SEVEN_CONSTITUENTS_VISIBLE');
+            if(mode.name==='mobile'&&integrated){const fits=await c.eval('(()=>{const w=document.querySelector("iframe").contentDocument.querySelector("#component-roster .table-wrap");return !!w&&w.scrollWidth<=w.clientWidth+2})()');need(fits,'ADAA_COMPONENT_MOBILE_TABLE_OVERFLOW');result.checks.push('ADAA_COMPONENT_MOBILE_TABLE_FIT');}
+
           }
         }
       }
