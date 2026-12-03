@@ -367,6 +367,15 @@ async function run(){
             }
             need(referenceReady,'ADAA_USD_REFERENCE_CHART_MISSING');
             result.checks.push('ADAA_USD_REFERENCE_CHART_RESTORED');
+            let dailyReady=false;
+            for(let attempt=0;attempt<30&&!dailyReady;attempt++){
+              dailyReady=await c.eval('document.querySelector("iframe").contentDocument.querySelector("#performance-chart svg")?.dataset.sqDaily==="ready"');
+              if(!dailyReady)await pause(200);
+            }
+            need(dailyReady,'ADAA_DAILY_CHART_NOT_READY');
+            const dailyChart=await c.eval(`(async()=>{const f=document.querySelector("iframe"),d=f.contentDocument,w=f.contentWindow,s=d.querySelector("#performance-chart svg"),focus=d.querySelector(".sq-adaa-daily-focus"),data=await w.fetch("../../../data/systems/adaa/daily-performance.json").then(r=>r.json());const paths=[...s.querySelectorAll("polyline.chart-line")];let ok=Number(s.dataset.observations)===data.dates.length&&paths.length===3&&paths.every((p,i)=>Number(p.dataset.observations)===data.series[i].values.filter(v=>v!==null).length);for(const [key,i] of [["Home",0],["ArrowRight",1],["End",data.dates.length-1],["ArrowLeft",data.dates.length-2]]){s.dispatchEvent(new w.KeyboardEvent("keydown",{key}));ok&&=focus.dataset.date===data.dates[i]&&[...focus.querySelectorAll("[data-series]")].every((el,j)=>el.dataset.value===(data.series[j].values[i]===null?"":String(data.series[j].values[i])));}return {ok,observations:data.dates.length,series:paths.map(p=>Number(p.dataset.observations)),first:data.dates[0],last:data.dates.at(-1)}})()`);
+            need(dailyChart.ok,'ADAA_DAILY_CHART_PARITY '+JSON.stringify(dailyChart));console.log('ADAA_DAILY_CHART_PASS',mode.name,JSON.stringify(dailyChart));result.checks.push('ADAA_DAILY_CHART_PARITY');
+
             const framework=await c.eval('(()=>{const d=document.querySelector("iframe").contentDocument,t=d.querySelector(".framework-card")?.innerText||"";return ["HAA and BAA","ADM emphasizes","FAA considers","minimum-variance position sizing","machine-learning forecasts","LAA retains most","next common ETF trading close","not included in ADAA"].every(x=>t.includes(x))&&!t.includes("slow-moving allocation overlay")})()');
             need(framework,'ADAA_FRAMEWORK_CLARITY');result.checks.push('ADAA_FRAMEWORK_CLARITY');
 
