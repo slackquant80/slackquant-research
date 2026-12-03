@@ -473,6 +473,36 @@ main [role="tabpanel"] :is(.legend,.pds-chart-focus) span:is([style*="#be185d" i
   main #panel-2 .pds-preview-fact strong{font-size:13px}
   main #panel-2 .pds-preview-fx-grid .kpi b{font-size:18px}
 }
+/* Adaptive control history: a full-scale step plot with actual defensive
+   intervals, distinct from daily return charts. */
+main #panel-1 .pds-adaptive-control{padding:19px}
+main #panel-1 .pds-adaptive-control .pds-decision-section{margin:0}
+main #panel-1 .pds-adaptive-control svg.pds-decision-chart{max-height:280px;margin:10px 0 0}
+main #panel-1 .pds-adaptive-control .pds-risk-facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 4px}
+main #panel-1 .pds-adaptive-control .pds-risk-fact{display:flex;align-items:baseline;gap:8px;font-size:12px;color:var(--muted)}
+main #panel-1 .pds-adaptive-control .pds-risk-fact strong{color:#edf5f8;font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}
+main #panel-1 .pds-adaptive-control .pds-risk-fact:last-child strong{color:#f2bd70}
+main #panel-1 .pds-risk-normal{stroke:#65c9ba;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+main #panel-1 .pds-risk-reduced{stroke:#f2bd70;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+main #panel-1 .pds-risk-shade{fill:#f2bd70;fill-opacity:.16}
+main #panel-1 .pds-risk-dot{fill:#f2bd70;stroke:#10212c;stroke-width:1.5;vector-effect:non-scaling-stroke}
+main #panel-1 .pds-risk-baseline{stroke:#56717e;stroke-width:1;stroke-dasharray:4 4}
+main #panel-1 .pds-risk-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0 8px;color:#a9c1ce;font-size:12px}
+main #panel-1 .pds-risk-key span{display:inline-flex;align-items:center;gap:7px}
+main #panel-1 .pds-risk-key i{width:19px;height:3px;border-radius:2px;display:inline-block;background:#65c9ba}
+main #panel-1 .pds-risk-key span+span i{background:#f2bd70}
+main #panel-1 .pds-risk-event-list{display:flex;flex-wrap:wrap;gap:6px 10px;margin:8px 0 10px;font-size:12px;color:#a3b8c5}
+main #panel-1 .pds-risk-event-list span{border:1px solid #3c4a4d;border-radius:6px;padding:5px 9px;background:#172b35}
+main #panel-1 .pds-risk-event-list b{color:#f2bd70;margin-left:7px;font-variant-numeric:tabular-nums}
+main #panel-1 .pds-risk-pending b{color:#f2bd70}
+main #panel-1 .pds-adaptive-pending-note{margin:-5px 0 15px;font-size:12px;color:#a3b8c5;line-height:1.55}
+@media(max-width:520px){
+  main #panel-1 .pds-adaptive-control{padding:13px}
+  main #panel-1 .pds-adaptive-control .pds-risk-facts{gap:6px 12px}
+  main #panel-1 .pds-adaptive-control .pds-risk-fact{font-size:11px;gap:5px}
+  main #panel-1 .pds-adaptive-control .pds-risk-fact strong{font-size:14px}
+  main #panel-1 .pds-risk-event-list{font-size:11px}
+}
 `;
 
 function cellText(cell: HTMLTableCellElement | undefined): string {
@@ -877,6 +907,58 @@ function restorePerformanceCharts(doc:Document) {
   }
 }
 // Restore allocation-control history from the published execution-date table.
+function renderAdaptiveRiskHistory(doc:Document,table:HTMLTableElement,rows:{date:string;raw:string}[]):boolean{
+  const panel=table.closest<HTMLElement>("#panel-1"),history=table.closest<HTMLElement>("article.card"),book=panel?.querySelector<HTMLElement>(".pds-adaptive-book");
+  if(!panel||!history||!book||rows.length<2)return false;
+  const first=Date.parse(rows[0].date),last=Date.parse(rows[rows.length-1].date);
+  if(!(last>first))return false;
+  const values=rows.map(r=>Number.parseFloat(r.raw)),reduced=rows.filter((_,i)=>values[i]<100);
+  const card=doc.createElement("article");card.className="card pds-adaptive-control";
+  const heading=doc.createElement("h3");heading.textContent="Risk-control history";
+  const facts=doc.createElement("div");facts.className="pds-risk-facts";
+  const minimum=rows[values.indexOf(Math.min(...values))].raw;
+  for(const [label,value] of [["Latest executed",rows[rows.length-1].raw],["Reduced-budget decisions",reduced.length+" / "+rows.length],["Minimum budget",minimum]]){
+    const item=doc.createElement("div");item.className="pds-risk-fact";
+    const l=doc.createElement("span");l.textContent=label;const b=doc.createElement("strong");b.textContent=value;item.append(l,b);facts.append(item);
+  }
+  const ns="http://www.w3.org/2000/svg",svg=doc.createElementNS(ns,"svg");
+  svg.setAttribute("viewBox","0 0 790 218");svg.setAttribute("class","chart pds-decision-chart");svg.setAttribute("role","img");svg.setAttribute("aria-label","Adaptive risk budget by execution date, full 0 to 100 percent scale");
+  const left=60,right=765,top=25,bottom=180;
+  const x=(d:string)=>left+(right-left)*(Date.parse(d)-first)/(last-first);
+  const y=(v:number)=>bottom-(bottom-top)*v/100;
+  const add=(tag:string,attrs:Record<string,string|number>)=>{const el=doc.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));svg.append(el);return el;};
+  for(const v of [0,25,50,75,100]){
+    add("line",{x1:left,x2:right,y1:y(v),y2:y(v),class:v===100?"pds-risk-baseline":"pds-axis-grid"});
+    svgLabel(svg,left-9,y(v)+4,v+"%","end");
+  }
+  // Draw only intervals between actual executions; do not extrapolate the final decision.
+  for(let i=0;i<rows.length-1;i++){
+    const x1=x(rows[i].date),x2=x(rows[i+1].date),v=values[i],next=values[i+1];
+    if(v<100){const shade=add("rect",{x:x1,y:y(100),width:x2-x1,height:y(v)-y(100),class:"pds-risk-shade"});const tip=doc.createElementNS(ns,"title");tip.textContent=rows[i].date+" to "+rows[i+1].date+" · "+rows[i].raw;shade.append(tip);}
+    add("path",{d:"M "+x1+" "+y(v)+" H "+x2,class:v<100?"pds-risk-reduced":"pds-risk-normal"});
+    if(v!==next)add("path",{d:"M "+x2+" "+y(v)+" V "+y(next),class:v<100||next<100?"pds-risk-reduced":"pds-risk-normal"});
+  }
+  for(let i=0;i<rows.length;i++)if(values[i]<100){
+    const dot=add("circle",{cx:x(rows[i].date),cy:y(values[i]),r:3.6,class:"pds-risk-dot"});
+    const tip=doc.createElementNS(ns,"title");tip.textContent=rows[i].date+" · "+rows[i].raw;dot.append(tip);
+  }
+  const key=doc.createElement("div");key.className="pds-risk-key";
+  for(const label of ["100% risk budget","Reduced risk budget"]){const el=doc.createElement("span");el.append(doc.createElement("i"),doc.createTextNode(label));key.append(el);}
+  const desc=doc.createElement("p");desc.className="pds-reader-context";desc.textContent="Monthly executed risk budget. Shading marks periods below 100%; the budget is an exposure limit, not realized volatility.";
+  card.append(heading,facts,svg,key);
+  addCalendarAxis(svg,rows.map(r=>r.date),left,right,207);
+  if(reduced.length){
+    const events=doc.createElement("div");events.className="pds-risk-event-list";
+    const label=doc.createElement("div");label.className="pds-reader-context";label.textContent="Latest reduced-budget executions";
+    for(const row of reduced.slice(-3).reverse()){const item=doc.createElement("span");item.textContent=row.date;const b=doc.createElement("b");b.textContent=row.raw;item.append(b);events.append(item);}
+    card.append(label,events);
+  }
+  card.append(desc);
+  const historyHeading=history.querySelector("h3");if(historyHeading)historyHeading.textContent="Monthly risk-budget decisions";
+  panel.insertBefore(card,book);
+  table.dataset.historyChart="true";return true;
+}
+
 function restoreDecisionCharts(doc:Document) {
   const specs=[
     {id:"adaptive-decisions",headers:"Signal|Execution|State|Risk budget",title:"Adaptive risk budget · execution history",note:"Executed risk-budget decisions, not provisional targets. The budget controls exposure; it is not realized volatility."},
@@ -889,6 +971,7 @@ function restoreDecisionCharts(doc:Document) {
     if(rows.length<2||rows.some((r,i)=>!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||!Number.isFinite(Date.parse(r.date))||!/^\d+(?:\.\d+)?%$/.test(r.raw)||Number.parseFloat(r.raw)>100||(i>0&&r.date===rows[i-1].date)))continue;
     const first=Date.parse(rows[0].date),last=Date.parse(rows[rows.length-1].date);
     if(last<=first)continue;
+    if(spec.id==="adaptive-decisions"&&renderAdaptiveRiskHistory(doc,table,rows))continue;
     const ns="http://www.w3.org/2000/svg",svg=doc.createElementNS(ns,"svg");
     svg.setAttribute("viewBox","0 0 790 240");svg.setAttribute("width","100%");svg.setAttribute("role","img");svg.setAttribute("aria-label",spec.title);svg.setAttribute("class","chart pds-decision-chart");
     const left=72,right=762,top=18,bottom=202;
@@ -916,7 +999,7 @@ function arrangePreview(doc:Document) {
   const heading=doc.createElement("h3");heading.textContent=pending?"Next allocation not yet available":ready?"Next allocation finalized; not yet effective":"Indicative next allocation; not yet effective";
   const facts=doc.createElement("div");facts.className="pds-preview-facts";
   const pct=(v:number|undefined|null)=>typeof v==="number"&&Number.isFinite(v)?(100*v).toFixed(2)+"%":"—";
-  const items=[["Market data through",clock.market_through??"—"],["Effective signal month",clock.signal_period??"—"],["Effective execution close",clock.effective_execution_close??"—"],["Next execution close",pending?"Not finalized":n.execution??"—"],["Next Adaptive state",pending?"Pending":n.state??"—"],["Next risk budget",pending?"—":pct(n.risk_budget)]];
+  const items=[["Market data through",clock.market_through??"—"],["Effective signal month",clock.signal_period??"—"],["Effective execution close",clock.effective_execution_close??"—"],["Next execution close",pending?"Not finalized":n.execution??"—"],["Next Adaptive state",pending?"Pending":n.state??"—"],["Next risk budget",pending?"Pending":pct(n.risk_budget)]];
   if(pending&&n.pending_dependency==="UNRATE_LAA_INFORMATION_STATE"){
     const market=clock.market_through??"";
     if(/^\d{4}-\d{2}-\d{2}$/.test(market)){
@@ -1084,6 +1167,14 @@ function arrangeAdaptive(doc: Document) {
      tableHeaders(metrics).join("|")!=="Portfolio|From|Through|CAGR|Volatility|Sharpe|MDD|Calmar"||
      tableHeaders(history).join("|")!=="Signal|Execution|State|Risk budget")return;
   panel.classList.add("pds-reader-adaptive");
+  const next=readerData(doc)?.cockpit?.next_target;
+  if(next?.status==="PENDING_SOURCE_PREVIEW"&&next.risk_budget==null){
+    const kpi=findKpi(doc,"#panel-1","Next risk budget"),state=findKpi(doc,"#panel-1","Next Preview state");
+    const value=kpi?.querySelector("b");if(value&&value.textContent?.trim()==="—"){value.textContent="Pending";kpi?.classList.add("pds-risk-pending");}
+    state?.classList.add("pds-risk-pending");
+    const note=doc.createElement("p");note.className="pds-adaptive-pending-note";note.textContent=next.pending_dependency==="UNRATE_LAA_INFORMATION_STATE"?"Next state and risk budget await the source portfolio preview (LAA unemployment-rate information). The effective decision remains in force.":"Next state and risk budget await the source portfolio preview. The effective decision remains in force.";
+    panel.querySelector(":scope > .kpis")?.after(note);
+  }
   bookCard.classList.add("pds-adaptive-book");metricsCard.classList.add("pds-adaptive-metrics");historyCard.classList.add("pds-adaptive-history");
   for(const row of Array.from(metrics.tBodies[0]?.rows??[])){
     if(["PDS Adaptive · USD","Adaptive + Dynamic FX · KRW"].includes(cellText(row.cells[0])))row.classList.add("pds-adaptive-row");
