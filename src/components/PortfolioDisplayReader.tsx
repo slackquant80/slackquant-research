@@ -213,6 +213,11 @@ function refineAdaaNarrative(doc:Document) {
   const metaItems=Array.from(meta?.querySelectorAll(".clock-meta-value")??[]);
   if(metaItems.length===3&&["Effective execution","Market close","Next scheduled execution"].every((label,i)=>metaItems[i].textContent?.trim()===rowValue(label)))meta?.remove();
   const signal=kpi("Official Signal"),market=kpi("Market Through"),mtd=kpi("Current MTD · USD"),next=kpi("Next Target"),state=value(next);
+  // A finalized target and its scheduled close are separate from an indicative target.
+  const scheduled=row("Next scheduled execution"),scheduledValue=rowValue("Next scheduled execution");
+  if(scheduled&&["PENDING","PREVIEW","TARGET READY"].includes(state??"")){
+    if(state!=="TARGET READY"||!scheduledValue||!/^\d{4}-\d{2}-\d{2}$/.test(scheduledValue))scheduled.remove();
+  }
   if(value(signal)&&value(signal)===rowValue("Effective signal"))row("Effective signal")?.remove();
   if(value(market)&&value(market)===rowValue("Market close"))row("Market close")?.remove();
   const mtdDate=rowValue("Current MTD through");
