@@ -193,7 +193,7 @@ def main() -> int:
         'Current Scenario Dashboard',
         'Published scenario example · {liveEvidence.dataAsOf}',
         'Dated stress-family structure · B1 vs historical B0',
-        'Open Current Stress Lab Dashboard ↗',
+        'Open Dashboard ↗',
         'id="frozen-evidence"',
         'Frozen research snapshot',
         'Published Stage-D evidence remains citable and unchanged',
