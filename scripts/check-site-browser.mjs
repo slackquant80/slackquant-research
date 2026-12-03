@@ -305,6 +305,15 @@ async function run(){
         result.operatingArchitecture=design.architectureState==='active'?'INTEGRATED_SEVEN_STRATEGY':'PREVIOUS_PORTFOLIO_DEFINITION';
         if(design.architectureState!=='active')result.cutoverStatus='HOLD_NOT_ADOPTED';
         const pdsReceipt=await fetch(base+'/assets/systems/pds/PDS_PUBLIC_DASHBOARD_RECEIPT.json',{signal:AbortSignal.timeout(20000)}).then(r=>{need(r.ok,'PDS_RECEIPT_HTTP');return r.json()});
+        if(design.architectureState==='active'){
+          let presentationReady=false;
+          for(let attempt=0;attempt<30&&!presentationReady;attempt++){
+            presentationReady=await c.eval('(()=>{const f=document.querySelector("iframe");return f?.dataset.pdsReaderState==="ready"&&getComputedStyle(f).visibility==="visible"&&f.contentDocument?.getElementById("pds-reader-style")?.dataset.ready==="true"})()');
+            if(!presentationReady)await pause(100);
+          }
+          need(presentationReady,'PDS_READER_PRESENTATION_NOT_READY');
+          result.checks.push('PDS_READER_PRESENTATION_READY');
+        }
         const pdsHead=await c.eval('document.querySelector(".sq-publication-head").innerText');
         need(pdsHead.includes(pdsReceipt.official_mark_through)&&pdsHead.includes(pdsReceipt.official_signal_period),'PDS_PUBLIC_CLOCK_PARITY');
         const pdsBook=await fetch(base+'/assets/systems/pds/PDS_Portfolio_History_Current_Definition.xlsx',{signal:AbortSignal.timeout(20000)});
