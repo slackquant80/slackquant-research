@@ -165,6 +165,36 @@ svg.chart .pds-axis-tick{fill:var(--muted);font-size:10px}
 
 @media(max-width:1000px){.pds-preview-tables{grid-template-columns:1fr}}
 @media(max-width:520px){.pds-preview-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pds-preview-fact{padding:8px}.pds-preview-fact strong{font-size:12px}.pds-chart-tick{font-size:19px}.pds-chart-secondary{display:none}.pds-chart-period{font-size:10px}}
+
+/* PM cockpit: retain the existing information hierarchy and source-owned tables.
+   Improve legibility of the dense performance matrix, especially on small screens. */
+.pds-reader-overview #overview{font-size:12px}
+.pds-reader-overview #overview th{font-size:10px;letter-spacing:0;text-transform:none;vertical-align:bottom}
+.pds-reader-overview #overview td{padding:9px 7px}
+.pds-reader-overview #overview th:first-child,.pds-reader-overview #overview td:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 var(--line)}
+.pds-reader-overview #overview th:first-child{background:#f8fafc;z-index:2}
+.pds-reader-overview #overview tbody tr:hover td:first-child{background:#f8fbff}
+.pds-reader-overview #overview th:first-child{min-width:132px}
+.pds-reader-overview #overview td:nth-child(2){white-space:nowrap}
+.pds-reader-context{font-size:11px;line-height:1.5;max-width:110ch}
+.pds-reader-recent table,.pds-reader-weights table{font-variant-numeric:tabular-nums}
+.pds-reader-recent table th:first-child,.pds-reader-recent table td:first-child{position:sticky;left:0;background:#fff;z-index:1}
+.pds-reader-recent table th:first-child{background:#f8fafc;z-index:2}
+.pds-reader-position-card .pds-pos{font-size:11px;grid-template-columns:43px minmax(0,1fr) 54px}
+.pds-reader-position-card .pds-pos strong{font-weight:650}
+.sidebar .side-nav button:focus-visible{outline:2px solid #83bcff;outline-offset:-2px}
+@media(max-width:820px){
+  .pds-reader-overview #overview{min-width:730px}
+  .sidebar .side-nav{scrollbar-width:thin;scrollbar-color:#6e88a5 transparent}
+  .pds-reader-context{font-size:11px}
+}
+@media(max-width:520px){
+  .pds-reader-overview #overview th:first-child,.pds-reader-overview #overview td:first-child{min-width:105px;max-width:115px}
+  .pds-reader-overview #overview td{padding:8px 6px}
+  .pds-reader-overview #overview{font-size:11px}
+  .pds-reader-position-card .pds-pos{font-size:12px}
+}
+
 `;
 
 function cellText(cell: HTMLTableCellElement | undefined): string {
