@@ -88,13 +88,6 @@ function arrangeAdaaOverview(doc:Document) {
   tabs.before(performance);
   overview.append(architecture,grid);
   grid.classList.add("sq-adaa-framework-wide");
-  architecture.classList.add("sq-adaa-architecture");
-  const related=doc.createElement("div");related.className="sq-adaa-related";
-  for(const [href,label] of [["/research/adaa/","ADAA foundation research"],["/systems/tfaa/dashboard/","TFAA performance"],["/systems/mvar/dashboard/","MVAR performance"],["/systems/pds/dashboard/","PDS portfolio monitoring"]]){
-    const link=doc.createElement("a");link.href=href;link.textContent=label;link.target="_blank";link.rel="noopener";related.append(link);
-  }
-  architecture.append(related);
-
   const style=doc.createElement("style");
   style.textContent=`
     #tab-overview[data-sq-overview-layout] .sq-adaa-performance-wide{margin-top:12px;padding:18px 20px}
@@ -105,15 +98,6 @@ function arrangeAdaaOverview(doc:Document) {
     #tab-overview[data-sq-overview-layout] .result-card{margin-bottom:12px}
     #tab-overview[data-sq-overview-layout] .sq-adaa-framework-wide{display:block;margin-top:12px}
     #tab-overview[data-sq-overview-layout] .sq-adaa-framework-wide ul{max-width:100ch}
-    .sq-adaa-architecture{margin-top:12px}
-    .sq-adaa-architecture>div[aria-hidden="true"]{color:#6483a6;font-weight:700;line-height:1.2}
-    .sq-adaa-architecture>div:not([aria-hidden]) strong{color:#173d61}
-    .sq-adaa-architecture>div:not([aria-hidden]) p{margin:5px 0 0}
-    .sq-adaa-architecture>div:not([aria-hidden]) a{color:#2457a6}
-    .sq-adaa-related{display:flex;flex-wrap:wrap;gap:7px 18px;padding:10px 0 0;margin:10px 0 0;border-top:1px solid #dfe5ec;font-size:12px;font-weight:650}
-    .sq-adaa-related a{text-decoration:none}
-    .sq-adaa-related a:hover,.sq-adaa-related a:focus-visible{text-decoration:underline}
-
     #tab-overview[data-sq-overview-layout] #performance-table td{font-variant-numeric:tabular-nums}
     #allocation-history th:first-child,#allocation-history td:first-child,#portfolio-state th:first-child,#portfolio-state td:first-child{position:sticky;left:0;background:#fff;z-index:1}
     #allocation-history th:first-child,#portfolio-state th:first-child{background:#eef3f8;z-index:2}
