@@ -107,7 +107,11 @@ async function checkPdsPreviewStates(c,mode){
     const fields=Object.fromEntries([...p.querySelectorAll(".pds-preview-fact")].map(el=>[el.querySelector("small").textContent,el.querySelector("strong").textContent]));
     const tables=Object.entries(expected).map(([id,rows])=>{const table=p.querySelector("#"+id);const actual=[...table.tBodies[0].rows].map(r=>[...r.cells].map(c=>c.textContent.trim()));const raw=[...table.tBodies[0].rows].map(r=>[...r.cells].map(c=>c.dataset.raw));const changed=rows.filter(r=>Math.abs(parseFloat(r[3]))>0).length;return {id,count:actual.length,parity:JSON.stringify(actual)===JSON.stringify(rows)&&JSON.stringify(raw)===JSON.stringify(rows),bars:table.querySelectorAll(".pds-preview-delta i").length,changed,visible:!!table.getClientRects().length}});
     const fx=[...p.querySelectorAll(".pds-preview-fx .kpi")].map(k=>[k.querySelector("span").textContent,k.querySelector("b").textContent]);
-    results.push({status,fxState,fields,tables,fx,grid:!!grid&&grid.children.length===2,columns:grid?rendered.defaultView.getComputedStyle(grid).gridTemplateColumns.split(" ").length:0,overflow:rendered.documentElement.scrollWidth>rendered.defaultView.innerWidth+16,visible:!p.hidden&&!!p.getClientRects().length,assetCount:assets.length});
+    const tableFit=[...p.querySelectorAll(".pds-preview-tables .table-wrap")].every(w=>w.scrollWidth<=w.clientWidth+2);
+    const titles=[...p.querySelectorAll(".pds-preview-tables h3")].map(h=>h.textContent.trim());
+    const headers=[...p.querySelectorAll(".pds-preview-tables table")].map(t=>t.tHead.rows[0].cells[2].textContent.trim());
+    const gap=p.querySelector(".pds-preview-fx").getBoundingClientRect().top-grid.getBoundingClientRect().bottom;
+    results.push({status,fxState,fields,tables,fx,tableFit,titles,headers,gap,grid:!!grid&&grid.children.length===2,columns:grid?rendered.defaultView.getComputedStyle(grid).gridTemplateColumns.split(" ").length:0,overflow:rendered.documentElement.scrollWidth>rendered.defaultView.innerWidth+16,visible:!p.hidden&&!!p.getClientRects().length,assetCount:assets.length});
    }
   }finally{
    frame.removeAttribute("srcdoc");
@@ -120,6 +124,7 @@ async function checkPdsPreviewStates(c,mode){
   need(row.visible&&row.grid&&!row.overflow&&row.columns===(mode.name==="mobile"?1:2),"PDS_PREVIEW_FIXTURE_LAYOUT "+JSON.stringify(row));
   need(row.fields["Next Adaptive state"]===(ready?"DEFENSIVE":"NORMAL")&&row.fields["Next risk budget"]===(ready?"60.00%":"100.00%")&&row.fields["Next execution close"]===(ready?"2099-01-04":"—"),"PDS_PREVIEW_FIXTURE_STATE "+JSON.stringify(row));
   need(row.tables.length===2&&row.tables.every(t=>t.count===row.assetCount&&t.parity&&t.visible&&t.changed===t.bars),"PDS_PREVIEW_FIXTURE_TABLE_PARITY "+JSON.stringify(row));
+  need(row.tableFit&&row.gap>=8&&row.titles.join("|")===(ready?"Core · Next target|Adaptive · Next target":"Core · Indicative target|Adaptive · Indicative target")&&row.headers.every(h=>h===(ready?"Next target":"Preview target")),"PDS_PREVIEW_FIXTURE_VISUAL_LAYOUT "+JSON.stringify(row));
   need(row.fx.length===2&&row.fx[1][0]===(row.fxState==="TARGET_READY"?"Next hedge target":"Indicative next hedge")&&row.fx[1][1]==="90.00%","PDS_PREVIEW_FIXTURE_FX "+JSON.stringify(row));
   console.log("PDS_PREVIEW_FIXTURE_PASS "+mode.name+" "+row.status+" FX="+row.fxState+" "+JSON.stringify({assets:row.assetCount,columns:row.columns,tables:row.tables.map(t=>({id:t.id,count:t.count,bars:t.bars}))}));
  }

@@ -583,6 +583,29 @@ main #panel-2 .pds-preview-fx-grid .pds-fx-indicative b{color:#f2bd70}
  main #panel-2 .pds-preview-summary:not([data-state="PENDING_SOURCE_PREVIEW"]) .pds-preview-facts{grid-template-columns:minmax(0,1fr)}
  main #panel-4 .pds-chart-focus{gap:3px 9px}
 }
+
+/* Active Preview: keep all four original value columns visible on phones. */
+main #panel-2 .pds-preview-tables{margin:0 0 var(--pds-card-gap)}
+main #panel-2 .pds-preview-tables .card h3{margin-bottom:13px}
+main #panel-2 .pds-preview-tables table :is(th,td){padding:9px 8px}
+main #panel-2 .pds-preview-tables table th{white-space:normal;line-height:1.3}
+main #panel-2 .pds-preview-tables table td{white-space:nowrap}
+main #panel-2 .pds-preview-tables table td:not(:first-child){text-align:right}
+main #panel-2 .pds-preview-tables table th:not(:first-child){text-align:right}
+main #panel-2 .pds-preview-tables .pds-preview-delta{min-width:0}
+@media(max-width:520px){
+ main #panel-2 .pds-preview-tables table{min-width:0;width:100%;table-layout:fixed}
+ main #panel-2 .pds-preview-tables table :is(th,td){padding:8px 4px;font-size:11px}
+ main #panel-2 .pds-preview-tables table th:first-child{width:16%}
+ main #panel-2 .pds-preview-tables table th:nth-child(2),
+ main #panel-2 .pds-preview-tables table th:nth-child(3){width:27%}
+ main #panel-2 .pds-preview-tables table th:nth-child(4){width:30%}
+ main #panel-2 .pds-preview-tables table td{letter-spacing:-.15px}
+}
+@media(max-width:360px){
+ main #panel-2 .pds-preview-tables .card{padding:10px}
+ main #panel-2 .pds-preview-tables table :is(th,td){font-size:10px;padding-inline:3px}
+}
 `;
 
 function cellText(cell: HTMLTableCellElement | undefined): string {
@@ -1125,6 +1148,12 @@ function arrangePreview(doc:Document) {
   if(!pending&&cards.every(Boolean)){
     const grid=doc.createElement("div");grid.className="pds-preview-tables";
     for(const card of cards){if(!card)continue;const table=card.querySelector("table");if(!table?.tBodies[0])continue;
+      const kind=table.id==="preview-core"?"Core":table.id==="preview-adaptive"?"Adaptive":null;
+      const header=table.tHead?.rows[0];
+      if(kind&&header?.cells.length===4){
+        const title=card.querySelector("h3");if(title)title.textContent=kind+(ready?" · Next target":" · Indicative target");
+        if(/preview|next|indicative|target/i.test(cellText(header.cells[2])))header.cells[2].textContent=ready?"Next target":"Preview target";
+      }
       const rows=Array.from(table.tBodies[0].rows),delta=rows.map(row=>Number.parseFloat(cellText(row.cells[3])));
       const max=Math.max(0,...delta.map(v=>Math.abs(v)));
       if(delta.every(Number.isFinite)&&max>0)rows.forEach((row,i)=>{const cell=row.cells[3],v=delta[i];if(!v)return;const text=doc.createElement("span");text.textContent=cellText(cell);const bar=doc.createElement("i");bar.style.width=(50*Math.abs(v)/max)+"%";cell.classList.add("pds-preview-delta",v>0?"pds-reader-positive":"pds-reader-negative");cell.dataset.sign=v>0?"plus":"minus";cell.replaceChildren(bar,text);});
