@@ -2312,3 +2312,37 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:64px;li
   .sq-publication-frame:has(iframe[title="Portfolio Decision System Public Dashboard"]) .sq-publication-clocks small{font-size:10px}
   .sq-publication-frame:has(iframe[title="Portfolio Decision System Public Dashboard"]) .sq-publication-clocks strong{font-size:12px}
 }
+
+/* Platform editorial rhythm. Scoped away from the dashboard applications. */
+.platform-home>.hero,.platform-catalog>.index-hero,.platform-about>.about-hero{padding:clamp(42px,5.5vw,78px) 0 clamp(36px,4.4vw,60px)}
+.platform-home>.section,.platform-catalog>.section,.platform-about>.section{padding:clamp(36px,4.6vw,60px) 0}
+.platform-home .section-head{margin-bottom:24px}
+.platform-home .hero-copy,.platform-catalog .hero-copy{max-width:760px;font-size:clamp(16px,1.65vw,19px);margin-bottom:24px}
+.platform-home .feature-card,.platform-home .home-system-feature{min-height:0}
+.platform-home .feature-copy,.platform-home .feature-side,.platform-home .home-system-feature-copy,.platform-home .home-system-feature-meta{padding:clamp(24px,3.6vw,40px)}
+.platform-home .feature-side{gap:24px;justify-content:space-between}
+.platform-home .side-number{font:500 31px/1.15 Georgia,"Times New Roman",serif;letter-spacing:.01em}
+.platform-home .side-note{max-width:100%}
+.platform-home .home-system-feature-meta{gap:20px}
+.platform-home .home-system-supporting{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.platform-home .home-system-mini{grid-column:span 2;display:flex;flex-direction:column;min-height:0;padding:clamp(20px,2.4vw,28px)}
+.platform-home .home-system-mini:nth-child(n+4){grid-column:span 3}
+.platform-home .home-system-mini .kicker{font-size:10px;letter-spacing:.08em;line-height:1.4}
+.platform-home .home-system-mini h3{font-size:clamp(21px,2vw,25px)}
+.platform-home .home-system-mini span{margin-top:auto}
+.platform-home .stream{display:flex;flex-direction:column;min-height:0;padding:clamp(22px,3vw,32px)}
+.platform-home .stream .section-link{margin-top:auto}
+.platform-home .system-role-card{display:flex;flex-direction:column;gap:8px;padding:24px}
+.platform-home .system-role-card .kicker,.platform-home .system-role-card h3{margin:0}
+.platform-home .system-role-card .btn{align-self:flex-start;margin-top:auto;min-height:36px}
+.platform-home .system-role-card p{margin:0 0 8px}
+.platform-catalog .research-stream-head{margin-bottom:22px}
+.platform-catalog .research-list>.research-card,.platform-catalog .research-list>.system-card{padding:clamp(20px,2.8vw,30px)}
+.platform-catalog .research-list>.research-card h2,.platform-catalog .research-list>.system-card h2{font-size:clamp(24px,2.6vw,32px)}
+.allocation-map-core{justify-content:center}
+.allocation-map-group ul li strong a{color:var(--accent)}
+.allocation-map-compact .allocation-map-group li{min-width:40px;text-align:center}
+.allocation-map-variants>div{min-height:54px;display:flex;flex-direction:column;justify-content:center}
+.allocation-map-variants>.allocation-map-fx{min-height:0}
+@media(max-width:800px){.platform-home .home-system-supporting{grid-template-columns:repeat(2,minmax(0,1fr))}.platform-home .home-system-mini{grid-column:span 1}.platform-home .home-system-mini:nth-child(n+4){grid-column:span 1}.platform-home .home-system-mini:last-child{grid-column:1/-1}}
+@media(max-width:520px){.platform-home .home-system-supporting{grid-template-columns:1fr}.platform-home .home-system-mini,.platform-home .home-system-mini:nth-child(n+4){grid-column:1/-1}.platform-home .home-system-mini p{margin-bottom:14px}.platform-home .side-number{font-size:26px}.platform-home .section-head{margin-bottom:18px}}

@@ -53,13 +53,13 @@ export default function SystemsPage() {
     "scenario-stress-lab": `Scenario data through ${getLiveStressEvidence().dataAsOf}`,
   };
   return (
-    <main>
+    <main className="platform-catalog">
       <section className="index-hero systems-index-hero">
         <div className="shell">
           <div className="eyebrow">Systems</div>
           <h1>Investment strategies and portfolio systems.</h1>
           <p className="hero-copy">
-            Multi-asset allocation, global equity investing, portfolio risk and currency management, and scenario analysis. Each system reports its own data and performance dates.
+            Multi-asset allocation, global equity investing, portfolio risk and currency management, and scenario analysis.
           </p>
           <nav className="actions" aria-label="System categories">
             {systemLayerDefinitions.map(layer => <a className="btn soft" href={`#layer-${layer.key}`} key={layer.key}>{layer.title}</a>)}
@@ -73,7 +73,7 @@ export default function SystemsPage() {
             <div className="kicker">System architecture</div>
             <h2>How the multi-asset systems fit together</h2>
             <p>
-              ADAA combines complementary multi-asset strategies into a single USD portfolio. PDS monitors the Core and applies risk and currency controls. Equity Alpha is a separate equity strategy; the Stress Lab assesses portfolio exposure to joint market stress.
+              ADAA integrates multi-asset allocation strategies into a USD Core portfolio. PDS applies portfolio-level risk and currency controls.
             </p>
           </div>
 
@@ -127,7 +127,7 @@ export default function SystemsPage() {
           </div>
 
           <p className="systems-rollout-note">
-            {version.integrated ? "MVAR and TFAA are constituents of ADAA and retain their standalone systems. Equity Alpha and the Stress Lab have separate investment and analytical roles." : "These roles are not performance rankings or a claim that every strategy is currently used in ADAA or PDS. Multi-Asset Strategies and Equity Alpha Strategies are peer investment domains; the Stress Lab supports analysis across portfolios."}
+            {version.integrated ? "TFAA and MVAR are also available as standalone strategies." : "These roles are not performance rankings or a claim that every strategy is currently used in ADAA or PDS. Multi-Asset Strategies and Equity Alpha Strategies are peer investment domains; the Stress Lab supports analysis across portfolios."}
           </p>
         </div>
       </section>

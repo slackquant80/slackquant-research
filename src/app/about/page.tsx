@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main>
+    <main className="platform-about">
       <section className="about-hero">
         <div className="shell">
           <div className="eyebrow">About</div>
@@ -27,20 +27,12 @@ export default function AboutPage() {
           <div>
             <div className="section-title">Research identity</div>
             <h2 className="about-title">
-              Research first.
-              <br />
-              Clear roles.
+              Investment research and computational finance
             </h2>
           </div>
           <div className="identity-copy">
             <p>
-              SlackQuant Research brings practitioner-oriented investment and academic
-              research into one public platform. Research ranges from portfolio decisions
-              and economic forecasting to computational methods and artificial intelligence.
-              Quantitative Methods explains reusable techniques, Quantum Lab develops
-              reproducible computational experiments, and Systems presents operational
-              investment and analytical tools. Published research evidence remains separate
-              from current model portfolio results.
+              SlackQuant Research focuses on systematic investing, portfolio construction, economic forecasting and artificial intelligence. The research is complemented by a quantitative methods library, computational experiments and model portfolios.
             </p>
 
             <div className="person-card">
@@ -126,10 +118,7 @@ export default function AboutPage() {
           </div>
           <div>
             <p>
-              Public systems are presented as operational tools with clearly
-              defined roles and interpretation limits. Supporting research and white
-              papers remain separately versioned, so operational releases do not rewrite the
-              underlying evidence.
+              Portfolio systems cover multi-asset allocation, global equity strategies, risk and currency management, and scenario analysis. The system pages link to their research and current portfolio results.
             </p>
             <Link className="section-link strong-link" href="/systems/">
               Explore Systems &#8594;

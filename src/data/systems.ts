@@ -46,7 +46,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Operational dashboard",
     shortSummary:
-      "PDS turns strategy allocations into portfolio decisions. Adaptive adjusts risk using reinforcement learning and a separate volatility check; Dynamic FX manages currency exposure. Monitor targets, risk decisions and net model performance.",
+      "PDS integrates strategy allocations and manages portfolio risk and currency exposure. Adaptive combines reinforcement learning with volatility control; Dynamic FX adjusts currency exposure.",
     role: "Portfolio Integration, Risk Control, and Monitoring",
     methodsKey: "pds-system",
     links: {
@@ -64,7 +64,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Monthly decision cycle",
     shortSummary:
-      "ADAA diversifies investment decisions across horizons, asset-selection rules and defensive responses. Its architecture combines complementary strategies for long-term return and disciplined risk management. The System page distinguishes the published design from the active portfolio.",
+      "ADAA combines complementary allocation strategies across investment horizons, asset-selection rules and defensive signals to diversify the sources of portfolio risk and return.",
     role: "Decision-Diversified Portfolio Architecture",
     ssrnId: "7251518",
     evidenceLabel: "Public Working Paper",
@@ -89,7 +89,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Monthly decision cycle",
     shortSummary:
-      "MVAR combines conventional machine learning and a time-series foundation model into a common asset ranking. Four equally weighted ETFs express the resulting forecast consensus, providing a return-seeking complement to momentum within ADAA’s revised design.",
+      "MVAR combines regularized machine-learning forecasts and a time-series foundation model to rank assets. The portfolio holds four equally weighted ETFs, complementing momentum-based allocation within ADAA.",
     role: "Forecast-Ranked Multi-Asset Portfolio Strategy",
     methodsKey: "f2r-system",
     ssrnId: "7770281",
@@ -133,7 +133,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Monthly decision cycle",
     shortSummary:
-      "A three-layer global equity strategy combining ML-based ETF selection, a distinct regional momentum allocation process, and a selective Theme / Sector / Style path. ETF-level decisions are merged into one final portfolio and evaluated against ACWI with daily-first performance and explicit active-risk measures.",
+      "A global equity ETF portfolio combining machine-learning selection, regional momentum and selective theme, sector and style exposure. The consolidated portfolio is evaluated against ACWI.",
     role: "Benchmark-Aware Global Equity ETF Portfolio",
     methodsKey: "equity-alpha-system",
     ssrnId: "7622538",
@@ -155,7 +155,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Validated baseline v1 · On-demand analysis",
     shortSummary:
-      "Explore portfolio losses under joint market stress. Compare conditional scenarios with historical resampling, identify dominant stress families and test alternative allocations on the same scenarios. A decision-support tool, not a market-timing signal.",
+      "Portfolio stress analysis using conditional scenarios and historical resampling, with attribution of dominant stress factors and comparison of alternative allocations.",
     role: "Scenario-Based Portfolio Stress Decision Support",
     ssrnId: "7354238",
     evidenceLabel: "Technical White Paper",

@@ -54,22 +54,22 @@ export function IntegratedPortfolioMap({ components, compact = false }: { compon
           <div className="allocation-map-stage">02 · Portfolio construction</div>
           <h4><Link href="/systems/adaa/">ADAA</Link></h4>
           <p>Integrated USD Core</p>
-          {!compact && <small>Combines complementary allocation decisions into one diversified ETF portfolio.</small>}
+          {!compact && <small>Combines complementary allocation rules.</small>}
         </div>
         <div className="allocation-map-connector" aria-hidden="true" />
         <div className="allocation-map-pds">
-          <div className="allocation-map-stage">03 · Portfolio monitoring</div>
+          <div className="allocation-map-stage">03 · Portfolio management</div>
           <h4><Link href="/systems/pds/">Portfolio Decision System</Link></h4>
           <div className="allocation-map-variants">
             <div><strong>Core</strong><span>USD</span></div>
-            <div><strong>Adaptive</strong><span>USD · RL-assisted risk control</span></div>
+            <div><strong>Adaptive</strong><span>USD · Adaptive risk control</span></div>
             <div className="allocation-map-fx"><span>Dynamic FX overlay</span></div>
             <div><strong>Core + FX</strong><span>KRW proxy</span></div>
             <div><strong>Adaptive + FX</strong><span>KRW proxy</span></div>
           </div>
         </div>
       </div>
-      <p className="allocation-map-note">{compact ? <>Equity Alpha is a separate equity strategy. The <Link href="/systems/scenario-stress-lab/">Stress Lab</Link> supports portfolio analysis.</> : "The diagram shows the relationship between investment decisions and portfolio controls, not capital weights. TFAA and MVAR also maintain separate standalone performance records."}</p>
+      <p className="allocation-map-note">{compact ? <>Equity Alpha is a separate equity strategy. The <Link href="/systems/scenario-stress-lab/">Stress Lab</Link> supports portfolio analysis.</> : "TFAA and MVAR also have standalone portfolios. Adaptive and Dynamic FX operate at the portfolio level."}</p>
     </figure>
   );
 }

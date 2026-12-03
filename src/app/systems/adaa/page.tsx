@@ -48,7 +48,7 @@ export default function AdaaSystemPage() {
             <span>Monthly decision cycle</span>
             <span>{integrated ? "Effective · Current MTD · Preview / Ready" : "Official · Current MTD · Preview"}</span>
           </div>
-          {integrated ? <p className="body-copy">Model portfolio targets and performance follow the stated execution convention. The dashboard does not place trades or represent actual account holdings.</p> : null}
+          {integrated ? <p className="body-copy">Portfolio targets and performance follow the stated execution convention.</p> : null}
           <div className="actions">
             {dashboardHref ? (
               <a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app={dashboardIsFirstPartyApp ? "true" : undefined}>
@@ -123,7 +123,7 @@ export default function AdaaSystemPage() {
               </div>
             </div>
             <div className="boundary-note">
-              <b>Decision timing:</b> {integrated ? "The executed target and subsequent market drift determine current holdings. Target Ready does not reset the calendar-month return. The dashboard does not place trades." : "only the Official Decision defines the portfolio target. Current MTD and Intramonth Preview are monitoring views; the dashboard itself does not place trades."}
+              <b>Decision timing:</b> {integrated ? "The executed target and subsequent market drift determine current holdings. Target Ready does not reset the calendar-month return." : "only the Official Decision defines the portfolio target. Current MTD and Intramonth Preview remain separate."}
             </div>
           </section>
 

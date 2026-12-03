@@ -141,7 +141,7 @@ export default function EquityAlphaSystemPage() {
             <div className="kicker">Benchmark & risk</div>
             <h2>ACWI anchors the active-risk view</h2>
             <p className="body-copy">
-              The strategy is evaluated against ACWI using active return, tracking error, information ratio, relative wealth, and relative drawdown alongside absolute return and drawdown. The dashboard can also combine Global Alpha with an ACWI core. This hypothetical allocation changes model portfolio weights and benchmark-relative risk, not the underlying strategy selections or any actual account.
+              The strategy is evaluated against ACWI using active return, tracking error, information ratio, relative wealth, and relative drawdown alongside absolute return and drawdown. The dashboard can also combine Global Alpha with an ACWI core. The allocation adjusts portfolio weights and benchmark-relative risk while preserving the underlying strategy selections.
             </p>
           </section>
 
