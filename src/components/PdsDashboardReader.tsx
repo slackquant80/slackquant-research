@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // The canonical HTML remains byte-identical. All additions below are reader-only
 // projections of the tables already published in that document.
@@ -1288,26 +1288,51 @@ function annotateCompletedAnnual(doc:Document) {
 }
 export function PdsDashboardReader({ src, title }: { src: string; title: string }) {
   const frame = useRef<HTMLIFrameElement>(null);
+  const [presentation, setPresentation] = useState<{src:string;status:"ready"|"error"} | null>(null);
+  const status = presentation?.src === src ? presentation.status : "loading";
   function applyReaderStyle() {
     const doc = frame.current?.contentDocument;
-    if (!doc?.head || doc.getElementById("pds-reader-style")) return;
-    if (!doc.querySelector('#panel-0[role="tabpanel"]')) return;
-    const style = doc.createElement("style");
-    style.id = "pds-reader-style";
-    style.textContent = readerStyle;
-    doc.head.appendChild(style);
-    restoreWorkspace(doc);
-    arrangeCore(doc);
-    arrangeAdaptive(doc);
-    arrangePreview(doc);
-    restorePerformanceCharts(doc);
-    restoreDecisionCharts(doc);
-    restoreFxComparison(doc);
-    restorePortfolioHistoryControls(doc);
-    arrangeRemainingViews(doc);
-    markReturnCells(doc);
-    annotateCompletedAnnual(doc);
+    // The native snapshot parses the panels before its embedded data script.
+    // Do not reveal the native document or initialize until it is complete.
+    if (!doc?.head || doc.readyState !== "complete" || doc.URL === "about:blank") return;
+    const existing=doc.getElementById("pds-reader-style");
+    if(existing?.dataset.ready==="true"){setPresentation({src,status:"ready"});return;}
+    if(existing)return;
+    if (!doc.querySelector('#panel-0[role="tabpanel"]')) {
+      setPresentation({src,status:"error"});return;
+    }
+    try {
+      const style = doc.createElement("style");
+      style.id = "pds-reader-style";
+      style.textContent = readerStyle;
+      doc.head.appendChild(style);
+      restoreWorkspace(doc);
+      arrangeCore(doc);
+      arrangeAdaptive(doc);
+      arrangePreview(doc);
+      restorePerformanceCharts(doc);
+      restoreDecisionCharts(doc);
+      restoreFxComparison(doc);
+      restorePortfolioHistoryControls(doc);
+      arrangeRemainingViews(doc);
+      markReturnCells(doc);
+      annotateCompletedAnnual(doc);
+      style.dataset.ready="true";
+      setPresentation({src,status:"ready"});
+    } catch(error) {
+      console.error("PDS dashboard presentation initialization failed",error);
+      setPresentation({src,status:"error"});
+    }
   }
   useEffect(applyReaderStyle, [src]);
-  return <iframe ref={frame} src={src} title={title} onLoad={applyReaderStyle} />;
+  return <div style={{position:"relative",height:"100%",width:"100%",background:"#0c1922"}}>
+    <iframe key={src} ref={frame} src={src} title={title} onLoad={applyReaderStyle}
+      onError={()=>setPresentation({src,status:"error"})}
+      data-pds-reader-state={status} aria-hidden={status!=="ready"}
+      style={{visibility:status==="ready"?"visible":"hidden",background:"#0c1922"}} />
+    {status!=="ready" && <div role="status" aria-live="polite"
+      style={{position:"absolute",inset:0,display:"grid",placeItems:"center",padding:24,color:"#a9bfcb",fontSize:14}}>
+      {status==="error"?"Dashboard unavailable. Reload the page to retry.":"Loading portfolio dashboard…"}
+    </div>}
+  </div>;
 }
