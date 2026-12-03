@@ -329,6 +329,9 @@ async function run(){
         const singleMtd=await c.eval('(()=>{const d=document.querySelector("iframe").contentDocument;return !/Holding MTD|OPEN · MTD/.test(d.body.textContent)&&!d.querySelector("#kpis")?.textContent.includes("Calendar MTD")})()');
         need(singleMtd,'TFAA_DUPLICATE_MTD');
         result.checks.push('TFAA_SINGLE_MTD');
+        const copyCheck=await c.eval(`(()=>{const d=document.querySelector("iframe").contentDocument,w=d.defaultView,raw=[...d.scripts].find(s=>s.textContent.startsWith("const D=")).textContent,D=JSON.parse(raw.split("const D=")[1].split(",K=['GMV','EW','STATIC60_40']")[0]);const fit=[];d.querySelector('[data-page="overview"]').click();const rows=[...d.querySelectorAll('#changes tbody tr')],prior=D.policies.GMV.rows.at(-1)[4],target=D.official.target;let ok=d.querySelector('#changes th:last-child').textContent==='Change (pp)'&&rows.every(r=>{const asset=r.cells[0].textContent.trim(),delta=100*((target[asset]??0)-(prior[asset]??0));return r.cells[3].textContent.endsWith(' pp')&&Math.abs(parseFloat(r.cells[3].textContent)-delta)<=.00500001});const preview=d.querySelector('#overview-preview > small')?.textContent||'';if(D.ready)ok&&=preview==='Scheduled execution: '+D.readyExecution;else if(D.preview)ok&&=preview==='Preview as of '+D.through+' · not executed';for(const id of ['changes','state-summary']){const t=d.getElementById(id);fit.push(t.scrollWidth<=t.clientWidth+2)}d.querySelector('[data-page="performance"]').click();for(const id of ['comparison','annual']){const t=d.getElementById(id);fit.push(t.scrollWidth<=t.clientWidth+2)}return {ok,fit,rows:rows.length}})()`);
+        need(copyCheck.ok&&copyCheck.fit.every(Boolean),'TFAA_PRESENTATION_PARITY '+JSON.stringify(copyCheck));console.log('TFAA_PRESENTATION_PASS',mode.name,JSON.stringify(copyCheck));result.checks.push('TFAA_PRESENTATION_PARITY');
+
       }
       if(route==='/systems/adaa/dashboard/'){
         const hasComponents=await c.eval('!!document.querySelector("iframe").contentDocument.querySelector("button[data-tab=components]")');
@@ -364,6 +367,15 @@ async function run(){
             }
             need(referenceReady,'ADAA_USD_REFERENCE_CHART_MISSING');
             result.checks.push('ADAA_USD_REFERENCE_CHART_RESTORED');
+            let dailyReady=false;
+            for(let attempt=0;attempt<30&&!dailyReady;attempt++){
+              dailyReady=await c.eval('document.querySelector("iframe").contentDocument.querySelector("#performance-chart svg")?.dataset.sqDaily==="ready"');
+              if(!dailyReady)await pause(200);
+            }
+            need(dailyReady,'ADAA_DAILY_CHART_NOT_READY');
+            const dailyChart=await c.eval(`(async()=>{const f=document.querySelector("iframe"),d=f.contentDocument,w=f.contentWindow,s=d.querySelector("#performance-chart svg"),focus=d.querySelector(".sq-adaa-daily-focus"),data=await w.fetch("../../../data/systems/adaa/daily-performance.json").then(r=>r.json());const paths=[...s.querySelectorAll("polyline.chart-line")];let ok=Number(s.dataset.observations)===data.dates.length&&paths.length===3&&paths.every((p,i)=>Number(p.dataset.observations)===data.series[i].values.filter(v=>v!==null).length);for(const [key,i] of [["Home",0],["ArrowRight",1],["End",data.dates.length-1],["ArrowLeft",data.dates.length-2]]){s.dispatchEvent(new w.KeyboardEvent("keydown",{key}));ok&&=focus.dataset.date===data.dates[i]&&[...focus.querySelectorAll("[data-series]")].every((el,j)=>el.dataset.value===(data.series[j].values[i]===null?"":String(data.series[j].values[i])));}return {ok,observations:data.dates.length,series:paths.map(p=>Number(p.dataset.observations)),first:data.dates[0],last:data.dates.at(-1)}})()`);
+            need(dailyChart.ok,'ADAA_DAILY_CHART_PARITY '+JSON.stringify(dailyChart));console.log('ADAA_DAILY_CHART_PASS',mode.name,JSON.stringify(dailyChart));result.checks.push('ADAA_DAILY_CHART_PARITY');
+
             const framework=await c.eval('(()=>{const d=document.querySelector("iframe").contentDocument,t=d.querySelector(".framework-card")?.innerText||"";return ["HAA and BAA","ADM emphasizes","FAA considers","minimum-variance position sizing","machine-learning forecasts","LAA retains most","next common ETF trading close","not included in ADAA"].every(x=>t.includes(x))&&!t.includes("slow-moving allocation overlay")})()');
             need(framework,'ADAA_FRAMEWORK_CLARITY');result.checks.push('ADAA_FRAMEWORK_CLARITY');
 
@@ -463,6 +475,9 @@ async function run(){
           const clock=await c.eval('(()=>[...document.querySelectorAll(".f2r-summary>div")].find(x=>x.querySelector("small")?.textContent.trim()==="COMPLETED THROUGH")?.querySelector("strong")?.textContent.trim()||"")()');
           need(series.length===2&&series.every(z=>z.date===clock&&z.end.includes(z.date)&&z.end.includes(z.kind==='growth'?z.value.toFixed(2)+'×':(100*z.value).toFixed(1)+'%')),'MVAR_CHART_ENDPOINT_LABEL_PARITY');
           result.checks.push('MVAR_CHART_ENDPOINT_LABEL_PARITY');
+          const inspection=await c.eval(`(async()=>{let blob=null;const create=URL.createObjectURL,click=HTMLAnchorElement.prototype.click;try{URL.createObjectURL=b=>{blob=b;return 'blob:qa'};HTMLAnchorElement.prototype.click=()=>{};[...document.querySelectorAll(".f2r-downloads button")].find(b=>b.textContent.includes("daily wealth")).click();const rows=(await blob.text()).trim().split(/\\r?\\n/).slice(1).map(r=>r.split(",").map(v=>v.replace(/^"|"$/g,"")));const charts=[...document.querySelectorAll(".f2r-chart[data-series]")];let ok=rows.length>1&&charts.length===2;for(const chart of charts){const svg=chart.querySelector("svg"),focus=chart.querySelector(".f2r-chart-focus"),col=chart.dataset.series==="growth"?1:2;ok&&=Number(chart.dataset.observations)===rows.length&&!!svg.querySelector(".f2r-chart-hit");for(const [key,i] of [["Home",0],["ArrowRight",1],["End",rows.length-1],["ArrowLeft",rows.length-2]]){svg.dispatchEvent(new KeyboardEvent("keydown",{key,bubbles:true}));await new Promise(r=>setTimeout(r,35));ok&&=focus.dataset.date===rows[i][0]&&Number(focus.dataset.value)===Number(rows[i][col]);}}return {ok,observations:rows.length,charts:charts.length}}finally{URL.createObjectURL=create;HTMLAnchorElement.prototype.click=click}})()`);
+          need(inspection.ok,'MVAR_DAILY_INSPECTION_PARITY '+JSON.stringify(inspection));console.log('MVAR_DAILY_INSPECTION_PASS',mode.name,JSON.stringify(inspection));result.checks.push('MVAR_DAILY_INSPECTION_PARITY');
+
         }
         if(name==='Portfolio History'){
           const v=await c.eval('(()=>({ready:document.body.innerText.includes("Month-end target ready."),row:document.querySelector("[data-target-state=TARGET_READY]")?.innerText||"",signal:document.querySelector(".f2r-summary>div strong")?.textContent||""}))()');

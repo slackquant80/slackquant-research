@@ -397,9 +397,69 @@ function polishAdaa(doc:Document,w:ChartWindow) {
   refineAdaaOverviewLayout(doc);
   return true;
 }
+
+type AdaaDailyDisplay={schema:string;sharedView:string;dates:string[];series:{label:string;values:(number|null)[]}[]};
+const adaaDailyCache=new WeakMap<Document,Promise<AdaaDailyDisplay|null>>();
+function enhanceAdaaDailyChart(doc:Document,w:ChartWindow,svg:SVGSVGElement) {
+ const host=doc.getElementById("performance-chart"),snapshot=w.ADAA_SNAPSHOT,path=snapshot?.performance?.path;
+ if(!host||!path?.length||svg.dataset.sqDaily)return;
+ if(svg.querySelectorAll("polyline.chart-line").length!==3)return;
+ svg.dataset.sqDaily="loading";
+ host.parentElement?.querySelector(":scope > .sq-adaa-daily-focus")?.remove();
+ const note=host.querySelector(".note");
+ if(note)note.textContent="Loading completed daily valuations…";
+ let request=adaaDailyCache.get(doc);
+ if(!request){request=w.fetch("../../../data/systems/adaa/daily-performance.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);adaaDailyCache.set(doc,request);}
+ const fallback=()=>{if(svg.isConnected){svg.dataset.sqDaily="unavailable";if(note)note.textContent="Month-end comparison · daily chart unavailable";}};
+ void request.then(data=>{
+  if(!svg.isConnected)return;
+  const dates=data?.dates,series=data?.series;
+  if(data?.schema!=="ADAA_COMPLETED_DAILY_DISPLAY_V1"||!dates||!series||dates.length<2||series.length!==3||series.map(s=>s.label).join("|")!=="ADAA Core · USD|SPY/AGG 60/40|BIL cash"||!dates.every((d,i)=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&(!i||d>dates[i-1]))||dates.at(-1)!==snapshot?.performance?.supportEnd||!series.every(s=>s.values.length===dates.length&&s.values.every(v=>v===null||(Number.isFinite(v)&&v>0)))||series[0].values.some(v=>v===null)){fallback();return;}
+  const by=new Map(dates.map((d,i)=>[d,i]));
+  if(!path.every(p=>{const i=by.get(p.date),v=i===undefined?null:series[0].values[i];return v!==null&&Math.abs(v-p.primary)<=1e-10*Math.max(1,p.primary);})||series.slice(1).some(s=>s.values.at(-1)===null)){fallback();return;}
+  const [,,W,H]=(svg.getAttribute("viewBox")??"").split(/\s+/).map(Number);if(!(W>100&&H>80)){fallback();return;}
+  const times=dates.map(d=>Date.parse(d)),first=times[0],last=times.at(-1)!,L=44,R=W-10,T=10,B=H-24;
+  const all=series.flatMap(s=>s.values.filter((v):v is number=>v!==null)),{step,lower,upper}=niceDomain(Math.min(...all),Math.max(...all));
+  if(!Number.isFinite(step)||upper-lower>12||last<=first){fallback();return;}
+  const x=(i:number)=>L+(R-L)*(times[i]-first)/(last-first),y=(v:number)=>T+(B-T)*(upper*step-v)/((upper-lower)*step);
+  const ns="http://www.w3.org/2000/svg",make=(tag:string,attrs:Record<string,string>)=>{const node=doc.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node;};
+  svg.replaceChildren();svg.setAttribute("aria-label","ADAA Core and aligned USD market references");
+  for(let k=lower;k<=upper;k++){const v=k*step,yy=y(v);svg.append(make("line",{x1:String(L),x2:String(R),y1:String(yy),y2:String(yy),class:"chart-grid"}));addText(svg,L-5,yy+4,v.toFixed(step<.1?2:1)+"×","#667085","end");}
+  for(const t of calendarIndices(dates,W<520?3:6))addText(svg,x(t.i),H-5,t.label,"#667085",t.i===0?"start":t.i===dates.length-1?"end":"middle");
+  const styles=["line-unhedged","line-6040","line-kr"],colors=["#0f766e","#64748b","#ca8a04"];
+  const paths=series.map((s,j)=>{const node=make("polyline",{class:"chart-line "+styles[j],points:s.values.map((v,i)=>v===null?"":x(i).toFixed(3)+","+y(v).toFixed(3)).filter(Boolean).join(" ")});node.setAttribute("data-observations",String(s.values.filter(v=>v!==null).length));svg.append(node);return node;});
+  const cursor=make("line",{y1:String(T),y2:String(B),stroke:"#7c8ea3","stroke-dasharray":"4 3","stroke-width":"1",visibility:"hidden","pointer-events":"none"});
+  const dots=colors.map(fill=>make("circle",{r:"3.2",fill,stroke:"#fff","stroke-width":"1.2",visibility:"hidden","pointer-events":"none"}));
+  const hit=make("rect",{x:String(L),y:String(T),width:String(R-L),height:String(B-T),fill:"transparent",class:"sq-adaa-daily-hit"});svg.append(cursor,...dots,hit);
+  const focus=doc.createElement("div");focus.className="sq-adaa-daily-focus";const date=doc.createElement("strong"),values=series.map((s,j)=>{const el=doc.createElement("span");el.style.color=colors[j];el.dataset.series=String(j);return el;});focus.append(date,...values);host.after(focus);
+  let index=dates.length-1;
+  const show=(i:number,active:boolean)=>{index=Math.max(0,Math.min(dates.length-1,i));date.textContent=dates[index];focus.dataset.date=dates[index];const xx=String(x(index));cursor.setAttribute("x1",xx);cursor.setAttribute("x2",xx);cursor.setAttribute("visibility",active?"visible":"hidden");
+   series.forEach((s,j)=>{const v=s.values[index];values[j].textContent=s.label+" "+(v===null?"—":v.toFixed(2)+"×");values[j].dataset.value=v===null?"":String(v);if(v!==null){dots[j].setAttribute("cx",xx);dots[j].setAttribute("cy",String(y(v)));}dots[j].setAttribute("visibility",active&&v!==null?"visible":"hidden");});
+  };
+  const inspect=(ev:PointerEvent)=>{const m=svg.getScreenCTM();if(!m)return;const point=svg.createSVGPoint();point.x=ev.clientX;point.y=ev.clientY;const px=point.matrixTransform(m.inverse()).x,target=first+(last-first)*Math.max(0,Math.min(1,(px-L)/(R-L)));let lo=0,hi=times.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(times[mid]<target)lo=mid+1;else hi=mid;}if(lo>0&&target-times[lo-1]<times[lo]-target)lo--;show(lo,true);};
+  hit.addEventListener("pointermove",inspect);hit.addEventListener("pointerdown",inspect);hit.addEventListener("pointerleave",ev=>{if(ev.pointerType!=="touch")show(dates.length-1,false);});
+  svg.setAttribute("tabindex","0");svg.setAttribute("aria-description","Use the pointer or left and right arrow keys to inspect daily valuations.");
+  svg.addEventListener("keydown",ev=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(ev.key))return;ev.preventDefault();show(ev.key==="Home"?0:ev.key==="End"?dates.length-1:index+(ev.key==="ArrowLeft"?-1:1),true);});svg.addEventListener("blur",()=>show(dates.length-1,false));
+  if(!doc.getElementById("sq-adaa-daily-style")){const style=doc.createElement("style");style.id="sq-adaa-daily-style";style.textContent=".sq-adaa-daily-hit{cursor:crosshair;touch-action:pan-y}.sq-adaa-daily-focus{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:11px;font-variant-numeric:tabular-nums;line-height:1.45;background:#f6f8fb;border:1px solid #e0e7ef;border-radius:6px;padding:7px 9px;margin-top:4px}.sq-adaa-daily-focus strong{color:#475467}.sq-adaa-daily-focus span{font-weight:600}#performance-chart svg:focus-visible{outline:1px solid #7c8ea3;outline-offset:-1px}";doc.head.append(style);}
+  svg.dataset.sqDaily="ready";svg.dataset.observations=String(dates.length);
+  if(note)note.textContent="Completed daily USD valuations · "+dates[0]+" to "+dates.at(-1);
+  show(dates.length-1,false);
+  updateAdaaDailyCaption(doc,data!);
+ }).catch(fallback);
+}
+function updateAdaaDailyCaption(doc:Document,data?:AdaaDailyDisplay){
+ const svg=doc.querySelector("#performance-chart svg[data-sq-daily='ready']"),note=doc.querySelector("#performance-table > p.note");
+ if(!svg||!note||!doc.querySelector('#performance-subtabs [data-subtab="summary"].active'))return;
+ const text="USD statistics use published daily valuations. Core and references retain their original initial valuation dates; current MTD is excluded.";
+ if(note.textContent!==text)note.textContent=text;
+}
+
 function polishAdaaAxes(doc:Document,w:ChartWindow) {
   const svg=doc.querySelector<SVGSVGElement>('#performance-chart svg[aria-label="ADAA Core and aligned USD market references"]'),dates=w.ADAA_SNAPSHOT?.performance?.path?.map(x=>x.date);
-  if(!svg||svg.dataset.sqCalendarAxis||!dates||dates.length<2)return;
+  if(!svg||!dates||dates.length<2)return;
+  if(svg.dataset.sqDaily==="ready"){updateAdaaDailyCaption(doc);return;}
+  enhanceAdaaDailyChart(doc,w,svg);
+  if(svg.dataset.sqCalendarAxis)return;
   const [x0,y0,W,H]=(svg.getAttribute("viewBox")??"").split(/\s+/).map(Number);
   if(x0!==0||y0!==0||!Number.isFinite(W)||!Number.isFinite(H))return;
   const texts=Array.from(svg.querySelectorAll("text")).filter(n=>Math.abs(Number(n.getAttribute("y"))-(H-5))<.01);
@@ -471,6 +531,35 @@ function polishTfaaCalendarTables(doc:Document,completedThrough:string) {
   if(note)note.textContent="Completed calendar-year returns; Completed YTD through "+completedThrough+" excludes current MTD. Partial first years retain their actual coverage.";
 }
 
+
+function refineTfaaPresentation(doc:Document,through:string,ready:boolean){
+ const copy=(selector:string,from:string,to:string)=>{for(const el of doc.querySelectorAll(selector))if(el.textContent?.trim()===from)el.textContent=to;};
+ copy('#overview h3','Current vs prior target','Effective vs prior target');
+ copy('#overview h3','Current model states','Allocation decision states');
+ copy('#overview h3','Next decision · not executed','Next target · not executed');
+ copy('#state-summary th','Target count','Holdings');
+ const header=doc.querySelector('#changes th:nth-child(3)');if(header?.textContent?.startsWith('Confirmed · '))header.textContent=header.textContent.replace('Confirmed · ','Effective · ');
+ const change=doc.querySelector('#changes th:last-child');if(change?.textContent==='Change'){change.textContent='Change (pp)';for(const cell of doc.querySelectorAll('#changes tbody td:last-child')){const t=cell.textContent?.trim()??"";if(/^[+-]?\d+(?:\.\d+)?%$/.test(t)){const walker=doc.createTreeWalker(cell,4);let node:Node|null;while((node=walker.nextNode())!==null){if(node.textContent?.includes('%'))node.textContent=node.textContent.replace('%',' pp');}}}}
+ for(const el of doc.querySelectorAll('#overview-preview > small,#states .panel > small')){
+ const t=el.textContent?.trim()??"";if(!ready&&t==='NOT EXECUTED · '+through)el.textContent='Preview as of '+through+' · not executed';
+ else if(ready&&/^READY · execution \d{4}-\d{2}-\d{2}$/.test(t))el.textContent=t.replace('READY · execution ','Scheduled execution: ');
+ }
+ copy('#performance h2','Completed calendar performance','Performance analysis');
+ const note=doc.getElementById('metric-note');if(note?.textContent?.startsWith('Completed calendar-month daily marks'))note.textContent='Long-term statistics use completed calendar-month daily valuations, with 252 trading days for annualized risk and elapsed years for CAGR. '+(ready?'The completed month and YTD end at the latest finalized month-end.':'Current MTD and YTD use the latest available valuation; they are shown separately from completed performance.');
+ copy('#method h3','Frozen paper evidence · 25 bp/side','Working paper results · 25 bp/side');
+ const style=doc.createElement('style');style.textContent=`
+ #method>.panel+.panel{margin-top:var(--tfaa-card-gap)}
+ @media(min-width:1201px){#kpis{grid-template-columns:repeat(7,minmax(0,1fr))}#kpis .kpi{padding:12px 10px}#kpis .kpi strong{font-size:22px}}
+ @media(max-width:570px){
+ #changes table,#state-summary table,#comparison table,#annual table{width:100%;table-layout:fixed;min-width:0}
+ :is(#changes,#state-summary,#comparison,#annual) :is(th,td){font-size:10.5px;white-space:normal;overflow-wrap:anywhere;padding:7px 4px;line-height:1.4}
+ #changes th:first-child{width:15%}#comparison th:first-child{width:37%}#annual th:first-child{width:16%}#annual th:last-child{width:24%}
+ #signals-table :is(th,td):first-child{position:sticky;left:0;background:#142333;z-index:2}#signals-table th:first-child{background:#1d3042;z-index:3}
+ .nav{flex-wrap:wrap;overflow:visible}.nav button{padding:7px 9px;font-size:11px}
+ }
+ `;doc.head.append(style);
+}
+
 function polishTfaa(doc:Document,w:ChartWindow,through:string,completedThrough:string,ready:boolean) {
   const kpis=doc.getElementById("kpis");
   if(!kpis||!w.chart||!w.drawCharts)return false;
@@ -509,6 +598,7 @@ function polishTfaa(doc:Document,w:ChartWindow,through:string,completedThrough:s
   }
   const original=w.chart;
   w.chart=function(id,series,fmt){original.call(w,id,series,fmt);polishTfaaChart(doc,id,series);};
+  refineTfaaPresentation(doc,through,ready);
   doc.documentElement.dataset.sqTfaaReader="true";
   w.drawCharts();
   return true;
