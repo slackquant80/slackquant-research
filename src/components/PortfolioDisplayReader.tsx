@@ -266,6 +266,102 @@ function refineAdaaNarrative(doc:Document) {
   const style=doc.createElement("style");style.textContent="#tab-monitor[data-sq-narrative] .two-col{align-items:start}#tab-monitor[data-sq-narrative] .sq-adaa-compact-metrics{margin-top:14px;padding-top:12px;border-top:1px solid #d7e0e9}#tab-monitor[data-sq-narrative] .sq-adaa-compact-metrics h3{font-size:13px;margin:0 0 7px}#tab-monitor[data-sq-narrative] #portfolio-state [hidden]{display:none!important}";doc.head.append(style);
 }
 
+
+function refineAdaaOverviewLayout(doc:Document) {
+  const overview=doc.getElementById('tab-overview'),kpis=doc.getElementById('overview-kpis'),chart=overview?.querySelector<HTMLElement>('.performance-card'),tabs=doc.getElementById('performance-subtabs'),result=doc.getElementById('performance-table')?.closest<HTMLElement>('article'),architecture=overview?.querySelector<HTMLElement>('article[aria-label="ADAA investment process"]'),framework=overview?.querySelector<HTMLElement>('.framework-card');
+  if(!overview||!kpis||!chart||!tabs||!result||!architecture||!framework||overview.dataset.sqOverviewFinal)return;
+  const blocks=Array.from(architecture.children),heads=Array.from(framework.querySelectorAll(':scope > h3'));
+  if(blocks.length!==7||heads.length!==4)return;
+  overview.dataset.sqOverviewFinal='true';
+  const make=(tag:string,cls:string)=>{const el=doc.createElement(tag);el.className=cls;return el;};
+  const performance=make('section','card sq-adaa-performance-section'),title=make('h2','sq-adaa-section-title');title.textContent='Performance';
+  const header=make('div','sq-adaa-performance-heading'),asof=doc.getElementById('performance-asof');header.append(title);if(asof)header.append(asof);
+  const grid=make('div','sq-adaa-performance-grid'),comparison=make('div','sq-adaa-comparison');
+  const chartTitle=chart.querySelector('h2');if(chartTitle)chartTitle.textContent='Cumulative Wealth';
+  const basis=chart.querySelector(':scope > .note');
+  overview.prepend(performance);performance.append(header,kpis,grid);grid.append(chart,comparison);comparison.append(tabs,result);if(basis)performance.append(basis);
+  const strategy=make('section','card sq-adaa-strategy-section'),strategyHeader=make('div','sq-adaa-strategy-heading');
+  const strategyTitle=make('h2','sq-adaa-section-title');strategyTitle.textContent='Strategy Framework';strategyHeader.append(strategyTitle);
+  const meta=framework.querySelector('.lead-meta');if(meta)strategyHeader.append(meta);
+  const lead=framework.querySelector('.lead-title'),subtitle=framework.querySelector('.lead-subtitle');lead?.remove();subtitle?.remove();framework.querySelector(':scope > h2')?.remove();
+  const flow=make('div','sq-adaa-process-flow');
+  for(const i of [1,2,3,4,5]){const block=blocks[i];block.removeAttribute('style');block.classList.add(i===2||i===4?'sq-adaa-process-arrow':'sq-adaa-process-stage');if(i===1){for(const child of Array.from(block.children))child.removeAttribute('style');}flow.append(block);}
+  architecture.querySelector('h2')?.remove();architecture.prepend(flow);
+  const groups=make('div','sq-adaa-framework-groups');
+  for(const [i,heading] of heads.entries()){
+    const group=make('div','sq-adaa-framework-group');const detail=heading.nextElementSibling;group.append(heading);if(detail)group.append(detail);group.dataset.section=String(i);groups.append(group);
+  }
+  const footer=make('div','sq-adaa-framework-footer');const source=groups.querySelector('[data-section="3"]');if(source)footer.append(source);const disclaimer=framework.querySelector('.disclaimer');if(disclaimer)footer.append(disclaimer);
+  const oldGrid=framework.parentElement;
+  framework.append(groups);overview.append(strategy);strategy.append(strategyHeader,architecture,framework,footer);oldGrid?.remove();
+  const style=doc.createElement('style');style.textContent=`
+  #tab-overview[data-sq-overview-final] .sq-adaa-performance-section,#tab-overview[data-sq-overview-final] .sq-adaa-strategy-section{padding:18px 20px;margin:0 0 16px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-performance-heading,#tab-overview[data-sq-overview-final] .sq-adaa-strategy-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  #tab-overview[data-sq-overview-final] .sq-adaa-section-title{font-size:17px;margin:0}
+  #tab-overview[data-sq-overview-final] .sq-adaa-performance-heading .performance-asof,#tab-overview[data-sq-overview-final] .sq-adaa-strategy-heading .lead-meta{margin:0}
+  #tab-overview[data-sq-overview-final] #overview-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:#f6f8fb;border:1px solid #e0e7ef;border-radius:8px;margin:0 0 16px;overflow:hidden}
+  #tab-overview[data-sq-overview-final] #overview-kpis .kpi{background:transparent;box-shadow:none;border:0;border-radius:0;min-height:0;padding:10px 13px}
+  #tab-overview[data-sq-overview-final] #overview-kpis .kpi+.kpi{border-left:1px solid #e0e7ef}
+  #tab-overview[data-sq-overview-final] #overview-kpis .kpi-value{font-size:21px;margin-top:4px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-performance-grid{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:20px;align-items:start}
+  #tab-overview[data-sq-overview-final] .sq-adaa-performance-grid:has([data-subtab="monthly"].active){grid-template-columns:1fr}
+  #tab-overview[data-sq-overview-final] .sq-adaa-performance-grid:has([data-subtab="monthly"].active) .performance-card{width:100%;max-width:1000px;justify-self:center}
+  #tab-overview[data-sq-overview-final] .sq-adaa-performance-grid .performance-card,#tab-overview[data-sq-overview-final] .sq-adaa-comparison .result-card{box-shadow:none;border:0;background:transparent;margin:0;padding:0;border-radius:0;min-width:0}
+  #tab-overview[data-sq-overview-final] .sq-adaa-performance-grid .performance-card h2{font-size:13px;margin:0 0 5px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-performance-grid .performance-card .eyebrow{display:none}
+  #tab-overview[data-sq-overview-final] .sq-adaa-performance-grid .performance-card .chart{height:270px;min-height:0}
+  #tab-overview[data-sq-overview-final] .sq-adaa-comparison{min-width:0;border-left:1px solid #e2e8f0;padding-left:18px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-performance-grid:has([data-subtab="monthly"].active) .sq-adaa-comparison{border-left:0;padding-left:0;border-top:1px solid #e2e8f0;padding-top:10px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-comparison .subtabs{margin:0 0 8px;padding:3px;border:1px solid #e0e7ef;border-radius:7px;gap:2px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-comparison .subtab{font-size:11px;padding:7px 9px;border-radius:5px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-comparison #performance-table>.note{margin:0 0 9px;font-size:11px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-comparison th,#tab-overview[data-sq-overview-final] .sq-adaa-comparison td{padding:7px 7px;font-size:11px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-performance-section>.note{border-top:1px solid #e2e8f0;padding-top:10px;margin:12px 0 0}
+  #tab-overview[data-sq-overview-final] article[aria-label="ADAA investment process"]{border:0;box-shadow:none;background:transparent;padding:0;margin:0 0 14px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-process-flow{display:grid;grid-template-columns:minmax(0,1.3fr) 24px minmax(0,1fr) 24px minmax(0,1fr);gap:8px;align-items:stretch}
+  #tab-overview[data-sq-overview-final] .sq-adaa-process-stage{border:1px solid #dce5ee;border-radius:8px;background:#f6f8fb;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:left;min-width:0}
+  #tab-overview[data-sq-overview-final] .sq-adaa-process-stage:first-child{gap:8px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-process-stage:first-child>div+div{border-top:1px solid #dce5ee;padding-top:7px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-process-stage strong{font-size:12px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-process-stage p{font-size:12px;margin:3px 0;line-height:1.4}
+  #tab-overview[data-sq-overview-final] .sq-adaa-process-stage:nth-child(3){background:#eaf2ff;border-color:#bed1f2}
+  #tab-overview[data-sq-overview-final] .sq-adaa-process-arrow{font-size:0;display:grid;place-items:center;color:#7890ab}
+  #tab-overview[data-sq-overview-final] .sq-adaa-process-arrow:before{content:'→';font-size:19px}
+  #tab-overview[data-sq-overview-final] article[aria-label="ADAA investment process"]>.note{margin:8px 0 0;font-size:11px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-strategy-section .framework-card{padding:0;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+  #tab-overview[data-sq-overview-final] .sq-adaa-framework-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;border-top:1px solid #e2e8f0;padding-top:14px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-framework-group[data-section="0"]{grid-column:1/-1}
+  #tab-overview[data-sq-overview-final] .sq-adaa-framework-group h3{margin:0 0 6px;font-size:13px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-framework-group p,#tab-overview[data-sq-overview-final] .sq-adaa-framework-group ul{font-size:12px;line-height:1.55;margin:0;color:#475467}
+  #tab-overview[data-sq-overview-final] .sq-adaa-framework-group ul{padding-left:17px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-framework-group li+li{margin-top:5px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-framework-footer{display:flex;align-items:start;gap:18px;border-top:1px solid #e2e8f0;margin-top:14px;padding-top:10px}
+  #tab-overview[data-sq-overview-final] .sq-adaa-framework-footer .sq-adaa-framework-group{flex:0 0 auto}
+  #tab-overview[data-sq-overview-final] .sq-adaa-framework-footer .disclaimer{margin:0;align-self:center}
+  @media(max-width:1080px){#tab-overview[data-sq-overview-final] .sq-adaa-performance-grid{grid-template-columns:1fr}#tab-overview[data-sq-overview-final] .sq-adaa-comparison{border-left:0;padding-left:0;border-top:1px solid #e2e8f0;padding-top:12px}}
+  @media(max-width:767px){
+    #tab-overview[data-sq-overview-final] .sq-adaa-performance-section,#tab-overview[data-sq-overview-final] .sq-adaa-strategy-section{padding:12px;margin-bottom:12px}
+    #tab-overview[data-sq-overview-final] #overview-kpis{grid-template-columns:repeat(6,minmax(0,1fr))}
+    #tab-overview[data-sq-overview-final] #overview-kpis .kpi{padding:8px;grid-column:span 2}
+    #tab-overview[data-sq-overview-final] #overview-kpis .kpi:nth-child(-n+2){grid-column:span 3}
+    #tab-overview[data-sq-overview-final] #overview-kpis .kpi-value{font-size:17px}
+    #tab-overview[data-sq-overview-final] #overview-kpis .kpi:nth-child(n+3){border-top:1px solid #e0e7ef}
+    #tab-overview[data-sq-overview-final] #overview-kpis .kpi:nth-child(3){border-left:0}
+    #tab-overview[data-sq-overview-final] .sq-adaa-performance-grid{gap:12px}
+    #tab-overview[data-sq-overview-final] .sq-adaa-performance-grid .performance-card .chart{height:245px}
+    #tab-overview[data-sq-overview-final] .sq-adaa-comparison .subtab{padding:7px 6px}
+    #tab-overview[data-sq-overview-final] .sq-adaa-comparison:has([data-subtab="summary"].active) #performance-table table{table-layout:fixed;width:100%}
+    #tab-overview[data-sq-overview-final] .sq-adaa-comparison:has([data-subtab="summary"].active) #performance-table :is(th,td){white-space:normal;overflow-wrap:anywhere;font-size:10px;padding:7px 4px}
+    #tab-overview[data-sq-overview-final] .sq-adaa-comparison:has([data-subtab="summary"].active) #performance-table th:first-child{width:35%}
+    #tab-overview[data-sq-overview-final] .sq-adaa-process-flow,#tab-overview[data-sq-overview-final] .sq-adaa-framework-groups{grid-template-columns:1fr;gap:8px}
+    #tab-overview[data-sq-overview-final] .sq-adaa-process-arrow:before{content:'↓'}
+    #tab-overview[data-sq-overview-final] .sq-adaa-framework-footer{display:block}
+    #tab-overview[data-sq-overview-final] .sq-adaa-framework-footer .disclaimer{margin-top:10px}
+  }
+  `;doc.head.append(style);
+  tabs.addEventListener("click",()=>doc.defaultView?.requestAnimationFrame(()=>{const event=doc.createEvent("Event");event.initEvent("resize",false,false);doc.defaultView?.dispatchEvent(event);}));
+}
+
 function polishAdaa(doc:Document,w:ChartWindow) {
   const snapshot=w.ADAA_SNAPSHOT,path=snapshot?.performance?.path;
   if(!path?.length||!snapshot?.decision_monitor)return false;
@@ -293,6 +389,7 @@ function polishAdaa(doc:Document,w:ChartWindow) {
     }
   }
   refineAdaaNarrative(doc);
+  refineAdaaOverviewLayout(doc);
   return true;
 }
 function polishAdaaAxes(doc:Document,w:ChartWindow) {
