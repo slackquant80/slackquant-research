@@ -195,6 +195,21 @@ svg.chart .pds-axis-tick{fill:var(--muted);font-size:10px}
   .pds-reader-position-card .pds-pos{font-size:12px}
 }
 
+
+/* Card rhythm: spacing belongs to the enclosing layout, not nested cards. */
+main{--pds-card-gap:16px}
+main [role="tabpanel"]:not(.pds-reader-core)>.card{margin:0 0 var(--pds-card-gap)}
+main [role="tabpanel"]:not(.pds-reader-core)>.grid{gap:var(--pds-card-gap);margin:0 0 var(--pds-card-gap)}
+main [role="tabpanel"]>.grid>.card{margin:0}
+main [role="tabpanel"]>.kpis{gap:12px;margin:0 0 var(--pds-card-gap)}
+main .pds-reader-core,main .pds-reader-monitor-grid,main .pds-preview-tables,main .pds-fx-compare{gap:var(--pds-card-gap)}
+main .pds-reader-core>.kpis{margin:0}
+main .pds-reader-core>.card,main .pds-reader-monitor-grid>.card{margin:0}
+main .pds-preview-tables+.card{margin-top:var(--pds-card-gap)}
+main .pds-reader-portfolio-grid{gap:12px}
+main .card>:last-child:not(.table-wrap){margin-bottom:0}
+@media(max-width:820px){main{--pds-card-gap:12px}}
+
 `;
 
 function cellText(cell: HTMLTableCellElement | undefined): string {
