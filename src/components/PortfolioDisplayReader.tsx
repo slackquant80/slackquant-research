@@ -228,6 +228,17 @@ function polishTfaa(doc:Document,w:ChartWindow,through:string,completedThrough:s
     const cell=row.querySelector("td:first-child");if(cell)cell.textContent=normalize(cell.textContent??"");
   }
   if(doc.documentElement.dataset.sqTfaaReader==="true")return true;
+  const style=doc.createElement("style");
+  style.textContent=`
+    #overview-wealth svg,#wealth svg,#drawdown svg{max-width:100%}
+    #comparison td,#annual td,#recent td{font-variant-numeric:tabular-nums}
+    #comparison th:first-child,#comparison td:first-child,#annual th:first-child,#annual td:first-child{position:sticky;left:0;background:#142333;z-index:1}
+    #comparison th:first-child,#annual th:first-child{background:#1d3042;z-index:2}
+    @media(min-width:571px) and (max-width:1100px){
+      #overview>.grid.two,#performance>.grid.two{grid-template-columns:minmax(0,1fr)}
+    }
+  `;
+  doc.head.append(style);
   polishTfaaCalendarTables(doc,completedThrough);
   for(const id of ["matrix-policy","period-mode"]){
     doc.getElementById(id)?.addEventListener("change",()=>polishTfaaCalendarTables(doc,completedThrough));
