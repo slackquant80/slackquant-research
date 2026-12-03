@@ -423,6 +423,56 @@ main #panel-1 .pds-adaptive-history td.pds-adaptive-normal{color:#75dcb9}
   main [role="tabpanel"] .pds-decision-chart .pds-chart-tick{font-size:19px}
 }
 
+/* Preview, FX, performance and holdings use the same visual hierarchy.
+   Wide matrices scroll within their own cards, not the workspace. */
+main [role="tabpanel"] .table-wrap{scrollbar-color:#46606e #10212c;scrollbar-width:thin}
+main [role="tabpanel"] .table-wrap table thead th{vertical-align:middle}
+main #panel-2 .pds-preview-summary{border-left:3px solid #65c9ba}
+main #panel-2 .pds-preview-summary[data-state="PENDING_SOURCE_PREVIEW"]{border-left-color:#f2bd70}
+main #panel-2 .pds-preview-facts{gap:12px;margin:14px 0}
+main #panel-2 .pds-preview-fact{padding:13px;background:#142a36}
+main #panel-2 .pds-preview-fact strong{color:#edf5f8;font-size:15px}
+main #panel-2 .pds-preview-fact small{font-size:11px}
+main #panel-2 .pds-preview-tables .table-wrap{max-height:none}
+main #panel-2 .pds-preview-tables table{min-width:400px}
+main #panel-2 .pds-preview-fx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+main #panel-2 .pds-preview-fx-grid .kpi b{font-size:24px}
+main #panel-3 #fx-current{min-width:560px}
+main #panel-3 #fx-current th,main #panel-3 #fx-current td{padding:10px 12px}
+main #panel-3 #fx-current th:nth-child(4),main #panel-3 #fx-current th:nth-child(5){color:#8bdbc9}
+main #panel-3 #fx-current td:nth-child(4),main #panel-3 #fx-current td:nth-child(5){font-weight:650}
+main #panel-3 #fx-decisions{min-width:440px}
+main #panel-3 .pds-fx-compare .card{margin:0}
+main #panel-3 .pds-fx-compare{margin:0 0 var(--pds-card-gap)}
+main #panel-4 :is(#common-metrics,#native-metrics,#reference-metrics){min-width:735px}
+main #panel-4 #trailing{min-width:660px}
+main #panel-4 :is(#annual,#monthly){min-width:980px}
+main #panel-4 :is(#reference-annual,#reference-monthly){min-width:510px}
+main #panel-4 :is(#common-metrics,#native-metrics,#reference-metrics,#trailing,#annual,#monthly,#reference-annual,#reference-monthly) th{white-space:normal}
+main #panel-4 :is(#common-metrics,#native-metrics,#reference-metrics,#trailing,#annual,#monthly,#reference-annual,#reference-monthly) th:first-child,
+main #panel-4 :is(#common-metrics,#native-metrics,#reference-metrics,#trailing,#annual,#monthly,#reference-annual,#reference-monthly) td:first-child{position:sticky;left:0;z-index:1;background:#10212c;box-shadow:1px 0 0 var(--line);font-weight:650}
+main #panel-4 :is(#common-metrics,#native-metrics,#reference-metrics,#trailing,#annual,#monthly,#reference-annual,#reference-monthly) th:first-child{z-index:2;background:#1a303d;color:#b9cfdb}
+main #panel-4 :is(#common-metrics,#native-metrics,#reference-metrics,#trailing,#annual,#monthly,#reference-annual,#reference-monthly) tbody tr:nth-child(even) td:first-child{background:#142632}
+main #panel-4 :is(#common-metrics,#native-metrics,#reference-metrics,#trailing,#annual,#monthly,#reference-annual,#reference-monthly) tbody tr:hover td:first-child{background:#1b3341}
+main #panel-4 .pds-performance-summary .table-wrap{max-height:none}
+main #panel-4 .pds-filter-bar,main #panel-5 .pds-filter-bar{font-size:12px;margin:0 0 12px}
+main #panel-5 .pds-portfolio-targets .table-wrap{max-height:none}
+main #panel-5 #portfolio-targets{min-width:360px}
+main #panel-5 #portfolio-targets th,main #panel-5 #portfolio-targets td{padding:8px 12px}
+main #panel-5 .pds-history-table table{min-width:1050px}
+main #panel-5 .pds-portfolio-history .pds-history-table{margin-bottom:12px}
+main #panel-5 .pds-portfolio-history table[id$="-groups"]{min-width:520px}
+main #panel-5 .pds-portfolio-history .table-wrap+svg{margin-top:12px}
+main [role="tabpanel"] svg.chart polyline[stroke="#64748b"]{stroke:#a7b7c5}
+main [role="tabpanel"] svg.chart polyline[stroke="#be185d"]{stroke:#f18dbd}
+main [role="tabpanel"] :is(.legend,.pds-chart-focus) span:is([style*="#64748b" i],[style*="rgb(100, 116, 139)"]){color:#a7b7c5!important}
+main [role="tabpanel"] :is(.legend,.pds-chart-focus) span:is([style*="#be185d" i],[style*="rgb(190, 24, 93)"]){color:#f18dbd!important}
+@media(max-width:520px){
+  main #panel-2 .pds-preview-facts{gap:8px}
+  main #panel-2 .pds-preview-fact{padding:9px}
+  main #panel-2 .pds-preview-fact strong{font-size:13px}
+  main #panel-2 .pds-preview-fx-grid .kpi b{font-size:18px}
+}
 `;
 
 function cellText(cell: HTMLTableCellElement | undefined): string {
@@ -865,11 +915,18 @@ function arrangePreview(doc:Document) {
   const state=doc.createElement("span");state.className="pds-preview-state";state.textContent=title;
   const heading=doc.createElement("h3");heading.textContent=pending?"Next allocation not yet available":ready?"Next allocation finalized; not yet effective":"Indicative next allocation; not yet effective";
   const facts=doc.createElement("div");facts.className="pds-preview-facts";
-  const pct=(v:number|undefined|null)=>typeof v==="number"&&Number.isFinite(v)?(100*v).toFixed(1)+"%":"—";
+  const pct=(v:number|undefined|null)=>typeof v==="number"&&Number.isFinite(v)?(100*v).toFixed(2)+"%":"—";
   const items=[["Market data through",clock.market_through??"—"],["Effective signal month",clock.signal_period??"—"],["Effective execution close",clock.effective_execution_close??"—"],["Next execution close",pending?"Not finalized":n.execution??"—"],["Next Adaptive state",pending?"Pending":n.state??"—"],["Next risk budget",pending?"—":pct(n.risk_budget)]];
+  if(pending&&n.pending_dependency==="UNRATE_LAA_INFORMATION_STATE"){
+    const market=clock.market_through??"";
+    if(/^\d{4}-\d{2}-\d{2}$/.test(market)){
+      const previous=new Date(market.slice(0,7)+"-01T00:00:00Z");previous.setUTCMonth(previous.getUTCMonth()-1);
+      if(Number.isFinite(previous.getTime()))items.splice(3,0,["Awaiting U.S. unemployment rate (LAA)",previous.toISOString().slice(0,7)]);
+    }
+  }
   for(const [label,value] of items){const item=doc.createElement("div");item.className="pds-preview-fact";const small=doc.createElement("small");small.textContent=label;const strong=doc.createElement("strong");strong.textContent=value;item.append(small,strong);facts.append(item);}
   const note=doc.createElement("p");note.className="pds-reader-context";
-  note.textContent=pending?"The required unemployment-rate information used by LAA is not yet available. Neither next Core nor next Adaptive weights have been published. The effective portfolios remain unchanged; missing targets are not zero allocations.":ready?"The completed signal determines the next targets. The effective portfolio remains in force until the scheduled execution close.": "The next weights may change before month-end. They are not final and do not replace the effective portfolio.";
+  note.textContent=pending?(n.pending_dependency==="UNRATE_LAA_INFORMATION_STATE"?"Awaiting the prior-month U.S. unemployment rate used by LAA. ":"Awaiting the source portfolio preview. ")+"Next Core and Adaptive weights are not yet available. The effective portfolios remain unchanged.":ready?"The completed signal determines the next targets. The effective portfolio remains in force until the scheduled execution close.": "The next weights may change before month-end. They are not final and do not replace the effective portfolio.";
   summary.append(state,heading,facts,note);if(original){original.before(summary);original.hidden=true;}else panel.querySelector("h2")?.after(summary);
   const cards=["preview-core","preview-adaptive"].map(id=>doc.getElementById(id)?.closest<HTMLElement>("article.card"));
   if(!pending&&cards.every(Boolean)){
@@ -883,7 +940,9 @@ function arrangePreview(doc:Document) {
     panel.append(grid);
   }
   if(typeof n.fx?.hedge_ratio==="number"&&Number.isFinite(n.fx.hedge_ratio)){
-    const fx=doc.createElement("article");fx.className="card pds-preview-fx";const h=doc.createElement("h3");h.textContent="Currency overlay · separate next indication";const body=doc.createElement("p");body.textContent="Effective hedge "+pct(e?.fx?.hedge_ratio)+" · "+(ready?"Next target ":"Indicative hedge ")+pct(n.fx.hedge_ratio);const desc=doc.createElement("p");desc.className="pds-reader-context";desc.textContent="Observation: "+(n.fx.observation_date??"—")+". The indicated hedge is not effective before execution. "+(pending?"This FX indication does not establish the missing Core or Adaptive target.":"");fx.append(h,body,desc);panel.append(fx);
+    const fx=doc.createElement("article");fx.className="card pds-preview-fx";const h=doc.createElement("h3");h.textContent="FX hedge · separate next indication";const body=doc.createElement("div");body.className="pds-preview-fx-grid";
+    for(const [label,value] of [["Effective hedge target",pct(e?.fx?.hedge_ratio)],[ready?"Next hedge target":"Indicative next hedge",pct(n.fx.hedge_ratio)]]){const k=doc.createElement("div");k.className="kpi";const l=doc.createElement("span");l.textContent=label;const b=doc.createElement("b");b.textContent=value;k.append(l,b);body.append(k);}
+    const desc=doc.createElement("p");desc.className="pds-reader-context";desc.textContent="FX observation: "+(n.fx.observation_date??"—")+(n.fx_prospective_execution?" · Prospective execution: "+n.fx_prospective_execution:"")+". The next indication is not the effective hedge."+(pending?" Core and Adaptive previews are still pending.":"");fx.append(h,body,desc);panel.append(fx);
   }
 }
 
@@ -1038,6 +1097,23 @@ function arrangeAdaptive(doc: Document) {
   panel.insertBefore(metricsCard,historyCard);
 }
 
+function arrangeRemainingViews(doc:Document){
+  // Mark native cards for layout only; keep original data cells and native actions.
+  for(const id of ["common-metrics","native-metrics","reference-metrics","trailing"]){
+    doc.getElementById(id)?.closest("article.card")?.classList.add("pds-performance-summary");
+  }
+  doc.getElementById("portfolio-targets")?.closest("article.card")?.classList.add("pds-portfolio-targets");
+  for(const id of ["hist-core","hist-adaptive","hist-blend"]){
+    doc.getElementById(id)?.closest("article.card")?.classList.add("pds-portfolio-history");
+  }
+  // The source's effective FX target is a monthly decision, not daily exposure.
+  const panel=doc.querySelector<HTMLElement>("#panel-3");
+  const note=panel?.querySelector<HTMLElement>(":scope > p.muted");
+  if(note&&note.textContent?.includes("not actual forward/NDF accounting")){
+    note.textContent="Monthly hedge targets are fixed until the next execution; current hedge exposure may drift. "+note.textContent;
+  }
+}
+
 function arrangeCore(doc: Document) {
   const panel = doc.querySelector<HTMLElement>('#panel-0[role="tabpanel"]');
   if (!panel || panel.classList.contains("pds-reader-core")) return;
@@ -1137,6 +1213,7 @@ export function PdsDashboardReader({ src, title }: { src: string; title: string 
     restoreDecisionCharts(doc);
     restoreFxComparison(doc);
     restorePortfolioHistoryControls(doc);
+    arrangeRemainingViews(doc);
     markReturnCells(doc);
     annotateCompletedAnnual(doc);
   }
