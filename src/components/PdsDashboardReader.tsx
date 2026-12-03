@@ -307,13 +307,13 @@ main .pds-reader-core table tbody tr:nth-child(even){background:#142632}
 main .pds-reader-core table tbody tr:hover{background:#1b3341}
 main .pds-reader-core table td.pds-reader-positive{color:var(--good)}
 main .pds-reader-core table td.pds-reader-negative{color:var(--bad)}
-main .pds-reader-core #overview td{font-size:13px}
-main .pds-reader-core #overview th{font-size:11px}
+main .pds-reader-core .pds-reader-overview #overview tbody td{font-size:13px;padding:10px 7px;line-height:1.35}
+main .pds-reader-core .pds-reader-overview #overview thead th{background:#1a303d;color:#b9cfdb;font-size:11px;font-weight:650;vertical-align:middle;padding:10px 7px;white-space:normal;line-height:1.3}
 main .pds-reader-core #overview td:first-child{font-weight:650}
-main .pds-reader-core #overview td:nth-child(3),main .pds-reader-core #overview td:nth-child(4){font-weight:750;background:#19333e}
-main .pds-reader-core #overview th:nth-child(3),main .pds-reader-core #overview th:nth-child(4){background:#23424c;color:#c2dfdf}
+main .pds-reader-core #overview td:nth-child(3),main .pds-reader-core #overview td:nth-child(4){font-weight:700}
+main .pds-reader-core .pds-reader-overview #overview thead th:nth-child(3),main .pds-reader-core .pds-reader-overview #overview thead th:nth-child(4){color:#8bdbc9}
 main .pds-reader-core #overview td:first-child,main .pds-reader-core .pds-reader-recent table td:first-child{background:#10212c}
-main .pds-reader-core #overview th:first-child,main .pds-reader-core .pds-reader-recent table th:first-child{background:#1a303d}
+main .pds-reader-core .pds-reader-overview #overview thead th:first-child,main .pds-reader-core .pds-reader-recent table th:first-child{background:#1a303d;color:#b9cfdb}
 main .pds-reader-core #overview tbody tr:nth-child(even) td:first-child,main .pds-reader-core .pds-reader-recent table tbody tr:nth-child(even) td:first-child{background:#142632}
 main .pds-reader-core #overview tbody tr:hover td:first-child,main .pds-reader-core .pds-reader-recent table tbody tr:hover td:first-child{background:#1b3341}
 main .pds-reader-core .pds-reader-context,main .pds-reader-core .muted,main .pds-reader-core .note,main .pds-reader-core small{color:var(--muted);font-size:12px;line-height:1.55}
@@ -334,7 +334,14 @@ main .pds-reader-core .pds-chart-focus{color:var(--muted);background:#142a36;bor
 main .pds-reader-core .pds-chart-focus b{color:#dce8ee}
 main .pds-reader-core .pds-chart-period{color:var(--muted);font-size:11px;margin:6px 0}
 main .pds-reader-core .legend{font-size:12px;margin-top:8px;gap:6px 15px}
-main .pds-reader-core .pds-reader-monitor-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+main .pds-reader-core .pds-reader-monitor-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+main .pds-reader-core .pds-reader-weights .table-wrap{margin-bottom:12px}
+main .pds-reader-core .pds-reader-portfolio-grid{gap:12px;margin:13px 0 14px}
+main .pds-reader-core .pds-reader-position-card .pds-pos{grid-template-columns:34px minmax(0,1fr) 48px;gap:7px;margin:6px 0;font-size:11px}
+main .pds-reader-core .pds-reader-recent table td{padding:10px 6px}
+main .pds-reader-core .pds-reader-recent table th{padding:9px 6px}
+main .pds-reader-core .pds-reader-book-detail .table-wrap{margin-top:8px}
+body:has(.pds-reader-core:not([hidden])) .main>footer{color:#a3b8c5}
 main .pds-reader-core .pds-reader-position-card{background:#142a36;border:1px solid #2b4552;border-radius:9px;padding:12px}
 main .pds-reader-core .pds-reader-position-card h4{color:#dce8ee;font-size:13px;font-weight:650;line-height:1.35}
 main .pds-reader-core .pds-pos-track{background:#29414e;height:8px}
@@ -361,7 +368,7 @@ main .pds-reader-core .unavailable{background:#302b22;color:#f2d09a;border-left-
   main .pds-reader-core .pds-reader-summary .kpi{padding:10px 7px}
   main .pds-reader-core .pds-reader-summary .kpi span{font-size:10px;min-height:28px}
   main .pds-reader-core .pds-reader-summary .kpi b{font-size:16px}
-  main .pds-reader-core #overview td{font-size:11px}
+  main .pds-reader-core .pds-reader-overview #overview tbody td{font-size:11px;padding:9px 6px}
   main .pds-reader-core .pds-chart-focus,main .pds-reader-core .legend{font-size:11px}
   main .pds-reader-core svg.chart{margin-top:0}
 }
@@ -889,6 +896,9 @@ function positionCard(doc:Document,title:string,weights:Record<string,number>,di
 function restoreCurrentPortfolioCards(doc:Document,weights:HTMLElement){
   const e=readerData(doc)?.cockpit?.effective,table=doc.getElementById("core-book"),wrap=table?.closest(".table-wrap");
   if(!e?.core||!e.adaptive||!e.core_drift||!e.adaptive_drift||!wrap)return;
+  // Collapse duplicate presentation cards only when both exact source books agree.
+  // The full ETF table always retains all four original columns.
+  const exactSame=(a:Record<string,number>,b:Record<string,number>)=>Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>Object.prototype.hasOwnProperty.call(b,k)&&a[k]===b[k]);
   const pairs:[string,Record<string,number>,Record<string,number>][]=[["Core",e.core,e.core_drift],["Adaptive",e.adaptive,e.adaptive_drift]];
   // Keep the source table’s display rounding; bar widths still use the exact weights.
   const book=table as HTMLTableElement;
@@ -900,9 +910,12 @@ function restoreCurrentPortfolioCards(doc:Document,weights:HTMLElement){
     }));
   };
   const grid=doc.createElement("div");grid.className="pds-reader-portfolio-grid";
-  for(const [label,target,drift] of pairs){
+  const sourceLabelsAgree=tableHeaders(book).join("|")==="ETF|Core target|Core drift|Adaptive target|Adaptive drift"&&Array.from(book.tBodies[0]?.rows??[]).length===Object.keys(e.core).length&&Array.from(book.tBodies[0]?.rows??[]).every(r=>cellText(r.cells[1])===cellText(r.cells[3])&&cellText(r.cells[2])===cellText(r.cells[4]));
+  const combined=sourceLabelsAgree&&exactSame(e.core,e.adaptive)&&exactSame(e.core_drift,e.adaptive_drift);
+  const shownPairs:[string,Record<string,number>,Record<string,number>][]=combined?[["Core & Adaptive",e.core,e.core_drift]]:pairs;
+  for(const [label,target,drift] of shownPairs){
     const same=Object.keys(target).length===Object.keys(drift).length&&Object.keys(target).every(k=>Math.abs(target[k]-drift[k])<1e-10);
-    const column=label==="Core"?1:3;
+    const column=label==="Adaptive"?3:1;
     const a=positionCard(doc,label+(same?" · target & current weight":" · effective target"),target,display(column,target));
     const b=same?null:positionCard(doc,label+" · current weight",drift,display(column+1,drift));
     if(!a||(!same&&!b))return;grid.append(a);if(b)grid.append(b);
