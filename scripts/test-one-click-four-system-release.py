@@ -15,6 +15,43 @@ mod=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 
 class ReleaseSafety(unittest.TestCase):
+    def test_reviewed_same_cutoff_revision_projects_matching_evidence(self):
+        import copy
+        root=SOURCE.parent.parent
+        old=json.loads((root/mod.F2R_TARGET).read_bytes())
+        evidence=mod.f2r_completed_evidence(old, json.loads((root/mod.F2R_EVIDENCE).read_bytes()))
+        current=copy.deepcopy(old)
+        current["completed_performance"]["metrics"]["cagr"]+=1e-9
+        raw=lambda x: json.dumps(x).encode()
+        updated=json.loads(mod.f2r_rollover_evidence(raw(current),raw(old),raw(evidence)))
+        self.assertNotEqual(updated,evidence)
+        self.assertEqual(updated,mod.f2r_completed_evidence(current,evidence))
+        import paired_core_admission as gate
+        a={mod.F2R_TARGET:"old-state",mod.F2R_EVIDENCE:"old-evidence"}
+        b={mod.F2R_TARGET:"new-state",mod.F2R_EVIDENCE:"new-evidence"}
+        blobs={"old-state":raw(old),"new-state":raw(current),
+               "old-evidence":raw(evidence),"new-evidence":raw(updated)}
+        self.assertEqual(gate.check_f2r_evidence_transition(a,b,blobs.__getitem__),
+                         "BOUNDED_SAME_CUTOFF_REVISION")
+        blobs["new-evidence"]=raw(evidence)
+        with self.assertRaisesRegex(ValueError,"F2R_PAIR_COMPLETED_CONTENT"):
+            gate.check_f2r_evidence_transition(a,b,blobs.__getitem__)
+        current["completed_performance"]["metrics"]["cagr"]+=.001
+        with self.assertRaisesRegex(mod.Hold,"F2R_SAME_CUTOFF_REVISION_MATERIAL"):
+            mod.f2r_rollover_evidence(raw(current),raw(old),raw(evidence))
+
+    def test_same_cutoff_revision_cannot_change_issued_target_or_support(self):
+        import copy
+        old=json.loads((SOURCE.parent.parent/mod.F2R_TARGET).read_bytes())
+        current=copy.deepcopy(old)
+        current["live_state"]["official"]["holdings"][0]["target_weight"]+=.01
+        with self.assertRaisesRegex(ValueError,"F2R_SAME_CUTOFF_REVISION_IDENTITY"):
+            mod.f2r_check_bounded_same_cutoff_revision(old,current)
+        current=copy.deepcopy(old)
+        current["completed_performance"]["growth_series"][0]["date"]="1900-01-01"
+        with self.assertRaisesRegex(ValueError,"F2R_SAME_CUTOFF_REVISION_SUPPORT"):
+            mod.f2r_check_bounded_same_cutoff_revision(old,current)
+
     def test_independent_source_selection_keeps_old_pair_and_reuses_public_data(self):
         main="a"*40
         source="b"*40
