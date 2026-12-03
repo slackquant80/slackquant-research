@@ -413,6 +413,11 @@ async function run(){
             need(detail.targetParity&&detail.download&&detail.history.every(h=>h.rows>0&&h.parity&&h.groups&&h.chart&&h.filters&&h.labels===2),'PDS_PORTFOLIO_DETAIL_PARITY '+JSON.stringify(detail));
             result.checks.push('PDS_PORTFOLIO_DETAIL_PARITY');
           }
+          if(mode.name==="mobile"&&design.architectureState==='active'&&(name==="Portfolio"||name==="FX")){
+            const id=name==="Portfolio"?"portfolio-targets":"fx-current";
+            const fit=await c.eval('(()=>{const t=document.querySelector("iframe").contentDocument.getElementById('+JSON.stringify(id)+'),w=t?.closest(".table-wrap");return !!w&&w.scrollWidth<=w.clientWidth+2&&[...t.querySelectorAll("th,td")].every(c=>c.scrollWidth<=c.clientWidth+1)})()');
+            need(fit,"PDS_SMALL_MOBILE_TABLE_FIT_"+name);result.checks.push("PDS_SMALL_MOBILE_TABLE_FIT_"+name);
+          }
           result.checks.push('PDS_TAB_'+name+'_active');
           await pause(120);
         }
