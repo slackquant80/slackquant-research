@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Holding = { asset: string; rank: number; target_weight: number };
 type History = { month: string; holding_month: string; execution_date: string; rank1: string; rank2: string; rank3: string; rank4: string; changes: number };
@@ -44,12 +44,15 @@ function isTargetReady(state: State): boolean {
 
 function LineChart({ points, field, label, percentAxis = false }: { points: Point[]; field: "growth" | "drawdown"; label: string; percentAxis?: boolean }) {
   const [selected,setSelected]=useState<number|null>(null);
+  const [compactWidth,setCompactWidth]=useState<number|null>(null);
+  const plotRef=useRef<SVGSVGElement>(null);
+  useEffect(()=>{const plot=plotRef.current;if(!plot)return;const update=()=>{const width=Math.round(plot.clientWidth);if(width>0)setCompactWidth(width<600?Math.max(280,width):null);};update();const observer=new ResizeObserver(update);observer.observe(plot);return()=>observer.disconnect();},[]);
   const rows=points.map(p=>({date:p.date,t:Date.parse(p.date),v:p[field]}));
   if(rows.length<2||!rows.every((p,i)=>typeof p.v==="number"&&Number.isFinite(p.v)&&Number.isFinite(p.t)&&(i===0||p.t>rows[i-1].t)))return <p>No completed chart evidence available.</p>;
   const vals=rows.map(p=>p.v as number),first=rows[0].t,last=rows[rows.length-1].t,seed=percentAxis?0:1;
   const lo=Math.min(seed,...vals),hi=Math.max(seed,...vals),rough=Math.max((hi-lo)/5,.000001),mag=10**Math.floor(Math.log10(rough));
   const step=([1,2,2.5,5,10].find(n=>n*mag>=rough)??10)*mag,lower=Math.floor(lo/step+1e-10),upper=Math.max(lower+1,Math.ceil(hi/step-1e-10));
-  const w=900,h=270,L=72,R=878,T=17,B=230;
+  const w=compactWidth??900,h=compactWidth?220:270,L=compactWidth?43:72,R=w-(compactWidth?10:22),T=17,B=h-(compactWidth?29:40);
   const x=(t:number)=>L+(R-L)*(t-first)/(last-first),y=(v:number)=>B-(B-T)*(v-lower*step)/((upper-lower)*step);
   const decimals=Math.min(5,Math.max(0,Math.ceil(-Math.log10(step*(percentAxis?100:1)))+(Math.abs(step/mag-2.5)<1e-9?1:0)));
   const fmt=(v:number)=> (percentAxis?v*100:v).toFixed(decimals)+(percentAxis?"%":"×");
@@ -70,7 +73,7 @@ function LineChart({ points, field, label, percentAxis = false }: { points: Poin
     if(!["ArrowLeft","ArrowRight","Home","End"].includes(ev.key))return;
     ev.preventDefault();setSelected(ev.key==="Home"?0:ev.key==="End"?rows.length-1:Math.max(0,Math.min(rows.length-1,index+(ev.key==="ArrowLeft"?-1:1))));
   };
-  return <div className="f2r-chart" data-series={field} data-observations={rows.length} data-end-date={rows[rows.length-1].date} data-end-value={vals[vals.length-1]}><div className="f2r-panel-title">{label}</div><svg viewBox={"0 0 "+w+" "+h} role="img" aria-label={label} tabIndex={0} aria-description="Use the pointer or arrow keys to inspect daily valuations." onKeyDown={inspectKey} onBlur={()=>setSelected(null)}>
+  return <div className="f2r-chart" data-series={field} data-observations={rows.length} data-compact={compactWidth!==null?"true":"false"} data-end-date={rows[rows.length-1].date} data-end-value={vals[vals.length-1]}><div className="f2r-panel-title">{label}</div><svg ref={plotRef} viewBox={"0 0 "+w+" "+h} role="img" aria-label={label} tabIndex={0} aria-description="Use the pointer or arrow keys to inspect daily valuations." onKeyDown={inspectKey} onBlur={()=>setSelected(null)}>
     {Array.from({length:upper-lower+1},(_,i)=>(lower+i)*step).map(v=><g key={v}><line x1={L} x2={R} y1={y(v)} y2={y(v)} stroke="#304554" strokeWidth="1"/><text x={L-7} y={y(v)+4} textAnchor="end" className="f2r-axis-label">{fmt(v)}</text></g>)}
     <path d={path} fill="none" stroke={field==="growth"?"#52bddf":"#e0aa58"} strokeWidth="2.2" vectorEffect="non-scaling-stroke"/>
     {ticks.map((t,i)=><text key={t.date} x={x(t.date)} y={B+25} textAnchor="middle" className={"f2r-axis-label"+(i%2===1?" f2r-axis-secondary":"")}>{t.label}</text>)}
@@ -328,5 +331,13 @@ const styles = `
 .f2r-split,.f2r-secondary-status{gap:var(--mvar-panel-gap)}
 .f2r-panel>p:last-child,.f2r-panel>.f2r-table:last-child{margin-bottom:0}
 @media(max-width:850px){.f2r-static{--mvar-panel-gap:12px}}
+/* Keep narrow charts tall enough to inspect daily observations. */
+.f2r-chart[data-compact="true"] .f2r-axis-label{font-size:10px}
+.f2r-chart[data-compact="true"] .f2r-axis-secondary{display:none}
+.f2r-table td{color:inherit}
+.f2r-secondary-status{align-items:start}
+@media(min-width:1200px){.f2r-static .f2r-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:550px){.f2r-tabs{flex-wrap:wrap;gap:2px}.f2r-tabs button{padding:10px 7px;font-size:12px}}
+
 
 `;
