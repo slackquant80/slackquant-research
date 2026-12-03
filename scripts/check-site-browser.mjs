@@ -331,7 +331,7 @@ async function run(){
         if(name==='Current Portfolio')mvarPreviewAssets=await c.eval('(()=>[...document.querySelectorAll(".f2r-status-preview .f2r-holding strong")].map(x=>x.textContent.trim()).sort())()');
         if(name==='Performance'){
           const series=await c.eval(`(()=>[...document.querySelectorAll('.f2r-chart[data-series]')].map(e=>({kind:e.dataset.series,date:e.dataset.endDate,value:Number(e.dataset.endValue),end:e.querySelector('.f2r-chart-axis span:last-child')?.textContent||''})))()`);
-          const clock=await c.eval('document.querySelector(".f2r-summary>div:nth-child(5) strong").textContent');
+          const clock=await c.eval('(()=>[...document.querySelectorAll(".f2r-summary>div")].find(x=>x.querySelector("small")?.textContent.trim()==="COMPLETED THROUGH")?.querySelector("strong")?.textContent.trim()||"")()');
           need(series.length===2&&series.every(z=>z.date===clock&&z.end.includes(z.date)&&z.end.includes(z.kind==='growth'?z.value.toFixed(2)+'×':(100*z.value).toFixed(1)+'%')),'MVAR_CHART_ENDPOINT_LABEL_PARITY');
           result.checks.push('MVAR_CHART_ENDPOINT_LABEL_PARITY');
         }
