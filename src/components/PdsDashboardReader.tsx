@@ -326,10 +326,10 @@ main .pds-reader-core svg.chart polyline[stroke="#2563eb"]{stroke:#78aaff}
 main .pds-reader-core svg.chart polyline[stroke="#0f766e"]{stroke:#52d3a7}
 main .pds-reader-core svg.chart polyline[stroke="#d97706"]{stroke:#f2bd70}
 main .pds-reader-core svg.chart polyline[stroke="#7c3aed"]{stroke:#b5a0ff}
-main .pds-reader-core .legend span:nth-of-type(1),main .pds-reader-core .pds-chart-focus span:nth-of-type(1){color:#78aaff!important}
-main .pds-reader-core .legend span:nth-of-type(2),main .pds-reader-core .pds-chart-focus span:nth-of-type(2){color:#52d3a7!important}
-main .pds-reader-core .legend span:nth-of-type(3),main .pds-reader-core .pds-chart-focus span:nth-of-type(3){color:#f2bd70!important}
-main .pds-reader-core .legend span:nth-of-type(4),main .pds-reader-core .pds-chart-focus span:nth-of-type(4){color:#b5a0ff!important}
+main .pds-reader-core :is(.legend,.pds-chart-focus) span:is([style*="#2563eb" i],[style*="rgb(37, 99, 235)"]){color:#78aaff!important}
+main .pds-reader-core :is(.legend,.pds-chart-focus) span:is([style*="#0f766e" i],[style*="rgb(15, 118, 110)"]){color:#52d3a7!important}
+main .pds-reader-core :is(.legend,.pds-chart-focus) span:is([style*="#d97706" i],[style*="rgb(217, 119, 6)"]){color:#f2bd70!important}
+main .pds-reader-core :is(.legend,.pds-chart-focus) span:is([style*="#7c3aed" i],[style*="rgb(124, 58, 237)"]){color:#b5a0ff!important}
 main .pds-reader-core .pds-chart-focus{color:var(--muted);background:#142a36;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;gap:5px 14px;min-height:0}
 main .pds-reader-core .pds-chart-focus b{color:#dce8ee}
 main .pds-reader-core .pds-chart-period{color:var(--muted);font-size:11px;margin:6px 0}
@@ -896,7 +896,7 @@ function restoreCurrentPortfolioCards(doc:Document,weights:HTMLElement){
     if(tableHeaders(book).join("|")!=="ETF|Core target|Core drift|Adaptive target|Adaptive drift")return {};
     return Object.fromEntries(Array.from(book.tBodies[0]?.rows??[]).flatMap(row=>{
       const asset=cellText(row.cells[0]),value=cellText(row.cells[column]);
-      return Number.isFinite(weights[asset])&&/^\\d+(?:\\.\\d+)?%$/.test(value)&&Math.abs(Number.parseFloat(value)-100*weights[asset])<=0.0050001?[[asset,value]]:[];
+      return Number.isFinite(weights[asset])&&/^\d+(?:\.\d+)?%$/.test(value)&&Math.abs(Number.parseFloat(value)-100*weights[asset])<=0.0050001?[[asset,value]]:[];
     }));
   };
   const grid=doc.createElement("div");grid.className="pds-reader-portfolio-grid";
