@@ -511,6 +511,12 @@ function polishTfaaChart(doc:Document,id:string,series:ChartSeries[]) {
   for(const t of calendarIndices(dates,W<450?3:Math.min(7,Math.floor((R-L)/65)))){
     addText(svg,x(t.i),H-6,t.label,"#9fb1c3",t.i===0?"start":t.i===n-1?"end":"middle");
   }
+  // Remove the legacy unlabeled July 2026 marker, not the inspection cursor.
+  svg.querySelectorAll('line[stroke-dasharray="4 4"]:not([id])').forEach(line=>line.remove());
+  const cursor=svg.querySelector('line[id]');
+  const leave=svg.onpointerleave;
+  svg.onpointerleave=function(event){leave?.call(this,event);cursor?.setAttribute("visibility","hidden");};
+  svg.addEventListener("blur",()=>cursor?.setAttribute("visibility","hidden"));
   svg.dataset.sqCalendarAxis="true";
 }
 // The source matrix can switch between calendar and execution-to-execution
