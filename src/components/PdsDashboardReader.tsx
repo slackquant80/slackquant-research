@@ -618,6 +618,29 @@ main #panel-2 .pds-preview-tables .pds-preview-delta{min-width:0}
  main #panel-3 #fx-current th{line-height:1.3}
 }
 @media(max-width:360px){main #panel-3 #fx-current :is(th,td){font-size:10px;padding-inline:2px}}
+
+/* Calendar return matrix: one selected series, exact published monthly and annual cells. */
+main #panel-4 .pds-monthly-calendar{min-width:0}
+main #panel-4 .pds-monthly-calendar .pds-filter-bar{margin:0 0 12px}
+main #panel-4 .pds-monthly-calendar select{max-width:100%;min-width:0}
+main #panel-4 .pds-monthly-calendar .table-wrap{max-height:none}
+main #panel-4 .pds-monthly-calendar table.pds-month-matrix{min-width:850px;width:100%;table-layout:fixed}
+main #panel-4 .pds-month-matrix :is(th,td){padding:10px 5px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+main #panel-4 .pds-month-matrix :is(th,td):first-child{width:56px;min-width:56px;position:sticky;left:0;z-index:1;text-align:left;background:#10212c;box-shadow:1px 0 0 var(--line)}
+main #panel-4 .pds-month-matrix thead th:first-child{z-index:2;background:#1a303d}
+main #panel-4 .pds-month-matrix tbody tr:nth-child(even) th:first-child{background:#142632}
+main #panel-4 .pds-month-matrix tbody tr:hover th:first-child{background:#1b3341}
+main #panel-4 .pds-month-matrix tbody th{font-weight:650;font-size:12px;color:#dce8ee}
+main #panel-4 .pds-month-matrix :is(th,td):last-child{width:99px;border-left:1px solid #304754;font-weight:650;background:#172e39}
+main #panel-4 .pds-month-matrix td.pds-month-missing{color:#849aa7;font-weight:400}
+main #panel-4 .pds-monthly-calendar .pds-reader-context{margin:10px 0 0}
+main #panel-4 .pds-monthly-calendar details{margin-top:13px}
+main #panel-4 .pds-monthly-calendar details summary{cursor:pointer;font-size:12px;color:#a9c9d7;padding:5px 0}
+main #panel-4 .pds-monthly-calendar details[open] .table-wrap{margin-top:9px;max-height:420px}
+@media(max-width:520px){
+ main #panel-4 .pds-monthly-calendar .pds-filter-bar label{flex-wrap:wrap}
+ main #panel-4 .pds-month-matrix :is(th,td){font-size:11px;padding:9px 5px}
+}
 `;
 
 function cellText(cell: HTMLTableCellElement | undefined): string {
@@ -1452,6 +1475,61 @@ function annotateCompletedAnnual(doc:Document) {
   }
 }
 
+
+/** Transpose certified display cells; never recompute returns from rounded figures. */
+function arrangeMonthlyCalendar(doc:Document,monthlyId:string,annualId:string){
+  const monthly=doc.getElementById(monthlyId) as HTMLTableElement|null;
+  const annual=doc.getElementById(annualId) as HTMLTableElement|null;
+  const original=monthly?.closest<HTMLElement>(".table-wrap");
+  if(!monthly?.tBodies[0]||!annual?.tBodies[0]||!original||original.closest(".pds-monthly-calendar"))return;
+  const series=tableHeaders(monthly).slice(1),annualSeries=tableHeaders(annual).slice(1);
+  if(!series.length||series.join("|")!==annualSeries.join("|")||new Set(series).size!==series.length)return;
+  const months=new Map<string,HTMLTableRowElement>(),years=new Map<string,HTMLTableRowElement>();
+  const missing="Not available for this period";
+  const validValue=(v:string,year:boolean)=>v===missing||(year?/^[+-]?\d+(?:\.\d+)?% \((?:[1-9]|1[0-2])m\)$/:/^[+-]?\d+(?:\.\d+)?%$/).test(v);
+  for(const row of Array.from(monthly.tBodies[0].rows)){
+    const period=cellText(row.cells[0]);
+    if(!/^\d{4}-(?:0[1-9]|1[0-2])$/.test(period)||months.has(period)||row.cells.length!==series.length+1||!Array.from(row.cells).slice(1).every(c=>validValue(cellText(c),false)))return;
+    months.set(period,row);
+  }
+  for(const row of Array.from(annual.tBodies[0].rows)){
+    const year=row.cells[0]?.getAttribute("data-raw")??cellText(row.cells[0]).slice(0,4);
+    if(!/^\d{4}$/.test(year)||years.has(year)||row.cells.length!==series.length+1||!Array.from(row.cells).slice(1).every(c=>validValue(cellText(c),true)))return;
+    years.set(year,row);
+  }
+  if(!months.size||!years.size||Array.from(months.keys()).some(period=>!years.has(period.slice(0,4))))return;
+  const yearOrder=Array.from(years.keys()).sort().reverse();
+  const root=doc.createElement("div");root.className="pds-monthly-calendar";root.dataset.source=monthlyId;
+  const toolbar=doc.createElement("div");toolbar.className="pds-filter-bar";
+  const label=doc.createElement("label");label.textContent=monthlyId==="monthly"?"Portfolio":"Reference";
+  const select=doc.createElement("select");select.setAttribute("aria-label",monthlyId==="monthly"?"Monthly return portfolio":"Monthly return reference");
+  for(const [i,name] of series.entries()){const option=doc.createElement("option");option.value=String(i);option.textContent=name;select.append(option)}
+  label.append(select);toolbar.append(label);
+  const wrap=doc.createElement("div");wrap.className="table-wrap";
+  const matrix=doc.createElement("table");matrix.className="pds-month-matrix";matrix.id=monthlyId+"-calendar";
+  const head=matrix.createTHead().insertRow();
+  for(const name of ["Year","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec","Year total"]){const th=doc.createElement("th");th.scope="col";th.textContent=name;head.append(th)}
+  const body=matrix.createTBody();wrap.append(matrix);
+  const note=doc.createElement("p");note.className="pds-reader-context";note.textContent="Completed calendar months only; current MTD excluded. Year total uses the published annual return and month count. — indicates no completed observation.";
+  const compare=doc.createElement("details");const summary=doc.createElement("summary");summary.textContent="Compare all series by month";compare.append(summary);
+  const render=()=>{
+    const col=Number(select.value)+1;body.replaceChildren();matrix.setAttribute("aria-label",series[col-1]+" monthly returns by year");
+    const fill=(row:HTMLTableRowElement,source:HTMLTableCellElement|undefined,period:string)=>{
+      const td=row.insertCell(),value=cellText(source);td.dataset.period=period;
+      if(!source||value===missing){td.textContent="—";td.classList.add("pds-month-missing");td.title=source?missing:"No completed observation";if(source)td.dataset.raw=source.dataset.raw??value;return;}
+      td.textContent=value;td.dataset.raw=source.dataset.raw??value;
+      const n=Number.parseFloat(value);if(n>0)td.classList.add("pds-reader-positive");if(n<0)td.classList.add("pds-reader-negative");
+    };
+    for(const year of yearOrder){
+      const row=body.insertRow();const th=doc.createElement("th");th.scope="row";th.textContent=year;row.append(th);
+      for(let i=1;i<=12;i++){const period=year+"-"+String(i).padStart(2,"0");fill(row,months.get(period)?.cells[col],period)}
+      fill(row,years.get(year)?.cells[col],year);
+    }
+  };
+  select.addEventListener("change",render);render();
+  original.before(root);root.append(toolbar,wrap,note,compare);compare.append(original);
+}
+
 function arrangePerformanceAndPortfolio(doc:Document) {
   const heading=(text:string,cls:string,level:"h3"|"h4"="h4")=>{
     const h=doc.createElement(level);h.className=cls;h.textContent=text;return h;
@@ -1551,6 +1629,8 @@ export function PdsDashboardReader({ src, title }: { src: string; title: string 
       markReturnCells(doc);
       annotateCompletedAnnual(doc);
       arrangePerformanceAndPortfolio(doc);
+      arrangeMonthlyCalendar(doc,"monthly","annual");
+      arrangeMonthlyCalendar(doc,"reference-monthly","reference-annual");
       style.dataset.ready="true";
       setPresentation({src,status:"ready"});
     } catch(error) {
