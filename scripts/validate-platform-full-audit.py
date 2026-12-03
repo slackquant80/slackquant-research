@@ -241,7 +241,7 @@ def main() -> int:
     equity_system = need(
         "src/app/systems/equity-alpha/page.tsx",
         'href="/research/equity-alpha/"',
-        "Read Published Research",
+        "View Research",
         "SSRN 7622538",
     )
     if "Research and Operational System" not in equity_paper:
