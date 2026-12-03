@@ -471,6 +471,35 @@ function polishTfaaCalendarTables(doc:Document,completedThrough:string) {
   if(note)note.textContent="Completed calendar-year returns; Completed YTD through "+completedThrough+" excludes current MTD. Partial first years retain their actual coverage.";
 }
 
+
+function refineTfaaPresentation(doc:Document,through:string,ready:boolean){
+ const copy=(selector:string,from:string,to:string)=>{for(const el of doc.querySelectorAll(selector))if(el.textContent?.trim()===from)el.textContent=to;};
+ copy('#overview h3','Current vs prior target','Effective vs prior target');
+ copy('#overview h3','Current model states','Allocation decision states');
+ copy('#overview h3','Next decision · not executed','Next target · not executed');
+ copy('#state-summary th','Target count','Holdings');
+ const header=doc.querySelector('#changes th:nth-child(3)');if(header?.textContent?.startsWith('Confirmed · '))header.textContent=header.textContent.replace('Confirmed · ','Effective · ');
+ const change=doc.querySelector('#changes th:last-child');if(change?.textContent==='Change'){change.textContent='Change (pp)';for(const cell of doc.querySelectorAll('#changes tbody td:last-child')){const t=cell.textContent?.trim()??"";if(/^[+-]?\d+(?:\.\d+)?%$/.test(t)){const walker=doc.createTreeWalker(cell,4);let node:Node|null;while((node=walker.nextNode())!==null){if(node.textContent?.includes('%'))node.textContent=node.textContent.replace('%',' pp');}}}}
+ for(const el of doc.querySelectorAll('#overview-preview > small,#states .panel > small')){
+ const t=el.textContent?.trim()??"";if(!ready&&t==='NOT EXECUTED · '+through)el.textContent='Preview as of '+through+' · not executed';
+ else if(ready&&/^READY · execution \d{4}-\d{2}-\d{2}$/.test(t))el.textContent=t.replace('READY · execution ','Scheduled execution: ');
+ }
+ copy('#performance h2','Completed calendar performance','Performance analysis');
+ const note=doc.getElementById('metric-note');if(note?.textContent?.startsWith('Completed calendar-month daily marks'))note.textContent='Long-term statistics use completed calendar-month daily valuations, with 252 trading days for annualized risk and elapsed years for CAGR. '+(ready?'The completed month and YTD end at the latest finalized month-end.':'Current MTD and YTD use the latest available valuation; they are shown separately from completed performance.');
+ copy('#method h3','Frozen paper evidence · 25 bp/side','Working paper results · 25 bp/side');
+ const style=doc.createElement('style');style.textContent=`
+ #method>.panel+.panel{margin-top:var(--tfaa-card-gap)}
+ @media(min-width:1201px){#kpis{grid-template-columns:repeat(7,minmax(0,1fr))}#kpis .kpi{padding:12px 10px}#kpis .kpi strong{font-size:22px}}
+ @media(max-width:570px){
+ #changes table,#state-summary table,#comparison table,#annual table{width:100%;table-layout:fixed;min-width:0}
+ :is(#changes,#state-summary,#comparison,#annual) :is(th,td){font-size:10.5px;white-space:normal;overflow-wrap:anywhere;padding:7px 4px;line-height:1.4}
+ #changes th:first-child{width:15%}#comparison th:first-child{width:37%}#annual th:first-child{width:16%}#annual th:last-child{width:24%}
+ #signals-table :is(th,td):first-child{position:sticky;left:0;background:#142333;z-index:2}#signals-table th:first-child{background:#1d3042;z-index:3}
+ .nav{flex-wrap:wrap;overflow:visible}.nav button{padding:7px 9px;font-size:11px}
+ }
+ `;doc.head.append(style);
+}
+
 function polishTfaa(doc:Document,w:ChartWindow,through:string,completedThrough:string,ready:boolean) {
   const kpis=doc.getElementById("kpis");
   if(!kpis||!w.chart||!w.drawCharts)return false;
@@ -509,6 +538,7 @@ function polishTfaa(doc:Document,w:ChartWindow,through:string,completedThrough:s
   }
   const original=w.chart;
   w.chart=function(id,series,fmt){original.call(w,id,series,fmt);polishTfaaChart(doc,id,series);};
+  refineTfaaPresentation(doc,through,ready);
   doc.documentElement.dataset.sqTfaaReader="true";
   w.drawCharts();
   return true;
