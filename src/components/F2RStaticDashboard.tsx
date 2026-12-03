@@ -302,4 +302,13 @@ const styles = `
 .f2r-reference-table th:first-child{background:#183041;z-index:2}
 .f2r-reference-table .f2r-model-reference td{background:#142c3a;font-weight:650}
 .f2r-reference-table .f2r-model-reference td:first-child{box-shadow:inset 3px 0 #52bddf}
+
+/* Consistent separation of peer panels without changing dashboard density. */
+.f2r-static{--mvar-panel-gap:16px}
+.f2r-wrap>section:not(.f2r-summary):not(.f2r-hero)>:is(.f2r-panel,.f2r-chart,.f2r-split,.f2r-metrics,.f2r-primary-holdings,.f2r-secondary-status)+:is(.f2r-panel,.f2r-chart,.f2r-split,.f2r-metrics,.f2r-primary-holdings,.f2r-secondary-status){margin-top:var(--mvar-panel-gap)}
+.f2r-wrap>section>.f2r-panel{margin-bottom:var(--mvar-panel-gap)}
+.f2r-split,.f2r-secondary-status{gap:var(--mvar-panel-gap)}
+.f2r-panel>p:last-child,.f2r-panel>.f2r-table:last-child{margin-bottom:0}
+@media(max-width:850px){.f2r-static{--mvar-panel-gap:12px}}
+
 `;
