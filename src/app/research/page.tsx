@@ -6,7 +6,7 @@ import { methodsRootHref } from "@/lib/methodsHref";
 
 export const metadata: Metadata = {
   title: "Research",
-  description: "Public investment and academic research in systematic investing, economics, forecasting, financial data science, artificial intelligence, and computational methods, with evidence and reproducibility links where available.",
+  description: "Working papers and academic studies in systematic investing, economics, forecasting, financial data science and computational methods.",
   alternates: { canonical: "/research/" },
 };
 
@@ -39,10 +39,10 @@ export default function ResearchPage() {
               <div className="kicker">Research stream 01</div>
               <h2 id="investment-research-heading">Investment Research Series</h2>
               <p>
-                Research on asset allocation, investment decisions and portfolio construction, from foundational principles to empirical studies and systematic strategies.
+                Asset allocation, investment decisions and portfolio construction.
               </p>
               <p>
-                The multi-asset research program is organized around <Link href="/research/adaa/">Autonomous Dynamic Asset Allocation (ADAA)</Link> and its principle of decision diversification. ADAA combines complementary allocation rules, while individual strategy papers examine their distinct investment processes.
+                <Link href="/research/adaa/">Autonomous Dynamic Asset Allocation (ADAA)</Link> provides the framework for decision diversification. The strategy papers examine complementary allocation rules and their historical performance.
                 <Link href="/systems/adaa/"> Explore the ADAA portfolio</Link>.
               </p>
             </div>
@@ -72,8 +72,7 @@ export default function ResearchPage() {
               <div className="kicker">Research stream 02</div>
               <h2 id="academic-research-heading">Academic Research</h2>
               <p>
-                Academic and technical research across economics, macroeconomic forecasting,
-                financial data science, artificial intelligence, and empirical and computational methodology.
+                Studies in economics, macroeconomic forecasting, financial data science and artificial intelligence.
               </p>
             </div>
             <div className="research-list">
@@ -87,10 +86,7 @@ export default function ResearchPage() {
             <div className="kicker">Methods library</div>
             <h3 id="quantitative-methods-heading">Quantitative Methods</h3>
             <p>
-              Practical explanations of statistical, econometric, portfolio, and
-              machine-learning methods used across SlackQuant Research. Each article
-              focuses on how a method works, how to implement it, and where it can
-              fail, with hands-on examples where useful.
+              Statistical, econometric, portfolio and machine-learning methods, with mathematical foundations, implementation examples and methodological limitations.
             </p>
             <a className="section-link strong-link" href={methodsRootHref}>
               Explore Quantitative Methods &#8594;

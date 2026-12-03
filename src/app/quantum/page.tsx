@@ -4,7 +4,7 @@ import { quantumLabs } from "@/data/quantum";
 
 export const metadata: Metadata = {
   title: "Quantum Lab",
-  description: "Four reproducible foundations experiments: qubit states, interference, tensor products and entanglement. Ideal Qiskit simulations with precise evidence boundaries.",
+  description: "Four reproducible experiments in quantum states, interference, tensor products and entanglement, combining analytic calculations with ideal Qiskit simulations.",
   alternates: { canonical: "/quantum/" },
 };
 
@@ -18,9 +18,7 @@ export default function QuantumLandingPage() {
             <h1>Quantum Lab<span className="q-period">.</span></h1>
             <p className="q-tagline">From amplitudes to entanglement.</p>
             <p className="q-lede">
-              A sequence of small, reproducible experiments that make the mathematics
-              of quantum computing tangible. Each lesson connects a simple question
-              to an analytic prediction, an ideal Qiskit circuit, and a bounded interpretation.
+              Four experiments in the mathematics of quantum computing, from single-qubit states to entanglement. Each compares analytic predictions with ideal Qiskit circuit simulations.
             </p>
             <div className="q-actions">
               <Link className="q-button q-button-dark" href="/quantum/quantum-states/">Start with QL-001 <span aria-hidden="true">↗</span></Link>
@@ -46,9 +44,9 @@ export default function QuantumLandingPage() {
           <div className="q-section-heading">
             <div>
               <span className="q-overline">01 — 04 / Completed foundations</span>
-              <h2>One concept. One experiment. One verified result.</h2>
+              <h2>Quantum computing foundations</h2>
             </div>
-            <p>Read in order, or choose the concept you want to revisit.</p>
+            <p>Four experiments, with calculations and circuit implementations.</p>
           </div>
           <div className="q-lab-list">
             {quantumLabs.map((lab) => (
@@ -70,11 +68,11 @@ export default function QuantumLandingPage() {
         <div className="shell q-two-column">
           <div>
             <span className="q-overline">What verification means</span>
-            <h2>What the experiments establish—and what they do not.</h2>
+            <h2>Verification and limitations</h2>
           </div>
           <div>
-            <p className="q-body">For each experiment, analytic NumPy calculations were compared with independently constructed Qiskit ideal-statevector circuits in the local Python environment. The reported agreement concerns amplitudes or probabilities for the specified circuits.</p>
-            <p className="q-body">The experiments did <strong>not</strong> run on quantum hardware, model device noise, demonstrate a speed advantage, or evaluate a financial prediction strategy. Any finite-shot counts identified as NumPy are classical draws from theoretical probabilities.</p>
+            <p className="q-body">Analytic NumPy calculations agree with independently constructed Qiskit ideal-statevector circuits for the reported amplitudes and probabilities.</p>
+            <p className="q-body">These ideal simulations do not establish performance on quantum hardware, robustness to device noise, computational advantage, or financial predictive value. NumPy finite-shot counts are classical samples from theoretical probabilities.</p>
             <div className="q-small-meta">SOURCE: independently written educational examples · VERIFIED: 2026-10-25 · SCOPE: ideal simulation</div>
           </div>
         </div>
@@ -83,15 +81,15 @@ export default function QuantumLandingPage() {
       <section className="q-section">
         <div className="shell q-two-column">
           <div>
-            <span className="q-overline">Where this goes next</span>
-            <h2>Foundations first. Applications only when justified.</h2>
+            <span className="q-overline">Research direction</span>
+            <h2>Quantum learning and financial applications</h2>
           </div>
           <div>
-            <p className="q-body">The longer research path is quantum representation → quantum learning algorithms → financially meaningful tasks → matched classical benchmarks. Moving to the next stage requires a testable research question and reproducible evidence, not simply a working quantum circuit.</p>
+            <p className="q-body">Future work will examine quantum representations and learning algorithms on financial tasks, using matched classical benchmarks to assess their empirical value.</p>
             <div className="q-next-block">
-              <strong>Next learning topic · not yet published</strong>
+              <strong>Planned topic</strong>
               <span>Density matrices and partial trace</span>
-              <small>Future experiments are not counted as validated results.</small>
+              <small>Not yet published</small>
             </div>
             <Link className="q-text-link" href="/research/">Explore existing SlackQuant research ↗</Link>
           </div>
