@@ -140,7 +140,7 @@ export default function PdsSystemPage() {
             <span>Core allocation · {providerLabel}</span>
             <span>{canonicalWording.pds.adaptiveRiskMeta}</span>
           </div>
-          {integrated ? <p className="body-copy">Model portfolio targets and performance follow the stated execution convention. The dashboard does not place trades or represent actual account holdings.</p> : null}
+          {integrated ? <p className="body-copy">Portfolio targets and performance follow the stated execution convention.</p> : null}
           <div className="actions">
             <Link
               className="btn primary"
@@ -354,7 +354,7 @@ export default function PdsSystemPage() {
               </table>
             </div>
             <div className="boundary-note pds-adaptive-history-note">
-              <b>Adaptive history note:</b> {integrated ? "Historical returns use the current Core allocation and accepted data vintage throughout the simulation rather than combining results from different Core definitions. Previously issued model results are retained separately; the revised series is not an actual trading record. The dashboard explains the Adaptive risk rule and the period covered." : "Adaptive begins in May 2021. Results through 31 August 2026 use the earlier Core allocation. Subsequent observations use the same Adaptive risk-control model without retraining. Standalone ADAA and MVAR histories remain separate."}
+              <b>Adaptive history note:</b> {integrated ? "Historical returns use the current Core allocation and accepted data vintage throughout the simulation rather than combining results from different Core definitions." : "Adaptive begins in May 2021. Results through 31 August 2026 use the earlier Core allocation. Subsequent observations use the same Adaptive risk-control model without retraining. Standalone ADAA and MVAR histories remain separate."}
             </div>
             <div className="actions">
               <Link className="btn primary" href="/systems/pds/dashboard/" target="_blank" rel="noopener noreferrer" data-sq-dashboard-app="true">
@@ -370,7 +370,7 @@ export default function PdsSystemPage() {
               The dashboard distinguishes effective model targets from next-period Preview, and current-month returns from completed performance. The underlying allocation, Adaptive risk state and currency overlay each retain their applicable decision dates.
             </p>
             <div className="system-operating-list">
-              <div><strong>On-demand refresh.</strong><span> On-demand updates check provider freshness and cross-system consistency. Changed, validated model results are published; an unchanged, verified release is retained.</span></div>
+              <div><strong>Decision timing.</strong><span> Month-end signals, effective targets and intramonth estimates are shown separately.</span></div>
               <div><strong>Portfolio responsibilities.</strong><span>{integrated ? " ADAA supplies the integrated Core; independent strategy research and portfolio-level risk and FX controls retain distinct responsibilities." : " ADAA and MVAR retain distinct investment rules; PDS combines their allocations."}</span></div>
               <div><strong>Historical comparison.</strong><span> Compare portfolios over identical dates when evaluating relative risk and return. Longer individual histories are reported separately.</span></div>
             </div>
@@ -389,16 +389,13 @@ export default function PdsSystemPage() {
               <div className="system-boundary-card prohibited">
                 <h3>Interpretation limits</h3>
                 <ul>
-                  <li>Model targets and returns, not actual account holdings or investor returns</li>
                   <li>Preview is indicative until the next target is established and effective</li>
                   <li>KRW currency-managed results are costed spot-sensitivity proxies, not actual forward or NDF returns</li>
                 </ul>
               </div>
             </div>
             <div className="evidence-note">
-              The platform page summarizes the operating architecture rather than repeating every portfolio parameter. The PDS
-              dashboard is the public operating view for detailed targets, Preview, Dynamic FX, and performance diagnostics; it is
-              for research and monitoring. PDS is not connected to brokerage accounts and does not route orders or report actual account P&amp;L.
+              The PDS dashboard provides detailed portfolio targets, Preview, Dynamic FX and performance diagnostics.
             </div>
           </section>
 

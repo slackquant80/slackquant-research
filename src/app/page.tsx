@@ -37,13 +37,13 @@ export default function HomePage() {
   ).size;
 
   return (
-    <main>
+    <main className="platform-home">
       <section className="hero">
         <div className="shell">
           <div className="eyebrow">Research platform</div>
           <h1>{site.tagline}</h1>
           <p className="hero-copy">
-            Systematic investment research and model portfolios, alongside academic work in economic forecasting, financial AI and quantum computing.
+            Systematic investing, portfolio construction and computational finance, alongside research in economic forecasting, artificial intelligence and quantum computing.
           </p>
           <div className="actions">
             <Link className="btn primary" href="/research/">
@@ -66,10 +66,10 @@ export default function HomePage() {
         <div className="shell">
           <div className="kicker">Investment philosophy</div>
           <h2>Diversify the decisions, not just the assets.</h2>
-          <p className="hero-copy">ADAA combines complementary rules for asset selection, risk exposure and portfolio sizing. The aim is durable long-term performance without relying on a single decision rule.</p>
+          <p className="hero-copy">ADAA combines complementary rules for asset selection, risk exposure and portfolio sizing. The objective is to reduce dependence on any single allocation rule.</p>
           <IntegratedPortfolioMap compact components={version.integrated ? version.components : undefined} />
           <div className="system-role-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))" }}>
-            <div className="system-role-card"><div className="kicker">Multi-asset investing</div><h3>ADAA</h3><p>{version.integrated ? "Seven complementary allocation strategies form the USD Core. PDS adds portfolio-level risk control and currency management." : "Seven complementary strategies define the revised research architecture. The live dashboard still reports the previous portfolio definition."}</p><Link className="btn soft" href="/systems/adaa/">Explore ADAA</Link></div>
+            <div className="system-role-card"><div className="kicker">Multi-asset investing</div><h3>ADAA</h3><p>{version.integrated ? "Seven allocation strategies form the USD Core, with portfolio-level risk and currency controls in PDS." : "Seven complementary strategies define the revised research architecture. The live dashboard still reports the previous portfolio definition."}</p><Link className="btn soft" href="/systems/adaa/">Explore ADAA</Link></div>
             <div className="system-role-card"><div className="kicker">Equity investing</div><h3>Equity Alpha</h3><p>A separate global equity strategy designed to generate benchmark-relative excess returns.</p><Link className="btn soft" href="/systems/equity-alpha/">Explore Equity Alpha</Link></div>
           </div>
         </div>
@@ -116,7 +116,7 @@ export default function HomePage() {
               </div>
               <aside className="feature-side">
                 <div>
-                  <div className="side-label">{investmentFeatured.investmentTrackLabel ?? investmentFeatured.streamLabel}</div>
+                  <div className="side-label">{investmentFeatured.investmentTrackLabel ?? investmentFeatured.streamLabel} · SSRN</div>
                   <div className="side-number">
                     {investmentFeatured.ssrnId ?? investmentFeatured.publicVersion}
                   </div>
@@ -174,13 +174,13 @@ export default function HomePage() {
                     <strong>{featuredSystem.role}</strong>
                   </div>
                   <div>
-                    <span>Public state</span>
+                    <span>Availability</span>
                     <strong>{featuredSystem.status}</strong>
                   </div>
                   <div>
-                    <span>Architecture</span>
-                    <strong>{version.integrated ? "ADAA-based portfolio monitoring" : "Portfolio operating layer"}</strong>
-                    <small>{version.integrated ? "Integrated USD Core, Adaptive risk control and Dynamic FX." : "The live Core uses the previous portfolio definition. The revised ADAA design is presented separately."}</small>
+                    <span>Portfolio construction</span>
+                    <strong>{version.integrated ? "ADAA-based allocation" : "Portfolio operating layer"}</strong>
+                    <small>{version.integrated ? "USD Core, Adaptive risk control and Dynamic FX." : "The live Core uses the previous portfolio definition. The revised ADAA design is presented separately."}</small>
                   </div>
                 </aside>
               </article>
@@ -245,12 +245,9 @@ export default function HomePage() {
           <div className="grid-2">
             <article className="stream">
               <div className="kicker">Methods library</div>
-              <h3>Understand the methods behind the research and systems.</h3>
+              <h3>Quantitative Methods</h3>
               <p>
-                A practical library of statistical, econometric, portfolio, time-series,
-                data-design, and model-evaluation methods used across SlackQuant
-                research and systems. Each article connects intuition, formal definitions,
-                implementation, common failure modes, and reproducible examples.
+                Statistical, econometric and machine-learning methods for forecasting and portfolio construction, with mathematical definitions, worked examples and implementation notes.
               </p>
               <a className="section-link strong-link" href={methodsRootHref}>
                 Explore Quantitative Methods &#8594;
@@ -258,12 +255,9 @@ export default function HomePage() {
             </article>
             <article className="stream">
               <div className="kicker">Quantum Lab</div>
-              <h3>Explore the foundations of quantum computing.</h3>
+              <h3>Quantum computing experiments</h3>
               <p>
-                The first four experiments connect statevectors, phase interference,
-                tensor products, and Bell states to reproducible NumPy and Qiskit
-                calculations. The lab develops the foundations for further quantum
-                information and machine-learning research; current results are ideal simulations.
+                Reproducible NumPy and Qiskit experiments on statevectors, phase interference, tensor products and Bell states using ideal simulations.
               </p>
               <Link className="section-link strong-link" href="/quantum/">
                 Explore Quantum Lab &#8594;
@@ -334,16 +328,12 @@ export default function HomePage() {
           <div>
             <div className="section-title identity-label">About</div>
             <h2>
-              One research platform.
-              <br />
-              Clear roles.
+              Independent research
             </h2>
           </div>
           <div className="about-copy">
             <p>
-              SlackQuant Research connects investment and academic research with
-              computational methods, experiments, and operational systems. Published
-              evidence, educational material, and current model portfolios serve distinct purposes.
+              SlackQuant Research brings together investment research, quantitative methods and systematic portfolio design.
             </p>
             <div className="researcher-line">
               <span className="researcher-prefix">Research by</span>

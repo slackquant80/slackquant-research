@@ -113,7 +113,7 @@ export default function RamaResearchPage() {
               <div className="system-role-card"><div className="kicker">Trading costs</div><h3>Sensitivity to trading costs</h3><p>Full-sample CAGR is 10.59% at 10 bp, 9.44% at 25 bp and 7.55% at 50 bp per traded dollar. Matched equal weight overtakes TFAA at about 15.3 bp in the full sample and earns more even before costs in the mature sample.</p></div>
               <div className="system-role-card"><div className="kicker">Universe</div><h3>Sensitivity to the asset universe</h3><p>Adding EWY raises historical CAGR to 10.48% but increases daily maximum drawdown to 14.81%. Removing QQQ and IWM reduces return. The 25% cap constrains each ETF, not the combined weight of an asset class.</p></div>
             </div>
-            <div className="evidence-note"><strong>Limitations.</strong> The universe and parameters were developed using this historical sample; no independent out-of-sample test is reported. The simulation uses adjusted ETF prices and simplified transaction costs, rather than actual investor returns.</div>
+            <div className="evidence-note"><strong>Limitations.</strong> The universe and parameters were developed using this historical sample; no independent out-of-sample test is reported. The simulation uses adjusted ETF prices and simplified transaction costs.</div>
           </section>
           <AllocationFrameworkContext kind="momentum" historical />
           <section className="prose-section" id="implementation"><h2>Research and Implementation</h2>

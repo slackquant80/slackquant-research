@@ -15,13 +15,13 @@ export default function ResearchPage() {
   const academicResearch = researchItems.filter((item) => item.stream === "academic");
 
   return (
-    <main>
+    <main className="platform-catalog">
       <section className="index-hero">
         <div className="shell">
           <div className="eyebrow">Research</div>
           <h1>Investment research and computational finance.</h1>
           <p className="hero-copy">
-            Working papers and academic studies on systematic investing, economics, forecasting and computational methods, with supporting evidence and reproducibility resources where available.
+            Working papers and academic studies on systematic investing, economics, forecasting and computational methods.
           </p>
           <nav className="actions" aria-label="Research categories">
             <a className="btn soft" href="#investment-foundation-heading">Foundation Research</a>
@@ -39,11 +39,11 @@ export default function ResearchPage() {
               <div className="kicker">Research stream 01</div>
               <h2 id="investment-research-heading">Investment Research Series</h2>
               <p>
-                Research on systematic investing, asset allocation and portfolio design. Foundation papers establish principles and architectures; empirical studies examine investment questions; strategy papers develop and evaluate allocation rules.
+                Research on asset allocation, investment decisions and portfolio construction, from foundational principles to empirical studies and systematic strategies.
               </p>
               <p>
-                The multi-asset research program is organized around <Link href="/research/adaa/">Autonomous Dynamic Asset Allocation (ADAA)</Link> and its principle of decision diversification. Standalone strategies are evaluated individually; ADAA combines their complementary decisions into one multi-asset portfolio.
-                <Link href="/systems/adaa/"> Explore the current ADAA system</Link>. Equity Alpha addresses a separate equity-investment objective.
+                The multi-asset research program is organized around <Link href="/research/adaa/">Autonomous Dynamic Asset Allocation (ADAA)</Link> and its principle of decision diversification. ADAA combines complementary allocation rules, while individual strategy papers examine their distinct investment processes.
+                <Link href="/systems/adaa/"> Explore the ADAA portfolio</Link>.
               </p>
             </div>
             {([
@@ -100,8 +100,7 @@ export default function ResearchPage() {
             <div className="kicker">Computational experiments</div>
             <h3 id="quantum-lab-heading">Quantum Lab</h3>
             <p>
-              Reproducible foundations experiments in quantum computing and quantum information,
-              with analytic predictions, ideal circuit simulations, and explicit evidence boundaries.
+              Reproducible experiments in quantum computing and quantum information, with analytic predictions and ideal circuit simulations.
             </p>
             <Link className="section-link strong-link" href="/quantum/">
               Explore Quantum Lab &#8594;

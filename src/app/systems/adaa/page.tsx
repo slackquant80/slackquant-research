@@ -48,7 +48,7 @@ export default function AdaaSystemPage() {
             <span>Monthly decision cycle</span>
             <span>{integrated ? "Effective · Current MTD · Preview / Ready" : "Official · Current MTD · Preview"}</span>
           </div>
-          {integrated ? <p className="body-copy">Model portfolio targets and performance follow the stated execution convention. The dashboard does not place trades or represent actual account holdings.</p> : null}
+          {integrated ? <p className="body-copy">Portfolio targets and performance follow the stated execution convention.</p> : null}
           <div className="actions">
             {dashboardHref ? (
               <a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app={dashboardIsFirstPartyApp ? "true" : undefined}>
@@ -123,7 +123,7 @@ export default function AdaaSystemPage() {
               </div>
             </div>
             <div className="boundary-note">
-              <b>Decision timing:</b> {integrated ? "The executed target and subsequent market drift determine current holdings. Target Ready does not reset the calendar-month return. The dashboard does not place trades." : "only the Official Decision defines the portfolio target. Current MTD and Intramonth Preview are monitoring views; the dashboard itself does not place trades."}
+              <b>Decision timing:</b> {integrated ? "The executed target and subsequent market drift determine current holdings. Target Ready does not reset the calendar-month return." : "only the Official Decision defines the portfolio target. Current MTD and Intramonth Preview remain separate."}
             </div>
           </section>
 
@@ -165,9 +165,9 @@ export default function AdaaSystemPage() {
             <h2>Complementary strategies, one integrated portfolio</h2>
             <p className="body-copy">The seven-strategy design combines published-rule adaptations and independent SlackQuant strategies in pursuit of competitive long-term returns and disciplined risk management. The faster momentum rules vary their selection and defensive decisions; LAA retains most of its strategic allocation, TFAA introduces risk-based sizing, and MVAR seeks return through forecast-ranked selection. PDS applies portfolio-level controls to the resulting single USD Core.</p>
             <div className="evidence-note">Seven constituent strategies. The descriptions below explain their investment roles; individual strategy allocations are not disclosed. {!integrated ? "The operating dashboard still displays the previous portfolio definition." : ""}</div>
-            <div className="system-role-grid adaa-architecture-grid">
+            <div className="system-role-grid adaa-architecture-grid adaa-constituent-grid">
               {designComponents.map(c => <div className="system-role-card" key={c.id}>
-                <div className="kicker">{c.origin}</div><h3>{c.id === "RAMA" ? "TFAA · Threefold Asset Allocation" : c.id === "F2R" ? "MVAR · Multi-View Asset Rotation" : c.id + (c.name === c.id ? "" : " · " + c.name)}</h3>
+                <div className="kicker">{c.origin}</div><h3>{c.id === "RAMA" ? "TFAA · Threefold Asset Allocation" : c.id === "F2R" ? "MVAR · Multi-View Asset Rotation" : c.name === c.id ? c.id : c.name.startsWith(c.id + " ") ? c.name : c.id + " · " + c.name}</h3>
                 <p>{c.role}</p>
                 {c.system_url ? <Link className="btn soft" href={c.id === "RAMA" ? "/systems/tfaa/" : c.id === "F2R" ? "/systems/mvar/" : c.system_url}>System &amp; research</Link> : <Link className="btn soft" href="/research/adaa/">Research lineage</Link>}
               </div>)}
