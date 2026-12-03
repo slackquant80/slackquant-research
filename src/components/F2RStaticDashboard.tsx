@@ -43,6 +43,7 @@ function isTargetReady(state: State): boolean {
 }
 
 function LineChart({ points, field, label, percentAxis = false }: { points: Point[]; field: "growth" | "drawdown"; label: string; percentAxis?: boolean }) {
+  const [selected,setSelected]=useState<number|null>(null);
   const rows=points.map(p=>({date:p.date,t:Date.parse(p.date),v:p[field]}));
   if(rows.length<2||!rows.every((p,i)=>typeof p.v==="number"&&Number.isFinite(p.v)&&Number.isFinite(p.t)&&(i===0||p.t>rows[i-1].t)))return <p>No completed chart evidence available.</p>;
   const vals=rows.map(p=>p.v as number),first=rows[0].t,last=rows[rows.length-1].t,seed=percentAxis?0:1;
@@ -57,11 +58,25 @@ function LineChart({ points, field, label, percentAxis = false }: { points: Poin
   const ticks:{date:number;label:string}[]=[];
   if(endYear-startYear>=2){for(let year=Math.ceil(startYear/stride)*stride;year<=endYear;year+=stride){const date=Date.UTC(year,0,1);if(date>=first&&date<=last)ticks.push({date,label:String(year)});}}
   else {const d=new Date(first),n=Math.ceil((last-first)/(86400000*30.4375)),stepMonth=Math.max(1,Math.ceil(n/5));for(let i=0;i<=n+1;i+=stepMonth){const date=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+i,1);if(date>=first&&date<=last)ticks.push({date,label:new Date(date).toISOString().slice(0,7)});}}
-  return <div className="f2r-chart" data-series={field} data-end-date={rows[rows.length-1].date} data-end-value={vals[vals.length-1]}><div className="f2r-panel-title">{label}</div><svg viewBox={"0 0 "+w+" "+h} role="img" aria-label={label}>
+  const index=selected===null?rows.length-1:Math.max(0,Math.min(rows.length-1,selected)), inspected=rows[index], inspectedValue=vals[index], active=selected!==null;
+  const inspect=(ev:React.PointerEvent<SVGRectElement>)=>{
+    const svg=ev.currentTarget.ownerSVGElement,m=svg?.getScreenCTM();if(!svg||!m)return;
+    const point=svg.createSVGPoint();point.x=ev.clientX;point.y=ev.clientY;
+    const px=point.matrixTransform(m.inverse()).x,target=first+(last-first)*Math.max(0,Math.min(1,(px-L)/(R-L)));
+    let a=0,b=rows.length-1;while(a<b){const mid=(a+b)>>1;if(rows[mid].t<target)a=mid+1;else b=mid;}
+    if(a>0&&target-rows[a-1].t<rows[a].t-target)a--;setSelected(a);
+  };
+  const inspectKey=(ev:React.KeyboardEvent<SVGSVGElement>)=>{
+    if(!["ArrowLeft","ArrowRight","Home","End"].includes(ev.key))return;
+    ev.preventDefault();setSelected(ev.key==="Home"?0:ev.key==="End"?rows.length-1:Math.max(0,Math.min(rows.length-1,index+(ev.key==="ArrowLeft"?-1:1))));
+  };
+  return <div className="f2r-chart" data-series={field} data-observations={rows.length} data-end-date={rows[rows.length-1].date} data-end-value={vals[vals.length-1]}><div className="f2r-panel-title">{label}</div><svg viewBox={"0 0 "+w+" "+h} role="img" aria-label={label} tabIndex={0} aria-description="Use the pointer or arrow keys to inspect daily valuations." onKeyDown={inspectKey} onBlur={()=>setSelected(null)}>
     {Array.from({length:upper-lower+1},(_,i)=>(lower+i)*step).map(v=><g key={v}><line x1={L} x2={R} y1={y(v)} y2={y(v)} stroke="#304554" strokeWidth="1"/><text x={L-7} y={y(v)+4} textAnchor="end" className="f2r-axis-label">{fmt(v)}</text></g>)}
     <path d={path} fill="none" stroke={field==="growth"?"#52bddf":"#e0aa58"} strokeWidth="2.2" vectorEffect="non-scaling-stroke"/>
     {ticks.map((t,i)=><text key={t.date} x={x(t.date)} y={B+25} textAnchor="middle" className={"f2r-axis-label"+(i%2===1?" f2r-axis-secondary":"")}>{t.label}</text>)}
-  </svg><div className="f2r-chart-axis"><span>Completed history: {rows[0].date} – {rows[rows.length-1].date}</span><span>End {rows[rows.length-1].date} · {percentAxis?percent(vals[vals.length-1],1):number(vals[vals.length-1],2)+"×"}</span></div></div>;
+    {active&&<g pointerEvents="none"><line x1={x(inspected.t)} x2={x(inspected.t)} y1={T} y2={B} stroke="#9aafbe" strokeDasharray="4 3"/><circle cx={x(inspected.t)} cy={y(inspectedValue)} r="4" fill={field==="growth"?"#52bddf":"#e0aa58"} stroke="#101d28" strokeWidth="1.5" vectorEffect="non-scaling-stroke"/></g>}
+    <rect className="f2r-chart-hit" x={L} y={T} width={R-L} height={B-T} fill="transparent" onPointerMove={inspect} onPointerDown={inspect} onPointerLeave={ev=>{if(ev.pointerType!=="touch")setSelected(null)}}/>
+  </svg><div className="f2r-chart-focus" data-date={inspected.date} data-value={inspectedValue}><span>{inspected.date}</span><strong>{percentAxis?percent(inspectedValue):number(inspectedValue,2)+"×"}</strong></div><div className="f2r-chart-axis"><span>Completed history: {rows[0].date} – {rows[rows.length-1].date}</span><span>End {rows[rows.length-1].date} · {percentAxis?percent(vals[vals.length-1],1):number(vals[vals.length-1],2)+"×"}</span></div></div>;
 }
 
 type MonthlyReturn = { month: string; return: number };
@@ -214,7 +229,7 @@ export function F2RStaticDashboard() {
     <nav className="f2r-tabs" aria-label="Dashboard sections">{tabs.map(t => <button type="button" key={t} aria-current={active === t ? "page" : undefined} onClick={() => setActive(t)}>{t}</button>)}</nav>
     {active === "Current Portfolio" && <section className="f2r-current-section">
       <div className="f2r-section-heading"><div><div className="f2r-kicker">{targetReady ? "FINALIZED MONTH-END DECISION" : "EFFECTIVE MONTHLY DECISION"}</div><h2>{targetReady ? "Next model portfolio" : "Current model portfolio"}</h2><p className="f2r-muted">Signal {official.signal_period} → {targetReady ? "scheduled holding" : "holding"} {official.holding_month} · Four equally weighted ETFs</p></div><span className="f2r-decision-label">{targetReady ? "TARGET READY · NOT EXECUTED" : "OFFICIAL · 100% TARGET"}</span></div>
-      <div className="f2r-primary-holdings"><Holdings title={targetReady ? "Next portfolio target" : "Official portfolio"} holdings={official.holdings} note={targetReady ? "The month-end signal is complete. These weights are scheduled targets, not executed holdings." : "Approved target for the current holding month. The weights shown are targets, not live investment-account holdings."} /></div>
+      <div className="f2r-primary-holdings"><Holdings title={targetReady ? "Next portfolio target" : "Effective target"} holdings={official.holdings} note={targetReady ? "The month-end signal is complete. These weights are scheduled targets, not executed holdings." : "Approved target for the current holding month. The weights shown are targets, not live investment-account holdings."} /></div>
       {targetReady && lastExecuted && <div className="f2r-primary-holdings"><Holdings title={`Effective target · ${lastExecuted.holding_month}`} holdings={[lastExecuted.rank1,lastExecuted.rank2,lastExecuted.rank3,lastExecuted.rank4].map((asset,i)=>({asset,rank:i+1,target_weight:0.25}))} note={`Signal ${lastExecuted.month} · executed ${lastExecuted.execution_date}. Original target weights, not marked holdings or account balances.`} /></div>}
       {targetReady && latestCompleted && <p className="f2r-muted">Completed {latestCompleted.month} return: <strong>{percent(latestCompleted.return)}</strong></p>}
       <div className="f2r-secondary-status">
@@ -222,7 +237,7 @@ export function F2RStaticDashboard() {
           <p className="f2r-muted">{mtd.available ? `Current MTD is the model portfolio return from the preceding calendar month-end close (${perf.support_end}) through ${mtd.as_of_date}. It excludes Preview.` : targetReady ? "The next calendar month has not opened. See Performance for completed returns." : "The open-month return is not published. This does not represent a zero return."}</p>
         </section>
         <section className="f2r-status-item f2r-status-preview"><div className="f2r-status-top"><strong>Intramonth Preview</strong><span>{preview.available ? "PROVISIONAL" : targetReady ? "NOT OPEN" : "SOURCE NOT PUBLISHED"}</span></div>
-          {preview.available ? <Holdings title={`Signal ${preview.signal_period} · prospective holding ${preview.prospective_holding_month}`} holdings={preview.holdings} preview note="Provisional only · not executed and excluded from completed performance." /> : <p className="f2r-muted">No provisional target is available yet.</p>}
+          {preview.available ? <Holdings title={`Preview as of ${preview.market_cutoff_date} · prospective holding ${preview.prospective_holding_month}`} holdings={preview.holdings} preview note="Provisional only · not executed and excluded from completed performance." /> : <p className="f2r-muted">No provisional target is available yet.</p>}
         </section>
       </div>
       <p className="f2r-boundary">Completed performance ends {perf.as_of_date}; effective targets, open-month MTD, and Preview use separate clocks. Current YTD is measured from the prior year-end close to the latest valid valuation, including current MTD when available. Completed performance excludes current MTD.</p>
@@ -235,6 +250,9 @@ export function F2RStaticDashboard() {
 }
 
 const styles = `
+.f2r-chart-hit{cursor:crosshair;touch-action:pan-y}.f2r-chart svg:focus-visible{outline:1px solid #6e9ab2;outline-offset:-1px}.f2r-chart-focus{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:12px;font-variant-numeric:tabular-nums;color:#a9bdcc;background:#142635;border:1px solid #304554;padding:8px 11px;border-radius:6px;margin:4px 0 10px}.f2r-chart-focus strong{color:#e4f1f6}
+@media(min-width:1200px){.f2r-summary{grid-template-columns:repeat(7,minmax(0,1fr))}.f2r-summary>div{padding:14px 11px}.f2r-summary strong{font-size:18px}.f2r-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 .f2r-static{min-height:100vh;background:#0a121a;color:#eef4f6;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;padding:0 20px 50px}
 .f2r-static *{box-sizing:border-box}.f2r-static a{color:#79cde7;text-decoration:none}.f2r-wrap{max-width:1380px;margin:auto}
 .f2r-head{padding:20px 0;display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #24313d}.f2r-back{font-size:13px}.f2r-status{font-size:11px;border:1px solid #315941;color:#9bd6ac;border-radius:20px;padding:6px 10px;white-space:nowrap}
