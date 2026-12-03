@@ -79,14 +79,14 @@ async function checkPdsPreviewStates(c,mode){
   const wait=async predicate=>{for(let i=0;i<80;i++){if(predicate())return;await new Promise(r=>setTimeout(r,100))}throw Error("FIXTURE_READER_TIMEOUT")};
   const results=[];
   try{
-   for(const status of ["PREVIEW","TARGET_READY"]){
+   for(const [status,fxState] of [["PREVIEW","PREVIEW"],["TARGET_READY","TARGET_READY"],["TARGET_READY","PREVIEW"]]){
     const ready=status==="TARGET_READY",risk=ready?.6:1,adaptive=ready?reduced:core;
     const d=new DOMParser().parseFromString(source,"text/html");
     const panel=d.querySelector("#panel-2"),dataScript=[...d.scripts].find(x=>x.textContent.trim().startsWith("window.PDL_DATA="));
     if(!panel||!dataScript)throw Error("FIXTURE_NATIVE_SCHEMA");
     const data=structuredClone(original);
     const execution=ready?"2099-01-04":null;
-    data.cockpit.next_target={...data.cockpit.next_target,status,execution,core,adaptive,state:ready?"DEFENSIVE":"NORMAL",risk_budget:risk,pending_dependency:null,fx:{state_type:ready?"TARGET_READY":"PREVIEW",hedge_ratio:.9,zscore:2.1,observation_date:"2098-12-31"},fx_prospective_execution:"2099-01-04"};
+    data.cockpit.next_target={...data.cockpit.next_target,status,execution,core,adaptive,state:ready?"DEFENSIVE":"NORMAL",risk_budget:risk,pending_dependency:null,fx:{state_type:fxState,hedge_ratio:.9,zscore:2.1,observation_date:"2098-12-31"},fx_prospective_execution:"2099-01-04"};
     dataScript.textContent="window.PDL_DATA="+JSON.stringify(data).replace(/</g,"\\u003c")+";";
     panel.replaceChildren();
     const heading=d.createElement("h2");heading.textContent="Preview";panel.append(heading);
@@ -101,13 +101,13 @@ async function checkPdsPreviewStates(c,mode){
      wrap.append(table);article.append(h,wrap);panel.append(article);
     }
     frame.srcdoc="<!doctype html>"+d.documentElement.outerHTML;
-    await wait(()=>frame.contentDocument?.URL==="about:srcdoc"&&frame.contentDocument?.getElementById("pds-reader-style")?.dataset.ready==="true"&&frame.contentDocument?.querySelector(".pds-preview-summary")?.dataset.state===status);
+    await wait(()=>frame.contentDocument?.URL==="about:srcdoc"&&frame.contentDocument?.getElementById("pds-reader-style")?.dataset.ready==="true"&&frame.contentDocument?.querySelector(".pds-preview-summary")?.dataset.state===status&&frame.contentWindow.PDL_DATA?.cockpit?.next_target?.fx?.state_type===fxState);
     const rendered=frame.contentDocument;rendered.querySelector('[aria-controls="panel-2"]').click();
     const p=rendered.querySelector("#panel-2"),grid=p.querySelector(".pds-preview-tables");
     const fields=Object.fromEntries([...p.querySelectorAll(".pds-preview-fact")].map(el=>[el.querySelector("small").textContent,el.querySelector("strong").textContent]));
     const tables=Object.entries(expected).map(([id,rows])=>{const table=p.querySelector("#"+id);const actual=[...table.tBodies[0].rows].map(r=>[...r.cells].map(c=>c.textContent.trim()));const raw=[...table.tBodies[0].rows].map(r=>[...r.cells].map(c=>c.dataset.raw));const changed=rows.filter(r=>Math.abs(parseFloat(r[3]))>0).length;return {id,count:actual.length,parity:JSON.stringify(actual)===JSON.stringify(rows)&&JSON.stringify(raw)===JSON.stringify(rows),bars:table.querySelectorAll(".pds-preview-delta i").length,changed,visible:!!table.getClientRects().length}});
     const fx=[...p.querySelectorAll(".pds-preview-fx .kpi")].map(k=>[k.querySelector("span").textContent,k.querySelector("b").textContent]);
-    results.push({status,fields,tables,fx,grid:!!grid&&grid.children.length===2,columns:grid?rendered.defaultView.getComputedStyle(grid).gridTemplateColumns.split(" ").length:0,overflow:rendered.documentElement.scrollWidth>rendered.defaultView.innerWidth+16,visible:!p.hidden&&!!p.getClientRects().length,assetCount:assets.length});
+    results.push({status,fxState,fields,tables,fx,grid:!!grid&&grid.children.length===2,columns:grid?rendered.defaultView.getComputedStyle(grid).gridTemplateColumns.split(" ").length:0,overflow:rendered.documentElement.scrollWidth>rendered.defaultView.innerWidth+16,visible:!p.hidden&&!!p.getClientRects().length,assetCount:assets.length});
    }
   }finally{
    frame.removeAttribute("srcdoc");
@@ -120,8 +120,8 @@ async function checkPdsPreviewStates(c,mode){
   need(row.visible&&row.grid&&!row.overflow&&row.columns===(mode.name==="mobile"?1:2),"PDS_PREVIEW_FIXTURE_LAYOUT "+JSON.stringify(row));
   need(row.fields["Next Adaptive state"]===(ready?"DEFENSIVE":"NORMAL")&&row.fields["Next risk budget"]===(ready?"60.00%":"100.00%")&&row.fields["Next execution close"]===(ready?"2099-01-04":"—"),"PDS_PREVIEW_FIXTURE_STATE "+JSON.stringify(row));
   need(row.tables.length===2&&row.tables.every(t=>t.count===row.assetCount&&t.parity&&t.visible&&t.changed===t.bars),"PDS_PREVIEW_FIXTURE_TABLE_PARITY "+JSON.stringify(row));
-  need(row.fx.length===2&&row.fx[1][0]===(ready?"Next hedge target":"Indicative next hedge")&&row.fx[1][1]==="90.00%","PDS_PREVIEW_FIXTURE_FX "+JSON.stringify(row));
-  console.log("PDS_PREVIEW_FIXTURE_PASS "+mode.name+" "+row.status+" "+JSON.stringify({assets:row.assetCount,columns:row.columns,tables:row.tables.map(t=>({id:t.id,count:t.count,bars:t.bars}))}));
+  need(row.fx.length===2&&row.fx[1][0]===(row.fxState==="TARGET_READY"?"Next hedge target":"Indicative next hedge")&&row.fx[1][1]==="90.00%","PDS_PREVIEW_FIXTURE_FX "+JSON.stringify(row));
+  console.log("PDS_PREVIEW_FIXTURE_PASS "+mode.name+" "+row.status+" FX="+row.fxState+" "+JSON.stringify({assets:row.assetCount,columns:row.columns,tables:row.tables.map(t=>({id:t.id,count:t.count,bars:t.bars}))}));
  }
  return facts;
 }
@@ -397,6 +397,16 @@ async function run(){
             const enhanced=await c.eval('(()=>{const d=document.querySelector("iframe").contentDocument,n=d.defaultView.PDL_DATA?.cockpit?.next_target,p=d.querySelector("#panel-1");const k=[...p.querySelectorAll(".kpi")].find(x=>x.querySelector("span")?.textContent.trim()==="Next risk budget");return {chart:!!p.querySelector(".pds-adaptive-control svg"),pending:n?.status==="PENDING_SOURCE_PREVIEW"&&n.risk_budget==null,budget:k?.querySelector("b")?.textContent.trim()}})()');
             need(enhanced.chart&&(!enhanced.pending||enhanced.budget==="Pending"),'PDS_ADAPTIVE_READER_ENHANCEMENT_MISSING '+JSON.stringify(enhanced));
             result.checks.push('PDS_ADAPTIVE_READER_ENHANCEMENT');
+          }
+          if(name==='Performance'&&design.architectureState==='active'){
+            const detail=await c.eval(`(()=>{const d=document.querySelector("iframe").contentDocument,p=d.querySelector("#panel-4"),reference=p.querySelector(".pds-performance-reference");const ids=["reference-metrics","reference-annual","reference-monthly"];return {first:!!p.querySelector("article.card")?.querySelector("#common-metrics"),sections:p.querySelectorAll(".pds-detail-section").length,charts:p.querySelectorAll(".pds-common-chart svg[data-reader-chart=true]").length,labels:ids.every(id=>d.getElementById(id)?.closest(".table-wrap")?.previousElementSibling?.classList.contains("pds-detail-label")),ref:!!reference,range:!!p.querySelector('select[aria-label="Performance chart period"]')}})()`);
+            need(detail.first&&detail.sections===4&&detail.charts===2&&detail.labels&&detail.ref&&detail.range,'PDS_PERFORMANCE_DETAIL_LAYOUT '+JSON.stringify(detail));
+            result.checks.push('PDS_PERFORMANCE_DETAIL_LAYOUT');
+          }
+          if(name==='Portfolio'&&design.architectureState==='active'){
+            const detail=await c.eval(`(()=>{const d=document.querySelector("iframe").contentDocument,p=d.querySelector("#panel-5"),q=d.defaultView.PDL_DATA?.cockpit,a=q?.assets||[],near=(s,v)=>Number.isFinite(v)&&Math.abs(parseFloat(s)-100*v)<=.00500001;const targets=[...p.querySelectorAll("#portfolio-targets tbody tr")];const targetParity=targets.length===a.length&&targets.every(r=>near(r.cells[1].textContent,q.effective.core[r.cells[0].textContent.trim()])&&near(r.cells[2].textContent,q.effective.adaptive[r.cells[0].textContent.trim()]));const history=["core","adaptive","blend"].map(k=>{const t=p.querySelector("#hist-"+k),g=p.querySelector("#hist-"+k+"-groups"),card=t?.closest("article"),svg=card?.querySelector("svg"),map=new Map(q.history[k].map(r=>[r.status+"|"+r.holding_period,r]));const rows=[...t.tBodies[0].rows],groups=[...g.tBodies[0].rows],headers=[...g.tHead.rows[0].cells].slice(2).map(c=>c.textContent.trim());return {k,rows:rows.length,parity:rows.every(r=>{const row=map.get(r.cells[0].textContent.trim()+"|"+r.cells[2].textContent.trim());return !!row&&row.signal_period===r.cells[1].textContent.trim()&&a.every((asset,i)=>near(r.cells[i+3].textContent,row[asset]))}),groups:groups.every(r=>{const row=map.get(r.cells[0].textContent.trim()+"|"+r.cells[1].textContent.trim());return !!row&&headers.every((key,i)=>near(r.cells[i+2].textContent,q.groups[key].reduce((s,asset)=>s+row[asset],0)))}),chart:!!svg&&!!(svg.compareDocumentPosition(t)&4)&&svg.querySelectorAll("polygon").length===4,filters:!!card.querySelector("select"),labels:card.querySelectorAll(".pds-detail-label").length}});return {targetParity,history,download:!!p.querySelector("a[download].pds-workbook-link")}})()`);
+            need(detail.targetParity&&detail.download&&detail.history.every(h=>h.rows>0&&h.parity&&h.groups&&h.chart&&h.filters&&h.labels===2),'PDS_PORTFOLIO_DETAIL_PARITY '+JSON.stringify(detail));
+            result.checks.push('PDS_PORTFOLIO_DETAIL_PARITY');
           }
           result.checks.push('PDS_TAB_'+name+'_active');
           await pause(120);
