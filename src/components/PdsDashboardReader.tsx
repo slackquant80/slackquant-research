@@ -57,7 +57,7 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
 .sidebar .brand-lockup{background:transparent;color:inherit;margin:0;max-width:none}
 .sidebar .brand-name{font-size:17px}
 .sidebar .brand-sub{line-height:1.35;margin:3px 0 0}
-.sidebar .side-nav{max-width:none;margin:0;border:0;padding:14px 0 0;flex-wrap:nowrap}
+.sidebar .side-nav{position:static;top:auto;z-index:auto;width:100%;max-width:none;margin:0;border:0;padding:14px 0 0;flex-wrap:nowrap;background:transparent;box-shadow:none;color:inherit;align-items:stretch}
 .sidebar .side-nav button{white-space:nowrap;flex:none}
 .sidebar .side-nav button:before{content:"";width:7px;height:7px;border:1.5px solid #83a7ce;border-radius:2px;flex:none}
 .sidebar .side-nav button[aria-selected=true]:before{background:#83bcff;border-color:#83bcff}
