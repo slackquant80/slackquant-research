@@ -1,3 +1,4 @@
+import { publicArtifactLabels } from "@/data/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -238,14 +239,14 @@ export default function AdaaPage() {
               {item.links.archivalRelease ? (
                 <div className="artifact">
                   <div className="type">Archival record</div>
-                  <h3>Zenodo Archive</h3>
+                  <h3>{publicArtifactLabels.archive}</h3>
                   <p>Source snapshot accompanying the November 30 scientific revision, distinct from the downloadable evidence ZIP. The December 1 paper update corrected links only; the scientific results are unchanged.</p>
                   <a
                     href={item.links.archivalRelease}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Open Zenodo &#8599;
+                    {publicArtifactLabels.openArchive} &#8599;
                   </a>
                 </div>
               ) : null}

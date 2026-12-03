@@ -1,3 +1,4 @@
+import { publicArtifactLabels } from "@/data/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -272,8 +273,8 @@ export default function AdaaSystemPage() {
               ) : null}
               {item.links.archivalRelease ? (
                 <a className="artifact" href={item.links.archivalRelease} target="_blank" rel="noopener noreferrer">
-                  <span className="artifact-kicker">ARCHIVE</span><strong>Zenodo Archive</strong>
-                  <small>Latest archived research source snapshot; not operational code.</small><span className="artifact-action">Open Zenodo ↗</span>
+                  <span className="artifact-kicker">ARCHIVE</span><strong>{publicArtifactLabels.archive}</strong>
+                  <small>Latest archived research source snapshot; not operational code.</small><span className="artifact-action">{publicArtifactLabels.openArchive} ↗</span>
                 </a>
               ) : null}
             </div>

@@ -1,3 +1,4 @@
+import { publicArtifactLabels } from "@/data/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArtifactLink } from "@/components/ArtifactLink";
@@ -312,7 +313,7 @@ export default function BeyondAverageAccuracyPage() {
 
               <div className="artifact">
                 <div className="type">Archival record</div>
-                <h3>Release / DOI</h3>
+                <h3>{publicArtifactLabels.archive}</h3>
                 <p>
                   Archived public replication release with persistent DOI.
                 </p>
@@ -321,7 +322,7 @@ export default function BeyondAverageAccuracyPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Open DOI &#8599;
+                  {publicArtifactLabels.openArchive} &#8599;
                 </a>
               </div>
             </div>

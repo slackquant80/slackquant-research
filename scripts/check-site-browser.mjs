@@ -195,6 +195,12 @@ async function run(){
       result.checks.push('STRATEGY_CARD_PAPER_AND_CLOCK_PARITY');
     }
     if(route==='/research/'){
+      const artifacts=await c.eval(`(()=>[...document.querySelectorAll('.research-card')].flatMap(card=>[...card.querySelectorAll('.card-artifact-links a')].map(a=>({label:a.innerText.trim(),href:a.href,target:a.target}))))()`);
+      const archives=artifacts.filter(a=>a.href.includes('zenodo.org/')||a.href.includes('doi.org/10.5281/zenodo.'));
+      need(archives.length===6&&archives.every(a=>a.label==='Zenodo Archive ↗'&&a.target==='_blank'),'RESEARCH_ARCHIVE_LABEL_PARITY_'+JSON.stringify(archives));
+      const dashboards=artifacts.filter(a=>new URL(a.href).pathname.includes('/dashboard/')||new URL(a.href).pathname.startsWith('/dashboards/'));
+      need(dashboards.length===4&&dashboards.every(a=>a.label==='Open Dashboard ↗'&&a.target==='_blank'),'RESEARCH_DASHBOARD_LABEL_PARITY_'+JSON.stringify(dashboards));
+      result.checks.push('RESEARCH_ARTIFACT_LABEL_PARITY');
       need(s.links.some(x=>x.includes('/research/momentum-market-regularity/')),'MOMENTUM_FOUNDATION_INDEX_LINK_MISSING');
       for(const p of ['/research/tfaa/','/research/mvar/','/research/equity-alpha/','/research/adaa/'])need(s.links.some(x=>new URL(x).pathname===p),'CURRENT_RESEARCH_ROUTE_MISSING_'+p);
     }
@@ -247,6 +253,11 @@ async function run(){
     if(route==='/research/equity-alpha/')need(s.h1.includes('Global Equity Alpha')&&s.links.some(x=>x.includes('abstract_id=7622538')),'EQUITY_REVISED_PAPER_IDENTITY');
     if(route==='/research/adaa/')for(const p of ['/research/tfaa/','/research/mvar/','/systems/adaa/'])need(s.links.some(x=>new URL(x).pathname===p),'ADAA_RESEARCH_LINK_MISSING_'+p);
     if(researchDetailRoutes.includes(route)){
+      if(['/research/adaa/','/research/momentum-market-regularity/','/research/beyond-average-accuracy/','/research/protection-patience/','/research/price-macro-decision/','/research/second-opinion-portfolio/'].includes(route)){
+        const archives=await c.eval(`(()=>[...document.querySelectorAll('.repro-links .artifact')].filter(e=>[...e.querySelectorAll('a[href]')].some(a=>a.href.includes('zenodo.org/')||a.href.includes('doi.org/10.5281/zenodo.'))).map(e=>({title:e.querySelector('h3')?.innerText,action:e.querySelector('a')?.innerText.trim()})))()`);
+        need(archives.length===1&&archives[0].title==='Zenodo Archive'&&archives[0].action==='Open Zenodo ↗','RESEARCH_DETAIL_ARCHIVE_LABEL_PARITY_'+JSON.stringify(archives));
+        result.checks.push('RESEARCH_DETAIL_ARCHIVE_LABEL_PARITY');
+      }
       if(route==='/research/momentum-market-regularity/'){
         // Publication exhibits are below the fold and intentionally loading="lazy".
         // Scroll each into view and decode before asserting a real image load.
