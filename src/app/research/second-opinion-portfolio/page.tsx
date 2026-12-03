@@ -1,3 +1,4 @@
+import { publicArtifactLabels } from "@/data/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -260,10 +261,10 @@ export default function SecondOpinionPortfolioPage() {
 
               <div className="artifact">
                 <div className="type">Archival record</div>
-                <h3>Replication DOI</h3>
-                <p>Immutable Zenodo archive for the public replication release.</p>
+                <h3>{publicArtifactLabels.archive}</h3>
+                <p>Archived public replication release (DOI: 10.5281/zenodo.23448501).</p>
                 <a href={item.links.archivalRelease} target="_blank" rel="noopener noreferrer">
-                  10.5281/zenodo.23448501 &#8599;
+                  {publicArtifactLabels.openArchive} &#8599;
                 </a>
               </div>
             </div>

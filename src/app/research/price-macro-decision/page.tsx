@@ -1,3 +1,4 @@
+import { publicArtifactLabels } from "@/data/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CitationBox } from "@/components/CitationBox";
@@ -238,10 +239,10 @@ export default function PriceMacroDecisionPage() {
 
               <div className="artifact">
                 <div className="type">Archival record</div>
-                <h3>Zenodo Archive (Earlier Version)</h3>
-                <p>Prior archived replication version. No verified v1.2 Zenodo DOI is claimed here.</p>
+                <h3>{publicArtifactLabels.archive}</h3>
+                <p>Earlier replication archive (DOI: 10.5281/zenodo.22069742). The v1.2 package is available separately on GitHub.</p>
                 <a href={item.links.archivalRelease} target="_blank" rel="noopener noreferrer">
-                  10.5281/zenodo.22069742 &#8599;
+                  {publicArtifactLabels.openArchive} &#8599;
                 </a>
               </div>
             </div>

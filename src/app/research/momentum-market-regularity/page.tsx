@@ -1,3 +1,4 @@
+import { publicArtifactLabels } from "@/data/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CitationBox } from "@/components/CitationBox";
@@ -227,7 +228,7 @@ export default function MomentumMarketRegularityPage() {
               </div>
               <div className="artifact">
                 <div className="type">Archival record</div>
-                <h3>Zenodo Software Archive v1.0.3</h3>
+                <h3>{publicArtifactLabels.archive}</h3>
                 <p>
                   The published software archive preserves the v1.0.3
                   replication source, figures, and provenance records.
@@ -236,7 +237,7 @@ export default function MomentumMarketRegularityPage() {
                   publication on SSRN.
                 </p>
                 <a href={item.links.archivalRelease} target="_blank" rel="noopener noreferrer">
-                  Open Zenodo v1.0.3 &#8599;
+                  {publicArtifactLabels.openArchive} &#8599;
                 </a>
               </div>
             </div>

@@ -17,3 +17,10 @@ export const site = {
   },
   github: "https://github.com/slackquant80",
 } as const;
+
+// Reader-facing labels for public artifacts, independent of project or release version.
+export const publicArtifactLabels = {
+  archive: "Zenodo Archive",
+  openArchive: "Open Zenodo",
+  openDashboard: "Open Dashboard",
+} as const;

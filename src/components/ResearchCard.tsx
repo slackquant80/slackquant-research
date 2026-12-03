@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { publicArtifactLabels } from "@/data/site";
 import type { ResearchItem } from "@/data/types";
 import { canonicalStrategyRoute, getRelatedSystem } from "@/data/systems";
 
@@ -7,7 +8,7 @@ export function ResearchCard({ item }: { item: ResearchItem }) {
   return (
     <article className="research-card">
       <div className="card-kicker-row">
-        <div className="kicker">{item.slug === "adaa" ? "ADAA · " : ""}{item.streamLabel}</div>
+        <div className="kicker">{item.streamLabel}</div>
         {item.investmentTrackLabel ? (
           <span className="track-chip">{item.investmentTrackLabel}</span>
         ) : null}
@@ -40,14 +41,14 @@ export function ResearchCard({ item }: { item: ResearchItem }) {
             </a>
           ) : null}
           {item.links.operationalDashboard ? (
-            <a href={item.links.operationalDashboard} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app="true">Current Model Dashboard ↗</a>
+            <a href={item.links.operationalDashboard} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app="true">{publicArtifactLabels.openDashboard} ↗</a>
           ) : null}
           {related ? (
             <Link href={canonicalStrategyRoute(`/systems/${related.slug}/`)}>View System →</Link>
           ) : null}
           {item.links.archivalRelease ? (
             <a href={item.links.archivalRelease} target="_blank" rel="noopener noreferrer">
-              {item.slug === "adaa" ? "Zenodo Archive ↗" : "Archival DOI ↗"}
+              {publicArtifactLabels.archive} ↗
             </a>
           ) : null}
         </div>
