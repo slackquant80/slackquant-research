@@ -106,6 +106,7 @@ export default function AdaaPage() {
               <div className="metric"><div className="value">11.81%</div><div className="label">Illustrative seven-rule annualized return</div></div>
               <div className="metric"><div className="value">−13.71%</div><div className="label">Illustrative seven-rule daily maximum drawdown</div></div>
             </div>
+            <p className="body-copy">The HAA–TFAA comparison illustrates why the study examines both allocations and returns. A monthly return correlation of 0.91 coexists with a mean target distance of 20.27%. The two measures describe different aspects of strategy behavior: realized co-movement and differences in portfolio decisions. Neither alone establishes the value of combining the strategies.</p>
             <p>
               Omitting MVAR lowers annualized return to 10.91% and reduces drawdown depth to 12.97%. At matched estimated risk, forecast-ranked selection improves annualized return by 0.14–0.19 percentage points against twelve-month momentum and 0.24–0.33 points against multiple-horizon momentum, but deepens drawdowns. The family-conditioned momentum control outperforms MVAR on both measures, but uses MVAR's own family allocations. The comparison illustrates trade-offs, not an independent out-of-sample advantage.
             </p>

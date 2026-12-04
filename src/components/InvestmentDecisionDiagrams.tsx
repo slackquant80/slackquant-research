@@ -22,7 +22,7 @@ export function StrategyDecisionDiagram({ kind, historical = false }: { kind: "m
       <div style={columns}><Node title="Supervised forecasting">Ridge · Elastic Net · XGBoost</Node><Node title="Time-series foundation model">Chronos-2 · zero-shot inference</Node></div>
       <Down /><Node title="Cross-asset ranks">Convert forecasts into comparable relative rankings.</Node>
       <Down /><Node title="Rank consensus">Combine the forecasting views into a single ordering.</Node>
-      <Down /><Node title="Monthly portfolio">{historical ? "Select the Top-4 assets with equal target weights in the study." : "Select assets according to the combined ranking."}</Node>
+      <Down /><Node title="Monthly portfolio">{historical ? "Select the four highest-ranked assets with equal target weights in the study." : "Select the four highest-ranked ETFs, each with a 25% target weight."}</Node>
     </>}
     <p style={{ marginTop: 12, fontSize: "0.85rem" }}>{historical ? "This diagram describes the study design, not a later portfolio implementation." : "The strategy forms a target at the monthly decision point; market returns determine subsequent weight drift."}</p>
   </figure>;

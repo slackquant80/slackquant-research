@@ -111,7 +111,7 @@ export default function F2rSystemPage() {
               <div className="system-role-card">
                 <div className="kicker">02 · Rank</div>
                 <h3>Normalize forecasts through rank consensus</h3>
-                <p>Heterogeneous outputs are translated into a comparable cross-asset ordering rather than mixed as raw forecast scales or used directly as portfolio weights.</p>
+                <p>Rank each model’s forecasts across the eligible ETFs before combining them. Ranking makes the outputs comparable without requiring their predicted return magnitudes to be on the same scale.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">03 · Allocate</div>
@@ -119,6 +119,7 @@ export default function F2rSystemPage() {
                 <p>The four highest-ranked ETFs receive equal 25% target weights. Signals use completed month-end data, with the new target effective at the next trading-day close and 10 basis points charged per dollar bought or sold.</p>
               </div>
             </div>
+            <p className="body-copy">Rank combination emphasizes relative opportunities rather than the size of a predicted return. The trade-off is that information about forecast magnitudes is discarded. Distinct model architectures may yield complementary rankings, but their shared price inputs can also lead to correlated errors.</p>
             <div className="evidence-note">
               <strong>Public disclosure names the forecasting technologies and the decision architecture.</strong> Exact feature horizons,
               the exact estimation settings and forecast-combination weights are not disclosed.
