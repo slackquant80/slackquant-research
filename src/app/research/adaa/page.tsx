@@ -256,16 +256,8 @@ export default function AdaaPage() {
           <section className="prose-section" id="dashboards">
             <h2>Research and Implementation</h2>
             <p>
-              This page is the Investment Research record aligned with the cited paper. The separate
-              <Link href="/systems/adaa/"> ADAA System page</Link> explains the combined portfolio and the complementary roles of <Link href="/systems/tfaa/">TFAA</Link> and <Link href="/systems/mvar/">MVAR</Link>, and links
-              back to this versioned research evidence.
+              The <Link href="/systems/adaa/">ADAA System</Link> describes the current portfolio and the roles of <Link href="/systems/tfaa/">TFAA</Link> and <Link href="/systems/mvar/">MVAR</Link>. The historical findings on this research page remain tied to the original study or the November 2026 extension, as labeled.
             </p>
-
-            <div className="boundary-note">
-              <b>Research vs. operational system:</b> the findings on this page remain tied to
-              the November 2026 revision and explicitly labeled original-study evidence. The current seven-strategy implementation and its validated data are updated independently of the paper.
-              <Link href="/systems/adaa/"> Open the ADAA System →</Link>
-            </div>
 
             <div className="dual">
               <div className="dual-card">
@@ -295,10 +287,6 @@ export default function AdaaPage() {
               </div>
             </div>
 
-            <div className="boundary-note">
-              <b>Version note:</b> research results on this page correspond to
-              the original study or the November 2026 extension as labeled; operational releases may change independently.
-            </div>
           </section>
 
           <section className="prose-section" id="citation">
