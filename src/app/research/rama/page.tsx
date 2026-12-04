@@ -78,9 +78,9 @@ export default function RamaResearchPage() {
         </aside>
         <article>
           <section className="prose-section" id="overview"><h2>Overview</h2>
-            <p className="body-copy">The evidence below describes a historical strategy study; standalone model performance and the strategy's role in ADAA are presented separately on the system page.</p>
             <p className="lede">TFAA combines a canary-based market exposure decision with relative momentum selection and constrained minimum-variance portfolio construction. It asks whether risk-based sizing can reduce realized portfolio risk while preserving much of the return earned by momentum selection.</p>
             <p className="body-copy">The historical study compares TFAA with an otherwise identical equal-weight rule, other matched sizing controls and established tactical allocation strategies. The main question is whether smaller drawdowns justify the additional turnover and potential return shortfall.</p>
+            <p className="body-copy">The evidence below describes a historical strategy study; standalone model performance and the strategy's role in ADAA are presented separately on the system page.</p>
             <div className="metrics">{[["215","Holding months"],["9.44%","Net CAGR"],["−12.58%","Daily maximum drawdown"],["0.75","Calmar ratio"]].map(([v,l]) => <div className="metric" key={l}><div className="value">{v}</div><div className="label">{l}</div></div>)}</div>
           </section>
           <section className="prose-section" id="question"><h2>Research Question</h2><div className="question">{item.researchQuestion}</div>
