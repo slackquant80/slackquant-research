@@ -130,7 +130,7 @@ export default function EquityAlphaSystemPage() {
               Monthly targets are formed at month-end and implemented in the model at the next trading-day close, with 10 basis points charged per dollar bought or sold on the consolidated portfolio. Completed history is distinct from open-month performance. A new target is not an executed holding before its execution close; current MTD is reported only when the relevant valuation is available.
             </p>
             <div className="equity-alpha-clock-grid">
-              <div><span>Completed performance</span><strong>Closed daily history</strong><small>Realized daily path used for performance statistics.</small></div>
+              <div><span>Completed performance</span><strong>Closed daily history</strong><small>Completed model returns used for performance statistics.</small></div>
               <div><span>Official portfolio</span><strong>Current holding month</strong><small>Signal and holding month are shown explicitly.</small></div>
               <div><span>Current MTD / YTD</span><strong>Latest available closes</strong><small>Returns use the latest available market closes. MTD starts at the preceding calendar month-end close; YTD starts at the preceding year-end close. Unavailable valuations are not zero returns.</small></div>
               <div><span>Preview</span><strong>Not executed</strong><small>Proposed next-period targets, separate from executed holdings.</small></div>
@@ -237,12 +237,9 @@ export default function EquityAlphaSystemPage() {
 
           <section className="prose-section" id="public">
             <div className="kicker">Dashboard</div>
-            <h2>A public operating view of the unified portfolio</h2>
+            <h2>Portfolio dashboard and historical data</h2>
             <p className="body-copy">
               The live dashboard shows Official and Preview portfolios, ETF target weights, investment-exposure groupings, current MTD/YTD, completed daily performance, ACWI-relative risk, portfolio history, and ML-layer diagnostics. A full-history workbook provides the completed daily and monthly record together with the unified target-weight history.
-            </p>
-            <p className="body-copy">
-              The public view is designed to explain portfolio construction, operating state, and portfolio-level evidence; proprietary implementation details are not published.
             </p>
 
           </section>
