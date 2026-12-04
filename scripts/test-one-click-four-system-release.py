@@ -624,6 +624,30 @@ class ReleaseSafety(unittest.TestCase):
         self.assertEqual(diff,{})
         self.assertEqual(reviews,[])
 
+    def test_equity_old_intake_cannot_revert_approved_reader(self):
+        overlay=mod.EQUITY_OVERLAY
+        holdings=mod.EQUITY+"assets/holdings-view.js"
+        styles=mod.EQUITY+"assets/styles.css"
+        legacy={holdings:"2bb4eb12f865e3edf32f56bacd76404c64e2dd82",
+                styles:"51d0a4d7e811cb7ff19adb4c21bcbcc4eb857321"}
+        admitted={holdings:"70ff25d26e880a1da87421c4dd725a132fb97491",
+                  styles:"7e6d38ba40f31c4f80d9ba816f2a799b77ca9a88"}
+        pr={"state":"open","number":227,"base":{"ref":"main","sha":"a"*40},
+            "head":{"sha":"b"*40},"user":{"login":"github-actions[bot]"},
+            "body":"Exact source prerelease: x. ZIP SHA256: "+"c"*64}
+        current={overlay:"d"*40,**admitted}
+        paths=[{"filename":p,"status":"modified"} for p in (overlay,holdings,styles)]
+        for reader,expected in ((legacy,{}),
+                                ({holdings:"1"*40,styles:"2"*40},
+                                 {holdings:"1"*40,styles:"2"*40})):
+            with patch.object(mod,"gh",return_value=paths),\
+                 patch.object(mod,"tree",side_effect=[
+                    {overlay:"e"*40,**reader},current]),\
+                 patch.object(mod,"_market_clock_from_blob",
+                              side_effect=["2026-12-03","2026-12-03"]):
+                result=mod._review_public_snapshot("equity",pr,current)
+            self.assertEqual(result["delta"],{overlay:"e"*40,**expected})
+
     def test_superseded_equity_review_does_not_block_new_clock(self):
         overlay=mod.EQUITY_OVERLAY
         item={"number":85,"title":"Review Equity Alpha seven-file hosted candidate: old"}
