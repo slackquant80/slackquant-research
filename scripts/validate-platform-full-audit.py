@@ -491,7 +491,7 @@ def main() -> int:
     )
     need(
         "src/app/research/price-macro-decision/page.tsx",
-        'relatedSystem={{ href: "/systems/mvar/", label: "Related MVAR System" }}',
+        'relatedSystem={{ href: "/systems/mvar/", label: "View System" }}',
     )
     need(
         "src/app/research/second-opinion-portfolio/page.tsx",
