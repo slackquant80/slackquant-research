@@ -33,6 +33,8 @@ PUBLIC_FILES = {
     "equity_live": "dashboards/equity-alpha/data/live_overlay.js",
     "equity_history": "dashboards/equity-alpha/data/dashboard_data.js",
     "equity_ui": "dashboards/equity-alpha/assets/app.js",
+    "equity_holdings_reader": "dashboards/equity-alpha/assets/holdings-view.js",
+    "equity_reader_styles": "dashboards/equity-alpha/assets/styles.css",
 }
 
 
@@ -86,7 +88,17 @@ def parity_fetch(path: str, expected: bytes, version: str) -> bytes:
     raise RuntimeError(why)
 
 
+def check_equity_reader(raw: dict[str, bytes]) -> None:
+    # These two approved reader properties previously regressed during release.
+    require(b"IYE:'U.S. Energy Sector'" in raw["equity_holdings_reader"],
+            "EQUITY_IYE_EXPOSURE_LABEL_HOLD")
+    require(b"--ea-section-gap:" in raw["equity_reader_styles"] and
+            b".page>.section{margin-top:var(--ea-section-gap)}" in raw["equity_reader_styles"],
+            "EQUITY_READER_SECTION_SPACING_HOLD")
+
+
 def audit(raw: dict[str, bytes], source_f2r: bytes) -> dict:
+    check_equity_reader(raw)
     pds = json_object(raw["pds"])
     adaa = js_object(raw["adaa"], "ADAA_SNAPSHOT")
     ae = json_object(raw["adaa_evidence"])
@@ -197,6 +209,8 @@ def main() -> int:
             raise AssertionError("binding mismatch accepted")
         except RuntimeError:
             pass
+        check_equity_reader({name: (args.root / "public" / PUBLIC_FILES[name]).read_bytes()
+                             for name in ("equity_holdings_reader", "equity_reader_styles")})
         print("PASS_PUBLIC_POSTDEPLOY_AUDIT_OFFLINE_TEST")
         return 0
     raw: dict[str, bytes] = {}
