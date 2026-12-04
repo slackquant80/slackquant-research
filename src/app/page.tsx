@@ -238,9 +238,6 @@ export default function HomePage() {
         <div className="shell">
           <div className="section-head">
             <div className="section-title">Methods &amp; Experiments</div>
-            <a className="section-link" href={methodsRootHref}>
-              Explore Quantitative Methods &#8594;
-            </a>
           </div>
           <div className="grid-2">
             <article className="stream">
