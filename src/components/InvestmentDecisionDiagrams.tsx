@@ -32,7 +32,7 @@ export function AllocationFrameworkContext({ kind, integrated, historical = fals
     <div className="kicker">Portfolio perspective</div><h3>Beyond a single strategy</h3>
     <p>{kind === "momentum" ? "Momentum and risk-based sizing offer a distinct approach to asset allocation." : "Forecast-ranked allocation offers a different perspective from rule-based momentum and persistent allocation."} No single approach can be expected to work best in every market environment.</p>
     <p>{historical ? "The standalone research can inform a broader portfolio architecture; the results on this page do not measure contributions to the current ADAA portfolio." : integrated ? "Within ADAA, these decisions are combined with complementary allocation strategies in pursuit of competitive long-term returns and disciplined risk management. Their value depends on their effect on the combined portfolio, not simply on how different they are." : "ADAA provides a framework for combining complementary allocation decisions. The ADAA System page describes its current implementation."}</p>
-    <div className="actions"><Link className="btn soft" href="/systems/adaa/">Explore ADAA</Link><Link className="btn soft" href="/research/adaa/">Decision Diversification Research</Link></div>
+    <div className="actions"><Link className="btn soft" href="/systems/adaa/">View System</Link><Link className="btn soft" href="/research/adaa/">Decision Diversification Research</Link></div>
   </aside>;
 }
 export function DecisionDiversificationDiagram() {

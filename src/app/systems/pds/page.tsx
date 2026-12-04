@@ -280,21 +280,20 @@ export default function PdsSystemPage() {
               <div className="dual-card">
                 <div className="kicker">Portfolio Architecture</div>
                 <h3>ADAA</h3>
-                {integrated ? <p>The integrated USD Core combines seven complementary allocation strategies. The ADAA page describes each constituent and its investment role.</p> : null}
-                <p>A portfolio allocation framework built around Decision Diversification, with a current multi-asset implementation combining complementary decision horizons, opportunity views, defensive responses, and persistence.</p>
-                <Link className="btn soft" href="/systems/adaa/">View ADAA</Link>
+                <p>{integrated ? "Seven complementary allocation strategies form the USD Core, diversifying decision horizons, asset selection, defensive responses and portfolio persistence." : "A multi-asset allocation framework that diversifies decision horizons, asset selection, defensive responses and portfolio persistence."}</p>
+                <Link className="btn soft" href="/systems/adaa/">View System</Link>
               </div>
               <div className="dual-card">
                 <div className="kicker">{integrated ? "Independent Strategy Research" : "Portfolio Strategy System"}</div>
                 <h3>Multi-View Asset Rotation (MVAR)</h3>
                 <p>A cross-asset forecasting system combining conventional supervised machine learning with Chronos-2 pretrained time-series forecasting before rank-based portfolio formation.</p>
-                <Link className="btn soft" href="/systems/mvar/">View MVAR</Link>
+                <Link className="btn soft" href="/systems/mvar/">View System</Link>
               </div>
               <div className="dual-card">
                 <div className="kicker">Independent Strategy Research</div>
                 <h3>TFAA</h3>
                 <p>Threefold Asset Allocation combines momentum-based selection with constrained minimum-variance portfolio sizing.</p>
-                <Link className="btn soft" href="/systems/tfaa/">View TFAA</Link>
+                <Link className="btn soft" href="/systems/tfaa/">View System</Link>
               </div>
             </div>
           </section>

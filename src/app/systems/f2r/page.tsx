@@ -93,7 +93,7 @@ export default function F2rSystemPage() {
               <div className="metric"><div className="value">Monthly</div><div className="label">Decision cycle</div></div>
             </div>
             <div className="system-operating-list f2r-pds-relationship">
-              <div><strong>Relationship to ADAA and PDS.</strong>{integrated ? <span> Within <Link href="/systems/adaa/">ADAA</Link>, MVAR complements momentum-based selection in pursuit of additional return; it is not a separate downside hedge. Its role is judged by the combined portfolio's return and risk, not just its standalone performance. Explore <Link href="/systems/adaa/">the integrated allocation and complementary strategies</Link>; <Link href="/systems/pds/">PDS</Link> manages portfolio-level risk and currency implementation.</span> : <span> MVAR is an independent investment strategy included in the current Core of <Link href="/systems/pds/">PDS</Link>. PDS manages the combined portfolio without changing MVAR's investment rules.</span>}</div>
+              <div><strong>Relationship to ADAA and PDS.</strong>{integrated ? <span> Within <Link href="/systems/adaa/">ADAA</Link>, MVAR complements momentum-based selection in pursuit of additional return; it is not a separate downside hedge. Its role is judged by the combined portfolio's return and risk, not just its standalone performance. <Link href="/systems/pds/">PDS</Link> manages portfolio-level risk and currency exposure.</span> : <span> MVAR is an independent investment strategy included in the current Core of <Link href="/systems/pds/">PDS</Link>. PDS manages the combined portfolio without changing MVAR's investment rules.</span>}</div>
             </div>
           </section>
 
