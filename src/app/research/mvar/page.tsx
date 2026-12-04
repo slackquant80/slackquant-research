@@ -85,7 +85,7 @@ export default function MvarResearchPage() {
           <p className="body-copy">The strategy has no separate defensive market-timing rule. Its return-seeking contribution must be evaluated at the combined portfolio level, rather than interpreted as a downside hedge.</p>
           <AllocationFrameworkContext kind="forecast" historical />
         </section>
-        <section className="prose-section" id="implementation"><h2>Research &amp; Implementation</h2>
+        <section className="prose-section" id="implementation"><h2>Research and Implementation</h2>
           <p className="body-copy">The fixed historical evidence above is distinct from the current model portfolio, target decisions and performance reported on the system dashboard. The separate model-adoption study evaluates forecasting technology rather than standalone strategy selection. Exact forecasting settings and proprietary implementation are not publicly distributed.</p>
           <div className="repro-links documentation-artifacts">
             <Link className="artifact" href="/systems/mvar/"><span className="artifact-kicker">RELATED SYSTEM</span><strong>Multi-View Asset Rotation (MVAR)</strong><small>Investment rules, standalone model performance and the strategy’s role in ADAA.</small><span className="artifact-action">View System →</span></Link>

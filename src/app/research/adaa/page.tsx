@@ -58,12 +58,12 @@ export default function AdaaPage() {
               in decision behavior and to evaluate whether combining those
               differences can reduce dependence on a single rule.
             </p>
-            <div className="system-role-grid">
+            <div className="system-role-grid research-architecture-cards">
               <div className="system-role-card">
                 <div className="kicker">Foundation Research</div>
                 <h3>ADAA · Portfolio architecture</h3>
                 <p>Decision diversification, robust allocation across complementary strategies, and disciplined systematic responses under strategy uncertainty.</p>
-                <Link className="btn soft" href="/systems/adaa/">Explore the ADAA System</Link>
+                <Link className="btn soft" href="/systems/adaa/">View System</Link>
               </div>
               <div className="system-role-card">
                 <div className="kicker">Strategy Research</div>
@@ -74,7 +74,7 @@ export default function AdaaPage() {
                 <div className="kicker">Portfolio operation</div>
                 <h3>PDS · Portfolio Decision System</h3>
                 <p>Portfolio-level monitoring, Adaptive risk control and currency management are separate from the allocation-framework research.</p>
-                <Link className="btn soft" href="/systems/pds/">View PDS</Link>
+                <Link className="btn soft" href="/systems/pds/">View System</Link>
               </div>
             </div>
           </section>
@@ -113,7 +113,7 @@ export default function AdaaPage() {
             <div className="evidence-note">
               Source: November 2026 working-paper revision, Section 10 and Tables 3A–3C. The illustrative portfolio uses 25% LAA and equal tactical weights; it is not the current operational allocation. The original-study archive does not cover this extension.
             </div>
-            <p><a href={item.links.replication} target="_blank" rel="noopener noreferrer">Download extension evidence</a> · <Link href="/research/tfaa/">Read TFAA</Link> · <Link href="/research/mvar/">Read MVAR</Link> · <Link href="/systems/adaa/">Current ADAA system</Link></p>
+            <p><a href={item.links.replication} target="_blank" rel="noopener noreferrer">Download extension evidence ↗</a> · <Link href="/research/tfaa/">Read TFAA</Link> · <Link href="/research/mvar/">Read MVAR</Link> · <Link href="/systems/adaa/">Current ADAA system</Link></p>
           </section>
 
           <section className="prose-section" id="evidence">
