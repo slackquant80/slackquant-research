@@ -208,9 +208,7 @@ export default function PdsSystemPage() {
             </div>
 
             <div className="boundary-note">
-              <b>Public dashboard:</b> the PDS dashboard shows the current decision, Adaptive state, Preview, portfolio detail,
-              performance, and Dynamic FX monitoring. The portfolio targets and performance are presented together for
-              investment monitoring.
+              <b>Portfolio monitoring:</b> the PDS dashboard shows the current decision, Adaptive risk budget, Preview, holdings, performance and currency exposure.
             </div>
             <div className="kicker pds-inline-kicker">Three operating layers</div>
             <h2>PDS Core, Adaptive Risk Control, and Dynamic FX</h2>
@@ -238,8 +236,6 @@ export default function PdsSystemPage() {
             </div>
             <div className="evidence-note">
               {integrated ? "The frozen controller was trained under the previous Core definition and is applied to the integrated Core without automatic retraining. Historical prior-parent results are therefore not a current-Core Adaptive track record." : "The frozen controller is operating under the previous portfolio definition. Applying it to the revised integrated Core requires a separate transfer assessment; the earlier Adaptive results do not establish a track record for the revised portfolio."}
-              Current Adaptive state and risk budget remain visible in the public dashboard; low-level controller settings,
-              seeds, and model artifacts remain internal.
             </div>
           </section>
 
@@ -258,9 +254,7 @@ export default function PdsSystemPage() {
             <div className="kicker pds-inline-kicker">Research review & portfolio admission</div>
             <h2>Research quality and portfolio usefulness are evaluated separately</h2>
             <p className="body-copy">
-              PDS keeps research review separate from portfolio admission. A strategy can be well specified as research yet add
-              little incremental portfolio value, while a useful portfolio role does not change the status of a failed or
-              inconclusive research result. Admission therefore depends on both research quality and the role the strategy adds to the portfolio.
+              A strategy's research evidence and its incremental contribution to the portfolio are assessed separately. A credible standalone result does not necessarily improve a diversified portfolio.
             </p>
             <div className="dual pds-gate-dual">
               <div className="dual-card">
@@ -373,28 +367,8 @@ export default function PdsSystemPage() {
               <div><strong>Portfolio responsibilities.</strong><span>{integrated ? " ADAA supplies the integrated Core; independent strategy research and portfolio-level risk and FX controls retain distinct responsibilities." : " ADAA and MVAR retain distinct investment rules; PDS combines their allocations."}</span></div>
               <div><strong>Historical comparison.</strong><span> Compare portfolios over identical dates when evaluating relative risk and return. Longer individual histories are reported separately.</span></div>
             </div>
-            <div className="kicker pds-inline-kicker">Scope and interpretation</div>
-            <h2>What the dashboard represents</h2>
-            <div className="system-boundary-grid">
-              <div className="system-boundary-card allowed">
-                <h3>Model portfolio information</h3>
-                <ul>
-                  <li>Portfolio structure and constituent strategy roles</li>
-                  <li>Current PDS Core, Adaptive, Preview, Portfolio, Performance, and Dynamic FX operating views</li>
-                  <li>Current decision clock and detailed portfolio targets through the PDS dashboard</li>
-                  <li>Historical performance views with support periods and evidence boundaries stated explicitly</li>
-                </ul>
-              </div>
-              <div className="system-boundary-card prohibited">
-                <h3>Interpretation limits</h3>
-                <ul>
-                  <li>Preview is indicative until the next target is established and effective</li>
-                  <li>KRW currency-managed results are costed spot-sensitivity proxies, not actual forward or NDF returns</li>
-                </ul>
-              </div>
-            </div>
             <div className="evidence-note">
-              The PDS dashboard provides detailed portfolio targets, Preview, Dynamic FX and performance diagnostics.
+              <strong>Currency return convention.</strong> KRW currency-managed returns are costed spot-sensitivity proxies, not actual forward or NDF returns. Preview targets remain provisional until finalized and effective.
             </div>
           </section>
 
