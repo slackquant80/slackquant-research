@@ -140,7 +140,6 @@ export default function PdsSystemPage() {
             <span>Core allocation · {providerLabel}</span>
             <span>{canonicalWording.pds.adaptiveRiskMeta}</span>
           </div>
-          {integrated ? <p className="body-copy">Portfolio targets and performance follow the stated execution convention.</p> : null}
           <div className="actions">
             <Link
               className="btn primary"
