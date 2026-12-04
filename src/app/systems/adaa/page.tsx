@@ -152,8 +152,7 @@ export default function AdaaSystemPage() {
               </div>
             </div>
             <div className="evidence-note">
-              The portfolio is built around complementary investment decisions. The seven-strategy design is described below;
-              the research page documents the underlying design and historical evidence.
+              The constituent strategies and their distinct investment roles are described below.
             </div>
             <div className="system-operating-list adaa-pds-relationship">
               <div><strong>Relationship to PDS.</strong><span>{integrated ? " ADAA determines the USD Core allocation for the " : " ADAA is a systematic asset-allocation strategy used within the "}</span><Link href="/systems/pds/">Portfolio Decision System</Link><span>{integrated ? ". PDS applies Adaptive risk control and currency management to the ADAA portfolio." : ". The PDS overview describes how ADAA is used in the current portfolio."}</span></div>
@@ -254,8 +253,6 @@ export default function AdaaSystemPage() {
             </div>
             <div className="system-operating-list adaa-evidence-list">
               <div><strong>Published research.</strong><span> The current SSRN paper and public evidence companion are linked below; original-study archives remain available on the research page.</span></div>
-              <div><strong>Live dashboard.</strong><span> Market data are refreshed and the current strategy state is checked before release; the public application displays the prepared result.</span></div>
-              <div><strong>Interpretation.</strong><span> The dashboard reports a rules-based model portfolio. Historical simulations and current model returns do not establish future investment performance.</span></div>
             </div>
             <div className="repro-links documentation-artifacts adaa-artifact-grid compact-artifact-grid">
               {item.links.ssrn ? (
