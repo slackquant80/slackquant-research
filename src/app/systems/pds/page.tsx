@@ -368,7 +368,7 @@ export default function PdsSystemPage() {
               <div><strong>Historical comparison.</strong><span> Compare portfolios over identical dates when evaluating relative risk and return. Longer individual histories are reported separately.</span></div>
             </div>
             <div className="evidence-note">
-              <strong>Currency return convention.</strong> KRW currency-managed returns are costed spot-sensitivity proxies, not actual forward or NDF returns. Preview targets remain provisional until finalized and effective.
+              <strong>Currency return convention.</strong> KRW currency-managed returns are costed spot-sensitivity proxies, not actual forward or NDF returns. Preview estimates are provisional. A finalized target remains separate from effective holdings until its scheduled execution close.
             </div>
           </section>
 
