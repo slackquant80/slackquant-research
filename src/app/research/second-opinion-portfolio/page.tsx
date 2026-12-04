@@ -285,13 +285,13 @@ export default function SecondOpinionPortfolioPage() {
                 <span className="artifact-kicker">RELATED EMPIRICAL RESEARCH</span>
                 <strong>The Decision Value of Price and Macro Information</strong>
                 <small>Information-set evidence under matched multi-asset allocation rules.</small>
-                <span className="artifact-action">View prior research →</span>
+                <span className="artifact-action">View Research →</span>
               </Link>
               <Link className="artifact artifact-primary" href="/systems/mvar/">
                 <span className="artifact-kicker">RELATED SYSTEM</span>
                 <strong>Multi-View Asset Rotation (MVAR)</strong>
                 <small>Current investment approach and portfolio monitoring.</small>
-                <span className="artifact-action">View MVAR System →</span>
+                <span className="artifact-action">View System →</span>
               </Link>
             </div>
           </section>
