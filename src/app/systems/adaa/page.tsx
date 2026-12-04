@@ -140,7 +140,7 @@ export default function AdaaSystemPage() {
               {designComponents.map(c => <div className="system-role-card" key={c.id}>
                 <div className="kicker">{c.origin}</div><h3>{c.id === "RAMA" ? "TFAA · Threefold Asset Allocation" : c.id === "F2R" ? "MVAR · Multi-View Asset Rotation" : c.name === c.id ? c.id : c.name.startsWith(c.id + " ") ? c.name : c.id + " · " + c.name}</h3>
                 <p>{c.role}</p>
-                {c.system_url ? <Link className="btn soft" href={c.id === "RAMA" ? "/systems/tfaa/" : c.id === "F2R" ? "/systems/mvar/" : c.system_url}>System &amp; research</Link> : <Link className="btn soft" href="/research/adaa/">Research lineage</Link>}
+                {c.system_url && <Link className="btn soft" href={c.id === "RAMA" ? "/systems/tfaa/" : c.id === "F2R" ? "/systems/mvar/" : c.system_url}>View System</Link>}
               </div>)}
             </div>
             <div className="boundary-note"><b>Monitoring:</b> {integrated ? "The ADAA dashboard reports aggregate holdings and completed USD returns." : "The current dashboard reports the previous portfolio definition. For the seven-strategy historical comparison, see the revised ADAA research."} MVAR and TFAA have separate performance records; those results should not be interpreted as their contributions to ADAA.</div>
