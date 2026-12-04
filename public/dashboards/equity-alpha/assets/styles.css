@@ -231,3 +231,12 @@ display:flex;align-items:center;justify-content:space-between;padding:15px 24px}
 .selected-spec-row{background:rgba(75,210,165,.07)}
 .selected-spec-row td:first-child{font-weight:700}
 @media(max-width:900px){.compact-tablewrap{overflow-x:auto}.risk-profile-table,.robustness-cost-table,.robustness-blend-table{min-width:660px!important}}
+
+
+/* Preserve the established layout; separate peer cards even when .section is absent. */
+.page{--ea-section-gap:16px}
+.page>.section{margin-top:var(--ea-section-gap)}
+.page>:is(.grid,.panel,.chart,.support-strip,.notice)+:is(.grid,.panel,.chart,.support-strip,.notice){margin-top:var(--ea-section-gap)}
+.page>.grid{gap:14px}
+.page>.grid>.panel,.page>.grid>.chart{margin:0}
+@media(max-width:700px){.page{--ea-section-gap:12px}.page>.grid{gap:12px}}

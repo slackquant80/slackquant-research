@@ -53,7 +53,7 @@ const ETF_EXPOSURE_LABEL={
  VEA:'Developed ex-U.S.', EEM:'Emerging Markets', DXJ:'Japan Equity', EWG:'Germany Equity', EWP:'Spain Equity', EWT:'Taiwan Equity',
  GUNR:'Global Natural Resources', XOP:'U.S. Oil & Gas Exploration & Production', COPX:'Copper Miners', SIL:'Silver Miners', SILJ:'Silver Miners',
  XBI:'Biotechnology', ARKG:'Genomics / Biotechnology', LIT:'Lithium / Battery', PAVE:'Infrastructure', VPU:'Utilities', XLU:'Utilities',
- IHI:'U.S. Medical Devices', XLE:'U.S. Energy Sector', VDE:'U.S. Energy Sector', IYW:'U.S. Technology Sector', SCHD:'U.S. Dividend Equity',
+ IHI:'U.S. Medical Devices', XLE:'U.S. Energy Sector', VDE:'U.S. Energy Sector', IYE:'U.S. Energy Sector', IYW:'U.S. Technology Sector', SCHD:'U.S. Dividend Equity',
  FDN:'Internet', MTUM:'U.S. Momentum Factor', GSLC:'U.S. Large-Cap Multi-Factor', SCHV:'U.S. Large-Cap Value', SPHQ:'U.S. Large-Cap Quality'
 };
 function modelRows(rows){
