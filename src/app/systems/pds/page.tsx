@@ -207,6 +207,9 @@ export default function PdsSystemPage() {
               <div className="metric"><div className="value">{ready && version.integrated ? version.lineage.market_through.slice(0, 7) : state.previewAvailable && state.previewSignal && state.previewHolding ? `${state.previewSignal} → ${state.previewHolding}` : "Unavailable"}</div><div className="label">{ready ? "Target Ready · signal month" : "Preview signal → holding"}</div></div>
             </div>
 
+            <div className="boundary-note">
+              <b>Portfolio monitoring:</b> the PDS dashboard shows the current decision, Adaptive risk budget, Preview, holdings, performance and currency exposure.
+            </div>
             <div className="kicker pds-inline-kicker">Three operating layers</div>
             <h2>PDS Core, Adaptive Risk Control, and Dynamic FX</h2>
             <p className="body-copy">
