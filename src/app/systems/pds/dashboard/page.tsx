@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PdsDashboardPage() {
   // Replaced with the validated canonical-mirror SHA during the governed PDS publish pipeline.
-  const dashboardVersion = "9c3f96803ac0df0f";
+  const dashboardVersion = "f6eba51cfbdb8637";
 
   const version = getPublishedCoreVersion();
   const state = pdsCanonicalSummary;
