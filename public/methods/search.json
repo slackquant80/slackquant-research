@@ -4,154 +4,154 @@
     "href": "40_PORTFOLIO_METHODS/QM029_DYNAMIC_CURRENCY_HEDGING/labs/index.html",
     "title": "QM029 Hands-on Lab: FX Overlay Accounting",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nVerify base-currency return accounting for an unhedged portfolio, apply a stylized partial hedge, and demonstrate why the latest raw FX observation can differ from the latest admissible observation.\n\n\nRun\npython labs/python/qm029_fx_overlay.py\n\n\nWhat to inspect\n\nDoes exact KRW wealth equal (1 + USD return) * (1 + FX return) - 1?\nHow does a partial hedge change the FX contribution?\nWhich FX timestamp is raw and which is admissible after the common-close cap?\nWhy would using the raw-but-inadmissible observation create an information-clock mismatch?\n\n\n\nInterpretation boundary\nThe hedge formula in the lab is stylized and excludes instrument-specific forward pricing details. It is for accounting and timing verification, not a recommendation for any hedge ratio."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nVerify base-currency return accounting for an unhedged portfolio, apply a stylized partial hedge, and demonstrate why the latest raw FX observation can differ from the latest admissible observation.\n\n\nRun\npython labs/python/qm029_fx_overlay.py\n\n\nWhat to inspect\n\nDoes exact KRW wealth equal (1 + USD return) * (1 + FX return) - 1?\nHow does a partial hedge change the FX contribution?\nWhich FX timestamp is raw and which is admissible after the common-close cap?\nWhy would using the raw-but-inadmissible observation create an information-clock mismatch?\n\n\n\nInterpretation boundary\nThe hedge formula in the lab is stylized and excludes instrument-specific forward pricing details. It is for accounting and timing verification, not a recommendation for any hedge ratio."
   },
   {
     "objectID": "60_MACHINE_LEARNING/QM028_RL_ADAPTIVE_RISK_CONTROL/labs/index.html",
     "href": "60_MACHINE_LEARNING/QM028_RL_ADAPTIVE_RISK_CONTROL/labs/index.html",
     "title": "QM028 Hands-on Lab: Adaptive Risk Control",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nUse a small synthetic monthly return sequence to compare a Core portfolio with a bounded adaptive risk-budget overlay. The exercise is intentionally simple: it demonstrates portfolio mapping and reward sensitivity, not a production RL result.\n\n\nRun\npython labs/python/qm028_rl_risk_control.py\n\n\nWhat to inspect\n\nWhich months are mapped to the defensive state?\nHow does a 50% risk budget change return and drawdown relative to Core?\nWhat happens when the turnover penalty is increased?\nWhy is a better outcome on this synthetic path not evidence that the state rule will generalize?\n\n\n\nInterpretation boundary\nThe script uses a predetermined synthetic state sequence. It does not train or validate a deployable policy and makes no empirical market-performance claim."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nUse a small synthetic monthly return sequence to compare a Core portfolio with a bounded adaptive risk-budget overlay. The exercise is intentionally simple: it demonstrates portfolio mapping and reward sensitivity, not a production RL result.\n\n\nRun\npython labs/python/qm028_rl_risk_control.py\n\n\nWhat to inspect\n\nWhich months are mapped to the defensive state?\nHow does a 50% risk budget change return and drawdown relative to Core?\nWhat happens when the turnover penalty is increased?\nWhy is a better outcome on this synthetic path not evidence that the state rule will generalize?\n\n\n\nInterpretation boundary\nThe script uses a predetermined synthetic state sequence. It does not train or validate a deployable policy and makes no empirical market-performance claim."
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM027_CROSS_SECTIONAL_RANKING_TOPK/labs/index.html",
     "href": "40_PORTFOLIO_METHODS/QM027_CROSS_SECTIONAL_RANKING_TOPK/labs/index.html",
     "title": "QM027 Hands-on Lab: Cross-Sectional Ranking and Hold Buffers",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nQM027 · Hands-on Lab\n\n\nObjective\nCompare pure Top-3 selection with an Entry-3 / Hold-5 rule as two assets repeatedly cross the entry boundary.\n\n\nPython\nrank_history = [\n    {\"A\":1,\"B\":2,\"C\":3,\"D\":4,\"E\":5},\n    {\"A\":1,\"B\":2,\"C\":4,\"D\":3,\"E\":5},\n    {\"A\":1,\"B\":2,\"C\":3,\"D\":4,\"E\":5},\n]\n\ndef buffered(ranks, previous, k=3, hold=5):\n    incumbents = sorted([x for x in previous if ranks[x] &lt;= hold], key=ranks.get)\n    selected = incumbents[:k]\n    for x in sorted(ranks, key=ranks.get):\n        if len(selected) == k: break\n        if x not in selected: selected.append(x)\n    return selected\n\nprev = []\nfor t, ranks in enumerate(rank_history, 1):\n    topk = sorted(ranks, key=ranks.get)[:3]\n    buf = buffered(ranks, prev)\n    print(t, \"TopK\", topk, \"Buffered\", buf)\n    prev = buf\n\n\nAudit questions\n\nWhy can the buffered portfolio differ from the current Top-3 even with identical current ranks?\nWhich rule produces more boundary turnover in this example?\nDoes lower turnover prove higher expected return?\nWhat extra historical state is required to reconstruct a hold-buffer portfolio exactly?\n\n\n\nInterpretation boundary\nThe ranks are synthetic. The exercise demonstrates selection path dependence and turnover buffering; it does not imply that Top-\\(K\\) or a particular hold buffer is optimal for expected return.\n\n\nReturn to the article\nBack to QM027"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nQM027 · Hands-on Lab\n\n\nObjective\nCompare pure Top-3 selection with an Entry-3 / Hold-5 rule as two assets repeatedly cross the entry boundary.\n\n\nPython\nrank_history = [\n    {\"A\":1,\"B\":2,\"C\":3,\"D\":4,\"E\":5},\n    {\"A\":1,\"B\":2,\"C\":4,\"D\":3,\"E\":5},\n    {\"A\":1,\"B\":2,\"C\":3,\"D\":4,\"E\":5},\n]\n\ndef buffered(ranks, previous, k=3, hold=5):\n    incumbents = sorted([x for x in previous if ranks[x] &lt;= hold], key=ranks.get)\n    selected = incumbents[:k]\n    for x in sorted(ranks, key=ranks.get):\n        if len(selected) == k: break\n        if x not in selected: selected.append(x)\n    return selected\n\nprev = []\nfor t, ranks in enumerate(rank_history, 1):\n    topk = sorted(ranks, key=ranks.get)[:3]\n    buf = buffered(ranks, prev)\n    print(t, \"TopK\", topk, \"Buffered\", buf)\n    prev = buf\n\n\nAudit questions\n\nWhy can the buffered portfolio differ from the current Top-3 even with identical current ranks?\nWhich rule produces more boundary turnover in this example?\nDoes lower turnover prove higher expected return?\nWhat extra historical state is required to reconstruct a hold-buffer portfolio exactly?\n\n\n\nInterpretation boundary\nThe ranks are synthetic. The exercise demonstrates selection path dependence and turnover buffering; it does not imply that Top-\\(K\\) or a particular hold buffer is optimal for expected return.\n\n\nReturn to the article\nBack to QM027"
   },
   {
     "objectID": "80_DATA_RESEARCH_DESIGN/QM026_POINT_IN_TIME_DYNAMIC_UNIVERSE/labs/index.html",
     "href": "80_DATA_RESEARCH_DESIGN/QM026_POINT_IN_TIME_DYNAMIC_UNIVERSE/labs/index.html",
     "title": "QM026 Hands-on Lab: Point-in-Time Dynamic Universe Construction",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nQM026 · Hands-on Lab\n\n\nObjective\nBuild a synthetic ETF inventory with staggered listing dates and changing liquidity. Compare a current-survivor backfill with a point-in-time universe, then select one representative per exposure.\n\n\nPython\nfrom dataclasses import dataclass\nimport pandas as pd\n\nmaster = pd.DataFrame({\n    \"ticker\": [\"A\", \"B\", \"C\", \"D\"],\n    \"exposure\": [\"Japan\", \"Japan\", \"Brazil\", \"Brazil\"],\n    \"list_date\": pd.to_datetime([\"2018-01-01\", \"2023-01-01\", \"2019-01-01\", \"2025-01-01\"]),\n    \"adv_m\": [25, 40, 18, 35],\n    \"history_days\": [2000, 800, 1700, 300],\n})\n\nsignal_date = pd.Timestamp(\"2024-12-31\")\npt = master[(master.list_date &lt;= signal_date) & (master.history_days &gt;= 504) & (master.adv_m &gt;= 10)]\nrep = (pt.sort_values([\"exposure\", \"adv_m\", \"history_days\"], ascending=[True, False, False])\n          .groupby(\"exposure\", as_index=False).first())\nprint(rep[[\"exposure\", \"ticker\"]])\n\n\nAudit questions\n\nWhich ticker incorrectly enters 2024 if today’s survivor list is backfilled?\nWhich names are market-eligible but fail the history gate?\nIf a newer wrapper becomes the liquidity leader in 2027, from what signal month should the representative switch take effect?\nWould that prospective switch justify rewriting the certified 2024 portfolio history? Why not?\n\n\n\nInterpretation boundary\nThe inventory is synthetic. The exercise demonstrates point-in-time eligibility and representative selection; it does not identify an optimal universe or justify retroactively rewriting certified historical membership.\n\n\nReturn to the article\nBack to QM026"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nQM026 · Hands-on Lab\n\n\nObjective\nBuild a synthetic ETF inventory with staggered listing dates and changing liquidity. Compare a current-survivor backfill with a point-in-time universe, then select one representative per exposure.\n\n\nPython\nfrom dataclasses import dataclass\nimport pandas as pd\n\nmaster = pd.DataFrame({\n    \"ticker\": [\"A\", \"B\", \"C\", \"D\"],\n    \"exposure\": [\"Japan\", \"Japan\", \"Brazil\", \"Brazil\"],\n    \"list_date\": pd.to_datetime([\"2018-01-01\", \"2023-01-01\", \"2019-01-01\", \"2025-01-01\"]),\n    \"adv_m\": [25, 40, 18, 35],\n    \"history_days\": [2000, 800, 1700, 300],\n})\n\nsignal_date = pd.Timestamp(\"2024-12-31\")\npt = master[(master.list_date &lt;= signal_date) & (master.history_days &gt;= 504) & (master.adv_m &gt;= 10)]\nrep = (pt.sort_values([\"exposure\", \"adv_m\", \"history_days\"], ascending=[True, False, False])\n          .groupby(\"exposure\", as_index=False).first())\nprint(rep[[\"exposure\", \"ticker\"]])\n\n\nAudit questions\n\nWhich ticker incorrectly enters 2024 if today’s survivor list is backfilled?\nWhich names are market-eligible but fail the history gate?\nIf a newer wrapper becomes the liquidity leader in 2027, from what signal month should the representative switch take effect?\nWould that prospective switch justify rewriting the certified 2024 portfolio history? Why not?\n\n\n\nInterpretation boundary\nThe inventory is synthetic. The exercise demonstrates point-in-time eligibility and representative selection; it does not identify an optimal universe or justify retroactively rewriting certified historical membership.\n\n\nReturn to the article\nBack to QM026"
   },
   {
     "objectID": "70_AI_FOUNDATION_MODELS/QM025_PRETRAINED_TIME_SERIES_FOUNDATION_MODELS/labs/index.html",
     "href": "70_AI_FOUNDATION_MODELS/QM025_PRETRAINED_TIME_SERIES_FOUNDATION_MODELS/labs/index.html",
     "title": "QM025 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n← Back to Method article\n\nObjective\nUse a two-part lab to separate information admissibility from actual pretrained-model inference.\n\nPart A audits whether context values and future covariates were genuinely available at a simulated historical forecast origin.\nPart B runs real zero-shot inference with Amazon Chronos-2 on a deterministic synthetic monthly series and compares the result with a seasonal-naive baseline.\n\nPart B is a retrospective technology counterfactual, not a historical real-time OOS claim. A current pretrained model is being applied to a toy historical cutoff.\n\n\nPart A — Information-boundary audit\npython labs/python/qm025_tsfm_information_audit.py\nMove the availability date of future_realized_macro to the forecast origin and rerun. Then explain whether that change is a legitimate information assumption or merely a way to make the audit pass.\n\n\nPart B — Actual Chronos-2 zero-shot inference\nThe actual inference script follows the official Chronos dataframe interface: BaseChronosPipeline.from_pretrained(...) followed by predict_df(...). The default model ID is amazon/chronos-2.\nInstall the optional runtime:\npip install -r labs/python/requirements-chronos2.txt\nThen run:\npython labs/python/qm025_chronos2_zero_shot.py\nThe first run may download the pretrained checkpoint (roughly 0.5 GB) if it is not already cached. --device auto uses CUDA when available and otherwise CPU.\nFor a governed experiment, pin a model revision rather than silently following main:\npython labs/python/qm025_chronos2_zero_shot.py --revision &lt;HUGGING_FACE_COMMIT_SHA&gt;\nThe script reports the model ID/revision request, Chronos package version, device, Chronos-2 RMSE/MAE, seasonal-naive RMSE/MAE, and a toy 10–90% interval coverage diagnostic when those quantiles are returned.\n\n\nOffline contract check\nThe project gate does not require network access or a 0.5 GB model download. It validates the inference-data contract with:\npython labs/python/qm025_chronos2_zero_shot.py --check-only\nThis checks context/holdout separation and forecast timestamps without importing or loading Chronos.\n\n\nInterpretation boundary\nOne synthetic holdout cannot establish that Chronos-2 is superior to conventional models. The purpose is to experience the real pretrained inference interface while keeping the epistemic boundary explicit:\n\nactual current-model inference + historical toy inputs ≠ historical live track record.\n\nFor current API details, use the official Chronos repository and the Amazon Chronos-2 model card."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n← Back to Method article\n\nObjective\nUse a two-part lab to separate information admissibility from actual pretrained-model inference.\n\nPart A audits whether context values and future covariates were genuinely available at a simulated historical forecast origin.\nPart B runs real zero-shot inference with Amazon Chronos-2 on a deterministic synthetic monthly series and compares the result with a seasonal-naive baseline.\n\nPart B is a retrospective technology counterfactual, not a historical real-time OOS claim. A current pretrained model is being applied to a toy historical cutoff.\n\n\nPart A — Information-boundary audit\npython labs/python/qm025_tsfm_information_audit.py\nMove the availability date of future_realized_macro to the forecast origin and rerun. Then explain whether that change is a legitimate information assumption or merely a way to make the audit pass.\n\n\nPart B — Actual Chronos-2 zero-shot inference\nThe actual inference script follows the official Chronos dataframe interface: BaseChronosPipeline.from_pretrained(...) followed by predict_df(...). The default model ID is amazon/chronos-2.\nInstall the optional runtime:\npip install -r labs/python/requirements-chronos2.txt\nThen run:\npython labs/python/qm025_chronos2_zero_shot.py\nThe first run may download the pretrained checkpoint (roughly 0.5 GB) if it is not already cached. --device auto uses CUDA when available and otherwise CPU.\nFor a governed experiment, pin a model revision rather than silently following main:\npython labs/python/qm025_chronos2_zero_shot.py --revision &lt;HUGGING_FACE_COMMIT_SHA&gt;\nThe script reports the model ID/revision request, Chronos package version, device, Chronos-2 RMSE/MAE, seasonal-naive RMSE/MAE, and a toy 10–90% interval coverage diagnostic when those quantiles are returned.\n\n\nOffline contract check\nThe project gate does not require network access or a 0.5 GB model download. It validates the inference-data contract with:\npython labs/python/qm025_chronos2_zero_shot.py --check-only\nThis checks context/holdout separation and forecast timestamps without importing or loading Chronos.\n\n\nInterpretation boundary\nOne synthetic holdout cannot establish that Chronos-2 is superior to conventional models. The purpose is to experience the real pretrained inference interface while keeping the epistemic boundary explicit:\n\nactual current-model inference + historical toy inputs ≠ historical live track record.\n\nFor current API details, use the official Chronos repository and the Amazon Chronos-2 model card."
   },
   {
     "objectID": "60_MACHINE_LEARNING/QM024_FORECAST_COMBINATION_MODEL_AVERAGING/labs/index.html",
     "href": "60_MACHINE_LEARNING/QM024_FORECAST_COMBINATION_MODEL_AVERAGING/labs/index.html",
     "title": "QM024 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n← Back to Method article\n\nObjective\nCompare equal-weight forecast averaging with covariance-estimated sum-to-one weights in a controlled forecast-error experiment.\nThe three forecast columns are deliberately constructed as the target plus correlated forecast errors. They are not presented as fitted economic models. This isolates the question QM024 is about: what happens when combination weights are estimated from a finite history of correlated forecast errors?\n\n\nRun\nFrom the QM024 folder:\npython labs/python/qm024_forecast_combination.py\nThen vary the actual estimation window and the shared error component:\npython labs/python/qm024_forecast_combination.py --window 60\npython labs/python/qm024_forecast_combination.py --window 120 --common-scale 1.0\n\n\nWhat to inspect\nThe script reports the training error-correlation matrix, the covariance condition number, standalone component holdout MSEs, equal weights, estimated weights, and both combined holdout MSEs.\n\n\nExperiment\nShorten --window to increase estimation noise, or increase --common-scale to make forecast errors more dependent. Estimated weights can become extreme or unstable and need not outperform equal weighting out of sample.\nThe data are synthetic and do not establish an empirical advantage for either combination rule."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n← Back to Method article\n\nObjective\nCompare equal-weight forecast averaging with covariance-estimated sum-to-one weights in a controlled forecast-error experiment.\nThe three forecast columns are deliberately constructed as the target plus correlated forecast errors. They are not presented as fitted economic models. This isolates the question QM024 is about: what happens when combination weights are estimated from a finite history of correlated forecast errors?\n\n\nRun\nFrom the QM024 folder:\npython labs/python/qm024_forecast_combination.py\nThen vary the actual estimation window and the shared error component:\npython labs/python/qm024_forecast_combination.py --window 60\npython labs/python/qm024_forecast_combination.py --window 120 --common-scale 1.0\n\n\nWhat to inspect\nThe script reports the training error-correlation matrix, the covariance condition number, standalone component holdout MSEs, equal weights, estimated weights, and both combined holdout MSEs.\n\n\nExperiment\nShorten --window to increase estimation noise, or increase --common-scale to make forecast errors more dependent. Estimated weights can become extreme or unstable and need not outperform equal weighting out of sample.\nThe data are synthetic and do not establish an empirical advantage for either combination rule."
   },
   {
     "objectID": "60_MACHINE_LEARNING/QM020_TIME_SERIES_MODEL_SELECTION/labs/index.html",
     "href": "60_MACHINE_LEARNING/QM020_TIME_SERIES_MODEL_SELECTION/labs/index.html",
     "title": "QM020 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n← Back to Method article\n\nObjective\nTune a Ridge penalty using expanding chronological folds, then evaluate the selected procedure on a later holdout block.\n\n\nRun\npython python/qm020_time_series_tuning.py\n\n\nExperiment\nChange gap, the minimum training size, or the strength of the synthetic regime change. Explain why a gap is justified or unnecessary from the label-information design rather than choosing it mechanically.\nThe data are synthetic and provide no empirical forecasting claim."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n← Back to Method article\n\nObjective\nTune a Ridge penalty using expanding chronological folds, then evaluate the selected procedure on a later holdout block.\n\n\nRun\npython python/qm020_time_series_tuning.py\n\n\nExperiment\nChange gap, the minimum training size, or the strength of the synthetic regime change. Explain why a gap is justified or unnecessary from the label-information design rather than choosing it mechanically.\nThe data are synthetic and provide no empirical forecasting claim."
   },
   {
     "objectID": "60_MACHINE_LEARNING/QM019_REGULARIZED_LINEAR_MODELS/labs/index.html",
     "href": "60_MACHINE_LEARNING/QM019_REGULARIZED_LINEAR_MODELS/labs/index.html",
     "title": "QM019 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n← Back to Method article\n\nObjective\nFit Ridge, Lasso, and Elastic Net to a synthetic time-ordered regression with controlled predictor correlation and compare both holdout error and coefficient stability.\nThe generator now constructs \\(x_1\\) and \\(x_2\\) so their population correlation is the requested rho; the script also prints the realized sample correlation rather than treating an input parameter as if it were the observed correlation.\n\n\nRun\nFrom the QM019 folder:\npython labs/python/qm019_regularized_models.py\nA useful sensitivity pair is:\npython labs/python/qm019_regularized_models.py --rho 0.30\npython labs/python/qm019_regularized_models.py --rho 0.95 --ridge-alpha 20 --lasso-alpha 0.20\n\n\nWhat to inspect\nThe script reports:\n\nrequested population correlation and realized sample Corr(x1,x2);\nholdout MSE for Ridge, Lasso, and Elastic Net;\nstandardized-feature coefficients; and\na simple coefficient-instability statistic computed across several expanding training endpoints.\n\nThe instability statistic is descriptive, not a formal inferential test. Its purpose is to make the regularization/stability trade-off visible.\n\n\nExperiment\nChange --rho and the penalty strengths. Ask whether lower holdout loss and greater coefficient stability move together. They need not: a model can produce relatively stable coefficients without winning the holdout, and sparse selection can change as correlated predictors become harder to distinguish.\nThe data are synthetic. The lab makes no empirical market-performance claim."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n← Back to Method article\n\nObjective\nFit Ridge, Lasso, and Elastic Net to a synthetic time-ordered regression with controlled predictor correlation and compare both holdout error and coefficient stability.\nThe generator now constructs \\(x_1\\) and \\(x_2\\) so their population correlation is the requested rho; the script also prints the realized sample correlation rather than treating an input parameter as if it were the observed correlation.\n\n\nRun\nFrom the QM019 folder:\npython labs/python/qm019_regularized_models.py\nA useful sensitivity pair is:\npython labs/python/qm019_regularized_models.py --rho 0.30\npython labs/python/qm019_regularized_models.py --rho 0.95 --ridge-alpha 20 --lasso-alpha 0.20\n\n\nWhat to inspect\nThe script reports:\n\nrequested population correlation and realized sample Corr(x1,x2);\nholdout MSE for Ridge, Lasso, and Elastic Net;\nstandardized-feature coefficients; and\na simple coefficient-instability statistic computed across several expanding training endpoints.\n\nThe instability statistic is descriptive, not a formal inferential test. Its purpose is to make the regularization/stability trade-off visible.\n\n\nExperiment\nChange --rho and the penalty strengths. Ask whether lower holdout loss and greater coefficient stability move together. They need not: a model can produce relatively stable coefficients without winning the holdout, and sparse selection can change as correlated predictors become harder to distinguish.\nThe data are synthetic. The lab makes no empirical market-performance claim."
   },
   {
     "objectID": "80_DATA_RESEARCH_DESIGN/QM018_STRESS_ARCHETYPES_GEOMETRY/labs/index.html",
     "href": "80_DATA_RESEARCH_DESIGN/QM018_STRESS_ARCHETYPES_GEOMETRY/labs/index.html",
     "title": "QM018 Hands-on Lab — Stress Archetypes and Representative Scenario Geometry",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nUse a small synthetic multi-asset scenario cloud to see how a fixed tail rule, mutually exclusive taxonomy, volatility normalization, family shares, and medoid-style representatives fit together.\n\n\nRun\npython python/qm018_stress_archetypes.py\nThe output deliberately labels family shares as generated scenario-cloud composition, not event probabilities.\n\n\nWhat to inspect\n\nChange only the RNG seed and compare family shares.\nIncrease the simulation count and see whether dominant-family rankings stabilize.\nChange the normalization scale and observe how representative geometry can change.\nAdd a new named rule and check whether the residual Other share falls for an economically defensible reason rather than by construction alone."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nUse a small synthetic multi-asset scenario cloud to see how a fixed tail rule, mutually exclusive taxonomy, volatility normalization, family shares, and medoid-style representatives fit together.\n\n\nRun\npython python/qm018_stress_archetypes.py\nThe output deliberately labels family shares as generated scenario-cloud composition, not event probabilities.\n\n\nWhat to inspect\n\nChange only the RNG seed and compare family shares.\nIncrease the simulation count and see whether dominant-family rankings stabilize.\nChange the normalization scale and observe how representative geometry can change.\nAdd a new named rule and check whether the residual Other share falls for an economically defensible reason rather than by construction alone."
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM017_SCENARIO_STRESS_TESTING/labs/index.html",
     "href": "40_PORTFOLIO_METHODS/QM017_SCENARIO_STRESS_TESTING/labs/index.html",
     "title": "QM017 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nRevalue a baseline and a candidate portfolio on exactly the same synthetic joint scenario cloud and compare terminal loss, VaR, Expected Shortfall, maximum drawdown, and worst-5-day return.\n\n\nRun\npython python/qm017_scenario_stress.py\n\n\nCheck\nThe two summaries are produced from one shared scenario tensor. Any portfolio difference is therefore a same-cloud weight/holding effect, conditional on the generator.\n\n\nExperiment\nReplace the candidate with the baseline weights. Every path-level portfolio outcome should become identical. Then change only one weight and inspect the paired terminal-wealth differences.\nThe simulation is synthetic and is not a claim about expected portfolio performance."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nRevalue a baseline and a candidate portfolio on exactly the same synthetic joint scenario cloud and compare terminal loss, VaR, Expected Shortfall, maximum drawdown, and worst-5-day return.\n\n\nRun\npython python/qm017_scenario_stress.py\n\n\nCheck\nThe two summaries are produced from one shared scenario tensor. Any portfolio difference is therefore a same-cloud weight/holding effect, conditional on the generator.\n\n\nExperiment\nReplace the candidate with the baseline weights. Every path-level portfolio outcome should become identical. Then change only one weight and inspect the paired terminal-wealth differences.\nThe simulation is synthetic and is not a claim about expected portfolio performance."
   },
   {
     "objectID": "30_TIME_SERIES/QM016_EWMA_T_SCENARIO_SIMULATION/labs/index.html",
     "href": "30_TIME_SERIES/QM016_EWMA_T_SCENARIO_SIMULATION/labs/index.html",
     "title": "QM016 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nEstimate a current EWMA covariance state from synthetic returns, simulate multivariate Student-\\(t\\) shocks with the same target covariance, and compare tail frequency with a Gaussian baseline.\n\n\nRun\npython python/qm016_ewma_t_simulation.py\n\n\nCheck\nThe Student-\\(t\\) sample covariance should be close to the EWMA target when the scale conversion is correct. Its large standardized shocks should occur more often than under the Gaussian baseline.\n\n\nExperiment\nChange df from 5 to 8 and 20. Then change lam from 0.94 to 0.97. Separate the effect of tail thickness from the effect of the current covariance state.\nThe data are synthetic and are not evidence for any empirical parameter choice."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nEstimate a current EWMA covariance state from synthetic returns, simulate multivariate Student-\\(t\\) shocks with the same target covariance, and compare tail frequency with a Gaussian baseline.\n\n\nRun\npython python/qm016_ewma_t_simulation.py\n\n\nCheck\nThe Student-\\(t\\) sample covariance should be close to the EWMA target when the scale conversion is correct. Its large standardized shocks should occur more often than under the Gaussian baseline.\n\n\nExperiment\nChange df from 5 to 8 and 20. Then change lam from 0.94 to 0.97. Separate the effect of tail thickness from the effect of the current covariance state.\nThe data are synthetic and are not evidence for any empirical parameter choice."
   },
   {
     "objectID": "10_FORECAST_EVALUATION/QM015_MULTIVARIATE_PROBABILISTIC_EVALUATION/labs/index.html",
     "href": "10_FORECAST_EVALUATION/QM015_MULTIVARIATE_PROBABILISTIC_EVALUATION/labs/index.html",
     "title": "QM015 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nCompare two synthetic two-asset predictive clouds with Energy Score, Variogram Score, marginal CRPS, PIT rank, and interval coverage.\n\n\nRun\npython python/qm015_probabilistic_evaluation.py\n\n\nCheck\nThe script prints one line per model. The point is not that one model must dominate every metric; inspect which diagnostics disagree and explain what dimension each one is measuring.\n\n\nExperiment\nChange the off-diagonal covariance in Model B while keeping its marginal variances fixed. Observe how the Variogram Score reacts relative to the componentwise CRPS.\nThe data are synthetic and carry no empirical performance claim."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nCompare two synthetic two-asset predictive clouds with Energy Score, Variogram Score, marginal CRPS, PIT rank, and interval coverage.\n\n\nRun\npython python/qm015_probabilistic_evaluation.py\n\n\nCheck\nThe script prints one line per model. The point is not that one model must dominate every metric; inspect which diagnostics disagree and explain what dimension each one is measuring.\n\n\nExperiment\nChange the off-diagonal covariance in Model B while keeping its marginal variances fixed. Observe how the Variogram Score reacts relative to the componentwise CRPS.\nThe data are synthetic and carry no empirical performance claim."
   },
   {
     "objectID": "80_DATA_RESEARCH_DESIGN/QM014_MACRO_INFORMATION_TIMING/labs/index.html",
     "href": "80_DATA_RESEARCH_DESIGN/QM014_MACRO_INFORMATION_TIMING/labs/index.html",
     "title": "QM014 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nClassify macro observations at a fixed forecast cutoff as ADMISSIBLE, NOT_ADMISSIBLE, or UNRESOLVED using actual availability rather than the reference period or vintage label alone.\n\n\nRun\nFrom the QM014 folder:\npython labs/python/qm014_information_timing.py\n\n\nWhat to inspect\nThe three synthetic observations deliberately separate reference period, release time, vintage label, and actual availability.\n\nThe May observation with a proven June 15 availability is admissible at the June 30 cutoff.\nThe second May observation remains unresolved because actual availability is unknown.\nThe June observation is not admissible merely because its vintage label says June; its release occurs after the cutoff.\n\n\n\nExperiment\nMove the cutoff earlier or later, or supply an actual availability time for the unresolved observation. Explain why changing a vintage label alone should not change the exact admissibility result when the availability evidence is unchanged.\n\n\nInterpretation boundary\nThe lab illustrates a fail-closed information clock. Real datasets may require source-specific release calendars, time zones, revision histories, and conservative buffers when exact availability cannot be established."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nClassify macro observations at a fixed forecast cutoff as ADMISSIBLE, NOT_ADMISSIBLE, or UNRESOLVED using actual availability rather than the reference period or vintage label alone.\n\n\nRun\nFrom the QM014 folder:\npython labs/python/qm014_information_timing.py\n\n\nWhat to inspect\nThe three synthetic observations deliberately separate reference period, release time, vintage label, and actual availability.\n\nThe May observation with a proven June 15 availability is admissible at the June 30 cutoff.\nThe second May observation remains unresolved because actual availability is unknown.\nThe June observation is not admissible merely because its vintage label says June; its release occurs after the cutoff.\n\n\n\nExperiment\nMove the cutoff earlier or later, or supply an actual availability time for the unresolved observation. Explain why changing a vintage label alone should not change the exact admissibility result when the availability evidence is unchanged.\n\n\nInterpretation boundary\nThe lab illustrates a fail-closed information clock. Real datasets may require source-specific release calendars, time zones, revision histories, and conservative buffers when exact availability cannot be established."
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM013_BENCHMARK_RELATIVE/labs/index.html",
     "href": "40_PORTFOLIO_METHODS/QM013_BENCHMARK_RELATIVE/labs/index.html",
     "title": "QM013 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nCompute active return, tracking error, information ratio, relative wealth, and relative drawdown from the same aligned portfolio and benchmark return series. The exercise emphasizes that these quantities answer different questions.\n\n\nRun\nFrom the QM013 folder:\npython labs/python/qm013_benchmark_relative.py\n\n\nWhat to inspect\n\nactive = portfolio - benchmark is an arithmetic period-by-period difference.\nTracking error is the volatility of that active-return series after annualization.\nInformation ratio combines average active return with tracking error.\nRelative wealth is a ratio of compounded wealth paths, so its drawdown is not the same object as ordinary portfolio drawdown.\n\n\n\nExperiment\nChange one portfolio return while leaving the benchmark unchanged, then change both by the same amount in the same period. Trace which metrics move and which relative quantities remain similar. Also try a benchmark series with nearly zero active-return volatility and note why the information ratio becomes unstable or undefined.\n\n\nInterpretation boundary\nA strong benchmark-relative statistic is conditional on the benchmark choice and sample. It is not a general statement about absolute portfolio quality."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nCompute active return, tracking error, information ratio, relative wealth, and relative drawdown from the same aligned portfolio and benchmark return series. The exercise emphasizes that these quantities answer different questions.\n\n\nRun\nFrom the QM013 folder:\npython labs/python/qm013_benchmark_relative.py\n\n\nWhat to inspect\n\nactive = portfolio - benchmark is an arithmetic period-by-period difference.\nTracking error is the volatility of that active-return series after annualization.\nInformation ratio combines average active return with tracking error.\nRelative wealth is a ratio of compounded wealth paths, so its drawdown is not the same object as ordinary portfolio drawdown.\n\n\n\nExperiment\nChange one portfolio return while leaving the benchmark unchanged, then change both by the same amount in the same period. Trace which metrics move and which relative quantities remain similar. Also try a benchmark series with nearly zero active-return volatility and note why the information ratio becomes unstable or undefined.\n\n\nInterpretation boundary\nA strong benchmark-relative statistic is conditional on the benchmark choice and sample. It is not a general statement about absolute portfolio quality."
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM012_ROLLING_HOLDING_PERIODS/labs/index.html",
     "href": "40_PORTFOLIO_METHODS/QM012_ROLLING_HOLDING_PERIODS/labs/index.html",
     "title": "QM012 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nConstruct overlapping rolling holding-period outcomes from one synthetic return path and separate endpoint growth from the path experienced inside a window.\n\n\nRun\nFrom the QM012 folder:\npython labs/python/qm012_rolling_holding_periods.py\n\n\nWhat to inspect\nThe script prints the number of rolling windows and median cumulative growth for 60-, 120-, 180-, and 240-period horizons, plus the maximum drawdown inside the first 60-period window.\n\nLonger horizons leave fewer distinct start dates.\nAdjacent rolling windows overlap heavily and therefore are not independent observations.\nA favorable endpoint return can coexist with a difficult intra-window drawdown.\n\n\n\nExperiment\nChange the amplitude of the cyclical component in the synthetic return series or the sample length. Compare how the endpoint distribution and within-window drawdown respond. Do not read the number of overlapping windows as an effective independent sample size.\n\n\nInterpretation boundary\nThis lab illustrates rolling-window mechanics only. It does not imply that longer holding periods are safer or that the synthetic horizon distribution describes any market."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nConstruct overlapping rolling holding-period outcomes from one synthetic return path and separate endpoint growth from the path experienced inside a window.\n\n\nRun\nFrom the QM012 folder:\npython labs/python/qm012_rolling_holding_periods.py\n\n\nWhat to inspect\nThe script prints the number of rolling windows and median cumulative growth for 60-, 120-, 180-, and 240-period horizons, plus the maximum drawdown inside the first 60-period window.\n\nLonger horizons leave fewer distinct start dates.\nAdjacent rolling windows overlap heavily and therefore are not independent observations.\nA favorable endpoint return can coexist with a difficult intra-window drawdown.\n\n\n\nExperiment\nChange the amplitude of the cyclical component in the synthetic return series or the sample length. Compare how the endpoint distribution and within-window drawdown respond. Do not read the number of overlapping windows as an effective independent sample size.\n\n\nInterpretation boundary\nThis lab illustrates rolling-window mechanics only. It does not imply that longer holding periods are safer or that the synthetic horizon distribution describes any market."
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM011_DECISION_DIVERSIFICATION/labs/index.html",
     "href": "40_PORTFOLIO_METHODS/QM011_DECISION_DIVERSIFICATION/labs/index.html",
     "title": "QM011 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nCompare two synthetic allocation paths along three distinct dimensions: what they hold, when they make a material change, and how far their weights differ. The exercise shows why return correlation alone cannot describe decision similarity.\n\n\nRun\nFrom the QM011 folder:\npython labs/python/qm011_decision_similarity.py\n\n\nWhat to inspect\nThe script reports period-by-period weight overlap, action flags for each strategy, timing disagreement, and average half-\\(L_1\\) weight distance.\n\nHigh overlap in one month does not imply that the two strategies change at the same time.\nTiming disagreement depends on the material-change threshold tau.\nHalf-\\(L_1\\) distance measures allocation disagreement, not expected-return superiority.\n\n\n\nExperiment\nChange one row of A or B, then change tau from 0.2 to a lower or higher value. Identify whether the change affected the what, when, or how-much dimension. Avoid collapsing the diagnostics into one score unless a specific decision rule requires it.\n\n\nInterpretation boundary\nThese are descriptive decision-similarity diagnostics on synthetic weights. They do not establish diversification benefits by themselves; portfolio admission still requires evidence on realized interaction and role fit."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nCompare two synthetic allocation paths along three distinct dimensions: what they hold, when they make a material change, and how far their weights differ. The exercise shows why return correlation alone cannot describe decision similarity.\n\n\nRun\nFrom the QM011 folder:\npython labs/python/qm011_decision_similarity.py\n\n\nWhat to inspect\nThe script reports period-by-period weight overlap, action flags for each strategy, timing disagreement, and average half-\\(L_1\\) weight distance.\n\nHigh overlap in one month does not imply that the two strategies change at the same time.\nTiming disagreement depends on the material-change threshold tau.\nHalf-\\(L_1\\) distance measures allocation disagreement, not expected-return superiority.\n\n\n\nExperiment\nChange one row of A or B, then change tau from 0.2 to a lower or higher value. Identify whether the change affected the what, when, or how-much dimension. Avoid collapsing the diagnostics into one score unless a specific decision rule requires it.\n\n\nInterpretation boundary\nThese are descriptive decision-similarity diagnostics on synthetic weights. They do not establish diversification benefits by themselves; portfolio admission still requires evidence on realized interaction and role fit."
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM010_MOMENTUM_TREND/labs/index.html",
     "href": "40_PORTFOLIO_METHODS/QM010_MOMENTUM_TREND/labs/index.html",
     "title": "QM010 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nTrace a simple 3-period momentum signal from prices to the next holding period and see how a skip-period convention changes the measured signal. The goal is timing discipline, not finding an optimal lookback.\n\n\nRun\nFrom the QM010 folder:\npython labs/python/qm010_momentum_example.py\nThe script prints the 3-period momentum with skip=0 and skip=1, then shows each signal date, the sign of the momentum signal, and the first holding period that can use that signal.\n\n\nWhat to inspect\n\nWhy do m3_s0 and m3_s1 differ even though they use the same price history?\nDoes the position begin at the signal observation or at the next holding period?\nWhich price would be unavailable if the holding return were accidentally aligned to the same period as the signal?\n\n\n\nExperiment\nEdit the prices sequence or change the lookback from 3 to 2 or 4. Then explain separately how the economic horizon and the signal-to-trade clock changed. Do not choose a lookback because it looks best on this toy path.\n\n\nInterpretation boundary\nThe data are synthetic. The exercise demonstrates signal construction and timing conventions; it does not estimate the profitability of momentum or identify a preferred lookback."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nObjective\nTrace a simple 3-period momentum signal from prices to the next holding period and see how a skip-period convention changes the measured signal. The goal is timing discipline, not finding an optimal lookback.\n\n\nRun\nFrom the QM010 folder:\npython labs/python/qm010_momentum_example.py\nThe script prints the 3-period momentum with skip=0 and skip=1, then shows each signal date, the sign of the momentum signal, and the first holding period that can use that signal.\n\n\nWhat to inspect\n\nWhy do m3_s0 and m3_s1 differ even though they use the same price history?\nDoes the position begin at the signal observation or at the next holding period?\nWhich price would be unavailable if the holding return were accidentally aligned to the same period as the signal?\n\n\n\nExperiment\nEdit the prices sequence or change the lookback from 3 to 2 or 4. Then explain separately how the economic horizon and the signal-to-trade clock changed. Do not choose a lookback because it looks best on this toy path.\n\n\nInterpretation boundary\nThe data are synthetic. The exercise demonstrates signal construction and timing conventions; it does not estimate the profitability of momentum or identify a preferred lookback."
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM009_TURNOVER_COSTS/labs/index.html",
     "href": "40_PORTFOLIO_METHODS/QM009_TURNOVER_COSTS/labs/index.html",
     "title": "QM009 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nGoal\nThis lab uses the same four-period synthetic three-asset path as QM009. The portfolio targets and rebalance dates stay fixed. You change only the proportional transaction-cost rate.\nThe example is a numerical illustration, not an estimate of real execution cost.\n\n\nRun the Python version\nFrom the lab folder:\npython python/qm009_hands_on.py 10\nThe final argument is the cost assumption in basis points per dollar of modeled pre-cost absolute trade notional. Try:\npython python/qm009_hands_on.py 0\npython python/qm009_hands_on.py 10\npython python/qm009_hands_on.py 25\n\n\nWhat to inspect\n\nCumulative full-L1 and one-way turnover do not change when only the cost rate changes.\nTerminal net wealth falls as the declared cost rate increases.\nThe non-rebalance period still has no strategy-driven turnover.\nThe 10-bps case uses full buy-plus-sell modeled notional, not the half-L1 one-way statistic as the direct cost base.\n\n\n\nTry one change\nChange one of the target weights in data/qm009_three_asset_case.csv while keeping each target fully invested. Turnover should change because the required trade changes. Keep the cost denominator convention unchanged so that the effect is interpretable.\n\n\nR version\nIf base R is available:\nRscript r/qm009_hands_on.R 10\nThe Python and R scripts implement the same reduced-form proportional-cost convention."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nGoal\nThis lab uses the same four-period synthetic three-asset path as QM009. The portfolio targets and rebalance dates stay fixed. You change only the proportional transaction-cost rate.\nThe example is a numerical illustration, not an estimate of real execution cost.\n\n\nRun the Python version\nFrom the lab folder:\npython python/qm009_hands_on.py 10\nThe final argument is the cost assumption in basis points per dollar of modeled pre-cost absolute trade notional. Try:\npython python/qm009_hands_on.py 0\npython python/qm009_hands_on.py 10\npython python/qm009_hands_on.py 25\n\n\nWhat to inspect\n\nCumulative full-L1 and one-way turnover do not change when only the cost rate changes.\nTerminal net wealth falls as the declared cost rate increases.\nThe non-rebalance period still has no strategy-driven turnover.\nThe 10-bps case uses full buy-plus-sell modeled notional, not the half-L1 one-way statistic as the direct cost base.\n\n\n\nTry one change\nChange one of the target weights in data/qm009_three_asset_case.csv while keeping each target fully invested. Turnover should change because the required trade changes. Keep the cost denominator convention unchanged so that the effect is interpretable.\n\n\nR version\nIf base R is available:\nRscript r/qm009_hands_on.R 10\nThe Python and R scripts implement the same reduced-form proportional-cost convention."
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM008_DRAWDOWN_UNDERWATER_DURATION_RECOVERY/labs/index.html",
     "href": "40_PORTFOLIO_METHODS/QM008_DRAWDOWN_UNDERWATER_DURATION_RECOVERY/labs/index.html",
     "title": "QM008 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nQM008 · Hands-on Lab\n\n\nGoal\nUse a small wealth path to reproduce the state variables in the article:\n\nrunning high-water mark;\npeak-normalized drawdown;\nsigned underwater value;\ncurrent underwater age;\ncompleted peak-to-recovery duration; and\na right-censored unrecovered episode.\n\n\n\nData\nThe input is data/qm008_wealth_path.csv. It contains 11 regular-grid observations and is deliberately designed to include exact equality recoveries and one incomplete final episode.\n\n\nPython\npython python/qm008_hands_on.py\nThe script uses only the Python standard library.\n\n\nR\nWith base R available:\nRscript r/qm008_hands_on.R\nBoth implementations use the same QM008 convention: positive peak-normalized drawdown, equality recovery, elapsed peak-to-recovery intervals, and right-censoring when recovery has not occurred by sample end.\n\n\nTry one change\nChange the last wealth observation from 100 to 122 and rerun the code. The final episode should switch from censored to completed because re-touching the prior peak counts as recovery under the article’s convention.\nDo not change the recovery condition from \\(W_q \\ge W_p\\) to \\(W_q &gt; W_p\\) in this exercise. That would be a different convention rather than a different observed path."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nQM008 · Hands-on Lab\n\n\nGoal\nUse a small wealth path to reproduce the state variables in the article:\n\nrunning high-water mark;\npeak-normalized drawdown;\nsigned underwater value;\ncurrent underwater age;\ncompleted peak-to-recovery duration; and\na right-censored unrecovered episode.\n\n\n\nData\nThe input is data/qm008_wealth_path.csv. It contains 11 regular-grid observations and is deliberately designed to include exact equality recoveries and one incomplete final episode.\n\n\nPython\npython python/qm008_hands_on.py\nThe script uses only the Python standard library.\n\n\nR\nWith base R available:\nRscript r/qm008_hands_on.R\nBoth implementations use the same QM008 convention: positive peak-normalized drawdown, equality recovery, elapsed peak-to-recovery intervals, and right-censoring when recovery has not occurred by sample end.\n\n\nTry one change\nChange the last wealth observation from 100 to 122 and rerun the code. The final episode should switch from censored to completed because re-touching the prior peak counts as recovery under the article’s convention.\nDo not change the recovery condition from \\(W_q \\ge W_p\\) to \\(W_q &gt; W_p\\) in this exercise. That would be a different convention rather than a different observed path."
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM007_PORTFOLIO_BACKTESTING_REBALANCING/labs/index.html",
     "href": "40_PORTFOLIO_METHODS/QM007_PORTFOLIO_BACKTESTING_REBALANCING/labs/index.html",
     "title": "QM007 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nGoal\nThis lab uses the same four-period synthetic return path as QM007. It changes only the rebalancing frequency so that you can see how a trading rule changes the weight path, terminal wealth, and turnover.\nThe example is a numerical illustration, not evidence that one rebalancing frequency is better than another.\n\n\nRun the Python version\npython python/qm007_hands_on.py\nThe script compares:\n\nrebalancing to 50/50 every period;\nrebalancing every two periods; and\nbuy-and-hold after the initial 50/50 allocation.\n\n\n\nWhat to inspect\n\nA non-rebalance date carries the drifted weights forward.\nA rebalance changes the weights used in the next period; it does not change the return already earned.\nMore frequent rebalancing can increase turnover, but this four-period path does not establish a general performance ranking.\n\n\n\nTry one change\nEdit the return path in data/qm007_two_asset_returns.csv, or change the target weights in the script. Keep the information-timing rule unchanged: start-of-period weights earn the current period’s returns, then weights drift, then an optional rebalance sets the next period’s starting weights.\n\n\nR version\nIf base R is available:\nRscript r/qm007_hands_on.R\nThe Python and R files implement the same accounting convention and reproduce the same reported path calculations when run in the supported local environments."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nGoal\nThis lab uses the same four-period synthetic return path as QM007. It changes only the rebalancing frequency so that you can see how a trading rule changes the weight path, terminal wealth, and turnover.\nThe example is a numerical illustration, not evidence that one rebalancing frequency is better than another.\n\n\nRun the Python version\npython python/qm007_hands_on.py\nThe script compares:\n\nrebalancing to 50/50 every period;\nrebalancing every two periods; and\nbuy-and-hold after the initial 50/50 allocation.\n\n\n\nWhat to inspect\n\nA non-rebalance date carries the drifted weights forward.\nA rebalance changes the weights used in the next period; it does not change the return already earned.\nMore frequent rebalancing can increase turnover, but this four-period path does not establish a general performance ranking.\n\n\n\nTry one change\nEdit the return path in data/qm007_two_asset_returns.csv, or change the target weights in the script. Keep the information-timing rule unchanged: start-of-period weights earn the current period’s returns, then weights drift, then an optional rebalance sets the next period’s starting weights.\n\n\nR version\nIf base R is available:\nRscript r/qm007_hands_on.R\nThe Python and R files implement the same accounting convention and reproduce the same reported path calculations when run in the supported local environments."
   },
   {
     "objectID": "20_STATISTICAL_INFERENCE/QM006_BLOCK_BOOTSTRAP/labs/index.html",
     "href": "20_STATISTICAL_INFERENCE/QM006_BLOCK_BOOTSTRAP/labs/index.html",
     "title": "QM006 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nGoal\nThis short exercise compares IID resampling with a moving-block bootstrap on the same synthetic dependent series.\n\n\nStart here\nDownload the complete lab bundle, or use the direct Python and R scripts.\n\n\nBaseline\npython labs/python/qm006_hands_on.py\nThen try:\npython labs/python/qm006_hands_on.py --block-length 4\npython labs/python/qm006_hands_on.py --block-length 8\npython labs/python/qm006_hands_on.py --block-length 32\n\n\nInterpretation\nThe exercise is designed to show that resampling individual observations can remove serial dependence that matters for uncertainty. The numerical gap is specific to this synthetic series; block length is a tuning choice, not a universal constant."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nGoal\nThis short exercise compares IID resampling with a moving-block bootstrap on the same synthetic dependent series.\n\n\nStart here\nDownload the complete lab bundle, or use the direct Python and R scripts.\n\n\nBaseline\npython labs/python/qm006_hands_on.py\nThen try:\npython labs/python/qm006_hands_on.py --block-length 4\npython labs/python/qm006_hands_on.py --block-length 8\npython labs/python/qm006_hands_on.py --block-length 32\n\n\nInterpretation\nThe exercise is designed to show that resampling individual observations can remove serial dependence that matters for uncertainty. The numerical gap is specific to this synthetic series; block length is a tuning choice, not a universal constant."
   },
   {
     "objectID": "10_FORECAST_EVALUATION/QM005_MODEL_CONFIDENCE_SET/labs/index.html",
     "href": "10_FORECAST_EVALUATION/QM005_MODEL_CONFIDENCE_SET/labs/index.html",
     "title": "QM005 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\nThe lab starts from five synthetic forecast-loss sequences and follows a transparent Tmax Model Confidence Set from the full candidate set to the final survivors."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\nThe lab starts from five synthetic forecast-loss sequences and follows a transparent Tmax Model Confidence Set from the full candidate set to the final survivors."
   },
   {
     "objectID": "10_FORECAST_EVALUATION/QM005_MODEL_CONFIDENCE_SET/labs/index.html#start-here",
@@ -172,21 +172,21 @@
     "href": "10_FORECAST_EVALUATION/QM004_DIEBOLD_MARIANO_TEST/labs/index.html",
     "title": "QM004 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nGoal\nReproduce the baseline pairwise predictive-accuracy test, then change the loss function or autocovariance truncation lag to see how the inferential question changes.\n\n\nPython\npip install -r labs/python/requirements.txt\npython labs/python/qm004_hands_on.py --loss squared --lag 3\nTry --loss absolute or --lag 0 only as a teaching exercise. In applied work, these choices should follow the forecast design rather than the desired significance result.\n\n\nR\nRscript labs/r/qm004_hands_on.R squared 3\n\n\nWhat to notice\n\nThe sign of the average loss differential identifies which forecast has lower average loss under the chosen loss function.\nThe denominator of the DM statistic depends on the estimated long-run variance.\nA lower realized RMSE can coexist with a non-significant DM result."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nGoal\nReproduce the baseline pairwise predictive-accuracy test, then change the loss function or autocovariance truncation lag to see how the inferential question changes.\n\n\nPython\npip install -r labs/python/requirements.txt\npython labs/python/qm004_hands_on.py --loss squared --lag 3\nTry --loss absolute or --lag 0 only as a teaching exercise. In applied work, these choices should follow the forecast design rather than the desired significance result.\n\n\nR\nRscript labs/r/qm004_hands_on.R squared 3\n\n\nWhat to notice\n\nThe sign of the average loss differential identifies which forecast has lower average loss under the chosen loss function.\nThe denominator of the DM statistic depends on the estimated long-run variance.\nA lower realized RMSE can coexist with a non-significant DM result."
   },
   {
     "objectID": "80_DATA_RESEARCH_DESIGN/QM003_LOOK_AHEAD_BIAS_DATA_LEAKAGE/labs/index.html",
     "href": "80_DATA_RESEARCH_DESIGN/QM003_LOOK_AHEAD_BIAS_DATA_LEAKAGE/labs/index.html",
     "title": "QM003 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nGoal\nUse the same synthetic series as the article to compare an admissible feature with two future-aware alternatives.\n\nClean: \\(x_t\\)\nCentered: \\((x_{t-1}+x_t+x_{t+1})/3\\)\nFuture: \\(x_{t+1}\\)\n\nAt forecast origin \\(t\\), the last two features use information that is not yet available.\n\n\nPython\npython labs/python/qm003_hands_on.py\nYou can isolate one feature with --feature clean, --feature centered, or --feature future.\n\n\nR\nRscript labs/r/qm003_hands_on.R all\nUse clean, centered, or future instead of all to run one feature.\n\n\nInterpretation\nThe exercise is intentionally synthetic. Do not treat the size of the RMSE difference as a general estimate of leakage bias. The point is that a held-out sample is not valid when the feature itself contains future information."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nGoal\nUse the same synthetic series as the article to compare an admissible feature with two future-aware alternatives.\n\nClean: \\(x_t\\)\nCentered: \\((x_{t-1}+x_t+x_{t+1})/3\\)\nFuture: \\(x_{t+1}\\)\n\nAt forecast origin \\(t\\), the last two features use information that is not yet available.\n\n\nPython\npython labs/python/qm003_hands_on.py\nYou can isolate one feature with --feature clean, --feature centered, or --feature future.\n\n\nR\nRscript labs/r/qm003_hands_on.R all\nUse clean, centered, or future instead of all to run one feature.\n\n\nInterpretation\nThe exercise is intentionally synthetic. Do not treat the size of the RMSE difference as a general estimate of leakage bias. The point is that a held-out sample is not valid when the feature itself contains future information."
   },
   {
     "objectID": "10_FORECAST_EVALUATION/QM002_ROLLING_VS_EXPANDING_WINDOWS/labs/index.html",
     "href": "10_FORECAST_EVALUATION/QM002_ROLLING_VS_EXPANDING_WINDOWS/labs/index.html",
     "title": "QM002 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\nThis lab uses the same synthetic series as QM002 — Rolling vs Expanding Windows."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\nThis lab uses the same synthetic series as QM002 — Rolling vs Expanding Windows."
   },
   {
     "objectID": "10_FORECAST_EVALUATION/QM002_ROLLING_VS_EXPANDING_WINDOWS/labs/index.html#start-here",
@@ -214,14 +214,14 @@
     "href": "10_FORECAST_EVALUATION/QM001_OUT_OF_SAMPLE_EVALUATION/labs/index.html",
     "title": "QM001 Hands-on Lab",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nStart here\nThis optional lab takes about 10–15 minutes. It reproduces the synthetic example in QM001 — Out-of-Sample Forecast Evaluation and shows why a better fit on development data need not translate into better forecasts on held-out targets.\nFor the simplest setup, download the complete lab bundle. It contains the guide, both implementations, dependency information, and the synthetic data used by the article.\nIf you already have the full source package, you can instead open the scripts directly: Python · R.\n\n\nWhat you will do\n\nidentify the development and held-out observations;\nfit Model A, an AR(1) benchmark, using development data only;\nsearch the candidate noise predictors using only the development sample;\nfit Model B with the selected predictor; and\ncompare development and held-out RMSE without using the held-out targets for model selection.\n\n\n\nPython\nFrom the extracted lab bundle or the QM001 folder:\npython labs/python/qm001_hands_on.py\nIf needed, install the lab dependencies with:\npython -m pip install -r labs/python/requirements.txt\n\n\nR\nFrom the extracted lab bundle or the QM001 folder:\nRscript labs/r/qm001_hands_on.R\nThe R lab uses base R only.\n\n\nBaseline result\nWith all 80 candidate noise predictors searched, the lab should reproduce approximately:\n\n\n\nSample\nModel A RMSE\nModel B RMSE\nModel B vs. A\n\n\n\n\nDevelopment\n1.046\n0.951\n-9.1%\n\n\nHeld-out\n0.887\n1.101\n+24.1%\n\n\n\nThe example is illustrative. It does not show how often this type of reversal occurs in general or in any particular market.\n\n\nTry one change\nReduce the search size, for example:\npython labs/python/qm001_hands_on.py --n-search 20\nor:\nRscript labs/r/qm001_hands_on.R 20\nDo not expect the result to move in one direction as the search size changes. The purpose is to compare what looks best in the development sample with what performs best on held-out data."
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub\n    \n  \n\n\n\n\n\n\n\nStart here\nThis optional lab takes about 10–15 minutes. It reproduces the synthetic example in QM001 — Out-of-Sample Forecast Evaluation and shows why a better fit on development data need not translate into better forecasts on held-out targets.\nFor the simplest setup, download the complete lab bundle. It contains the guide, both implementations, dependency information, and the synthetic data used by the article.\nIf you already have the full source package, you can instead open the scripts directly: Python · R.\n\n\nWhat you will do\n\nidentify the development and held-out observations;\nfit Model A, an AR(1) benchmark, using development data only;\nsearch the candidate noise predictors using only the development sample;\nfit Model B with the selected predictor; and\ncompare development and held-out RMSE without using the held-out targets for model selection.\n\n\n\nPython\nFrom the extracted lab bundle or the QM001 folder:\npython labs/python/qm001_hands_on.py\nIf needed, install the lab dependencies with:\npython -m pip install -r labs/python/requirements.txt\n\n\nR\nFrom the extracted lab bundle or the QM001 folder:\nRscript labs/r/qm001_hands_on.R\nThe R lab uses base R only.\n\n\nBaseline result\nWith all 80 candidate noise predictors searched, the lab should reproduce approximately:\n\n\n\nSample\nModel A RMSE\nModel B RMSE\nModel B vs. A\n\n\n\n\nDevelopment\n1.046\n0.951\n-9.1%\n\n\nHeld-out\n0.887\n1.101\n+24.1%\n\n\n\nThe example is illustrative. It does not show how often this type of reversal occurs in general or in any particular market.\n\n\nTry one change\nReduce the search size, for example:\npython labs/python/qm001_hands_on.py --n-search 20\nor:\nRscript labs/r/qm001_hands_on.R 20\nDo not expect the result to move in one direction as the search size changes. The purpose is to compare what looks best in the development sample with what performs best on held-out data."
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Quantitative Methods",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "index.html#current-articles",
@@ -235,21 +235,14 @@
     "href": "index.html#library-principles",
     "title": "Quantitative Methods",
     "section": "Library principles",
-    "text": "Library principles\nThe library is application-driven rather than encyclopedic. Methods are added when they materially support SlackQuant research, investment systems, or applied quantitative practice.\nEach computed illustration is accompanied by the data and code needed to reproduce it. Synthetic examples are clearly labeled as illustrations rather than presented as empirical evidence."
-  },
-  {
-    "objectID": "index.html#future-additions",
-    "href": "index.html#future-additions",
-    "title": "Quantitative Methods",
-    "section": "Future additions",
-    "text": "Future additions\nFuture additions are added when they materially support active SlackQuant research, investment systems, or applied quantitative practice."
+    "text": "Library principles\nThe library covers methods relevant to SlackQuant research and investment systems.\nEach computed illustration is accompanied by the data and code needed to reproduce it. Synthetic examples are clearly labeled as illustrations rather than presented as empirical evidence."
   },
   {
     "objectID": "10_FORECAST_EVALUATION/QM001_OUT_OF_SAMPLE_EVALUATION/article.html",
     "href": "10_FORECAST_EVALUATION/QM001_OUT_OF_SAMPLE_EVALUATION/article.html",
     "title": "Out-of-Sample Forecast Evaluation",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "10_FORECAST_EVALUATION/QM001_OUT_OF_SAMPLE_EVALUATION/article.html#single-forecast-origin",
@@ -312,7 +305,7 @@
     "href": "10_FORECAST_EVALUATION/QM002_ROLLING_VS_EXPANDING_WINDOWS/article.html",
     "title": "Rolling vs Expanding Windows",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "10_FORECAST_EVALUATION/QM002_ROLLING_VS_EXPANDING_WINDOWS/article.html#expanding-window",
@@ -375,7 +368,7 @@
     "href": "80_DATA_RESEARCH_DESIGN/QM003_LOOK_AHEAD_BIAS_DATA_LEAKAGE/article.html",
     "title": "Look-Ahead Bias and Data Leakage",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "80_DATA_RESEARCH_DESIGN/QM003_LOOK_AHEAD_BIAS_DATA_LEAKAGE/article.html#future-aware-feature-construction",
@@ -452,7 +445,7 @@
     "href": "10_FORECAST_EVALUATION/QM004_DIEBOLD_MARIANO_TEST/article.html",
     "title": "Diebold–Mariano Test",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "10_FORECAST_EVALUATION/QM004_DIEBOLD_MARIANO_TEST/article.html#treating-a-lower-rmse-as-automatically-significant",
@@ -508,7 +501,7 @@
     "href": "10_FORECAST_EVALUATION/QM005_MODEL_CONFIDENCE_SET/article.html",
     "title": "Model Confidence Set",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "10_FORECAST_EVALUATION/QM005_MODEL_CONFIDENCE_SET/article.html#calling-the-lowest-loss-model-the-mcs-winner",
@@ -557,7 +550,7 @@
     "href": "20_STATISTICAL_INFERENCE/QM006_BLOCK_BOOTSTRAP/article.html",
     "title": "Block Bootstrap",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "20_STATISTICAL_INFERENCE/QM006_BLOCK_BOOTSTRAP/article.html#applying-an-iid-bootstrap-to-a-serially-dependent-statistic",
@@ -606,7 +599,7 @@
     "href": "40_PORTFOLIO_METHODS/QM007_PORTFOLIO_BACKTESTING_REBALANCING/article.html",
     "title": "Portfolio Backtesting and Rebalancing",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM007_PORTFOLIO_BACKTESTING_REBALANCING/article.html#letting-w_t-earn-r_t-when-w_t-uses-information-from-t",
@@ -655,7 +648,7 @@
     "href": "40_PORTFOLIO_METHODS/QM008_DRAWDOWN_UNDERWATER_DURATION_RECOVERY/article.html",
     "title": "Drawdown, Underwater Duration, and Recovery",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM008_DRAWDOWN_UNDERWATER_DURATION_RECOVERY/article.html#calling-the-worst-one-period-return-maximum-drawdown",
@@ -718,7 +711,7 @@
     "href": "40_PORTFOLIO_METHODS/QM009_TURNOVER_COSTS/article.html",
     "title": "Turnover, Transaction Costs, and Net Performance",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM009_TURNOVER_COSTS/article.html#why-the-wording-before-modeled-transaction-costs-matters",
@@ -795,7 +788,7 @@
     "href": "40_PORTFOLIO_METHODS/QM010_MOMENTUM_TREND/article.html",
     "title": "Momentum and Trend Signals",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM010_MOMENTUM_TREND/article.html#a-basic-lookback-return",
@@ -830,7 +823,7 @@
     "href": "40_PORTFOLIO_METHODS/QM011_DECISION_DIVERSIFICATION/article.html",
     "title": "Strategy Similarity and Decision Diversification",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM011_DECISION_DIVERSIFICATION/article.html#return-similarity-is-not-decision-similarity",
@@ -872,7 +865,7 @@
     "href": "40_PORTFOLIO_METHODS/QM012_ROLLING_HOLDING_PERIODS/article.html",
     "title": "Rolling Holding-Period Analysis",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM012_ROLLING_HOLDING_PERIODS/article.html#relative-endpoint-outcomes",
@@ -886,7 +879,7 @@
     "href": "40_PORTFOLIO_METHODS/QM013_BENCHMARK_RELATIVE/article.html",
     "title": "Benchmark-Relative Portfolio Evaluation",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM013_BENCHMARK_RELATIVE/article.html#active-return",
@@ -942,7 +935,7 @@
     "href": "80_DATA_RESEARCH_DESIGN/QM014_MACRO_INFORMATION_TIMING/article.html",
     "title": "Information Timing, Data Vintages, and Real-Time Macro Data",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "80_DATA_RESEARCH_DESIGN/QM014_MACRO_INFORMATION_TIMING/article.html#six-clocks-to-keep-separate",
@@ -1012,7 +1005,7 @@
     "href": "10_FORECAST_EVALUATION/QM015_MULTIVARIATE_PROBABILISTIC_EVALUATION/article.html",
     "title": "Multivariate Probabilistic Forecast Evaluation",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "10_FORECAST_EVALUATION/QM015_MULTIVARIATE_PROBABILISTIC_EVALUATION/article.html#point-forecast-versus-probabilistic-forecast",
@@ -1082,7 +1075,7 @@
     "href": "30_TIME_SERIES/QM016_EWMA_T_SCENARIO_SIMULATION/article.html",
     "title": "EWMA-t Scenario Simulation",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "30_TIME_SERIES/QM016_EWMA_T_SCENARIO_SIMULATION/article.html#return-innovations-and-mean-vector",
@@ -1159,7 +1152,7 @@
     "href": "40_PORTFOLIO_METHODS/QM017_SCENARIO_STRESS_TESTING/article.html",
     "title": "Scenario-Based Portfolio Stress Testing",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM017_SCENARIO_STRESS_TESTING/article.html#joint-scenario-paths",
@@ -1236,7 +1229,7 @@
     "href": "80_DATA_RESEARCH_DESIGN/QM018_STRESS_ARCHETYPES_GEOMETRY/article.html",
     "title": "Stress Archetypes and Representative Scenario Geometry",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "80_DATA_RESEARCH_DESIGN/QM018_STRESS_ARCHETYPES_GEOMETRY/article.html#define-the-adverse-scenario-tail",
@@ -1320,7 +1313,7 @@
     "href": "60_MACHINE_LEARNING/QM019_REGULARIZED_LINEAR_MODELS/article.html",
     "title": "Regularized Linear Models: Ridge, Lasso, and Elastic Net",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "60_MACHINE_LEARNING/QM019_REGULARIZED_LINEAR_MODELS/article.html#ridge",
@@ -1348,7 +1341,7 @@
     "href": "60_MACHINE_LEARNING/QM020_TIME_SERIES_MODEL_SELECTION/article.html",
     "title": "Time-Series Model Selection and Hyperparameter Tuning",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "60_MACHINE_LEARNING/QM020_TIME_SERIES_MODEL_SELECTION/article.html#separate-tuning-from-evaluation",
@@ -1376,7 +1369,7 @@
     "href": "60_MACHINE_LEARNING/QM024_FORECAST_COMBINATION_MODEL_AVERAGING/article.html",
     "title": "Forecast Combination and Model Averaging",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "60_MACHINE_LEARNING/QM024_FORECAST_COMBINATION_MODEL_AVERAGING/article.html#fixed-linear-combination",
@@ -1411,7 +1404,7 @@
     "href": "70_AI_FOUNDATION_MODELS/QM025_PRETRAINED_TIME_SERIES_FOUNDATION_MODELS/article.html",
     "title": "Pretrained Time-Series Foundation Models",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "70_AI_FOUNDATION_MODELS/QM025_PRETRAINED_TIME_SERIES_FOUNDATION_MODELS/article.html#original-chronos",
@@ -1446,7 +1439,7 @@
     "href": "80_DATA_RESEARCH_DESIGN/QM026_POINT_IN_TIME_DYNAMIC_UNIVERSE/article.html",
     "title": "Point-in-Time Dynamic Universe Construction",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "80_DATA_RESEARCH_DESIGN/QM026_POINT_IN_TIME_DYNAMIC_UNIVERSE/article.html#define-the-decision-timestamp",
@@ -1502,7 +1495,7 @@
     "href": "40_PORTFOLIO_METHODS/QM027_CROSS_SECTIONAL_RANKING_TOPK/article.html",
     "title": "Cross-Sectional Ranking, Top-K Selection, and Hold Buffers",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM027_CROSS_SECTIONAL_RANKING_TOPK/article.html#create-a-cross-sectional-score",
@@ -1558,7 +1551,7 @@
     "href": "60_MACHINE_LEARNING/QM028_RL_ADAPTIVE_RISK_CONTROL/article.html",
     "title": "Reinforcement Learning for Adaptive Portfolio Risk Control",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "60_MACHINE_LEARNING/QM028_RL_ADAPTIVE_RISK_CONTROL/article.html#reward-hacking",
@@ -1607,7 +1600,7 @@
     "href": "40_PORTFOLIO_METHODS/QM029_DYNAMIC_CURRENCY_HEDGING/article.html",
     "title": "Dynamic Currency Hedging and FX Overlay Accounting",
     "section": "",
-    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      About\n      GitHub"
+    "text": "SlackQuant Research\n    \n      Research\n      Systems\n      Methods\n      Quantum Lab\n      About\n      GitHub"
   },
   {
     "objectID": "40_PORTFOLIO_METHODS/QM029_DYNAMIC_CURRENCY_HEDGING/article.html#latest-raw-fx-observation",

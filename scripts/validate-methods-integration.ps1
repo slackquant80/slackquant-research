@@ -295,7 +295,8 @@ foreach ($token in @('systemMethodContext','"adaa-system"','"f2r-system"','"pds-
 
 $systemReverse = @{
   'ADAA' = @{ Route = 'https://research.slackquant.com/systems/adaa/'; Methods = @('QM007','QM009','QM010','QM011','QM014','QM029') }
-  'F2R'  = @{ Route = 'https://research.slackquant.com/systems/f2r/'; Methods = @('QM001','QM002','QM003','QM007','QM009','QM013') }
+  'MVAR' = @{ Route = 'https://research.slackquant.com/systems/mvar/'; Methods = @('QM001','QM002','QM003','QM007','QM009','QM013','QM019','QM020','QM024','QM025','QM027') }
+  'TFAA' = @{ Route = 'https://research.slackquant.com/systems/tfaa/'; Methods = @('QM007','QM008','QM009','QM010','QM027') }
   'PDS'  = @{ Route = 'https://research.slackquant.com/systems/pds/'; Methods = @('QM007','QM008','QM009','QM011','QM013','QM014','QM028','QM029') }
 }
 $articleById = @{}
