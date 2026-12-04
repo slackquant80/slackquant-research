@@ -813,8 +813,10 @@ def main() -> int:
     # Methods mirror.
     mi = need(
         "public/methods/index.html",
-        "application-driven rather than encyclopedic",
-        "Future additions",
+        'id="library-principles"',
+        "The library covers methods relevant to SlackQuant research and investment systems.",
+        "Each computed illustration is accompanied by the data and code needed to reproduce it.",
+        'id="sq-quantum-entry"',
         "QM026",
         "QM027",
         "QM028",
