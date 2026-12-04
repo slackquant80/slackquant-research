@@ -24,7 +24,9 @@ SYSTEM_METHODS = {
     "pds": ["QM007", "QM008", "QM009", "QM011", "QM013", "QM014", "QM028", "QM029"],
     "scenario-stress-lab": ["QM001", "QM003", "QM006", "QM015", "QM016", "QM017", "QM018"],
 }
-SYSTEM_ROUTES = {k: f"{CANONICAL}/systems/{k}/" for k in SYSTEM_METHODS}
+# Registry keys remain stable; public backlinks must use the current canonical routes.
+PUBLIC_SYSTEM_SLUGS = {"rama": "tfaa", "f2r": "mvar"}
+SYSTEM_ROUTES = {k: f"{CANONICAL}/systems/{PUBLIC_SYSTEM_SLUGS.get(k, k)}/" for k in SYSTEM_METHODS}
 SYSTEM_PAGE_FILES = {k: ROOT / f"src/app/systems/{k}/page.tsx" for k in SYSTEM_METHODS}
 
 @dataclass
