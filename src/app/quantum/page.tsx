@@ -21,7 +21,7 @@ export default function QuantumLandingPage() {
               Four experiments in the mathematics of quantum computing, from single-qubit states to entanglement. Each compares analytic predictions with ideal Qiskit circuit simulations.
             </p>
             <div className="q-actions">
-              <Link className="q-button q-button-dark" href="/quantum/quantum-states/">Start with QL-001 <span aria-hidden="true">↗</span></Link>
+              <Link className="q-button q-button-dark" href="/quantum/quantum-states/">Start with QL-001 <span aria-hidden="true">→</span></Link>
               <a className="q-text-link" href="#experiments">Explore the sequence ↓</a>
             </div>
           </div>
@@ -46,7 +46,7 @@ export default function QuantumLandingPage() {
               <span className="q-overline">01 — 04 / Completed foundations</span>
               <h2>Quantum computing foundations</h2>
             </div>
-            <p>Four experiments, with calculations and circuit implementations.</p>
+            <p>Analytic calculations and ideal circuit simulations.</p>
           </div>
           <div className="q-lab-list">
             {quantumLabs.map((lab) => (
@@ -57,7 +57,7 @@ export default function QuantumLandingPage() {
                   <p>{lab.subtitle}</p>
                 </div>
                 <div className="q-lab-status">Analytic + Qiskit verified</div>
-                <span className="q-lab-arrow" aria-hidden="true">↗</span>
+                <span className="q-lab-arrow" aria-hidden="true">→</span>
               </Link>
             ))}
           </div>
@@ -91,7 +91,7 @@ export default function QuantumLandingPage() {
               <span>Density matrices and partial trace</span>
               <small>Not yet published</small>
             </div>
-            <Link className="q-text-link" href="/research/">Explore existing SlackQuant research ↗</Link>
+            <Link className="q-text-link" href="/research/">Explore Research →</Link>
           </div>
         </div>
       </section>
