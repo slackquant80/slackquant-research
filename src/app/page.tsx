@@ -69,8 +69,8 @@ export default function HomePage() {
           <p className="hero-copy">ADAA combines complementary rules for asset selection, risk exposure and portfolio sizing. The objective is to reduce dependence on any single allocation rule.</p>
           <IntegratedPortfolioMap compact components={version.integrated ? version.components : undefined} />
           <div className="system-role-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))" }}>
-            <div className="system-role-card"><div className="kicker">Multi-asset investing</div><h3>ADAA</h3><p>{version.integrated ? "Seven allocation strategies form the USD Core, with portfolio-level risk and currency controls in PDS." : "Seven complementary strategies define the revised research architecture. The live dashboard still reports the previous portfolio definition."}</p><Link className="btn soft" href="/systems/adaa/">Explore ADAA</Link></div>
-            <div className="system-role-card"><div className="kicker">Equity investing</div><h3>Equity Alpha</h3><p>A separate global equity strategy designed to generate benchmark-relative excess returns.</p><Link className="btn soft" href="/systems/equity-alpha/">Explore Equity Alpha</Link></div>
+            <div className="system-role-card"><div className="kicker">Multi-asset investing</div><h3>ADAA</h3><p>{version.integrated ? "Seven allocation strategies form the USD Core, with portfolio-level risk and currency controls in PDS." : "Seven complementary strategies define the revised research architecture. The live dashboard still reports the previous portfolio definition."}</p><Link className="btn soft" href="/systems/adaa/">View System</Link></div>
+            <div className="system-role-card"><div className="kicker">Equity investing</div><h3>Equity Alpha</h3><p>A separate global equity strategy designed to generate benchmark-relative excess returns.</p><Link className="btn soft" href="/systems/equity-alpha/">View System</Link></div>
           </div>
         </div>
       </section>
@@ -109,7 +109,7 @@ export default function HomePage() {
                   ) : null}
                   {relatedFeaturedSystem ? (
                     <Link className="btn soft" href={canonicalStrategyRoute(`/systems/${relatedFeaturedSystem.slug}/`)}>
-                      Related System
+                      View System
                     </Link>
                   ) : null}
                 </div>

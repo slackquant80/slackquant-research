@@ -173,7 +173,7 @@ async function run(){
     if(route==='/')need(s.links.some(x=>x.includes('/systems/')),'HOME_SYSTEMS_LINK_MISSING');
     if(!selftest&&['/','/systems/','/systems/pds/','/systems/adaa/','/systems/mvar/','/systems/tfaa/','/systems/equity-alpha/','/systems/scenario-stress-lab/'].includes(route)){
       const ctas=await c.eval(`(()=>[...document.querySelectorAll('a.btn,a.artifact,a[data-sq-dashboard-app="true"],.card-artifact-links a')].filter(a=>a.getClientRects().length).map(a=>({label:(a.querySelector('.artifact-action')?.innerText||a.innerText).trim().replace(/[↗→]$/,'').trim(),path:new URL(a.href).pathname,dashboard:a.dataset.sqDashboardApp==='true'})))()`);
-      const stale=ctas.filter(a=>['View Related Research','Read Published Research','Read Research','Open Research Page','View Prior Research','View Repository','View System Architecture','Open Current Stress Lab Dashboard','Open PDS Dashboard','Open Full PDS Dashboard','Open Full ADAA Dashboard','Open Full MVAR Dashboard','Open Full TFAA Dashboard','Open Full Equity Alpha Dashboard'].includes(a.label));
+      const stale=ctas.filter(a=>['Related System','Explore ADAA','Explore Equity Alpha','View Related Research','Read Published Research','Read Research','Open Research Page','View Prior Research','View Repository','View System Architecture','Open Current Stress Lab Dashboard','Open PDS Dashboard','Open Full PDS Dashboard','Open Full ADAA Dashboard','Open Full MVAR Dashboard','Open Full TFAA Dashboard','Open Full Equity Alpha Dashboard'].includes(a.label));
       need(!stale.length,'PUBLIC_CTA_LABEL_VARIANT_'+JSON.stringify(stale));
       const dashboards=ctas.filter(a=>a.dashboard);
       need(dashboards.every(a=>a.label==='Open Dashboard'),'PUBLIC_DASHBOARD_CTA_LABEL_'+JSON.stringify(dashboards));
@@ -193,6 +193,12 @@ async function run(){
         result.checks.push('PDS_ADAPTIVE_METHOD_EXPLICIT');
       }
       result.checks.push('VISIBLE_SEVEN_STRATEGY_DESIGN');
+    }
+    if(route==='/systems/adaa/'){
+      const cards=await c.eval(`(()=>[...document.querySelectorAll('.adaa-constituent-grid>.system-role-card')].map(card=>[...card.querySelectorAll('a')].map(a=>({label:a.innerText.trim(),path:new URL(a.href).pathname}))))()`);
+      const links=cards.flat();
+      need(cards.length===7&&links.length===2&&links.every(x=>x.label==='View System')&&links.map(x=>x.path).sort().join('|')==='/systems/mvar/|/systems/tfaa/','ADAA_CONSTITUENT_LINK_PARITY_'+JSON.stringify(cards));
+      result.checks.push('ADAA_CONSTITUENT_LINK_PARITY');
     }
     if(route==='/systems/')for(const name of ['pds','adaa','mvar','tfaa','equity-alpha'])need(s.links.some(x=>x.includes('/systems/'+name+'/')),'SYSTEM_LINK_MISSING_'+name);
     if(route==='/systems/'){

@@ -123,9 +123,6 @@ export default function AdaaSystemPage() {
                 <p>LAA retains most of its strategic allocation as tactical signals change. Combining persistent and more responsive strategies can moderate synchronized shifts, although common market exposures can still produce correlated losses.</p>
               </div>
             </div>
-            <div className="evidence-note">
-              The constituent strategies and their distinct investment roles are described below.
-            </div>
             <div className="system-operating-list adaa-pds-relationship">
               <div><strong>Relationship to PDS.</strong><span>{integrated ? " ADAA determines the USD Core allocation for the " : " ADAA is a systematic asset-allocation strategy used within the "}</span><Link href="/systems/pds/">Portfolio Decision System</Link><span>{integrated ? ". PDS applies Adaptive risk control and currency management to the ADAA portfolio." : ". The PDS overview describes how ADAA is used in the current portfolio."}</span></div>
             </div>
@@ -143,7 +140,7 @@ export default function AdaaSystemPage() {
                 {c.system_url && <Link className="btn soft" href={c.id === "RAMA" ? "/systems/tfaa/" : c.id === "F2R" ? "/systems/mvar/" : c.system_url}>View System</Link>}
               </div>)}
             </div>
-            <div className="boundary-note"><b>Monitoring:</b> {integrated ? "The ADAA dashboard reports aggregate holdings and completed USD returns." : "The current dashboard reports the previous portfolio definition. For the seven-strategy historical comparison, see the revised ADAA research."} MVAR and TFAA have separate performance records; those results should not be interpreted as their contributions to ADAA.</div>
+            <div className="boundary-note"><b>Monitoring:</b> {integrated ? "The ADAA dashboard reports aggregate holdings and completed USD returns." : "The current dashboard reports the previous portfolio definition."} The <Link href="/research/adaa/">ADAA foundation research</Link> presents the seven-strategy historical comparison. MVAR and TFAA have separate performance records; those results should not be interpreted as their contributions to ADAA.</div>
           </section>
 
           <section className="prose-section" id="empirical-evidence">
