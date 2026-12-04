@@ -42,7 +42,7 @@ export default function PriceMacroDecisionPage() {
 
   return (
     <main>
-      <ResearchPaperHero item={item} relatedSystem={{ href: "/systems/mvar/", label: "Related MVAR System" }} />
+      <ResearchPaperHero item={item} relatedSystem={{ href: "/systems/mvar/", label: "View System" }} />
 
       <div className="shell detail-layout">
         <aside className="toc">
