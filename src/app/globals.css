@@ -2369,3 +2369,13 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:64px;li
 .platform-about .about-research-scope>.section-title{grid-column:1/-1;margin:0}
 .platform-about .about-research-scope h3{margin-top:0}
 .platform-about .about-research-scope>div{min-width:0}
+
+/* PDS strategy cards: equal visual weight and aligned actions. */
+.system-detail-layout .pds-provider-dual{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.system-detail-layout .pds-provider-dual>.dual-card{display:flex;flex-direction:column;min-width:0;gap:8px;padding:clamp(18px,2vw,24px)}
+.system-detail-layout .pds-provider-dual .kicker{font-size:10px;line-height:1.4;margin:0;letter-spacing:.07em}
+.system-detail-layout .pds-provider-dual h3{font-size:clamp(20px,1.9vw,24px);line-height:1.2;margin:0;overflow-wrap:anywhere}
+.system-detail-layout .pds-provider-dual p{min-height:0;margin:0 0 8px}
+.system-detail-layout .pds-provider-dual .btn{align-self:flex-start;margin-top:auto;min-height:36px;font-size:12px}
+@media(max-width:1050px){.system-detail-layout .pds-provider-dual{grid-template-columns:repeat(2,minmax(0,1fr))}.system-detail-layout .pds-provider-dual>.dual-card:last-child{grid-column:1/-1}}
+@media(max-width:760px){.system-detail-layout .pds-provider-dual{grid-template-columns:1fr}.system-detail-layout .pds-provider-dual>.dual-card:last-child{grid-column:auto}}
