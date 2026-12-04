@@ -208,8 +208,8 @@ async function run(){
       need(cards.every(x=>x.meta.includes('Public live')),'STRATEGY_CARD_PUBLIC_STATUS_PARITY');
       result.checks.push('STRATEGY_CARD_PAPER_AND_CLOCK_PARITY');
     }
-    if(researchDetailRoutes.includes(route)){
-      const internal=await c.eval(`(()=>[...document.querySelectorAll('a.btn,a.artifact,.card-artifact-links a')].filter(a=>a.getClientRects().length).map(a=>({label:(a.querySelector('.artifact-action')?.innerText||a.innerText).trim().replace(/[↗→]$/,'').trim(),path:new URL(a.href).pathname})).filter(a=>/^\\/(systems|research)\\/[^/]+\\/$/.test(a.path)))()`);
+    if(researchDetailRoutes.includes(route)||route===ramaResearch){
+      const internal=await c.eval(`(()=>[...document.querySelectorAll('a.btn,a.artifact,.card-artifact-links a')].filter(a=>a.getClientRects().length).map(a=>({label:(a.querySelector('.artifact-action')?.innerText||a.innerText).trim().replace(/[↗→]$/,'').trim(),path:new URL(a.href).pathname,local:new URL(a.href).origin===location.origin})).filter(a=>a.local&&(a.path.startsWith('/systems/')||a.path.startsWith('/research/'))&&a.path.split('/').filter(Boolean).length===2))()`);
       need(internal.every(a=>a.label===(a.path.startsWith('/systems/')?'View System':'View Research')),'RESEARCH_DETAIL_CTA_PARITY_'+JSON.stringify(internal));
       result.checks.push('RESEARCH_DETAIL_CTA_PARITY');
     }
