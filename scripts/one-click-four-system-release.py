@@ -387,6 +387,19 @@ def _review_public_snapshot(kind, pr, current):
     if (kind=="equity" and desired.get(app)=="c45664626b76e286782dbc1021786de140cb2822"
             and current.get(app)=="0cf8543d64671e015408cd6247a8c3a8ea99c6b7"):
         desired[app]=current[app]
+    # Dec 4 regression: an older open intake can still contain the two
+    # pre-#230 reader blobs, even after the source producer was corrected.
+    # Keep only the exact admitted presentation successors; never substitute
+    # unfamiliar reader bytes or any financial data/exports.
+    if kind=="equity":
+        for path,legacy,admitted in (
+            (EQUITY+"assets/holdings-view.js",
+             "2bb4eb12f865e3edf32f56bacd76404c64e2dd82","70ff25d26e880a1da87421c4dd725a132fb97491"),
+            (EQUITY+"assets/styles.css",
+             "51d0a4d7e811cb7ff19adb4c21bcbcc4eb857321","7e6d38ba40f31c4f80d9ba816f2a799b77ca9a88"),
+        ):
+            if desired.get(path)==legacy and current.get(path)==admitted:
+                desired[path]=admitted
     delta={x:v for x,v in desired.items() if current.get(x)!=v}
     if not delta:
         return None
