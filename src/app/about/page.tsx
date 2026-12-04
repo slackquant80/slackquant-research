@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/data/site";
+import { methodsRootHref } from "@/lib/methodsHref";
 
 export const metadata: Metadata = {
   title: "About",
@@ -78,9 +79,9 @@ export default function AboutPage() {
       </section>
 
       <section className="section">
-        <div className="shell about-columns">
+        <div className="shell about-columns about-research-scope">
+          <h2 className="section-title">Research scope</h2>
           <div>
-            <div className="section-title">Research scope</div>
             <h3>Investment Research</h3>
             <p>
               Systematic investing, asset allocation, portfolio decision design,
@@ -94,7 +95,6 @@ export default function AboutPage() {
             </Link>
           </div>
           <div>
-            <div className="section-title">&nbsp;</div>
             <h3>Academic Research</h3>
             <p>
               Economics, economic forecasting, financial data science, artificial
@@ -114,7 +114,7 @@ export default function AboutPage() {
         <div className="shell about-columns">
           <div>
             <div className="section-title">Systems</div>
-            <h3>Operational &amp; Decision-Support Systems</h3>
+            <h3>Investment &amp; Portfolio Systems</h3>
           </div>
           <div>
             <p>
@@ -135,13 +135,12 @@ export default function AboutPage() {
           </div>
           <div>
             <p>
-              Practical explanations of the quantitative methods that appear
-              across the research portfolio, with intuition, formal definitions,
-              implementation, reproducible examples, and common failure modes.
+              Mathematical foundations, worked examples, implementation and limitations
+              of the methods used in SlackQuant research and investment systems.
             </p>
-            <Link className="section-link strong-link" href="/methods/">
+            <a className="section-link strong-link" href={methodsRootHref}>
               Explore Quantitative Methods &#8594;
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -155,8 +154,7 @@ export default function AboutPage() {
           <div>
             <p>
               Reproducible experiments in quantum computing and quantum information,
-              beginning with analytic and ideal-circuit simulations. Further quantum
-              machine-learning studies will be added as evidence becomes available.
+              combining analytic calculations with ideal circuit simulations.
             </p>
             <Link className="section-link strong-link" href="/quantum/">
               Explore Quantum Lab &#8594;
@@ -170,8 +168,7 @@ export default function AboutPage() {
           <div className="section-title">Identity and affiliation</div>
           <div className="boundary-copy">
             <p>
-              <strong>SlackQuant Research</strong> is used here as a public
-              research identity under the SlackQuant name.
+              SlackQuant Research is an independent research platform.
             </p>
             <p>
               Academic and employer affiliations are project-specific and

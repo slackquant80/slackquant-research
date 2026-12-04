@@ -49,7 +49,6 @@ export default function AdaaSystemPage() {
             <span>Monthly decision cycle</span>
             <span>{integrated ? "Effective · Current MTD · Preview / Ready" : "Official · Current MTD · Preview"}</span>
           </div>
-          {integrated ? <p className="body-copy">Portfolio targets and performance follow the stated execution convention.</p> : null}
           <div className="actions">
             {dashboardHref ? (
               <a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app={dashboardIsFirstPartyApp ? "true" : undefined}>

@@ -238,9 +238,6 @@ export default function HomePage() {
         <div className="shell">
           <div className="section-head">
             <div className="section-title">Methods &amp; Experiments</div>
-            <a className="section-link" href={methodsRootHref}>
-              Open methods library &#8594;
-            </a>
           </div>
           <div className="grid-2">
             <article className="stream">
@@ -291,7 +288,7 @@ export default function HomePage() {
             </div>
           </div>
           <p className="output-note">
-            Counts reflect the current public catalog across Research, Systems, Quantitative Methods, and Quantum Lab. The research and system records link to {publicRepositoryCount} distinct public repositories.
+            Research and system records link to {publicRepositoryCount} public repositories.
           </p>
         </div>
       </section>
@@ -299,7 +296,7 @@ export default function HomePage() {
       <section className="section">
         <div className="shell">
           <div className="section-head">
-            <div className="section-title">Research Papers &amp; Working Papers</div>
+            <div className="section-title">Research Papers</div>
             <Link className="section-link" href="/research/">Browse research by category &#8594;</Link>
           </div>
           <div className="release-list">
