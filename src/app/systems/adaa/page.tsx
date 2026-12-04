@@ -73,10 +73,10 @@ export default function AdaaSystemPage() {
         <aside className="toc">
           <strong>On this page</strong>
           <a href="#overview">System Role</a>
-          <a href="#operating-state">Operating States</a>
           <a href="#architecture">Strategy Architecture</a>
           <a href="#components">Strategy Components</a>
           <a href="#empirical-evidence">Empirical Evidence</a>
+          <a href="#operating-state">Operating States</a>
           <a href="#evidence">Research & Public Artifacts</a>
           <a href="#methods">Quantitative Methods</a>
         </aside>
@@ -99,34 +99,6 @@ export default function AdaaSystemPage() {
             </div>
           </section>
 
-          <section className="prose-section" id="operating-state">
-            <div className="kicker">Decision timing</div>
-            <h2>{integrated ? "Effective portfolio, current mark and next target" : "Three operating states, one decision process"}</h2>
-            <p className="body-copy">
-              {integrated ? "The effective target is the portfolio implemented under the model execution convention. Current MTD measures the model portfolio return since the previous calendar month-end close; current weights track market drift. Preview is provisional. Target Ready is a completed month-end target awaiting its scheduled common ETF close." : "The official month-end decision is the portfolio target. Current MTD measures the portfolio return since the previous calendar month-end close, while Intramonth Preview estimates a possible next target from partial-month data. Keeping these states separate makes the live interface useful for monitoring without blurring what is actionable."}
-            </p>
-            <div className="system-role-grid adaa-state-grid">
-              <div className="system-role-card adaa-state-card official">
-                <div className="kicker">01 · Official</div>
-                <h3>{integrated ? "Effective Target" : "Official Decision"}</h3>
-                <p>{integrated ? "The target implemented at the first common ETF trading-day close after its signal month. A new month-end signal does not replace it until execution." : "The latest completed month-end target, effective from the first common trading-day close after month-end."}</p>
-              </div>
-              <div className="system-role-card adaa-state-card current">
-                <div className="kicker">02 · Mark</div>
-                <h3>Current MTD</h3>
-                <p>Marked portfolio return since the previous calendar month-end close. Current weights separately reflect price-driven drift; neither creates a new target.</p>
-              </div>
-              <div className="system-role-card adaa-state-card preview">
-                <div className="kicker">{integrated ? "03 · Next decision" : "03 · Provisional"}</div>
-                <h3>{integrated ? "Preview or Target Ready" : "Intramonth Preview"}</h3>
-                <p>{integrated ? "Preview may change before month-end; Target Ready is a completed signal, not yet effective. Neither is a realized holding until the scheduled execution close." : "A provisional next-target estimate using the latest available month-to-date data. It may change before month-end and is not an executable target."}</p>
-              </div>
-            </div>
-            <div className="boundary-note">
-              <b>Decision timing:</b> {integrated ? "The executed target and subsequent market drift determine current holdings. Target Ready does not reset the calendar-month return." : "only the Official Decision defines the portfolio target. Current MTD and Intramonth Preview remain separate."}
-            </div>
-          </section>
-
           <section className="prose-section" id="architecture">
             <div className="kicker">Portfolio architecture</div>
             <h2>Diversify the decision process before diversifying the portfolio</h2>
@@ -138,17 +110,17 @@ export default function AdaaSystemPage() {
               <div className="system-role-card">
                 <div className="kicker">State adaptation</div>
                 <h3>Different horizons, different regime responses</h3>
-                <p>Decision engines react at different speeds and with different defensive behavior as market conditions change.</p>
+                <p>Allocation rules differ in their momentum horizons and defensive conditions. A change in market leadership or a deteriorating trend need not trigger the same portfolio response across all strategies.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">Opportunity selection</div>
                 <h3>Multiple views of cross-asset opportunity</h3>
-                <p>Opportunity selection is informed by complementary views of leadership and persistence rather than one ranking lens alone.</p>
+                <p>Relative momentum ranks assets by past performance, while MVAR ranks them using combined return forecasts. TFAA adds a separate risk-based sizing step after momentum selection.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">Persistence & risk control</div>
-                <h3>Avoid one-path portfolio transitions</h3>
-                <p>Persistent and risk-aware components help prevent the entire portfolio from changing for the same reason at the same moment.</p>
+                <h3>Portfolio continuity</h3>
+                <p>LAA retains most of its strategic allocation as tactical signals change. Combining persistent and more responsive strategies can moderate synchronized shifts, although common market exposures can still produce correlated losses.</p>
               </div>
             </div>
             <div className="evidence-note">
@@ -220,6 +192,34 @@ export default function AdaaSystemPage() {
             </div>
 
             <div className="evidence-note">For historical research results, including the seven-strategy extension and original-study exhibits, see the <Link href="/research/adaa/">ADAA Foundation Research page</Link>.</div>
+          </section>
+
+          <section className="prose-section" id="operating-state">
+            <div className="kicker">Decision timing</div>
+            <h2>{integrated ? "Effective portfolio, current mark and next target" : "Three operating states, one decision process"}</h2>
+            <p className="body-copy">
+              {integrated ? "The effective target is the portfolio implemented under the model execution convention. Current MTD measures the model portfolio return since the previous calendar month-end close; current weights track market drift. Preview is provisional. Target Ready is a completed month-end target awaiting its scheduled common ETF close." : "The official month-end decision is the portfolio target. Current MTD measures the portfolio return since the previous calendar month-end close, while Intramonth Preview estimates a possible next target from partial-month data. Keeping these states separate makes the live interface useful for monitoring without blurring what is actionable."}
+            </p>
+            <div className="system-role-grid adaa-state-grid">
+              <div className="system-role-card adaa-state-card official">
+                <div className="kicker">01 · Official</div>
+                <h3>{integrated ? "Effective Target" : "Official Decision"}</h3>
+                <p>{integrated ? "The target implemented at the first common ETF trading-day close after its signal month. A new month-end signal does not replace it until execution." : "The latest completed month-end target, effective from the first common trading-day close after month-end."}</p>
+              </div>
+              <div className="system-role-card adaa-state-card current">
+                <div className="kicker">02 · Mark</div>
+                <h3>Current MTD</h3>
+                <p>Marked portfolio return since the previous calendar month-end close. Current weights separately reflect price-driven drift; neither creates a new target.</p>
+              </div>
+              <div className="system-role-card adaa-state-card preview">
+                <div className="kicker">{integrated ? "03 · Next decision" : "03 · Provisional"}</div>
+                <h3>{integrated ? "Preview or Target Ready" : "Intramonth Preview"}</h3>
+                <p>{integrated ? "Preview may change before month-end; Target Ready is a completed signal, not yet effective. Neither is a realized holding until the scheduled execution close." : "A provisional next-target estimate using the latest available month-to-date data. It may change before month-end and is not an executable target."}</p>
+              </div>
+            </div>
+            <div className="boundary-note">
+              <b>Decision timing:</b> {integrated ? "The executed target and subsequent market drift determine current holdings. Target Ready does not reset the calendar-month return." : "only the Official Decision defines the portfolio target. Current MTD and Intramonth Preview remain separate."}
+            </div>
           </section>
 
           <section className="prose-section" id="evidence">
