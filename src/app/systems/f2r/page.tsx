@@ -86,11 +86,6 @@ export default function F2rSystemPage() {
               Conventional supervised models and Chronos-2 produce distinct forecasts, which are brought into a common
               cross-sectional ranking process before the portfolio is formed.
             </p>
-            <p className="body-copy">
-              MVAR does not treat raw forecast magnitudes as portfolio weights. Forecasts are first converted into comparable
-              relative-opportunity ranks; a separate allocation rule then turns the final ordering into the monthly multi-asset
-              portfolio. This keeps the forecasting logic separate from the rules that determine the portfolio.
-            </p>
             <div className="metrics system-metrics">
               <div className="metric"><div className="value">Heterogeneous</div><div className="label">Forecast architecture</div></div>
               <div className="metric"><div className="value">Chronos-2</div><div className="label">Pretrained time-series model</div></div>
@@ -105,6 +100,7 @@ export default function F2rSystemPage() {
           <section className="prose-section" id="process">
             <div className="kicker">Strategy architecture</div>
             <h2>Heterogeneous forecasts, one common ranking process</h2>
+            <p className="body-copy">The investable universe comprises eleven ETFs: SPY, QQQ, IWM, EFA, EEM, VNQ, DBC, IEF, TLT, EWY and GLD.</p>
             <StrategyDecisionDiagram kind="forecast" />
             <div className="f2r-process-grid">
               <div className="system-role-card">
@@ -186,7 +182,7 @@ export default function F2rSystemPage() {
             <div className="kicker">Live operation</div>
             <h2>Effective decisions, ready targets and provisional previews</h2>
             <p className="body-copy">
-              The investable universe comprises eleven ETFs: SPY, QQQ, IWM, EFA, EEM, VNQ, DBC, IEF, TLT, EWY and GLD. The dashboard distinguishes an effective monthly target from a completed month-end target awaiting execution.
+              The dashboard distinguishes an effective monthly target from a completed month-end target awaiting execution.
               Intramonth Preview is provisional and can change before the signal closes. Neither an unexecuted target
               nor a Preview is included in completed performance. Research evidence remains separate from current operation.
             </p>
@@ -207,9 +203,6 @@ export default function F2rSystemPage() {
                   <span className="artifact-action">Open Repository ↗</span>
                 </a>
               ) : null}
-            </div>
-            <div className="evidence-note">
-              The dashboard shows target weights, provisional allocations, portfolio history and related research. Exact forecasting specifications and model-combination settings are not published.
             </div>
           </section>
 
