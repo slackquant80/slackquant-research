@@ -24,3 +24,12 @@ export const publicArtifactLabels = {
   openArchive: "Open Zenodo",
   openDashboard: "Open Dashboard",
 } as const;
+
+// One maintained pointer for the current ADAA research archive (not the historical releases).
+export const adaaPublication = {
+  revisedLabel: "Revised 10 December 2026",
+  pages: 30,
+  version: "v1.3.0",
+  replication: "https://github.com/slackquant80/adaa-decision-diversification/releases/tag/v1.3.0",
+  archivalRelease: "https://doi.org/10.5281/zenodo.25055931",
+} as const;

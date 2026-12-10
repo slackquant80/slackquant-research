@@ -1,4 +1,5 @@
 import type { ResearchItem } from "./types";
+import { adaaPublication } from "./site";
 
 export const researchItems: ResearchItem[] = [
   {
@@ -12,7 +13,7 @@ export const researchItems: ResearchItem[] = [
     investmentTrackLabel: "Foundation Research",
     status: "Public Working Paper",
     ssrnId: "7251518",
-    dateLabel: "Revised 30 November 2026",
+    dateLabel: adaaPublication.revisedLabel,
     authorLine: "Sungkyu Lee",
     affiliation: "Graduate School of Computing, Yonsei University",
     featured: false,
@@ -25,7 +26,7 @@ export const researchItems: ResearchItem[] = [
       "The historical ADAA sleeves disagree in economically meaningful ways, but unevenly. The analysis makes redundancy visible instead of assuming diversification from labels.",
       "The practitioner weights sit inside a broad near-optimal region rather than at a unique optimum. The evidence favors robustness to weight uncertainty over precise weight estimates that are not supported by the sample.",
       "Decision diversification complements rather than replaces conventional evaluation of historical performance, risk, and implementation. The evidence does not identify a universally superior rule or weight vector.",
-      "The November 2026 seven-strategy extension finds substantial overlap between HAA and TFAA; MVAR adds return potential but also drawdown risk. Neither a higher strategy count nor forecast integration guarantees better outcomes."
+      "The seven-strategy extension finds substantial overlap between HAA and TFAA; MVAR adds return potential but also drawdown risk. LAA’s predominantly strategic allocation diversifies decision timing and reduces turnover. Neither a higher strategy count nor forecast integration guarantees better outcomes."
     ],
     tags: ["Asset Allocation", "Systematic Investing", "Decision Diversification"],
     selectedEvidence: [
@@ -68,10 +69,8 @@ export const researchItems: ResearchItem[] = [
         "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7251518",
       github:
         "https://github.com/slackquant80/adaa-decision-diversification",
-      replication:
-        "https://github.com/slackquant80/adaa-decision-diversification/releases/tag/v1.2.0",
-      archivalRelease:
-        "https://zenodo.org/records/24677470",
+      replication: adaaPublication.replication,
+      archivalRelease: adaaPublication.archivalRelease,
       researchDashboard:
         "https://slackquant80.github.io/adaa-slackquant/",
       operationalDashboard:

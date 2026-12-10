@@ -1,4 +1,4 @@
-import { publicArtifactLabels } from "@/data/site";
+import { adaaPublication, publicArtifactLabels } from "@/data/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -255,7 +255,7 @@ export default function AdaaSystemPage() {
               {item.links.ssrn ? (
                 <a className="artifact artifact-primary" href={item.links.ssrn} target="_blank" rel="noopener noreferrer">
                   <span className="artifact-kicker">SSRN</span><strong>Working Paper (SSRN)</strong>
-                  <small>Citable research record for the Decision Diversification study.</small><span className="artifact-action">Open SSRN ↗</span>
+                  <small>{adaaPublication.revisedLabel} · {adaaPublication.pages} pages.</small><span className="artifact-action">Open SSRN ↗</span>
                 </a>
               ) : null}
               {item.links.replicationRepository ? (
@@ -267,7 +267,7 @@ export default function AdaaSystemPage() {
               {item.links.archivalRelease ? (
                 <a className="artifact" href={item.links.archivalRelease} target="_blank" rel="noopener noreferrer">
                   <span className="artifact-kicker">ARCHIVE</span><strong>{publicArtifactLabels.archive}</strong>
-                  <small>Archived source for the latest research revision.</small><span className="artifact-action">{publicArtifactLabels.openArchive} ↗</span>
+                  <small>Archived source for the December 2026 research revision ({adaaPublication.version}).</small><span className="artifact-action">{publicArtifactLabels.openArchive} ↗</span>
                 </a>
               ) : null}
             </div>

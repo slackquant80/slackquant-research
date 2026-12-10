@@ -162,6 +162,19 @@ def main() -> int:
             f"expected={sorted(expected_research_slugs)} found={research_slugs}"
         )
 
+    # ADAA current publication pointers share one source; historical archives remain explicitly labeled.
+    adaa_pub = need("src/data/site.ts", "export const adaaPublication", "archivalRelease:", "replication:")
+    adaa_pub = adaa_pub.split("export const adaaPublication", 1)[1]
+    adaa_links = dict(re.findall(r'(replication|archivalRelease):\s*"([^"]+)"', adaa_pub))
+    if set(adaa_links) != {"replication", "archivalRelease"} or not adaa_links["archivalRelease"].startswith("https://doi.org/10.5281/zenodo."):
+        raise RuntimeError("ADAA current archive pointer invalid")
+    for rel in ("src/data/research.ts", "src/data/systems.ts"):
+        block = need(rel).split('slug: "adaa"', 1)[1].split('slug: "', 1)[0]
+        for token in ("replication: adaaPublication.replication", "archivalRelease: adaaPublication.archivalRelease"):
+            if token not in block:
+                raise RuntimeError(f"ADAA shared publication pointer missing: {rel}")
+    need("src/app/research/adaa/page.tsx", "12.61%", "−13.67%", "11.79%", "12.94%", "10 basis points", "318.5%", "8.41%", "−30.87%", "adaaPublication.version")
+
     # MVAR standalone study has its own confirmed SSRN record, not the model-adoption study.
     mvar = research.split('slug: "mvar"', 1)[1].split('slug: "beyond-average-accuracy"', 1)[0]
     for token in ('investmentTrack: "strategy"', 'ssrnId: "7770281"', 'abstract_id=7770281', 'operationalDashboard: "/systems/mvar/dashboard/"'):
@@ -803,7 +816,9 @@ def main() -> int:
     )
     need(
         "src/data/systemEvidence.ts",
-        "ADAA practitioner gross CAGR",
+        "ADAA practitioner net CAGR",
+        "10.22%",
+        "−13.82%",
         "Selected hybrid CAGR",
         "58 / 112",
         "These retrospective comparisons belong to the model-adoption study",
@@ -902,6 +917,12 @@ def main() -> int:
         for rel in required_out:
             if not (ROOT / rel).is_file():
                 raise RuntimeError(f"built route/artifact missing: {rel}")
+        for rel in ("out/research/adaa/index.html", "out/systems/adaa/index.html"):
+            rendered = need(rel)
+            if f'href="{adaa_links["archivalRelease"]}"' not in rendered:
+                raise RuntimeError(f"ADAA current Zenodo link missing: {rel}")
+        if f'href="{adaa_links["replication"]}"' not in need("out/research/adaa/index.html"):
+            raise RuntimeError("ADAA current companion release link missing")
         # All four peer destinations must survive static export; RAMA's
         # operational link is conditional on the qualified public artifact.
         for rel in ("out/index.html", "out/research/index.html", "out/systems/index.html", "out/about/index.html", "out/quantum/index.html", "out/research/rama/index.html", "out/systems/rama/index.html"):
