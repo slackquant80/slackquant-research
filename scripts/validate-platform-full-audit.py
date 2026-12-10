@@ -166,14 +166,14 @@ def main() -> int:
     mvar = research.split('slug: "mvar"', 1)[1].split('slug: "beyond-average-accuracy"', 1)[0]
     for token in ('investmentTrack: "strategy"', 'ssrnId: "7770281"', 'abstract_id=7770281', 'operationalDashboard: "/systems/mvar/dashboard/"'):
         if token not in mvar: raise RuntimeError("MVAR research identity missing: " + token)
-    need("src/app/research/mvar/page.tsx", "ResearchPaperHero", "16.85", "17.01", "13.42", "12.43", "25 bp", "10 bp", "MethodsUsed", "CitationBox", "independent out-of-sample")
+    need("src/app/research/mvar/page.tsx", "ResearchPaperHero", "16.85", "17.79", "14.30", "13.13", "25 bp", "10 bp", "Matched portfolio returns by calendar year", "MethodsUsed", "CitationBox", "independent out-of-sample")
     need("src/app/systems/f2r/page.tsx", "STRATEGY RESEARCH", "Multi-View Asset Rotation (MVAR)", "View Research →", "/research/second-opinion-portfolio/")
     need("src/data/systems.ts", 'relatedResearch: "/research/mvar/"', 'ssrnId: "7770281"')
     # RAMA identity and frozen research versus operational model separation.
     rama = research.split('slug: "rama"', 1)[1].split('slug: "beyond-average-accuracy"', 1)[0]
     for token in ('investmentTrack: "strategy"', 'ssrnId: "7757240"', 'title: "Threefold Asset Allocation (TFAA)"'):
         if token not in rama: raise RuntimeError("RAMA research identity missing: " + token)
-    need("src/app/research/rama/page.tsx", "ResearchPaperHero", "9.44%", "12.58%", "25 bp", "no independent out-of-sample test", "PeerRiskFigure", "Mature-period matched sizing controls", "MethodsUsed researchSlug={item.slug}")
+    need("src/app/research/rama/page.tsx", "ResearchPaperHero", "10.59%", "12.38%", "10 bp", "50 bp", "Net returns by complete holding year", "no independent out-of-sample test", "PeerRiskFigure", "Mature-period matched sizing controls", "MethodsUsed researchSlug={item.slug}")
     need("src/app/systems/rama/page.tsx", "getSystem", "36 monthly returns", "10 bp", "data-sq-dashboard-app", "getRamaEvidence()", "Completed Model Performance", "LivePerformanceChart", "LiveMonthlyReturnsChart", "Recent Completed Monthly Returns", 'MethodsUsed researchSlug="rama-system"')
     for rel in ("src/app/research/rama/page.tsx", "src/app/systems/rama/page.tsx"):
         need(rel, 'rama-detail-layout', 'repro-links documentation-artifacts', 'TFAA Public Dashboard', 'artifact-kicker', 'artifact-action')

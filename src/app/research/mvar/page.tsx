@@ -13,21 +13,21 @@ export const metadata: Metadata = {
   alternates: { canonical: "/research/mvar/" },
 };
 
-// Fixed November 2026 strategy working paper, not a refreshed operating record.
-// Table 2 uses daily volatility; Table 4 uses monthly volatility.
+// Fixed 9 December 2026 strategy working-paper evidence, not a refreshed operating record.
+// Tables 2 and 4 use daily risk statistics.
 const model = [
   ["MVAR", "16.85", "17.70", "−21.97", "0.970", "0.767"],
   ["Equal weight (11 ETFs)", "9.78", "13.03", "−24.12", "0.782", "0.405"],
   ["SPY/AGG 60/40", "9.53", "11.39", "−21.46", "0.857", "0.444"],
 ];
 const matched = [
-  ["MVAR", "17.01", "16.47", "−22.35", "1.040", "0.761", "223.5"],
-  ["12-month momentum", "12.43", "14.14", "−23.31", "0.902", "0.533", "207.7"],
-  ["Multiple-horizon momentum", "13.42", "14.31", "−18.73", "0.955", "0.716", "260.5"],
-  ["Equal weight (11 ETFs)", "10.31", "13.00", "−24.13", "0.823", "0.427", "17.1"],
+  ["MVAR", "17.79", "17.51", "−21.98", "1.025", "0.809", "223.5"],
+  ["12-month momentum", "13.13", "15.30", "−23.05", "0.885", "0.570", "207.7"],
+  ["Multiple-horizon momentum", "14.30", "15.37", "−18.40", "0.949", "0.777", "260.5"],
+  ["Equal weight (11 ETFs)", "10.36", "13.07", "−24.12", "0.822", "0.430", "17.1"],
 ];
 const costs = [
-  ["MVAR", "17.78", "17.01", "15.73"],
+  ["MVAR", "17.79", "17.01", "15.73"],
   ["12-month momentum", "13.13", "12.43", "11.28"],
   ["Multiple-horizon momentum", "14.30", "13.42", "11.96"],
   ["Equal weight (11 ETFs)", "10.36", "10.31", "10.21"],
@@ -71,16 +71,17 @@ export default function MvarResearchPage() {
             <div className="finding"><div><strong>Pretrained time-series forecasting — Chronos-2.</strong> Zero-shot inference uses observed daily log-return sequences and converts the median forecast path into a holding-period point signal. The pretrained model is not fitted anew on the investment sample.</div></div>
           </div>
           <p className="body-copy">Supervised training uses realized outcomes available at each signal date and chronological validation. The models share price information, so their errors need not be independent. Relative ranks are combined before the four highest-ranked ETFs receive equal 25% target weights. Exact feature definitions, model settings and combination weights remain undisclosed.</p>
-          <p className="body-copy">Signals use completed month-end data and execute at the next trading-day close. The previous holdings remain effective through execution; weights drift until the next rebalance. The matched comparison changes the ranking rule, not the universe, selection count, execution clock or cost convention.</p>
+          <p className="body-copy">Signals use completed month-end data and execute at the next trading-day close. The previous holdings remain effective through execution; weights drift until the next rebalance. The matched momentum comparisons change the ranking rule, not the universe, selection count, execution clock or cost convention. The equal-weight reference instead holds all eleven ETFs.</p>
         </section>
         <section className="prose-section" id="evidence"><h2>Selected Evidence</h2>
           <EvidenceTable title="Historical model portfolio and references" headers={["Portfolio","CAGR (%)","Vol. (%)","Daily MDD (%)","Sharpe","Calmar"]} rows={model} note="May 2017–October 2026; 114 holding months. MVAR: 10 bp per traded dollar; reference cost conventions not established. Daily volatility and Sharpe (zero risk-free rate)." source="MVAR working paper, Table 2." />
-          <EvidenceTable title="Matched standalone portfolio comparison" headers={["Portfolio","CAGR (%)","Vol. (%)","Daily MDD (%)","Sharpe","Calmar","Ann. one-way turnover (%)"]} rows={matched} note="110 holding months, May 2017–June 2026; additive 25 bp per traded dollar. Monthly volatility and Sharpe; daily maximum drawdown." source="MVAR working paper, Table 4." />
+          <EvidenceTable title="Matched standalone portfolio comparison" headers={["Portfolio","CAGR (%)","Vol. (%)","Daily MDD (%)","Sharpe","Calmar","Ann. one-way turnover (%)"]} rows={matched} note="110 holding months, May 2017–June 2026; additive 10 bp per traded dollar. Daily volatility and zero-rate Sharpe (252 sessions per year); daily maximum drawdown." source="MVAR working paper, Table 4." />
           <p className="body-copy">MVAR had higher historical return and Sharpe than either momentum alternative, but multiple-horizon momentum had the shallower maximum drawdown. Average equity and listed real estate target exposure was 85.00% for MVAR versus 70.45% and 71.36% for the two momentum alternatives. Differences in market exposure may explain part of the return advantage.</p>
           <p className="body-copy">Average target-weight distance from the twelve-month and multiple-horizon momentum rules was 41.14% and 41.36%, equivalent to about 1.65 different positions among four. This measures disagreement at a common decision date, not turnover through time.</p>
+          <EvidenceTable title="Matched portfolio returns by calendar year (%)" headers={["Year","MVAR","12-month momentum","Multiple-horizon momentum","Equal weight"]} rows={[["2018","−9.89","−11.68","−5.39","−7.40"],["2019","27.68","14.74","9.54","20.79"],["2020","43.85","29.63","35.15","18.55"],["2021","20.93","12.55","21.96","12.13"],["2022","−14.40","−14.40","−12.40","−17.20"],["2023","27.57","12.32","10.78","15.13"],["2024","18.22","11.94","11.83","6.60"],["2025","29.37","30.54","29.00","25.61"]]} note="Complete calendar years, final trading close to final trading close; USD, additive 10 bp per traded dollar. Distinct from the full model-portfolio history." source="MVAR working paper, Table 5." />
         </section>
         <section className="prose-section" id="limitations"><h2>Robustness and Limitations</h2>
-          <EvidenceTable title="Cost sensitivity: net CAGR (%)" headers={["Portfolio","10 bp","25 bp","50 bp"]} rows={costs} note="Same 110 holding months and additive cost convention; no re-estimation or reselection." source="MVAR working paper, Table 5." />
+          <EvidenceTable title="Cost sensitivity: net CAGR (%)" headers={["Portfolio","10 bp","25 bp","50 bp"]} rows={costs} note="Same 110 holding months and additive cost convention; no re-estimation or reselection. The 25 bp charge is a conservative sensitivity; 50 bp is a deliberately severe stress test, not a normal ETF cost estimate." source="MVAR working paper, Table 6." />
           <p className="body-copy">MVAR retained the highest CAGR at the three charges but lagged both momentum rules from January 2025 through June 2026. The historical reconstruction uses present-day forecasting technology; pretraining coverage is not audited and development samples overlap. It does not establish an independent out-of-sample advantage.</p>
           <p className="body-copy">The strategy has no separate defensive market-timing rule. Its return-seeking contribution must be evaluated at the combined portfolio level, rather than interpreted as a downside hedge.</p>
           <AllocationFrameworkContext kind="forecast" historical />
