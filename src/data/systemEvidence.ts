@@ -1,13 +1,13 @@
 export const adaaPublishedEvidence = {
-  sourceLabel: "Public Working Paper v1.34 · historical simulation",
+  sourceLabel: "December 2026 working paper · Table 2A · daily risk measures · net 10 bp/side",
   metrics: [
-    ["10.80%", "ADAA practitioner gross CAGR"],
-    ["8.97%", "Annualized volatility"],
-    ["1.05", "BIL-excess Sharpe"],
-    ["−10.34%", "Maximum drawdown"],
+    ["10.22%", "ADAA practitioner net CAGR"],
+    ["10.10%", "Annualized daily volatility"],
+    ["0.89", "Daily BIL-excess Sharpe"],
+    ["−13.82%", "Daily maximum drawdown"],
   ] as const,
   boundary:
-    "These statistics are tied to the historical simulation reported in Public Working Paper v1.34. They are research evidence, not a live track record or a claim that the current implementation will reproduce the same results.",
+    "Historical five-strategy simulation, June 2008–July 2026. These results are not a live track record or an evaluation of the current implementation.",
 } as const;
 
 export const f2rPublishedEvidence = {

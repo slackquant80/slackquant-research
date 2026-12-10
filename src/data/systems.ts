@@ -1,3 +1,5 @@
+import { adaaPublication } from "./site";
+
 export type SystemGroupKey =
   | "portfolio-decision"
   | "portfolio-architecture"
@@ -75,8 +77,8 @@ export const systemItems: SystemItem[] = [
       relatedResearch: "/research/adaa/",
       researchDashboard: "https://slackquant80.github.io/adaa-slackquant/",
       replicationRepository: "https://github.com/slackquant80/adaa-decision-diversification",
-      replication: "https://github.com/slackquant80/adaa-decision-diversification/releases/tag/v1.2.0",
-      archivalRelease: "https://zenodo.org/records/24677470",
+      replication: adaaPublication.replication,
+      archivalRelease: adaaPublication.archivalRelease,
     },
   },
   {

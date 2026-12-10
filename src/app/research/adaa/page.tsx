@@ -1,4 +1,4 @@
-import { publicArtifactLabels } from "@/data/site";
+import { adaaPublication, publicArtifactLabels } from "@/data/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -98,20 +98,21 @@ export default function AdaaPage() {
           <section className="prose-section" id="extension">
             <h2>Current Research Evidence · Seven-Strategy Extension</h2>
             <p>
-              The 29-page revision dated 30 November 2026 extends the original five-rule study to HAA, BAA, ADM, FAA, LAA, TFAA and MVAR. The comparison covers 110 monthly holding periods (May 2017–June 2026), net of 25 basis points per dollar bought or sold.
+              The {adaaPublication.pages}-page December 2026 revision extends the original five-rule study to HAA, BAA, ADM, FAA, LAA, TFAA and MVAR. The comparison covers 110 monthly holding periods (May 2017–June 2026), net of 10 basis points per dollar bought or sold, with risk measured from daily portfolio values.
             </p>
             <div className="metrics">
-              <div className="metric"><div className="value">20.27%</div><div className="label">HAA–TFAA mean target distance</div></div>
+              <div className="metric"><div className="value">20.3%</div><div className="label">HAA–TFAA mean target distance</div></div>
               <div className="metric"><div className="value">0.91</div><div className="label">HAA–TFAA monthly return correlation</div></div>
-              <div className="metric"><div className="value">11.81%</div><div className="label">Illustrative seven-rule annualized return</div></div>
-              <div className="metric"><div className="value">−13.71%</div><div className="label">Illustrative seven-rule daily maximum drawdown</div></div>
+              <div className="metric"><div className="value">12.61%</div><div className="label">Illustrative seven-rule annualized return</div></div>
+              <div className="metric"><div className="value">−13.67%</div><div className="label">Illustrative seven-rule daily maximum drawdown</div></div>
             </div>
-            <p className="body-copy">The HAA–TFAA comparison illustrates why the study examines both allocations and returns. A monthly return correlation of 0.91 coexists with a mean target distance of 20.27%. The two measures describe different aspects of strategy behavior: realized co-movement and differences in portfolio decisions. Neither alone establishes the value of combining the strategies.</p>
+            <p className="body-copy">The HAA–TFAA comparison illustrates why the study examines both allocations and returns. A monthly return correlation of 0.91 coexists with a mean target distance of 20.3%. The two measures describe different aspects of strategy behavior: realized co-movement and differences in portfolio decisions. Neither alone establishes the value of combining the strategies.</p>
             <p>
-              Omitting MVAR lowers annualized return to 10.91% and reduces drawdown depth to 12.97%. At matched estimated risk, forecast-ranked selection improves annualized return by 0.14–0.19 percentage points against twelve-month momentum and 0.24–0.33 points against multiple-horizon momentum, but deepens drawdowns. The family-conditioned momentum control outperforms MVAR on both measures, but uses MVAR's own family allocations. The comparison illustrates trade-offs, not an independent out-of-sample advantage.
+              Omitting MVAR lowers annualized return to 11.79% and reduces drawdown depth to 12.94%. At matched estimated risk, forecast-ranked selection improves annualized return by 0.15–0.19 percentage points against twelve-month momentum and 0.23–0.32 points against multiple-horizon momentum, but deepens drawdowns. The family-conditioned momentum control outperforms MVAR on both measures, but uses MVAR's own family allocations. The comparison illustrates trade-offs, not an independent out-of-sample advantage.
             </p>
+            <p>LAA is the least tactical constituent. Removing it raises annualized one-way turnover from 242.0% to 318.5%, with a slightly lower Sharpe ratio, despite higher CAGR. These omission tests also redistribute capital; they do not establish isolated causal effects or optimal current weights.</p>
             <div className="evidence-note">
-              Source: November 2026 working-paper revision, Section 10 and Tables 3A–3C. The illustrative portfolio uses 25% LAA and equal tactical weights; it is not the current operational allocation. The original-study archive does not cover this extension.
+              Source: December 2026 working-paper revision, Section 10 and Tables 4A–4C. The illustrative portfolio uses 25% LAA and equal tactical weights; it is not the current operational allocation. The original-study archive does not cover this extension.
             </div>
             <p><a href={item.links.replication} target="_blank" rel="noopener noreferrer">Download extension evidence ↗</a> · <Link href="/research/tfaa/">Read TFAA</Link> · <Link href="/research/mvar/">Read MVAR</Link> · <Link href="/systems/adaa/">Current ADAA system</Link></p>
           </section>
@@ -119,8 +120,7 @@ export default function AdaaPage() {
           <section className="prose-section" id="evidence">
             <h2>Original-Study Evidence</h2>
             <p>
-              Selected summary statistics from the historical simulation
-              reported in the original five-strategy study (v1.34, SSRN {item.ssrnId}).
+              Selected summary statistics from the five-strategy historical simulation, June 2008–July 2026, as reported in Table 2A of the December revision.
             </p>
             <div className="metrics">
               {adaaPublishedEvidence.metrics.map(([value, label]) => (
@@ -131,8 +131,7 @@ export default function AdaaPage() {
               ))}
             </div>
             <div className="evidence-note">
-              These statistics and figures describe the original research sample, not the current
-              strategy mix or its performance. See the ADAA System for the current implementation.
+              The metrics use daily risk measures and 10 bp/side. The SPY/IEF 60/40 reference earns 8.41% with a daily maximum drawdown of −30.87%. HAA alone earns more than ADAA; the mean-return advantage over 60/40 is not statistically significant. The figures below are retained from the original published study and are distinct from the revised daily performance table. Neither describes the current operating mix.
             </div>
 
             {item.selectedEvidence?.length ? (
@@ -202,7 +201,7 @@ export default function AdaaPage() {
           <section className="prose-section" id="repro">
             <h2>Reproducibility</h2>
             <p>
-              The public repository preserves versioned research materials. The current companion provides derived evidence for the seven-strategy extension, not full replication of the operating strategies or forecasting rules. For the original five-strategy study, use its <a href="https://github.com/slackquant80/adaa-decision-diversification/releases/tag/v1.1.4" target="_blank" rel="noopener noreferrer">original replication package (v1.1.4)</a> and <a href="https://doi.org/10.5281/zenodo.22006841" target="_blank" rel="noopener noreferrer">original Zenodo archive</a>.
+              The public repository preserves versioned research materials. The current companion provides derived daily and annual performance evidence for the original five-strategy and broader seven-strategy studies, with selected currency-study summaries. It contains 104 daily portfolio paths and a 148-record performance index; some single-ETF and currency paths are not redistributed. It verifies portfolio arithmetic, not a full replay of trading decisions or raw market data. For the original five-strategy study, use its <a href="https://github.com/slackquant80/adaa-decision-diversification/releases/tag/v1.1.4" target="_blank" rel="noopener noreferrer">original replication package (v1.1.4)</a> and <a href="https://doi.org/10.5281/zenodo.22006841" target="_blank" rel="noopener noreferrer">original Zenodo archive</a>.
             </p>
             <div className="repro-links">
               {item.links.github ? (
@@ -225,7 +224,7 @@ export default function AdaaPage() {
                   <div className="type">Replication</div>
                   <h3>Research Evidence Companion</h3>
                   <p>
-                    Current seven-strategy derived evidence and verification script.
+                    Derived daily portfolio paths, annual returns, monthly evidence and verification scripts.
                   </p>
                   <a
                     href={item.links.replication}
@@ -241,7 +240,7 @@ export default function AdaaPage() {
                 <div className="artifact">
                   <div className="type">Archival record</div>
                   <h3>{publicArtifactLabels.archive}</h3>
-                  <p>Source snapshot accompanying the November 30 scientific revision, distinct from the downloadable evidence ZIP. The December 1 paper update corrected links only; the scientific results are unchanged.</p>
+                  <p>Source snapshot for the December 2026 revision ({adaaPublication.version}), distinct from the downloadable evidence ZIP. Earlier archives remain historical references.</p>
                   <a
                     href={item.links.archivalRelease}
                     target="_blank"
@@ -257,7 +256,7 @@ export default function AdaaPage() {
           <section className="prose-section" id="dashboards">
             <h2>Research and Implementation</h2>
             <p>
-              The <Link href="/systems/adaa/">ADAA System</Link> describes the current portfolio and the roles of <Link href="/systems/tfaa/">TFAA</Link> and <Link href="/systems/mvar/">MVAR</Link>. The historical findings on this research page remain tied to the original study or the November 2026 extension, as labeled.
+              The <Link href="/systems/adaa/">ADAA System</Link> describes the current portfolio and the roles of <Link href="/systems/tfaa/">TFAA</Link> and <Link href="/systems/mvar/">MVAR</Link>. The historical findings on this research page remain tied to the five-strategy study or the separate seven-strategy extension, as labeled.
             </p>
 
             <div className="dual">
