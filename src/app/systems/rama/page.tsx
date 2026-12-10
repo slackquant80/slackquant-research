@@ -93,10 +93,10 @@ export default function RamaSystemPage() {
             <div className="evidence-note"><strong>Performance basis.</strong> Historical results are based on model simulations; no independent forward test is reported. Risk statistics use daily net returns through the last completed calendar month; CAGR uses elapsed time. The 60/40 reference (SPY and IEF) is shown in the table and full dashboard.</div>
             {dashboardHref ? <div className="actions"><a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app="true">Open Dashboard ↗</a></div> : null}
             <div className="research-snapshot-block">
-              <div className="kicker">Working paper evidence</div><h3>Historical sizing comparison at 25 bp</h3>
-              <p className="body-copy">The working paper covers 215 holding periods from 1 August 2008 to 1 July 2026. Volatility and Sharpe use monthly returns; maximum drawdown uses daily valuations. The main comparison deducts 25 bp per dollar bought or sold from gross returns. The dashboard uses 10 bp per dollar bought or sold, charged to portfolio value at the execution close.</p>
-              <div className="metrics system-metrics research-snapshot-metrics">{[["9.44%","Net CAGR"],["8.84%","Annualized monthly volatility"],["−12.58%","Daily maximum drawdown"],["1.07","Sharpe (Rf=0)"]].map(([v,l]) => <div className="metric" key={l}><div className="value">{v}</div><div className="label">{l}</div></div>)}</div>
-              <div className="evidence-note">Source: earlier strategy study (v0.20), Table 3. The matched equal-weight rule returned 9.52% with 9.75% volatility and −16.40% daily maximum drawdown.</div>
+              <div className="kicker">Working paper evidence</div><h3>Historical sizing comparison at 10 bp</h3>
+              <p className="body-copy">The working paper covers 215 holding periods from 1 August 2008 to 1 July 2026. Volatility and zero-rate Sharpe use daily returns; maximum drawdown uses daily valuations. The revised historical comparison and dashboard both use a 10 bp charge per dollar bought or sold. The dashboard deducts the fee from portfolio value at the execution close.</p>
+              <div className="metrics system-metrics research-snapshot-metrics">{[["10.59%","Net CAGR"],["10.27%","Annualized daily volatility"],["−12.38%","Daily maximum drawdown"],["1.03","Sharpe (Rf=0)"]].map(([v,l]) => <div className="metric" key={l}><div className="value">{v}</div><div className="label">{l}</div></div>)}</div>
+              <div className="evidence-note">Source: revised TFAA working paper, Table 3. The matched equal-weight rule returned 10.55% with 11.18% annualized daily volatility and −16.22% daily maximum drawdown.</div>
             </div>
           </section>
           <section className="prose-section" id="operation">
