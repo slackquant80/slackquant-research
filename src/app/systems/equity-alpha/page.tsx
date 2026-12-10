@@ -103,17 +103,17 @@ export default function EquityAlphaSystemPage() {
               <div className="system-role-card">
                 <div className="kicker">01 · ML ETF Selection</div>
                 <h3>Primary alpha engine</h3>
-                <p>The broad engine ranks a point-in-time equity ETF universe using regularized forecasts and Chronos-2, with a separate fixed-universe anchor. Entry and retention rules translate the rankings into holdings.</p>
+                <p>The broad engine ranks a point-in-time equity ETF universe using regularized forecasts and Chronos-2, with a separate fixed-universe anchor. Entry and retention rules translate the rankings into holdings. Current regression refits use expanding histories with a 60-month exponential half-life; this policy applies prospectively, not to the historical study.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">02 · Regional Momentum Allocation</div>
                 <h3>Regional allocation</h3>
-                <p>Short- and medium-horizon momentum allocate among SPY, QQQ, VEA and EEM. Concentration controls moderate regional and U.S. growth exposure.</p>
+                <p>Short- and medium-horizon momentum allocate among SPY, QQQ, VEA and EEM. The two trend-based allocations are combined at 35% and 65%. Concentration controls moderate regional and U.S. growth exposure.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">03 · Selective Alpha</div>
                 <h3>Theme, sector and style</h3>
-                <p>A smaller sleeve combines portfolios selected by longer-horizon momentum and forecast rankings across themes, sectors, styles and factors.</p>
+                <p>A smaller sleeve combines portfolios selected by longer-horizon momentum and forecast rankings across themes, sectors, styles and factors. Its regression refits use the same recency policy from the December 2026 signal.</p>
               </div>
               <div className="system-role-card equity-decision-output">
                 <div className="kicker">04 · Unified Final Portfolio</div>
@@ -251,9 +251,7 @@ export default function EquityAlphaSystemPage() {
               The working paper, <em>Global Equity Alpha: A Multi-Engine Approach to ETF
               Portfolio Construction</em>, evaluates Primary selection, Regional allocation,
               and Selective Alpha together under common ACWI-relative accounting.
-              Its reconstructed research window ends on 31 August 2026; the operating
-              results and portfolio states shown above follow a separately refreshed
-              production-model history.
+              The paper revised on 10 December 2026 reports a reconstructed research window ending 31 August 2026. Combining the engines reduced maximum relative drawdown from 11.6% for Primary alone to 8.1%, with little change in full-period information ratio. Its historical regression fits are unweighted; the operating results and portfolio states above follow a separately refreshed model history.
             </p>
             <div className="repro-links documentation-artifacts">
               <Link className="artifact artifact-primary" href="/research/equity-alpha/">
@@ -265,8 +263,8 @@ export default function EquityAlphaSystemPage() {
               {item.links.ssrn ? (
                 <a className="artifact" href={item.links.ssrn} target="_blank" rel="noopener noreferrer">
                   <span className="artifact-kicker">SSRN 7622538</span>
-                  <strong>Published Paper Record</strong>
-                  <small>Working paper record and strategy research.</small>
+                  <strong>Working Paper (SSRN)</strong>
+                  <small>Revised 10 December 2026 · 12 pages.</small>
                   <span className="artifact-action">Open SSRN ↗</span>
                 </a>
               ) : null}

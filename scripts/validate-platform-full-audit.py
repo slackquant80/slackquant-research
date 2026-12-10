@@ -225,11 +225,14 @@ def main() -> int:
         "0.821",
         "0.819",
         "0.582",
+        "5.04%",
+        "60-month half-life",
+        "Historical results use unweighted regression",
         "MethodsUsed researchSlug={item.slug}",
         'aria-label="Published Equity Alpha component contribution comparison"',
     )
     equity_research = research.split('slug: "equity-alpha"', 1)[1].split('slug: "momentum-market-regularity"', 1)[0]
-    for required in ("7622538", "Revised 1 December 2026", 'investmentTrack: "strategy"', 'investmentTrackLabel: "Strategy Research"', 'title: "Global Equity Alpha"', 'subtitle: "A Multi-Engine Approach to ETF Portfolio Construction"', 'status: "Public Working Paper"'):
+    for required in ("7622538", "Revised 10 December 2026", 'investmentTrack: "strategy"', 'investmentTrackLabel: "Strategy Research"', 'title: "Global Equity Alpha"', 'subtitle: "A Multi-Engine Approach to ETF Portfolio Construction"', 'status: "Public Working Paper"'):
         if required not in equity_research:
             raise RuntimeError(f"Equity Alpha published paper binding missing: {required}")
     if "github:" in equity_research or "archivalRelease:" in equity_research:
@@ -243,6 +246,9 @@ def main() -> int:
         'href="/research/equity-alpha/"',
         "View Research",
         "SSRN 7622538",
+        "Revised 10 December 2026",
+        "Working Paper (SSRN)",
+        "60-month exponential half-life",
     )
     if "Research and Operational System" not in equity_paper:
         raise RuntimeError("Equity Alpha research/system separation missing")
