@@ -11,6 +11,8 @@ const paperMetrics = [
   ["13.8%", "ACWI CAGR"],
   ["0.819", "Information ratio vs. ACWI"],
   ["6.15%", "Tracking error vs. ACWI"],
+  ["5.04%", "Annualized active return vs. ACWI"],
+  ["−8.10%", "Maximum relative drawdown vs. ACWI"],
 ] as const;
 
 export const metadata: Metadata = {
@@ -84,14 +86,14 @@ export default function EquityAlphaResearchPage() {
                 <div className="num">01 · PRIMARY</div>
                 <h3>ML ETF Selection</h3>
                 <p>
-                  The main return-seeking engine ranks historically eligible global equity ETFs using Ridge, Elastic Net and Chronos-2 forecasts. A smaller fixed-universe anchor retains a distinct selection process. Forecast ranks guide ETF selection rather than directly determining position size.
+                  The main return-seeking engine ranks historically eligible global equity ETFs using Ridge, Elastic Net and Chronos-2 forecasts. A complementary fixed-universe model combines regression and Chronos-2 ranks with conventional price signals. Forecast ranks guide ETF selection rather than directly determining position size.
                 </p>
               </div>
               <div className="method-card">
                 <div className="num">02 · REGIONAL</div>
                 <h3>Regional Allocation</h3>
                 <p>
-                  Short- and medium-horizon momentum guide allocations among SPY, QQQ, VEA and EEM. Concentration controls moderate U.S. growth and international equity exposure; these ETFs are not four independent geographic risks.
+                  Short- and medium-horizon trend ranks guide allocations among SPY, QQQ, VEA and EEM. The two allocations are combined at 35% and 65%; concentration controls moderate U.S. growth and international equity exposure.
                 </p>
               </div>
               <div className="method-card">
@@ -111,7 +113,7 @@ export default function EquityAlphaResearchPage() {
               traded and evaluated.
             </p>
             <p className="body-copy">
-              Monthly signals use information available at the decision date and execute at the next trading-day close. The study charges 10 basis points per dollar bought or sold on the consolidated portfolio and measures performance daily. Its chronological model estimation is not an independent test of the portfolio architecture.
+              Monthly signals use information available at the decision date and execute at the next trading-day close. The study charges 10 basis points per dollar bought or sold on the consolidated portfolio and measures performance daily. The current regression policy retains the full admissible expanding history and gives recent observations greater weight, with a 60-month half-life. Primary adopted it from the September 2026 signal and Selective Alpha from December 2026. Historical results use unweighted regression; Chronos-2 retains its 252-session context.
             </p>
           </section>
 
@@ -202,15 +204,14 @@ export default function EquityAlphaResearchPage() {
               reduces tracking error and relative drawdown at the cost of some
               active return. Adding Selective Alpha further improves full-period
               relative drawdown, but the later-period information ratio declines.
-              The paper therefore evaluates incremental contribution as a
-              return–risk trade-off, not a presumption that every layer adds alpha.
+              The principal benefit of the combination is lower relative drawdown with little change in full-period IR. An ACWI core provides a further means of sizing active risk.
             </p>
           </section>
 
           <section className="prose-section" id="limitations">
             <h2>Robustness and Limitations</h2>
             <p className="body-copy">
-              The integrated history contains a limited number of monthly decisions. The architecture and capital allocations emerged from iterative research; the later-period and nearby-weight comparisons are sensitivity diagnostics, not independent out-of-sample confirmation. A holdout chosen after strategy selection would not remove that selection bias.
+              The integrated history contains a limited number of monthly decisions. The architecture and capital allocations were selected using the historical sample; the later-period and nearby-weight comparisons are sensitivity diagnostics, not independent out-of-sample confirmation. The current weighting policy likewise has no independently established out-of-sample advantage. A holdout chosen after strategy selection would not remove that selection bias.
             </p>
             <p className="body-copy">
               Longer histories of individual components do not extend the integrated backtest. Chronos-2 was unavailable during part of the reconstructed sample, and historical inference dates alone do not exclude overlap with its pretraining data. The reported history should not be interpreted as contemporaneous live investment performance.

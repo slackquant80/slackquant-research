@@ -329,16 +329,16 @@ export const researchItems: ResearchItem[] = [
     status: "Public Working Paper",
     ssrnId: "7622538",
     featured: true,
-    dateLabel: "Revised 1 December 2026",
+    dateLabel: "Revised 10 December 2026",
     authorLine: "Sungkyu Lee",
     affiliation: "Graduate School of Computing, Yonsei University",
     shortSummary:
-      "Global Equity Alpha seeks long-term excess returns relative to ACWI by combining machine-learning ETF selection, benchmark-aware regional allocation, and selective opportunities across themes, sectors, and styles. The tested portfolio combines the three engines before trading and evaluates their contribution after overlap, active risk, and costs.",
+      "Global Equity Alpha seeks long-term excess return over ACWI through monthly allocation among global equity ETFs. Primary selection (75%), Regional allocation (20%) and Selective Alpha (5%) form one consolidated portfolio. The historical comparison evaluates their contribution to net return and benchmark-relative risk.",
     researchQuestion:
       "Can a systematic global equity ETF strategy combine distinct selection and allocation decisions to pursue benchmark-relative excess returns while managing active risk, and what does each engine contribute to the integrated portfolio?",
     findings: [
-      "Across the common reconstructed daily history from 31 January 2019 to 31 August 2026, Global Equity Alpha reports 18.9% annualized growth versus 13.8% for ACWI, with 6.15% tracking error and a 0.819 information ratio.",
-      "The complete portfolio's maximum relative drawdown versus ACWI is 8.10%, but active performance varies by market regime, including underperformance in 2022.",
+      "Across the common reconstructed daily history from 31 January 2019 to 31 August 2026, Global Equity Alpha reports 18.9% annualized growth versus 13.8% for ACWI, with 5.04% annualized active return, 6.15% tracking error and a 0.819 information ratio.",
+      "Combining the engines reduces maximum relative drawdown from 11.6% for Primary alone to 8.1%, with little change in information ratio. Active performance varies across periods, including underperformance in 2022.",
       "Regional allocation improves some measures of benchmark-relative stability while also reducing active return. Primary selection alone has the stronger recent active-return-to-tracking-error trade-off.",
       "Adding the Selective Alpha sleeve improves full-period relative drawdown but weakens recent information ratio. Its incremental role remains a decision to reassess with new observations."
     ],
