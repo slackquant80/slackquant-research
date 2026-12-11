@@ -118,12 +118,14 @@ export function getEquityAlphaEvidence(): EquityAlphaEvidence {
   const benchmarkCagr = benchmarkWealth[benchmarkWealth.length - 1] ** (1 / years) - 1;
   const relativeWealth = portfolioWealth.map((value, index) => value / benchmarkWealth[index]);
 
-  const monthly = new Map<string, { date: string; primary: number; benchmark: number }>();
-  rows.forEach((row, index) => {
-    const month = String(row.date).slice(0, 7);
-    monthly.set(month, { date: String(row.date), primary: portfolioWealth[index], benchmark: benchmarkWealth[index] });
-  });
-  const cumulativePath = Array.from(monthly.values());
+  // Preserve every accepted daily mark, including the initial wealth anchor.
+  if (rows.some((row,i) => !/^\d{4}-\d{2}-\d{2}$/.test(row.date) || (i>0 && row.date<=rows[i-1].date)) ||
+      rows[rows.length-1].date !== payload.meta?.performanceThroughCompletedDate) {
+    throw new Error("Equity Alpha completed daily support mismatch");
+  }
+  const cumulativePath = rows.map((row,index) => ({
+    date: row.date, primary: portfolioWealth[index], benchmark: benchmarkWealth[index],
+  }));
 
   const monthlyReturns = new Map<string, { primary: number; benchmark: number }>();
   rows.slice(1).forEach((row) => {

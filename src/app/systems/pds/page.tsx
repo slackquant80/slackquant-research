@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { MethodsUsed } from "@/components/MethodsUsed";
 import { IntegratedPortfolioMap } from "@/components/IntegratedPortfolioMap";
 import { LivePerformanceChart } from "@/components/LivePerformanceChart";
+import { getPdsDailyChartPath } from "@/lib/completedDailyEvidence";
 import { getPublishedCoreVersion, assertPdsCoreSummary } from "@/lib/liveSystemEvidence";
 import { pdsCanonicalSummary } from "@/data/pdsCanonicalSummary";
 import canonicalWording from "@/data/canonicalWording.json";
@@ -122,6 +123,8 @@ export default function PdsSystemPage() {
   const version = getPublishedCoreVersion();
   assertPdsCoreSummary(version, state);
   const integrated = version.integrated;
+  const dailyPath = integrated ? getPdsDailyChartPath(state) : null;
+  if(integrated && !dailyPath)throw new Error("Current PDS daily chart unavailable");
   const providerLabel = state.coreProviders.join(" + ").replace(/\bF2R\b/g, "MVAR");
   const ready = version.integrated && version.lineage.decision_state === "TARGET_READY";
 
@@ -302,17 +305,18 @@ export default function PdsSystemPage() {
             <div className="kicker">{integrated ? "Current portfolio evidence" : "Live operational evidence"}</div>
             <h2>{integrated ? "Completed Performance · Current Portfolio" : "Live Completed Performance"}</h2>
             <p className="body-copy pds-live-performance-copy">
-              {integrated ? "The cumulative chart compares Core + Dynamic FX (KRW) with USD Core (USD) over their common completed history. The different currency bases mean that the gap is not a pure estimate of the hedge contribution. The second chart compares the latest completed monthly returns of Core and Adaptive with Dynamic FX. The table shows the period covered by each portfolio; the full dashboard contains current MTD and allocation monitoring." : "The cumulative chart compares PDS Core + Dynamic FX with PDS Core over their common history beginning in May 2017. The longer historical simulation of Core with Dynamic FX begins in December 2005 and remains available in the full dashboard. The second chart shows the latest 12 completed holding months for Core + Dynamic FX and Adaptive + Dynamic FX. Adaptive begins in May 2021. Current MTD is excluded throughout."}
+              {integrated ? "The daily cumulative chart compares Core + Dynamic FX (KRW) with USD Core (USD) on every common completed trading close, retaining their native wealth bases. The different currency bases mean that the gap is not a pure estimate of the hedge contribution. The second chart compares the latest completed monthly returns of Core and Adaptive with Dynamic FX. The table shows the period covered by each portfolio; the full dashboard contains current MTD and allocation monitoring." : "The cumulative chart compares PDS Core + Dynamic FX with PDS Core over their common history beginning in May 2017. The longer historical simulation of Core with Dynamic FX begins in December 2005 and remains available in the full dashboard. The second chart shows the latest 12 completed holding months for Core + Dynamic FX and Adaptive + Dynamic FX. Adaptive begins in May 2021. Current MTD is excluded throughout."}
             </p>
             <LivePerformanceChart
-              points={state.cumulativePath.map((row) => ({
+              frequency={dailyPath ? "daily" : "monthly"}
+              points={dailyPath ?? state.cumulativePath.map((row) => ({
                 date: `${row.holdingMonth}-01`,
                 primary: row.coreDynamicFxWealth,
                 benchmark: row.coreWealth,
               }))}
               primaryLabel="PDS Core + Dynamic FX"
               benchmarkLabel="PDS Core"
-              subtitle={integrated ? `Common comparable history from ${state.cumulativePath[0]?.holdingMonth} · completed through ${state.completedThrough} · current MTD excluded` : `Common comparable history from May 2017 · completed through ${state.performance.find((row) => row.label === "PDS Core")?.supportEnd ?? state.completedThrough} · current MTD excluded`}
+              subtitle={integrated ? `Daily net wealth · ${dailyPath?.[0].date} → ${state.completedThrough} · current MTD excluded` : `Common comparable history from May 2017 · completed through ${state.performance.find((row) => row.label === "PDS Core")?.supportEnd ?? state.completedThrough} · current MTD excluded`}
             />
             <RecentMonthlyReturnsChart rows={state.recentMonthlyReturns} />
             <div className="evidence-table-wrap" role="region" aria-label="PDS four-portfolio cumulative performance summary" tabIndex={0}>

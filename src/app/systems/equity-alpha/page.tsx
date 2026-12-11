@@ -154,9 +154,10 @@ export default function EquityAlphaSystemPage() {
 
             <LivePerformanceChart
               points={evidence.cumulativePath}
+              frequency="daily"
               primaryLabel="Global Equity Alpha"
               benchmarkLabel={evidence.benchmarkLabel}
-              subtitle={`${evidence.supportStart} → ${evidence.supportEnd} · completed history only`}
+              subtitle={`${evidence.supportStart} → ${evidence.supportEnd} · daily net wealth · completed history only`}
             />
 
             <LiveMonthlyReturnsChart

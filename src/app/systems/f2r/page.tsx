@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { MethodsUsed } from "@/components/MethodsUsed";
 import { StrategyDecisionDiagram, AllocationFrameworkContext } from "@/components/InvestmentDecisionDiagrams";
 import { LivePerformanceChart } from "@/components/LivePerformanceChart";
+import { getMvarDailyChartPath } from "@/lib/completedDailyEvidence";
 import { LiveMonthlyReturnsChart } from "@/components/LiveMonthlyReturnsChart";
 import { getLiveSystemEvidence, getPublishedCoreVersion } from "@/lib/liveSystemEvidence";
 import { getSystem } from "@/data/systems";
@@ -24,6 +25,7 @@ function num(value: number, digits = 2) { return value.toFixed(digits); }
 export default function F2rSystemPage() {
   if (!item) notFound();
   const liveEvidence = getLiveSystemEvidence("f2r");
+  const dailyPath = getMvarDailyChartPath(liveEvidence);
   const integrated = getPublishedCoreVersion().integrated;
   const dashboardHref = item.links.publicDashboard ?? item.links.liveDashboard;
   const dashboardIsFirstPartyApp = Boolean(item.links.publicDashboard);
@@ -133,9 +135,10 @@ export default function F2rSystemPage() {
               Updated with each MVAR release. The chart and statistics show completed performance for the current MVAR model. Current MTD and Preview are kept separate and are excluded until the holding month is complete.
             </p>
             <LivePerformanceChart
-              points={liveEvidence.path}
+              points={dailyPath}
+              frequency="daily"
               primaryLabel={liveEvidence.primaryLabel.replace(/\bF2R\b/g, "MVAR")}
-              subtitle={`${liveEvidence.supportStart} → ${liveEvidence.supportEnd} · completed through ${liveEvidence.completedThrough} · current MTD excluded`}
+              subtitle={`${liveEvidence.supportStart} → ${liveEvidence.supportEnd} · daily net wealth · completed through ${liveEvidence.completedThrough} · current MTD excluded`}
             />
             <LiveMonthlyReturnsChart
               rows={liveEvidence.recentMonthly}
