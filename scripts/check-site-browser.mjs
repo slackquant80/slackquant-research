@@ -4,6 +4,7 @@ import {spawn, execFileSync} from 'node:child_process';
 import {mkdtemp,readFile,writeFile,mkdir,rm} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { DAILY_SYSTEM_ROUTES, dailySourceReader, checkDailyChart } from "./system-daily-chart-contract.mjs";
 
 const argv=process.argv.slice(2);
 const flag=(name,def)=>{const n=argv.indexOf(name);return n<0?def:argv[n+1]};
@@ -22,6 +23,11 @@ const quantumRoutes=['/quantum/','/quantum/quantum-states/','/quantum/gates-and-
 const routes=selftest?['/']:['/','/systems/','/research/',...researchDetailRoutes,ramaResearch,'/methods/','/about/',...quantumRoutes,'/systems/pds/','/systems/adaa/','/systems/mvar/','/systems/tfaa/','/systems/equity-alpha/','/systems/scenario-stress-lab/','/systems/tfaa/dashboard/','/systems/pds/dashboard/','/systems/adaa/dashboard/','/systems/mvar/dashboard/','/dashboards/equity-alpha/',...Object.keys(legacyAliases)];
 const viewports=[{name:'desktop',width:1440,height:900},{name:'mobile',width:390,height:844}];
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const dailyChartSource=dailySourceReader(async p=>{
+ const response=await fetch(base+p,{signal:AbortSignal.timeout(30000)});
+ if(!response.ok)throw Error("Daily chart authority HTTP "+response.status+" "+p);
+ return response.text();
+});
 function need(cond,message){if(!cond)throw Error(message)}
 class CDP{
  constructor(url){this.ws=new WebSocket(url);this.seq=0;this.waiting=new Map();this.errors=[];
@@ -148,6 +154,13 @@ async function run(){
     Object.assign(result,{title:s.title,h1:s.h1,bodyChars:s.bodyChars,font:s.font,fontsReady:s.fontsReady,charts:s.chartCount,tableHeaders:s.tableHeaders,buttons:s.buttons.length,overflow:s.width>s.viewport+16});
     need(s.bodyChars>=35,'RENDERED_CONTENT_MISSING');need(s.css>0,'CSS_MISSING');need(!s.brokenImages.length,'BROKEN_IMAGES '+s.brokenImages.join(','));
     result.checks.push('DOM','CSS','IMAGES');
+    if(!selftest&&DAILY_SYSTEM_ROUTES.includes(route)){
+      const expected=await dailyChartSource(route);
+      const actual=await c.eval(`(()=>{const s=document.querySelector("svg.live-performance-svg");if(!s)return null;return {frequency:s.dataset.sqFrequency,observations:s.dataset.observations,first:s.dataset.firstDate,last:s.dataset.lastDate,lo:s.dataset.yMin,hi:s.dataset.yMax,primary:s.querySelector("path.live-chart-line.primary")?.getAttribute("d"),benchmark:s.querySelector("path.live-chart-line.benchmark")?.getAttribute("d")}})()`);
+      const parity=checkDailyChart(route,expected,actual);
+      console.log("SYSTEM_DAILY_CHART_HOSTED_PASS",mode.name,route,JSON.stringify(parity));
+      result.checks.push("SYSTEM_DAILY_CHART_HOSTED_PARITY");
+    }
     if(legacyAliases[route]){
       const canonical=await c.eval('document.querySelector("link[rel=canonical]")?.href||""');
       need(canonical&&new URL(canonical).pathname===legacyAliases[route],'LEGACY_CANONICAL_ROUTE_'+route);result.checks.push('LEGACY_CANONICAL_ROUTE');

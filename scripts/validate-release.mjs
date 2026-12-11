@@ -151,6 +151,7 @@ runPython("Platform source audit", "scripts/validate-platform-full-audit.py");
 
 runNpm("Typecheck", "typecheck");
 runNpm("Build static site", "build");
+run("System cumulative daily chart exact source parity", process.execPath, ["scripts/system-daily-chart-contract.mjs"]);
 
 // External destinations are probed once on an editorial release, not on routine
 // data-only refreshes or PR builds. Keep the canonical release entrypoint singular.

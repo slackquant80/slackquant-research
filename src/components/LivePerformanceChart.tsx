@@ -2,6 +2,7 @@ import type { LiveEvidencePoint } from "@/lib/liveSystemEvidence";
 
 type Props = {
   points: LiveEvidencePoint[];
+  frequency?: "daily" | "monthly";
   primaryLabel: string;
   benchmarkLabel?: string;
   title?: string;
@@ -13,7 +14,7 @@ function fmtDate(value: string) {
   return y && m ? `${y}-${m}` : value;
 }
 
-export function LivePerformanceChart({ points, primaryLabel, benchmarkLabel, title = "Cumulative Performance", subtitle }: Props) {
+export function LivePerformanceChart({ points, frequency, primaryLabel, benchmarkLabel, title = "Cumulative Performance", subtitle }: Props) {
   if (points.length < 2) return null;
   const width = 860;
   const height = 330;
@@ -35,6 +36,7 @@ export function LivePerformanceChart({ points, primaryLabel, benchmarkLabel, tit
   const lower = Math.max(0, Math.floor(lo / step + 1e-10)), upper = Math.max(lower + 1, Math.ceil(hi / step - 1e-10));
   const yMin = lower * step, yMax = upper * step;
   const digits = Math.min(6, Math.max(0, Math.ceil(-Math.log10(step)) + (Math.abs(step / mag - 2.5) < 1e-9 ? 1 : 0)));
+  if(frequency==="daily" && (points.length<2 || points.some((p,i)=>!/^\d{4}-\d{2}-\d{2}$/.test(p.date)||(i>0&&p.date<=points[i-1].date)||!Number.isFinite(p.primary)||p.primary<=0||(p.benchmark!==undefined&&(!Number.isFinite(p.benchmark)||p.benchmark<=0)))))throw new Error("Invalid completed daily chart path");
   const times = points.map(p => Date.parse(p.date));
   const first = times[0], last = times[times.length - 1];
   const calendar = times.every((t, i) => Number.isFinite(t) && (i === 0 || t >= times[i - 1])) && last > first;
@@ -95,7 +97,7 @@ export function LivePerformanceChart({ points, primaryLabel, benchmarkLabel, tit
         </div>
       </figcaption>
       <div className="live-performance-scroll" role="region" aria-label={`${title} chart`} tabIndex={0}>
-        <svg className="live-performance-svg" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${primaryLabel} cumulative wealth chart`}>
+        <svg className="live-performance-svg" viewBox={`0 0 ${width} ${height}`} data-sq-frequency={frequency} data-observations={points.length} data-first-date={points[0].date} data-last-date={points.at(-1)!.date} data-y-min={yMin} data-y-max={yMax} role="img" aria-label={`${primaryLabel} ${frequency ? frequency+" " : ""}cumulative wealth chart`}>
           {ticks.map((tick) => (
             <g key={tick}>
               <line className="live-chart-grid" x1={left} x2={width - right} y1={y(tick)} y2={y(tick)} />

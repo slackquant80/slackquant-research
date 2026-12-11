@@ -6,6 +6,7 @@ import { getSystem } from "@/data/systems";
 import { MethodsUsed } from "@/components/MethodsUsed";
 import { IntegratedPortfolioMap, publishedDesignComponents } from "@/components/IntegratedPortfolioMap";
 import { LivePerformanceChart } from "@/components/LivePerformanceChart";
+import { getAdaaDailyChartPath } from "@/lib/completedDailyEvidence";
 import { LiveMonthlyReturnsChart } from "@/components/LiveMonthlyReturnsChart";
 import { getLiveSystemEvidence, getPublishedCoreVersion, assertAdaaCoreEvidence, getAdaaDisplayComparison, getAdaaReferenceMetrics } from "@/lib/liveSystemEvidence";
 
@@ -29,6 +30,8 @@ export default function AdaaSystemPage() {
   assertAdaaCoreEvidence(version, liveEvidence);
   const integrated = version.integrated;
   const comparison = integrated ? getAdaaDisplayComparison(liveEvidence) : null;
+  const dailyPath = integrated ? getAdaaDailyChartPath() : null;
+  if(integrated && !dailyPath)throw new Error("Current ADAA daily chart unavailable");
   const references = integrated ? getAdaaReferenceMetrics(liveEvidence) : [];
   const designComponents = version.integrated ? version.components : publishedDesignComponents;
   const dashboardHref = item.links.publicDashboard ?? item.links.liveDashboard;
@@ -150,10 +153,11 @@ export default function AdaaSystemPage() {
               {integrated ? "Historical USD Core performance is reconstructed using the current allocation rules and the latest accepted data vintage. Previously issued model results are retained separately; revised historical returns are not a record of actual trades or an unchanged live track record. See PDS for currency-managed portfolios and Adaptive risk control. Current MTD and prospective targets are excluded." : " For a Korean investor implementation, ADAA Core + Dynamic FX is the primary live series: the asset-allocation Core remains intact while Dynamic FX manages currency exposure. The cumulative and recent-return charts compare that implementation directly with ADAA Core. The 60/40 SPY/IEF portfolio remains a secondary market reference in the summary table. Current MTD and Intramonth Preview are excluded throughout."}
             </p>
             <LivePerformanceChart
-              points={comparison?.path ?? liveEvidence.path}
+              points={dailyPath ?? comparison?.path ?? liveEvidence.path}
+              frequency={dailyPath ? "daily" : "monthly"}
               primaryLabel={liveEvidence.primaryLabel}
-              benchmarkLabel={comparison?.label ?? liveEvidence.benchmarkLabel}
-              subtitle={comparison ? `Common USD comparison rebased to 1.00 at ${liveEvidence.path[0].date} · through ${liveEvidence.completedThrough} · current MTD excluded` : `${liveEvidence.supportStart} → ${liveEvidence.supportEnd} · completed through ${liveEvidence.completedThrough} · current MTD excluded`}
+              benchmarkLabel={dailyPath ? "SPY / AGG 60 / 40 · USD" : comparison?.label ?? liveEvidence.benchmarkLabel}
+              subtitle={dailyPath ? `${liveEvidence.supportStart} → ${liveEvidence.supportEnd} · daily net wealth · current MTD excluded` : `${liveEvidence.supportStart} → ${liveEvidence.supportEnd} · month-end legacy comparison · current MTD excluded`}
             />
             <LiveMonthlyReturnsChart
               rows={comparison?.recentMonthly ?? liveEvidence.recentMonthly}
@@ -161,7 +165,7 @@ export default function AdaaSystemPage() {
               benchmarkLabel={comparison?.label ?? liveEvidence.benchmarkLabel}
               subtitle={`Latest 12 completed holding months · ${liveEvidence.recentMonthly[0]?.month} → ${liveEvidence.recentMonthly[liveEvidence.recentMonthly.length - 1]?.month} · current MTD excluded`}
             />
-            {integrated && <p className="body-copy">{comparison ? "The market reference uses the same completed calendar-month observations; cumulative series are rebased to the first common month-end for comparison. The Core statistics below retain their full published history, including the initial partial month." : "An aligned market reference is not available in this snapshot; the Core is shown alone."} The full dashboard also includes the cash reference.</p>}
+            {integrated && <p className="body-copy">{comparison ? "The cumulative chart uses every completed daily valuation from the shared Core ledger. The market reference begins at its first available daily close; the recent monthly bars use completed calendar-month returns." : "An aligned market reference is not available in this snapshot; the Core is shown alone."} The full dashboard also includes the cash reference.</p>}
             <div className="metrics system-metrics">
               <div className="metric"><div className="value">{pct(liveEvidence.metrics.primary.cagr)}</div><div className="label">{integrated ? "USD Core CAGR" : "Core + Dynamic FX CAGR"}</div></div>
               <div className="metric"><div className="value">{num(liveEvidence.metrics.primary.sharpe)}</div><div className="label">Sharpe (Rf=0)</div></div>
@@ -179,7 +183,7 @@ export default function AdaaSystemPage() {
                 </tbody>
               </table>
             </div>
-            <div className="evidence-note"><b>Implementation note:</b> {integrated ? "ADAA and its market references are denominated in USD. The summary uses each published series’ own initial mark; the cumulative chart uses the first common month-end. See PDS for Adaptive risk control and currency-managed portfolios." : "ADAA Core + Dynamic FX is the investor-facing implementation shown here. ADAA Core isolates the underlying allocation engine; 60/40 SPY/IEF is retained as a secondary reference rather than the direct FX-overlay comparison."}</div>
+            <div className="evidence-note"><b>Implementation note:</b> {integrated ? "ADAA and its market references are denominated in USD. The chart and summary retain each published daily series’ native wealth basis and initial mark. See PDS for Adaptive risk control and currency-managed portfolios." : "ADAA Core + Dynamic FX is the investor-facing implementation shown here. ADAA Core isolates the underlying allocation engine; 60/40 SPY/IEF is retained as a secondary reference rather than the direct FX-overlay comparison."}</div>
             <div className="actions">
               {dashboardHref ? (
                 <a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app={dashboardIsFirstPartyApp ? "true" : undefined}>

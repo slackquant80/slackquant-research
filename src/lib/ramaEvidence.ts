@@ -93,9 +93,7 @@ export function getRamaEvidence() {
   const staticRef = calendarPerformance(reference,completedThrough);
   need(cal.daily.length===equal.daily.length && cal.daily.length===staticRef.daily.length &&
     cal.daily.every((r,i)=>r[0]===equal.daily[i][0] && r[0]===staticRef.daily[i][0]),"calendar common support");
-  const points: LiveEvidencePoint[] = [{date:cal.daily[0][0],primary:cal.daily[0][1],benchmark:equal.daily[0][1]},
-    ...cal.months.filter(r=>r[0]!==cal.daily[0][0]).map(r=>({date:r[0],primary:r[1],
-      benchmark:equal.months.find(q=>q[0]===r[0])![1]}))];
+  const points: LiveEvidencePoint[] = cal.daily.map((r,i)=>({date:r[0],primary:r[1],benchmark:equal.daily[i][1]}));
   const recentMonthly: LiveEvidenceMonthlyRow[] = cal.monthly.slice(-12).map(r=>({month:r.month,primary:r.ret,
     benchmark:equal.monthly.find(q=>q.month===r.month)!.ret}));
   return {through:d.through,signal:d.signal,completedThrough,holdingCompletedThrough:d.execution,
