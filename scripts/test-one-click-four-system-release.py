@@ -40,6 +40,35 @@ class ReleaseSafety(unittest.TestCase):
         with self.assertRaisesRegex(mod.Hold,"F2R_SAME_CUTOFF_REVISION_MATERIAL"):
             mod.f2r_rollover_evidence(raw(current),raw(old),raw(evidence))
 
+    def test_ordinary_source_reviewed_price_revision_not_a_release_blocker(self):
+        import copy, math
+        old=json.loads((SOURCE.parent.parent/mod.F2R_TARGET).read_bytes())
+        current=copy.deepcopy(old)
+        p=current["completed_performance"]
+        for r in p["growth_series"][-5:]:
+            r["growth"]*=1.0013441388661250553
+        peak=1.;ends={}
+        for g,d in zip(p["growth_series"],p["drawdown_series"]):
+            peak=max(peak,g["growth"]);d["drawdown"]=g["growth"]/peak-1.
+            ends[g["date"][:7]]=g["growth"]
+        prior=1.;groups={}
+        for r in p["monthly_returns"]:
+            end=ends[r["month"]];r["return"]=end/prior-1.;prior=end
+            groups.setdefault(r["month"][:4],[]).append(r["return"])
+        for r in p["annual_returns"]:
+            r["return"]=math.prod(1+x for x in groups[r["period"][:4]])-1.
+        p["metrics"].update(terminal_wealth=prior,
+                            max_drawdown=min(r["drawdown"] for r in p["drawdown_series"]),
+                            positive_months=sum(r["return"]>0 for r in p["monthly_returns"])/len(p["monthly_returns"]))
+        self.assertEqual(mod.f2r_check_bounded_same_cutoff_revision(old,current),
+                         "BOUNDED_SOURCE_REVIEWED_REVISION")
+        bad=copy.deepcopy(current);bad["completed_performance"]["annual_returns"][-1]["return"]+=.001
+        with self.assertRaisesRegex(ValueError,"F2R_SAME_CUTOFF_ANNUAL_PARITY"):
+            mod.f2r_check_bounded_same_cutoff_revision(old,bad)
+        bad=copy.deepcopy(current);bad["completed_performance"]["growth_series"][-5]["growth"]*=1.04
+        with self.assertRaisesRegex(ValueError,"F2R_SAME_CUTOFF_REVISION_MATERIAL"):
+            mod.f2r_check_bounded_same_cutoff_revision(old,bad)
+
     def test_same_cutoff_revision_cannot_change_issued_target_or_support(self):
         import copy
         old=json.loads((SOURCE.parent.parent/mod.F2R_TARGET).read_bytes())
