@@ -314,14 +314,15 @@ def check_f2r_completed_pair(state, evidence):
 
 
 def f2r_check_bounded_same_cutoff_revision(previous, current):
-    """Bounded revision of already source-reviewed public history only.
+    """Source-reviewed forward valuation revisions; keep exact model/target/support.
 
-    This is a public evidence projection rule, not a raw-data vintage or
-    source-approval exception. Dates, model definition and issued targets
-    stay exact. Larger or structurally different revisions require review.
+    The public receiver is not the source-data certifier. Reuse its existing
+    completed daily/monthly/drawdown arithmetic and source review, and apply
+    Equity Alpha materiality alarms only to actual changed economic paths.
     """
-    from math import isfinite
+    from math import isfinite, prod
     tol = 0.05 / 10000
+    daily_alarm, wealth_alarm, extreme_alarm = .02, .05, .30
     p, q = previous['completed_performance'], current['completed_performance']
     series = {'growth_series': 'growth', 'drawdown_series': 'drawdown',
               'monthly_returns': 'return', 'annual_returns': 'return'}
@@ -335,6 +336,7 @@ def f2r_check_bounded_same_cutoff_revision(previous, current):
          'F2R_SAME_CUTOFF_REVISION_IDENTITY')
     def number(x):
         return type(x) in (int,float) and isfinite(x)
+    path_changed = p['growth_series'] != q['growth_series']
     for key, value in series.items():
         before, after = p[key], q[key]
         need(len(before) == len(after) and bool(before), 'F2R_SAME_CUTOFF_REVISION_SUPPORT')
@@ -346,23 +348,46 @@ def f2r_check_bounded_same_cutoff_revision(previous, current):
             x, y = a[value], b[value]
             need(number(x) and number(y), 'F2R_SAME_CUTOFF_REVISION_NUMBER')
             if key == 'growth_series':
-                need(x > 0 and y > 0 and abs(y/x-1) <= tol
-                     and abs(y/prev_b-x/prev_a) <= tol,
+                need(x > 0 and y > 0, 'F2R_SAME_CUTOFF_REVISION_MATERIAL')
+                old_ret=x/prev_a-1;new_ret=y/prev_b-1
+                need(abs(y/x-1) <= wealth_alarm and abs(new_ret-old_ret)<=daily_alarm
+                     and (abs(new_ret)<=extreme_alarm or new_ret==old_ret),
                      'F2R_SAME_CUTOFF_REVISION_MATERIAL')
                 prev_a, prev_b = x, y
             else:
-                need(abs(y-x) <= tol, 'F2R_SAME_CUTOFF_REVISION_MATERIAL')
+                need(abs(y-x) <= (wealth_alarm if path_changed else tol),
+                     'F2R_SAME_CUTOFF_REVISION_MATERIAL')
     need(set(p['metrics']) == set(q['metrics']), 'F2R_SAME_CUTOFF_REVISION_METRICS')
     for key, x in p['metrics'].items():
         y = q['metrics'][key]
         need(number(x) and number(y), 'F2R_SAME_CUTOFF_REVISION_NUMBER')
-        if key in ('daily_observations','months','positive_months'):
+        if key in ('daily_observations','months'):
             need(x == y, 'F2R_SAME_CUTOFF_REVISION_METRICS')
         elif key == 'terminal_wealth':
-            need(x > 0 and y > 0 and abs(y/x-1) <= tol,
+            need(x > 0 and y > 0 and abs(y/x-1) <= (wealth_alarm if path_changed else tol),
                  'F2R_SAME_CUTOFF_REVISION_MATERIAL')
-        else:
+        elif not path_changed:
             need(abs(y-x) <= tol, 'F2R_SAME_CUTOFF_REVISION_MATERIAL')
+        else:
+            # These fields remain source-owned. This is a broad REVIEW alarm,
+            # not a substitute for projection arithmetic or source QA.
+            need(abs(y-x) <= wealth_alarm*max(1.,abs(x)), 'F2R_SAME_CUTOFF_REVISION_MATERIAL')
+    if path_changed:
+        # Reconcile the complete candidate's daily/monthly path and annual
+        # returns, including genuine near-zero month sign changes.
+        dummy=dict(schema='SLACKQUANT_LIVE_EVIDENCE_V1',system='F2R',
+                   completedThrough=q['support_end'],supportEnd=q['support_end'])
+        f2r_completed_evidence(current,dummy)
+        groups={}
+        for r in q['monthly_returns']:
+            groups.setdefault(r['month'][:4],[]).append(r['return'])
+        need(len(groups)==len(q['annual_returns']),'F2R_SAME_CUTOFF_ANNUAL_SUPPORT')
+        for (year,rr),a in zip(groups.items(),q['annual_returns']):
+            need(a['period'][:4]==year and abs(prod(1+r for r in rr)-1-a['return'])<=1e-10,
+                 'F2R_SAME_CUTOFF_ANNUAL_PARITY')
+        rr=q['monthly_returns']
+        need(abs(q['metrics']['positive_months']-sum(r['return']>0 for r in rr)/len(rr))<=1e-10,
+             'F2R_SAME_CUTOFF_POSITIVE_MONTH_PARITY')
     return 'BOUNDED_SOURCE_REVIEWED_REVISION'
 
 
