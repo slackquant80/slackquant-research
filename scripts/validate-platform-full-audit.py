@@ -267,7 +267,7 @@ def main() -> int:
         raise RuntimeError("Equity Alpha research/system separation missing")
 
 
-    expected_system_slugs = {"pds", "adaa", "f2r", "rama", "equity-alpha", "scenario-stress-lab"}
+    expected_system_slugs = {"pds", "adaa", "f2r", "rama", "equity-alpha", "afi", "scenario-stress-lab"}
     systems = need(
         "src/data/systems.ts",
         *[f'slug: "{slug}"' for slug in sorted(expected_system_slugs)],
@@ -904,6 +904,9 @@ def main() -> int:
             "out/research/rama/index.html",
             "out/research/mvar/index.html",
             "out/systems/rama/index.html",
+            "out/systems/afi/index.html",
+            "out/systems/afi/dashboard/index.html",
+            "out/assets/systems/afi/index.html",
             "out/dashboards/equity-alpha/index.html",
             "out/dashboards/equity-alpha/assets/app.js",
             "out/dashboards/equity-alpha/assets/styles.css",
