@@ -72,20 +72,21 @@ def embedded(html):
     before,after=s.split(marker,1);_,end=json.JSONDecoder().raw_decode(after)
     require(sha((before+marker+after[end:]).encode())==SHELL_SHA,'READER_SHELL')
     return validate(strict(after[:end].encode()))
-def approved(candidate,approval,approval_hash):
+def approved(candidate,approval,approval_hash,rights_record):
     # Approval is supplied by the same governed release owner as other systems.
     # This validates artifact scope and identity, not an independent vendor licence.
     raw=approval.read_bytes();require(sha(raw)==approval_hash,'APPROVAL_HASH');a=strict(raw);m=read(candidate/'PRIVATE_REVIEW_RECEIPT.json')
     fields(a,'schema status rights rightsEvidenceSha256 candidateReceiptSha256 scope artifacts through readerRevision')
     require(a['schema']==m['schema']==SCHEMA and a['readerRevision']==m['readerRevision']==REVISION and a['status']=='APPROVED_PUBLIC_RELEASE' and a['rights']=='APPROVED' and m['status']=='HOLD_RIGHTS_AND_RELEASE_APPROVAL' and m['synthetic'] is False,'APPROVAL')
-    require(isinstance(a['rightsEvidenceSha256'],str) and len(a['rightsEvidenceSha256'])==64 and all(c in '0123456789abcdef' for c in a['rightsEvidenceSha256']),'RIGHTS_RECORD_HASH')
+    e=read(rights_record);fields(e,'schema status source scope reviewer evidenceReference')
+    require(sha(rights_record.read_bytes())==a['rightsEvidenceSha256'] and e['schema']=='AFI_RIGHTS_REVIEW_V1' and e['status']=='APPROVED' and e['scope']==SCOPES and all(isinstance(e[k],str) and e[k].strip() for k in ('source','reviewer','evidenceReference')),'EXISTING_OWNER_APPROVAL_RECORD')
     require(a['candidateReceiptSha256']==sha((candidate/'PRIVATE_REVIEW_RECEIPT.json').read_bytes()) and a['scope']==m['scope']==SCOPES and a['artifacts']==m['artifacts'] and a['through']==m['through'],'APPROVAL_BINDING')
     html=(candidate/'index.html').read_bytes();state=(candidate/'public_state.json').read_bytes()
     require(a['artifacts']=={'index.html':sha(html),'public_state.json':sha(state)},'ARTIFACT_HASH')
     d=validate(strict(state));require(d['synthetic'] is False and embedded(html)==d and d['through']==m['through'] and d['completedThrough']==m['completedThrough'],'ARTIFACT_PARITY')
     return html,d
-def sync(candidate,approval,approval_hash,write=False,target=TARGET):
-    html,d=approved(candidate,approval,approval_hash)
+def sync(candidate,approval,approval_hash,rights_record,write=False,target=TARGET):
+    html,d=approved(candidate,approval,approval_hash,rights_record)
     if target.exists():
         old=embedded(target.read_bytes());require(old['through']<=d['through'] and old['completedThrough']<=d['completedThrough'],'CLOCK_REGRESSION')
     changed=not target.exists() or target.read_bytes()!=html
@@ -99,6 +100,6 @@ def sync(candidate,approval,approval_hash,write=False,target=TARGET):
             if os.path.exists(name):os.unlink(name)
     return {'status':'AFI_PUBLIC_ARTIFACT_PASS','changed':changed,'through':d['through'],'completedThrough':d['completedThrough'],'sha256':sha(html)}
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--candidate',type=Path,required=True);p.add_argument('--approval',type=Path,required=True);p.add_argument('--approval-sha256',required=True)
+    p=argparse.ArgumentParser();p.add_argument('--candidate',type=Path,required=True);p.add_argument('--approval',type=Path,required=True);p.add_argument('--approval-sha256',required=True);p.add_argument('--rights-record',type=Path,required=True)
     m=p.add_mutually_exclusive_group(required=True);m.add_argument('--check',action='store_true');m.add_argument('--write',action='store_true');a=p.parse_args()
-    print(json.dumps(sync(a.candidate,a.approval,a.approval_sha256,a.write),indent=2))
+    print(json.dumps(sync(a.candidate,a.approval,a.approval_sha256,a.rights_record,a.write),indent=2))
