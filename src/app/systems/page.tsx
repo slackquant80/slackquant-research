@@ -8,6 +8,7 @@ import { systemGroupDefinitions, systemItems, systemLayerDefinitions } from "@/d
 import { pdsCanonicalSummary } from "@/data/pdsCanonicalSummary";
 import { getAdaaPublishedDates, getLiveSystemEvidence, getPublishedCoreVersion } from "@/lib/liveSystemEvidence";
 import { getEquityAlphaEvidence } from "@/lib/equityAlphaEvidence";
+import { getAfiEvidence } from "@/lib/afiEvidence";
 import { getRamaEvidence } from "@/lib/ramaEvidence";
 
 export const metadata: Metadata = {
@@ -42,6 +43,7 @@ export default function SystemsPage() {
   const version = getPublishedCoreVersion();
   const dates = readPublishedMarketDates();
   const rama = getRamaEvidence();
+  const afi = getAfiEvidence();
   const completedAndMarket = (completed: string, market: string) =>
     `Completed through ${completed} · Market data through ${market}`;
   const dateLabels: Record<string, string> = {
@@ -49,6 +51,7 @@ export default function SystemsPage() {
     adaa: completedAndMarket(getLiveSystemEvidence("adaa").completedThrough, getAdaaPublishedDates().market),
     f2r: completedAndMarket(getLiveSystemEvidence("f2r").completedThrough, dates.mvar),
     rama: completedAndMarket(rama.completedThrough, rama.through),
+    afi: completedAndMarket(afi.completedThrough, afi.through),
     "equity-alpha": completedAndMarket(getEquityAlphaEvidence().supportEnd, dates.equity),
     "scenario-stress-lab": `Scenario data through ${getLiveStressEvidence().dataAsOf}`,
   };
@@ -59,7 +62,7 @@ export default function SystemsPage() {
           <div className="eyebrow">Systems</div>
           <h1>Investment strategies and portfolio systems.</h1>
           <p className="hero-copy">
-            Multi-asset allocation, global equity investing, portfolio risk and currency management, and scenario analysis.
+            Multi-asset allocation, global equity and fixed income investing, portfolio risk and currency management, and scenario analysis.
           </p>
           <nav className="actions" aria-label="System categories">
             {systemLayerDefinitions.map(layer => <a className="btn soft" href={`#layer-${layer.key}`} key={layer.key}>{layer.title}</a>)}
