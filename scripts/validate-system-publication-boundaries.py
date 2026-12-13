@@ -182,6 +182,15 @@ else:
     need(not rama_route.exists() and not rama_html.exists(), 'RAMA: unlinked dashboard route/artifact present')
     print('RAMA_PUBLIC_WORKSPACE_PENDING')
 
+# AFI activation is atomic with its registry, route and verified actual artifact.
+need('slug: "afi"' in systems and 'publicDashboard: "/systems/afi/dashboard/"' in systems,'AFI registry')
+need((ROOT/'src/app/systems/afi/page.tsx').is_file() and (ROOT/'src/app/systems/afi/dashboard/page.tsx').is_file(),'AFI routes')
+need('/assets/systems/afi/index.html' in txt('src/app/systems/afi/dashboard/page.tsx'),'AFI reader route')
+import runpy
+afi_receiver=runpy.run_path(str(ROOT/'scripts/sync-afi-public-candidate.py'))
+afi_state=afi_receiver['embedded']((ROOT/'public/assets/systems/afi/index.html').read_bytes())
+need(afi_state['synthetic'] is False,'AFI synthetic data prohibited')
+print('AFI_PUBLIC_WORKSPACE_PARITY_PASS market='+afi_state['through']+' completed='+afi_state['completedThrough'])
 print('SYSTEM_PLATFORM_DATA_PARITY_PASS ADAA=' + adaa_end +
       ' F2R=' + f2r_end + ' EquityAlpha=' + history[-1]['date'])
 
