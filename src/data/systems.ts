@@ -5,6 +5,7 @@ export type SystemGroupKey =
   | "portfolio-architecture"
   | "portfolio-strategy"
   | "equity-alpha"
+  | "fixed-income"
   | "risk-scenario";
 
 export type SystemItem = {
@@ -147,6 +148,19 @@ export const systemItems: SystemItem[] = [
     },
   },
   {
+    slug: "afi",
+    title: "Adaptive Fixed Income (AFI)",
+    subtitle: "Market Timing and Relative Value Allocation",
+    category: "Fixed Income Strategy",
+    systemGroup: "fixed-income",
+    prominence: "standard",
+    status: "Historical model portfolio",
+    dateLabel: "Monthly decision cycle",
+    shortSummary: "AFI adjusts bond-market exposure and selects among fixed income ETFs using relative momentum and risk characteristics. Performance is evaluated against AGG and a short-duration allocation.",
+    role: "Adaptive Bond ETF Portfolio",
+    links: { publicDashboard: "/systems/afi/dashboard/" },
+  },
+  {
     slug: "scenario-stress-lab",
     title: "Multi-Asset Scenario Stress Lab",
     subtitle:
@@ -207,6 +221,12 @@ export const systemGroupDefinitions: Array<{
       "Benchmark-aware equity strategies that select and allocate within the global equity ETF opportunity set, with explicit benchmark-relative portfolio evaluation.",
   },
   {
+    key: "fixed-income",
+    kicker: "Fixed income family",
+    title: "Fixed Income Strategies",
+    description: "Bond ETF strategies for adaptive exposure and relative-value allocation.",
+  },
+  {
     key: "risk-scenario",
     kicker: "Risk analysis",
     title: "Risk & Scenario Analysis",
@@ -244,7 +264,7 @@ export const systemLayerDefinitions: Array<{
     title: "Investment Strategies",
     description:
       "Independent strategies generate ETF allocations across asset classes or seek excess returns within global equities.",
-    groupKeys: ["portfolio-strategy", "equity-alpha"],
+    groupKeys: ["portfolio-strategy", "equity-alpha", "fixed-income"],
   },
   {
     key: "risk-analytics",
