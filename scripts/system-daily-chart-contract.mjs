@@ -1,13 +1,19 @@
 import fs from "node:fs/promises";
 import {pathToFileURL} from "node:url";
 import path from "node:path";
-export const DAILY_SYSTEM_ROUTES=["/systems/equity-alpha/","/systems/tfaa/","/systems/mvar/","/systems/adaa/","/systems/pds/"];
+export const DAILY_SYSTEM_ROUTES=["/systems/equity-alpha/","/systems/tfaa/","/systems/mvar/","/systems/adaa/","/systems/pds/","/systems/afi/"];
 const requireOk=(ok,msg)=>{if(!ok)throw Error("SYSTEM_DAILY_CHART "+msg)};
 const parseAssignment=(s,marker,suffix)=>JSON.parse(s.split(marker)[1].split(suffix)[0]);
 export function dailySourceReader(read){
  const cache=new Map();
  const once=(key,fn)=>{if(!cache.has(key))cache.set(key,Promise.resolve().then(fn));return cache.get(key)};
  return async route=>{
+  if(route==="/systems/afi/"){
+   const raw=await once("afi",()=>read("/assets/systems/afi/index.html"));
+   const d=parseAssignment(raw,"const D=",";\nconst $=");
+   requireOk(d.schema==="AFI_DERIVED_READER_V2"&&d.synthetic===false&&d.dates.includes(d.completedThrough),"AFI authority");
+   return d.dates.slice(0,d.dates.indexOf(d.completedThrough)+1).map((date,i)=>({date,primary:d.series["10"].AFI[i],benchmark:d.series["10"].AGG[i]}));
+  }
   if(route==="/systems/equity-alpha/"){
    const raw=await once("eq",()=>read("/dashboards/equity-alpha/data/dashboard_data.js"));
    const d=JSON.parse(raw.slice(raw.indexOf("=",raw.indexOf("window.EA_HISTORY_DATA"))+1).trim().replace(/;$/,""));
