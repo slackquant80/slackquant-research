@@ -158,7 +158,9 @@ export const systemItems: SystemItem[] = [
     dateLabel: "Monthly decision cycle",
     shortSummary: "AFI adjusts bond-market exposure and selects among fixed income ETFs using relative momentum and risk characteristics. Performance is evaluated against AGG and a short-duration allocation.",
     role: "Adaptive Bond ETF Portfolio",
-    links: { publicDashboard: "/systems/afi/dashboard/" },
+    links: {
+      publicDashboard: "/systems/afi/dashboard/",
+    },
   },
   {
     slug: "scenario-stress-lab",
