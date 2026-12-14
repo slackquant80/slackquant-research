@@ -102,8 +102,8 @@ export default function EquityAlphaSystemPage() {
             <div className="f2r-process-grid equity-decision-flow">
               <div className="system-role-card">
                 <div className="kicker">01 · ML ETF Selection</div>
-                <h3>Primary alpha engine</h3>
-                <p>The broad engine ranks a point-in-time equity ETF universe using regularized forecasts and Chronos-2, with a separate fixed-universe anchor. Entry and retention rules translate the rankings into holdings. Current regression refits use expanding histories with a 60-month exponential half-life; this policy applies prospectively, not to the historical study.</p>
+                <h3>Cross-Sectional Return-Rank Prediction</h3>
+                <p>Ridge and Elastic Net learn future cross-sectional return ranks, while Chronos-2 forecasts returns. Their forecast-derived ranks are combined before ETF selection. A separate fixed-universe portfolio also uses conventional price signals. Entry and retention rules translate the rankings into holdings. Current regression refits use expanding histories with a 60-month exponential half-life; this policy applies prospectively, not to the historical study.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">02 · Regional Momentum Allocation</div>
