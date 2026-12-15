@@ -86,7 +86,7 @@ export default function EquityAlphaResearchPage() {
                 <div className="num">01 · PRIMARY</div>
                 <h3>Cross-Sectional Return-Rank Prediction</h3>
                 <p>
-                  The main return-seeking engine uses Ridge and Elastic Net to learn future return ranks within the eligible equity ETF universe. Chronos-2 forecasts holding-period returns, which are converted to ranks before combination. A complementary fixed-universe model combines regression and Chronos-2 ranks with conventional price signals. Forecast ranks guide ETF selection rather than directly determining position size.
+                  The main return-seeking engine uses Ridge and Elastic Net to predict future return ranks within the eligible equity ETF universe. Chronos-2 forecasts holding-period returns, which are converted to ranks before combination. A complementary fixed-universe model combines regression and Chronos-2 ranks with conventional price signals. Forecast ranks guide ETF selection rather than directly determining position size.
                 </p>
               </div>
               <div className="method-card">
