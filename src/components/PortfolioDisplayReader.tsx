@@ -7,7 +7,8 @@ type ChartWindow = Window & {
   chart?: (id:string, series:ChartSeries[], fmt:(v:number)=>string)=>void;
   drawCharts?:()=>void;
   ADAA_SNAPSHOT?:{
-    snapshot_meta?:{contract_id?:string};
+    snapshot_meta?:{contract_id?:string;portfolio_version_lineage?:{version_id?:string;shared_view_sha256?:string}};
+    daily_chart?:{contract:string;frequency:string;authority:string;version_id:string;shared_view_sha256:string;support_start:string;support_end:string;comparison_start:string;primary:{date:string;wealth:number}[];comparison:{date:string;CORE_USD:number;SPY_AGG_60_40:number;BIL_CASH:number}[]};
     performance?:{path?:{date:string;primary:number}[];supportEnd?:string};
     decision_clock?:{market_data_through?:string};
     decision_monitor?:{current_mtd_usd?:number|null;current_mtd_through?:string|null};
@@ -262,6 +263,10 @@ function refineAdaaNarrative(doc:Document) {
   copy("#tab-overview .framework-card li","Market-risk filters and momentum rules respond to changing market conditions over different horizons.","HAA and BAA combine momentum with defensive signals to adjust exposure. ADM emphasizes accelerating momentum; FAA considers momentum, volatility and correlation.");
   copy("#tab-overview .framework-card li","TFAA combines momentum selection with risk-based position sizing; MVAR uses forecast-ranked cross-asset allocations.","TFAA combines a canary filter, relative momentum and minimum-variance position sizing. MVAR uses machine-learning forecasts to rank cross-asset opportunities.");
   copy("#tab-overview .framework-card li","Shorter-horizon momentum and persistent allocation rules provide distinct responses to changing market conditions.","LAA retains most of its strategic allocation, providing a slower-moving complement to the more responsive strategies.");
+  if(doc.getElementById("component-roster")?.textContent?.includes("DF · Defense First")){
+    const list=Array.from(doc.querySelectorAll("#tab-overview .framework-card ul")).find(x=>x.textContent?.includes("LAA retains most"));
+    if(list&&!list.textContent?.includes("Defense First")){const li=doc.createElement("li");li.textContent="Defense First adds a defensive allocation approach using Treasury bonds, gold, commodities and US dollar exposure.";list.append(li);}
+  }
   copy("#tab-overview .framework-card h3","Portfolio Construction & Risk Management","Portfolio Construction & Execution");
   copy("#tab-overview .framework-card li","The constituent strategies supply allocation decisions that are combined into a single ETF portfolio.","The strategy allocations are combined into a single long-only ETF target portfolio.");
   copy("#tab-overview .framework-card li","A slow-moving allocation overlay helps reduce sensitivity to short-lived market reversals.","Signals are reviewed at month-end. The new target takes effect at the next common ETF trading close; weights drift with market prices between rebalances.");
@@ -409,14 +414,32 @@ const adaaDailyCache=new WeakMap<Document,Promise<AdaaDailyDisplay|null>>();
 function enhanceAdaaDailyChart(doc:Document,w:ChartWindow,svg:SVGSVGElement) {
  const host=doc.getElementById("performance-chart"),snapshot=w.ADAA_SNAPSHOT,path=snapshot?.performance?.path;
  if(!host||!path?.length||svg.dataset.sqDaily)return;
- if(svg.querySelectorAll("polyline.chart-line").length!==3)return;
+ const v3=snapshot?.snapshot_meta?.contract_id==="ADAA_VIEW_SNAPSHOT_V3_0";
+ if(svg.querySelectorAll(v3?"path.chart-line":"polyline.chart-line").length!==3)return;
  svg.dataset.sqDaily="loading";
  host.parentElement?.querySelector(":scope > .sq-adaa-daily-focus")?.remove();
  const note=host.querySelector(".note");
  if(note)note.textContent="Loading completed daily valuations…";
  let request=adaaDailyCache.get(doc);
- if(!request){request=w.fetch("../../../data/systems/adaa/daily-performance.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);adaaDailyCache.set(doc,request);}
- const fallback=()=>{if(svg.isConnected){svg.dataset.sqDaily="unavailable";if(note)note.textContent="Month-end comparison · daily chart unavailable";}};
+ if(!request){
+  if(v3){
+   // The admitted V3 snapshot owns the native daily series. Never reuse the V2 display file.
+   const d=snapshot?.daily_chart,line=snapshot?.snapshot_meta?.portfolio_version_lineage;
+   const a=d?.primary,b=d?.comparison;
+   const close=(x:number,y:number)=>Number.isFinite(x)&&Number.isFinite(y)&&Math.abs(x-y)<=1e-10*Math.max(1,Math.abs(y));
+   let native:AdaaDailyDisplay|null=null;
+   if(d&&line&&d.contract==="ADAA_DAILY_CHART_EVIDENCE_V1"&&d.frequency==="DAILY"&&d.authority==="DERIVED_COMPLETED_CHART_ONLY"&&d.version_id===line.version_id&&d.shared_view_sha256===line.shared_view_sha256&&a?.length&&b?.length&&a[0].date===d.support_start&&a.at(-1)?.date===d.support_end&&b[0].date===d.comparison_start&&b.at(-1)?.date===d.support_end){
+    const suffix=a.filter(z=>z.date>=d.comparison_start);
+    if(suffix.length===b.length&&b.every((z,i)=>z.date===suffix[i].date&&close(z.CORE_USD,suffix[i].wealth)&&[z.SPY_AGG_60_40,z.BIL_CASH].every(v=>Number.isFinite(v)&&v>0))){
+     const refs=new Map(b.map(z=>[z.date,z]));
+     native={schema:"ADAA_COMPLETED_DAILY_DISPLAY_V1",sharedView:d.shared_view_sha256,dates:a.map(z=>z.date),series:[{label:"ADAA Core · USD",values:a.map(z=>z.wealth)},{label:"SPY/AGG 60/40",values:a.map(z=>refs.get(z.date)?.SPY_AGG_60_40??null)},{label:"BIL cash",values:a.map(z=>refs.get(z.date)?.BIL_CASH??null)}]};
+    }
+   }
+   request=Promise.resolve(native);
+  }else request=w.fetch("../../../data/systems/adaa/daily-performance.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
+  adaaDailyCache.set(doc,request);
+ }
+ const fallback=()=>{if(svg.isConnected){svg.dataset.sqDaily="unavailable";if(note)note.textContent=v3?"Completed daily USD valuations · interactive inspection unavailable":"Month-end comparison · daily chart unavailable";}};
  void request.then(data=>{
   if(!svg.isConnected)return;
   const dates=data?.dates,series=data?.series;
@@ -465,7 +488,8 @@ function polishAdaaAxes(doc:Document,w:ChartWindow) {
   if(!svg||!dates||dates.length<2)return;
   if(svg.dataset.sqDaily==="ready"){updateAdaaDailyCaption(doc);return;}
   enhanceAdaaDailyChart(doc,w,svg);
-  if(svg.dataset.sqCalendarAxis)return;
+  // Native V3 geometry is daily already; the legacy month-end axis must not overwrite it.
+  if(w.ADAA_SNAPSHOT?.snapshot_meta?.contract_id==="ADAA_VIEW_SNAPSHOT_V3_0"||svg.dataset.sqCalendarAxis)return;
   const [x0,y0,W,H]=(svg.getAttribute("viewBox")??"").split(/\s+/).map(Number);
   if(x0!==0||y0!==0||!Number.isFinite(W)||!Number.isFinite(H))return;
   const texts=Array.from(svg.querySelectorAll("text")).filter(n=>Math.abs(Number(n.getAttribute("y"))-(H-5))<.01);
