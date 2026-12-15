@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/research/mvar/" },
 };
 
-// Fixed 9 December 2026 strategy working-paper evidence, not a refreshed operating record.
+// Fixed strategy working-paper evidence, unchanged in the 15 December 2026 revision; not a refreshed operating record.
 // Tables 2 and 4 use daily risk statistics.
 const model = [
   ["MVAR", "16.85", "17.70", "−21.97", "0.970", "0.767"],
@@ -54,7 +54,7 @@ export default function MvarResearchPage() {
       </aside>
       <article>
         <section className="prose-section" id="overview"><h2>Overview</h2>
-          <p className="lede">MVAR combines forecasts from different modeling approaches to select investments across asset classes. Relative rankings, rather than predicted return magnitudes, determine which assets enter the portfolio.</p>
+          <p className="lede">MVAR uses rank-based forecast combination to select investments across asset classes. Each model predicts returns; the resulting cross-sectional ranks are combined using prescribed weights rather than averaging predicted return magnitudes.</p>
           <p className="body-copy">The study evaluates standalone investment performance and compares MVAR with matched momentum rules. The historical model reconstruction is not a record of decisions issued at the time.</p>
           <div className="metrics">{[["114","Holding months"],["16.85%","Net CAGR"],["−21.97%","Daily maximum drawdown"],["0.767","Calmar ratio"]].map(([v,l]) => <div className="metric" key={l}><div className="value">{v}</div><div className="label">{l}</div></div>)}</div>
         </section>

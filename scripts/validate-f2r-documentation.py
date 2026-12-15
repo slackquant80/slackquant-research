@@ -53,7 +53,7 @@ def main() -> int:
         "Multi-View Asset Rotation (MVAR)",
         "Chronos-2",
         "Pretrained time-series model",
-        "Heterogeneous forecasts, one common ranking process",
+        "Rank-Based Forecast Combination",
         "Public disclosure names the forecasting technologies and the decision architecture.",
         'target="_blank"',
         'rel="noopener noreferrer"',

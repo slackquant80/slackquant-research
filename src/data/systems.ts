@@ -91,7 +91,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Monthly decision cycle",
     shortSummary:
-      "MVAR combines regularized machine-learning forecasts and a time-series foundation model to rank assets. The portfolio holds four equally weighted ETFs, complementing momentum-based allocation within ADAA.",
+      "MVAR uses rank-based forecast combination to integrate return forecasts from supervised models and a time-series foundation model. The portfolio holds four equally weighted ETFs, complementing momentum-based allocation within ADAA.",
     role: "Forecast-Ranked Multi-Asset Portfolio Strategy",
     methodsKey: "f2r-system",
     ssrnId: "7770281",
@@ -135,7 +135,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Monthly decision cycle",
     shortSummary:
-      "A global equity ETF portfolio combining machine-learning selection, regional momentum and selective theme, sector and style exposure. The consolidated portfolio is evaluated against ACWI.",
+      "A global equity ETF portfolio combining cross-sectional return-rank prediction, regional momentum and selective theme, sector and style exposure. The consolidated portfolio is evaluated against ACWI.",
     role: "Benchmark-Aware Global Equity ETF Portfolio",
     methodsKey: "equity-alpha-system",
     ssrnId: "7622538",

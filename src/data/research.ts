@@ -328,7 +328,7 @@ export const researchItems: ResearchItem[] = [
     status: "Public Working Paper",
     ssrnId: "7622538",
     featured: true,
-    dateLabel: "Revised 10 December 2026",
+    dateLabel: "Revised 15 December 2026",
     authorLine: "Sungkyu Lee",
     affiliation: "Graduate School of Computing, Yonsei University",
     shortSummary:
@@ -465,7 +465,7 @@ export const researchItems: ResearchItem[] = [
     investmentTrackLabel: "Strategy Research",
     status: "Working Paper",
     ssrnId: "7770281",
-    dateLabel: "Revised 10 December 2026",
+    dateLabel: "Revised 15 December 2026",
     authorLine: "Sungkyu Lee",
     affiliation: "Graduate School of Computing, Yonsei University",
     shortSummary: "MVAR combines heterogeneous forecasts as cross-asset ranks and allocates equally to the four highest-ranked ETFs. The study compares forecast-ranked selection with matched momentum alternatives.",

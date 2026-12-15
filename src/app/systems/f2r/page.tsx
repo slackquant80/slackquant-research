@@ -101,7 +101,7 @@ export default function F2rSystemPage() {
 
           <section className="prose-section" id="process">
             <div className="kicker">Strategy architecture</div>
-            <h2>Heterogeneous forecasts, one common ranking process</h2>
+            <h2>Rank-Based Forecast Combination</h2>
             <p className="body-copy">The investable universe comprises eleven ETFs: SPY, QQQ, IWM, EFA, EEM, VNQ, DBC, IEF, TLT, EWY and GLD.</p>
             <StrategyDecisionDiagram kind="forecast" />
             <div className="f2r-process-grid">
@@ -112,8 +112,8 @@ export default function F2rSystemPage() {
               </div>
               <div className="system-role-card">
                 <div className="kicker">02 · Rank</div>
-                <h3>Normalize forecasts through rank consensus</h3>
-                <p>Rank each model’s forecasts across the eligible ETFs before combining them. Ranking makes the outputs comparable without requiring their predicted return magnitudes to be on the same scale.</p>
+                <h3>Weighted rank aggregation</h3>
+                <p>Rank each model’s predicted returns across the eligible ETFs, then combine the ranks using prescribed weights. This makes the views comparable without averaging predicted return magnitudes.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">03 · Allocate</div>
