@@ -284,13 +284,13 @@ def core_provider_binding(data: dict[str, Any], receipt: dict[str, Any] | None, 
         if receipt and receipt.get("active_core_public_identity") != "ADAA + F2R":
             raise RuntimeError("PDS_LEGACY_PROVIDER_IDENTITY_HOLD")
         return {"coreProviders": ["ADAA", "F2R"]}
+    from paired_core_admission import integrated_lineage
     line = meta.get(key)
     if not isinstance(line, dict) or line != receipt.get(key):
         raise RuntimeError("PDS_SUMMARY_LINEAGE_HOLD")
     if (receipt.get("status") != "PDS_SLACKQUANT_PUBLIC_BINDING_PASS"
         or receipt.get("active_core_public_identity") != "ADAA"
-        or line.get("contract") != "SLACKQUANT_SHARED_CORE_LINEAGE_V2"
-        or line.get("architecture") != "ADAA_INTEGRATED_USD_V2"
+        or not integrated_lineage(line)
         or not isinstance(line.get("version_id"), str)
         or not re.fullmatch(r"[a-zA-Z0-9_.-]{1,80}", line["version_id"])
         or not isinstance(line.get("shared_view_sha256"), str)

@@ -98,13 +98,15 @@ export function resolvePublishedCoreVersion(binding: CoreReceipt, mark: CoreRece
   }
   const line = lines[0];
   requireCore(line && lines.every(x => x && stable(x) === stable(line)), "CORE_PUBLIC_LINEAGE_MISMATCH");
-  requireCore(line.contract === "SLACKQUANT_SHARED_CORE_LINEAGE_V2" && line.architecture === "ADAA_INTEGRATED_USD_V2" && /^[a-zA-Z0-9_.-]{1,80}$/.test(line.version_id) && /^[a-f0-9]{64}$/.test(line.shared_view_sha256), "CORE_PUBLIC_VERSION");
-  requireCore(binding.active_core_public_identity === "ADAA" && meta.contract_id === "ADAA_VIEW_SNAPSHOT_V2_0" && line.separate_f2r_capital === 0 && line.adaa_fx_applied === false, "CORE_PUBLIC_ARCHITECTURE");
+  const v3 = line.contract === "SLACKQUANT_SHARED_CORE_LINEAGE_V3" && line.architecture === "ADAA_INTEGRATED_USD_V3" && line.version_id === "ADAA_INTEGRATED_USD_V3_0";
+  const v2 = line.contract === "SLACKQUANT_SHARED_CORE_LINEAGE_V2" && line.architecture === "ADAA_INTEGRATED_USD_V2" && /^[a-zA-Z0-9_.-]{1,80}$/.test(line.version_id);
+  requireCore((v2 || v3) && /^[a-f0-9]{64}$/.test(line.shared_view_sha256), "CORE_PUBLIC_VERSION");
+  requireCore(binding.active_core_public_identity === "ADAA" && meta.contract_id === (v3 ? "ADAA_VIEW_SNAPSHOT_V3_0" : "ADAA_VIEW_SNAPSHOT_V2_0") && line.separate_f2r_capital === 0 && line.adaa_fx_applied === false, "CORE_PUBLIC_ARCHITECTURE");
   requireCore(mark.official_mark_through === line.market_through && meta.market_data_through === line.market_through && mark.official_signal_period === line.signal_period && meta.official_signal_month === line.signal_period && binding.completed_holding_month_cutoff === line.completed_holding_month_cutoff, "CORE_PUBLIC_CLOCK");
   requireCore(line.decision_state === "OFFICIAL" || line.decision_state === "TARGET_READY", "CORE_PUBLIC_DECISION");
   const roster = meta.component_roster;
   requireCore(roster && roster.version_id === line.version_id && roster.shared_view_sha256 === line.shared_view_sha256 && Array.isArray(roster.entries), "CORE_COMPONENT_BINDING");
-  const ids = ["HAA","BAA","ADM","FAA","LAA","RAMA","F2R"];
+  const ids = ["HAA","BAA","ADM","FAA","LAA","RAMA","F2R", ...(v3 ? ["DF_USDU"] : [])];
   requireCore(stable(roster.entries.map(x => x.id)) === stable(ids), "CORE_COMPONENT_SET");
   requireCore(roster.entries.every(x => stable(Object.keys(x).sort()) === stable(["id","name","origin","role","system_url"]) && typeof x.name === "string" && x.name.length > 0 && typeof x.role === "string" && x.role.length > 0 && x.origin === (x.id === "RAMA" || x.id === "F2R" ? "Independent SlackQuant research" : "Published-rule adaptation") && x.system_url === (x.id === "RAMA" ? "/systems/rama/" : x.id === "F2R" ? "/systems/f2r/" : null)), "CORE_COMPONENT_DISCLOSURE");
   return { integrated: true, lineage: line, components: roster.entries };

@@ -139,49 +139,37 @@ export type PdsPublicSnapshot = {
 // Compatibility-only delayed binding; reader-facing src/app and src/components must not import this module.
 export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
   "exportStatus": "BOUND_PUBLIC_SAFE_EXPORT",
-  "publicAsOfDate": "2026-12-10",
+  "publicAsOfDate": "2026-12-14",
   "completedHoldingMonthCutoff": "2026-11",
   "latestEligibleSignalPeriod": "2026-10",
   "latestReleasedSignalPeriod": "2026-10",
-  "sourceProgramVersion": "184@e060edf4360d7c6300f946f6cf35bfc2f915ba3e",
-  "sourceRs03Version": "181@dd47aac5c3bf9d54e452704c8f38cc4aeec33af0",
+  "sourceProgramVersion": "DF15_V3_SOURCE_SEAL",
+  "sourceRs03Version": "DF15_181_182_184_V3_ADAPTER",
   "publicComponentIdentity": "ADAA",
   "latestAssetTargets": [
     {
       "signalPeriod": "2026-10",
       "holdingMonth": "2026-11",
-      "ticker": "SPY",
-      "targetWeight": 0.17013888888888887
+      "ticker": "PDBC",
+      "targetWeight": 0.1929059829059829
     },
     {
       "signalPeriod": "2026-10",
       "holdingMonth": "2026-11",
-      "ticker": "DBC",
-      "targetWeight": 0.16527777777777777
+      "ticker": "SPY",
+      "targetWeight": 0.19174145299145298
     },
     {
       "signalPeriod": "2026-10",
       "holdingMonth": "2026-11",
       "ticker": "BIL",
-      "targetWeight": 0.13611111111111113
+      "targetWeight": 0.10470085470085469
     },
     {
       "signalPeriod": "2026-10",
       "holdingMonth": "2026-11",
       "ticker": "QQQ",
-      "targetWeight": 0.10168246825674113
-    },
-    {
-      "signalPeriod": "2026-10",
-      "holdingMonth": "2026-11",
-      "ticker": "VNQ",
-      "targetWeight": 0.06286181595369005
-    },
-    {
-      "signalPeriod": "2026-10",
-      "holdingMonth": "2026-11",
-      "ticker": "EFA",
-      "targetWeight": 0.0625
+      "targetWeight": 0.09840959096672394
     },
     {
       "signalPeriod": "2026-10",
@@ -199,37 +187,55 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "signalPeriod": "2026-10",
       "holdingMonth": "2026-11",
       "ticker": "EWY",
-      "targetWeight": 0.05625
+      "targetWeight": 0.050480769230769225
+    },
+    {
+      "signalPeriod": "2026-10",
+      "holdingMonth": "2026-11",
+      "ticker": "VNQ",
+      "targetWeight": 0.048355243041300025
+    },
+    {
+      "signalPeriod": "2026-10",
+      "holdingMonth": "2026-11",
+      "ticker": "EFA",
+      "targetWeight": 0.048076923076923066
+    },
+    {
+      "signalPeriod": "2026-10",
+      "holdingMonth": "2026-11",
+      "ticker": "USDU",
+      "targetWeight": 0.045
     },
     {
       "signalPeriod": "2026-10",
       "holdingMonth": "2026-11",
       "ticker": "IWM",
-      "targetWeight": 0.029900160234013252
+      "targetWeight": 0.023000123256933267
     },
     {
       "signalPeriod": "2026-10",
       "holdingMonth": "2026-11",
       "ticker": "LQD",
-      "targetWeight": 0.01944444444444444
+      "targetWeight": 0.014957264957264954
     },
     {
       "signalPeriod": "2026-10",
       "holdingMonth": "2026-11",
       "ticker": "TIP",
-      "targetWeight": 0.01944444444444444
+      "targetWeight": 0.014957264957264954
     },
     {
       "signalPeriod": "2026-10",
       "holdingMonth": "2026-11",
       "ticker": "TLT",
-      "targetWeight": 0.01944444444444444
+      "targetWeight": 0.014957264957264954
     },
     {
       "signalPeriod": "2026-10",
       "holdingMonth": "2026-11",
       "ticker": "VGK",
-      "targetWeight": 0.01944444444444444
+      "targetWeight": 0.014957264957264954
     },
     {
       "signalPeriod": "2026-10",
@@ -243,168 +249,168 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "period": "2026-11",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.037921825171456924,
+      "netReturn": -0.04054655780561012,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
       "period": "2026-11",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Active Core",
-      "netReturn": -0.03792182517145681,
+      "netReturn": -0.04054655780561012,
       "seriesRole": "ACTIVE_CORE"
     },
     {
       "period": "2026-10",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.02065114116499045,
+      "netReturn": -0.017199915259716314,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
       "period": "2026-10",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Active Core",
-      "netReturn": -0.02065114116499056,
+      "netReturn": -0.017199915259716425,
       "seriesRole": "ACTIVE_CORE"
     },
     {
       "period": "2026-09",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.004638967785118631,
+      "netReturn": -0.003638177321276026,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
       "period": "2026-09",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Active Core",
-      "netReturn": -0.004638967785118853,
+      "netReturn": -0.003638177321275915,
       "seriesRole": "ACTIVE_CORE"
     },
     {
       "period": "2026-08",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.04445988983801552,
+      "netReturn": 0.04361472106229791,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
       "period": "2026-08",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Active Core",
-      "netReturn": 0.04842867481915225,
+      "netReturn": 0.0463527010469682,
       "seriesRole": "ACTIVE_CORE"
     },
     {
       "period": "2026-07",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.022783566572657454,
+      "netReturn": -0.01792839690196668,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
       "period": "2026-07",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Active Core",
-      "netReturn": -0.040497843928804844,
+      "netReturn": -0.028289740117753426,
       "seriesRole": "ACTIVE_CORE"
     },
     {
       "period": "2026-06",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.01063092269266741,
+      "netReturn": -0.019826662829948605,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
       "period": "2026-06",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Active Core",
-      "netReturn": -0.023347923491326195,
+      "netReturn": -0.03143025894000506,
       "seriesRole": "ACTIVE_CORE"
     },
     {
       "period": "2026-05",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.05615782216135612,
+      "netReturn": 0.04620470583110148,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
       "period": "2026-05",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Active Core",
-      "netReturn": 0.05615782216135612,
+      "netReturn": 0.046204705831101256,
       "seriesRole": "ACTIVE_CORE"
     },
     {
       "period": "2026-04",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.07913817767715048,
+      "netReturn": 0.06606626557762763,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
       "period": "2026-04",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Active Core",
-      "netReturn": 0.0791381776771507,
+      "netReturn": 0.07032170946275995,
       "seriesRole": "ACTIVE_CORE"
     },
     {
       "period": "2026-03",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.06511498369499247,
+      "netReturn": -0.030652505122942708,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
       "period": "2026-03",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Active Core",
-      "netReturn": -0.06511498369499225,
+      "netReturn": -0.05654409343787192,
       "seriesRole": "ACTIVE_CORE"
     },
     {
       "period": "2026-02",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.05146309417983197,
+      "netReturn": 0.04814642777611122,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
       "period": "2026-02",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Active Core",
-      "netReturn": 0.05146309417983197,
+      "netReturn": 0.04814642777611122,
       "seriesRole": "ACTIVE_CORE"
     },
     {
       "period": "2026-01",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.07062108460583127,
+      "netReturn": 0.07087577026355096,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
       "period": "2026-01",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Active Core",
-      "netReturn": 0.07062108460583105,
+      "netReturn": 0.07087577026355096,
       "seriesRole": "ACTIVE_CORE"
     },
     {
       "period": "2025-12",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.017445860416515524,
+      "netReturn": 0.014914156772620979,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
       "period": "2025-12",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Active Core",
-      "netReturn": 0.01744586041651508,
+      "netReturn": 0.014914156772620979,
       "seriesRole": "ACTIVE_CORE"
     }
   ],
@@ -414,9 +420,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-06",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.005085686659922706,
-      "cumulativeWealth": 1.0191047272023155,
-      "drawdown": -0.01767424622211078,
+      "netReturn": -0.005098612334619723,
+      "cumulativeWealth": 1.0153483694604952,
+      "drawdown": -0.017175156214846332,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -424,9 +430,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-07",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.01765975226133354,
-      "cumulativeWealth": 1.0371018642130618,
-      "drawdown": -0.004727145521766674,
+      "netReturn": 0.015809301618869176,
+      "cumulativeWealth": 1.031400318081523,
+      "drawdown": -0.004173902671086416,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -434,8 +440,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-08",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.009940907040460134,
-      "cumulativeWealth": 1.047411597436692,
+      "netReturn": 0.010424393781769847,
+      "cumulativeWealth": 1.0421520411438472,
       "drawdown": 0.0,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -444,9 +450,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-09",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.001849265927952981,
-      "cumulativeWealth": 1.0493485400163742,
-      "drawdown": -0.0070579511050328225,
+      "netReturn": -0.0008977530631804065,
+      "cumulativeWealth": 1.0412164459566104,
+      "drawdown": -0.007595353716762898,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -454,8 +460,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-10",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.01768458966565367,
-      "cumulativeWealth": 1.0679058383628157,
+      "netReturn": 0.019027582136706078,
+      "cumulativeWealth": 1.061028277404139,
       "drawdown": 0.0,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -464,9 +470,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-11",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.010326358942473357,
-      "cumulativeWealth": 1.0789334173665124,
-      "drawdown": -0.008868195028895354,
+      "netReturn": 0.01244769995716144,
+      "cumulativeWealth": 1.0742356390473298,
+      "drawdown": -0.007300530745240286,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -474,9 +480,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-12",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.01231111861256351,
-      "cumulativeWealth": 1.0922162946427703,
-      "drawdown": -0.0016272905201631938,
+      "netReturn": 0.012826319692215371,
+      "cumulativeWealth": 1.088014128778522,
+      "drawdown": -0.0009657853839357688,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -484,9 +490,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-01",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.05249156994934623,
-      "cumulativeWealth": 1.149548442672827,
-      "drawdown": -0.013306357312855899,
+      "netReturn": 0.04678515095822555,
+      "cumulativeWealth": 1.1389170340381074,
+      "drawdown": -0.012398305498930506,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -494,9 +500,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-02",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.03664016923693214,
-      "cumulativeWealth": 1.1074287931872429,
-      "drawdown": -0.04945897936591792,
+      "netReturn": -0.03571772642125992,
+      "cumulativeWealth": 1.0982375069998218,
+      "drawdown": -0.047673192636292216,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -504,9 +510,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-03",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.006404804340710668,
-      "cumulativeWealth": 1.100335928445609,
-      "drawdown": -0.05554700862089901,
+      "netReturn": -0.005190323062005842,
+      "cumulativeWealth": 1.092537299539681,
+      "drawdown": -0.05261607642711841,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -514,9 +520,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-04",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.008964843646068754,
-      "cumulativeWealth": 1.1102002680022758,
-      "drawdown": -0.04708013522212329,
+      "netReturn": 0.008847077369509071,
+      "cumulativeWealth": 1.1022030615577827,
+      "drawdown": -0.04423449755664022,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -524,9 +530,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-05",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.009376900889233486,
-      "cumulativeWealth": 1.1206105058825335,
-      "drawdown": -0.038144700094719486,
+      "netReturn": 0.010185413156966305,
+      "cumulativeWealth": 1.1134294551226216,
+      "drawdown": -0.0344996310330794,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -534,9 +540,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-06",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.0032032337884447815,
-      "cumulativeWealth": 1.1170209284464043,
-      "drawdown": -0.04122574749097074,
+      "netReturn": -0.00351274073983876,
+      "cumulativeWealth": 1.1095182661146763,
+      "drawdown": -0.03789118351347853,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -544,9 +550,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-07",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.009371369458186507,
-      "cumulativeWealth": 1.1274889442594023,
-      "drawdown": -0.0322407197437119,
+      "netReturn": 0.007785515120164899,
+      "cumulativeWealth": 1.1181564373516113,
+      "drawdown": -0.0304006707754787,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -554,9 +560,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-08",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.023336899032088132,
-      "cumulativeWealth": 1.153801039911379,
-      "drawdown": -0.009656219133005184,
+      "netReturn": 0.02212292820036388,
+      "cumulativeWealth": 1.142893331931915,
+      "drawdown": -0.008950294431924188,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -564,9 +570,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-09",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.0033490050359678003,
-      "cumulativeWealth": 1.1499369544182108,
-      "drawdown": -0.012972885442468218,
+      "netReturn": -0.0004657975524977598,
+      "cumulativeWealth": 1.1423609750151356,
+      "drawdown": -0.00941192295918103,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -574,9 +580,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-10",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.032839816622483586,
-      "cumulativeWealth": 1.1121732357076997,
-      "drawdown": -0.04538667488595649,
+      "netReturn": -0.03472967952427275,
+      "cumulativeWealth": 1.1026871444518245,
+      "drawdown": -0.04381472941537401,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -584,9 +590,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-11",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.004229242814950629,
-      "cumulativeWealth": 1.1168768863737966,
-      "drawdown": -0.04134938333966198,
+      "netReturn": 0.0049514612475682895,
+      "cumulativeWealth": 1.1081470571157699,
+      "drawdown": -0.0390802151025782,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -594,9 +600,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-12",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.014145535778326557,
-      "cumulativeWealth": 1.10107806441761,
-      "drawdown": -0.05491000993654582,
+      "netReturn": -0.022196788356698582,
+      "cumulativeWealth": 1.083549751420873,
+      "drawdown": -0.06040954819571043,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -604,9 +610,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-01",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.02126386176593953,
-      "cumulativeWealth": 1.1244912361728938,
-      "drawdown": -0.03481374703146367,
+      "netReturn": 0.02347320029320943,
+      "cumulativeWealth": 1.1089841317636324,
+      "drawdown": -0.038354353326921276,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -614,9 +620,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-02",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.00322380487033036,
-      "cumulativeWealth": 1.1281163764967115,
-      "drawdown": -0.03170217488836813,
+      "netReturn": 0.003555833857113999,
+      "cumulativeWealth": 1.11292749508636,
+      "drawdown": -0.03493490117793463,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -624,9 +630,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-03",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.01717119689763691,
-      "cumulativeWealth": 1.147487484920985,
-      "drawdown": -0.015075342277822812,
+      "netReturn": 0.015283422763082255,
+      "cumulativeWealth": 1.1299368364984226,
+      "drawdown": -0.02018540327874152,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -634,9 +640,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-04",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.01690282412493138,
-      "cumulativeWealth": 1.1668832640641642,
-      "drawdown": -0.0014419995114536288,
+      "netReturn": 0.014503154407529806,
+      "cumulativeWealth": 1.1463244849089154,
+      "drawdown": -0.005975000891741189,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -644,9 +650,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-05",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.03439278009928415,
-      "cumulativeWealth": 1.1267509045616704,
-      "drawdown": -0.03811010622100919,
+      "netReturn": -0.027427061505535866,
+      "cumulativeWealth": 1.1148841727560168,
+      "drawdown": -0.03323818568032366,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -654,9 +660,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-06",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.03721079586568532,
-      "cumulativeWealth": 1.168678202462791,
-      "drawdown": -0.0023174177383333827,
+      "netReturn": 0.03628261185091186,
+      "cumulativeWealth": 1.1553350824548492,
+      "drawdown": -0.0016862615151986837,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -664,9 +670,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-07",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.005377272323984883,
-      "cumulativeWealth": 1.174962503416539,
-      "drawdown": -0.010129827491325738,
+      "netReturn": 0.006031823738293474,
+      "cumulativeWealth": 1.1623038600308835,
+      "drawdown": -0.009398003781398323,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -674,9 +680,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-08",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.031481068419062286,
-      "cumulativeWealth": 1.2119515783764279,
-      "drawdown": -0.0006735300855729154,
+      "netReturn": 0.03539862712647679,
+      "cumulativeWealth": 1.2034478209797816,
+      "drawdown": -0.0005810161669482783,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -684,9 +690,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-09",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.006248615280400993,
-      "cumulativeWealth": 1.204378559224679,
-      "drawdown": -0.01328122522042463,
+      "netReturn": -0.007612348041128758,
+      "cumulativeWealth": 1.1942867573171458,
+      "drawdown": -0.01452182207771402,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -694,8 +700,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-10",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.016448207646557522,
-      "cumulativeWealth": 1.2241884278518682,
+      "netReturn": 0.01502612260392655,
+      "cumulativeWealth": 1.212232256556839,
       "drawdown": 0.0,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -704,9 +710,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-11",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.008703012282796463,
-      "cumulativeWealth": 1.2348425547759208,
-      "drawdown": -0.0023153647532500043,
+      "netReturn": 0.0068980127491391485,
+      "cumulativeWealth": 1.2205942501174858,
+      "drawdown": -0.0019046256970767228,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -714,9 +720,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-12",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.025377105252833765,
-      "cumulativeWealth": 1.266179284259148,
-      "drawdown": -0.0025813741219928854,
+      "netReturn": 0.022705847965945436,
+      "cumulativeWealth": 1.2483088775887603,
+      "drawdown": -0.00305022964370516,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -724,9 +730,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-01",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.0031968843849721207,
-      "cumulativeWealth": 1.2702271130415714,
-      "drawdown": -0.024727679048307527,
+      "netReturn": 0.005108585848594194,
+      "cumulativeWealth": 1.2546859706554847,
+      "drawdown": -0.020597097218213234,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -734,9 +740,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-02",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.010304397416833644,
-      "cumulativeWealth": 1.257138188059154,
-      "drawdown": -0.04164816574953378,
+      "netReturn": -0.007699436025886852,
+      "cumulativeWealth": 1.2450255962918446,
+      "drawdown": -0.037010482422194735,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -744,9 +750,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-03",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.022683789589716397,
-      "cumulativeWealth": 1.2286215299160226,
-      "drawdown": -0.06338721711059025,
+      "netReturn": -0.01828195845311542,
+      "cumulativeWealth": 1.2222640900673716,
+      "drawdown": -0.054615816773338044,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -754,9 +760,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-04",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.06405839465658048,
-      "cumulativeWealth": 1.3073250527629539,
-      "drawdown": -0.009332905433699246,
+      "netReturn": 0.06475150546017305,
+      "cumulativeWealth": 1.301407529969142,
+      "drawdown": -0.009718129835652567,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -764,8 +770,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-05",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.019779543169183844,
-      "cumulativeWealth": 1.3331833450802344,
+      "netReturn": 0.017146793768910706,
+      "cumulativeWealth": 1.3237224964948298,
       "drawdown": 0.0,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -774,8 +780,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-06",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.02406229051952624,
-      "cumulativeWealth": 1.365262790045349,
+      "netReturn": 0.022703728099569442,
+      "cumulativeWealth": 1.3537759321345315,
       "drawdown": 0.0,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -784,8 +790,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-07",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.058500662373914825,
-      "cumulativeWealth": 1.4451315675774605,
+      "netReturn": 0.058202562362550614,
+      "cumulativeWealth": 1.432569160249511,
       "drawdown": 0.0,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -794,9 +800,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-08",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.039133654846224664,
-      "cumulativeWealth": 1.5016848475504203,
-      "drawdown": -0.0006750231724651501,
+      "netReturn": 0.03413623088388951,
+      "cumulativeWealth": 1.481471671860928,
+      "drawdown": -0.00034001688848406264,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -804,9 +810,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-09",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.03225833377376486,
-      "cumulativeWealth": 1.453242996515134,
-      "drawdown": -0.04585248859665114,
+      "netReturn": -0.031794166481272534,
+      "cumulativeWealth": 1.4343695148884923,
+      "drawdown": -0.04326214857665189,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -814,9 +820,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-10",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.01750921315604237,
-      "cumulativeWealth": 1.4277978551216242,
-      "drawdown": -0.06255886075612005,
+      "netReturn": -0.01829514651787234,
+      "cumulativeWealth": 1.4081275144528373,
+      "drawdown": -0.060765807747636735,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -824,9 +830,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-11",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.06675677684320802,
-      "cumulativeWealth": 1.52311303791319,
-      "drawdown": -0.007267045798720506,
+      "netReturn": 0.06233488943612753,
+      "cumulativeWealth": 1.4959029873782246,
+      "drawdown": -0.006925661032933461,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -834,8 +840,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-12",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.05101215356439326,
-      "cumulativeWealth": 1.6008103140991472,
+      "netReturn": 0.05035339446600373,
+      "cumulativeWealth": 1.5712267805845541,
       "drawdown": 0.0,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -844,9 +850,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-01",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.0011453219802850523,
-      "cumulativeWealth": 1.6026437573381516,
-      "drawdown": -0.03652185482327208,
+      "netReturn": -0.0016455875015723986,
+      "cumulativeWealth": 1.5686411894322885,
+      "drawdown": -0.0323963254975822,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -854,9 +860,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-02",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.014251805267088802,
-      "cumulativeWealth": 1.6254843240802501,
-      "drawdown": -0.03711303090510054,
+      "netReturn": 0.014568161287984438,
+      "cumulativeWealth": 1.591493407282913,
+      "drawdown": -0.03410332646925884,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -864,9 +870,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-03",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.011762477975635344,
-      "cumulativeWealth": 1.6446040476419845,
-      "drawdown": -0.025787094138095545,
+      "netReturn": 0.01199295848688453,
+      "cumulativeWealth": 1.610580121648608,
+      "drawdown": -0.0225193677609844,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -874,9 +880,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-04",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.03949762486056185,
-      "cumulativeWealth": 1.709562001359908,
-      "drawdown": -0.008081247755816645,
+      "netReturn": 0.043324438016739464,
+      "cumulativeWealth": 1.6803576002999663,
+      "drawdown": -0.007885938205807741,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -884,8 +890,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-05",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.017241755069333342,
-      "cumulativeWealth": 1.7390378506631947,
+      "netReturn": 0.017984466710814218,
+      "cumulativeWealth": 1.710577935624824,
       "drawdown": 0.0,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -894,9 +900,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-06",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.009566033924862216,
-      "cumulativeWealth": 1.7556735457392578,
-      "drawdown": -0.007276435879668086,
+      "netReturn": 0.008187435875056215,
+      "cumulativeWealth": 1.724583182782038,
+      "drawdown": -0.008036259471708496,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -904,9 +910,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-07",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.011237028467576016,
-      "cumulativeWealth": 1.7754020993525002,
-      "drawdown": -0.0055996738906228805,
+      "netReturn": 0.012873742997214555,
+      "cumulativeWealth": 1.7467850234544924,
+      "drawdown": -0.005500168666591421,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -914,9 +920,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-08",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.012384409863474,
-      "cumulativeWealth": 1.7973894066233542,
-      "drawdown": -0.00030717425941118037,
+      "netReturn": 0.010470871256698988,
+      "cumulativeWealth": 1.7650753845482139,
+      "drawdown": -0.0007445519280094848,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -924,9 +930,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-09",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.03917036533622842,
-      "cumulativeWealth": 1.7269850069144503,
-      "drawdown": -0.04527188104212165,
+      "netReturn": -0.03213942043010087,
+      "cumulativeWealth": 1.7083468846733973,
+      "drawdown": -0.0373564648877478,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -934,9 +940,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-10",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.045447220572890634,
-      "cumulativeWealth": 1.805471675449765,
-      "drawdown": -0.0019139638790766078,
+      "netReturn": 0.043340964958960004,
+      "cumulativeWealth": 1.7823882871397756,
+      "drawdown": -0.0015174013690202326,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -944,9 +950,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-11",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.01651280757029372,
-      "cumulativeWealth": 1.775658269099448,
-      "drawdown": -0.03370047968960277,
+      "netReturn": -0.015705182507362858,
+      "cumulativeWealth": 1.7543955537912594,
+      "drawdown": -0.03223595136659918,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -954,9 +960,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-12",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.026765277653893582,
-      "cumulativeWealth": 1.823184255690328,
-      "drawdown": -0.007837204731670266,
+      "netReturn": 0.026641128203092057,
+      "cumulativeWealth": 1.8011346306587468,
+      "drawdown": -0.006453625276613528,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -964,9 +970,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-01",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.03682379723098028,
-      "cumulativeWealth": 1.7560476883440717,
-      "drawdown": -0.04437240632475381,
+      "netReturn": -0.02770085320709359,
+      "cumulativeWealth": 1.7512416646486562,
+      "drawdown": -0.03397570755726598,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -974,9 +980,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-02",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.0027244229702905187,
-      "cumulativeWealth": 1.7608319050031211,
-      "drawdown": -0.041768872557501835,
+      "netReturn": 0.004102797942761471,
+      "cumulativeWealth": 1.7584266553476546,
+      "drawdown": -0.030012305077574464,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -984,9 +990,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-03",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.019049061467092843,
-      "cumulativeWealth": 1.7943741001947446,
-      "drawdown": -0.023515468911167625,
+      "netReturn": 0.02219041337785388,
+      "cumulativeWealth": 1.7974468697244557,
+      "drawdown": -0.00848787715581445,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -994,9 +1000,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-04",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.02312735159711099,
-      "cumulativeWealth": 1.7528749794827907,
-      "drawdown": -0.04609896999079932,
+      "netReturn": -0.02018564564622094,
+      "cumulativeWealth": 1.7611642441442883,
+      "drawdown": -0.02850218952147976,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1004,9 +1010,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-05",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.0016085004308088457,
-      "cumulativeWealth": 1.750055479323139,
-      "drawdown": -0.04763332020851785,
+      "netReturn": -0.0010242817194950904,
+      "cumulativeWealth": 1.7593603158039823,
+      "drawdown": -0.029497276969282726,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1014,9 +1020,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-06",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.025371890394086494,
-      "cumulativeWealth": 1.7056532635181827,
-      "drawdown": -0.07179666322316691,
+      "netReturn": -0.03087643917510463,
+      "cumulativeWealth": 1.7050375340259674,
+      "drawdown": -0.05946294526621432,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1024,9 +1030,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-07",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.017783009506696645,
-      "cumulativeWealth": 1.7359849117184551,
-      "drawdown": -0.05529041446111671,
+      "netReturn": 0.02087087045441005,
+      "cumulativeWealth": 1.74062315151853,
+      "drawdown": -0.03983311823929314,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1034,9 +1040,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-08",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.01787777081524211,
-      "cumulativeWealth": 1.7049493713280348,
-      "drawdown": -0.07217971591834293,
+      "netReturn": -0.018521095930761122,
+      "cumulativeWealth": 1.7083849031499518,
+      "drawdown": -0.05761646116592278,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1044,9 +1050,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-09",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.03218633945931748,
-      "cumulativeWealth": 1.6500732921015207,
-      "drawdown": -0.10204285453903561,
+      "netReturn": -0.03686450238866712,
+      "cumulativeWealth": 1.645406143807017,
+      "drawdown": -0.09235696138431249,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1054,9 +1060,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-10",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.012804120568215227,
-      "cumulativeWealth": 1.6712010294799806,
-      "drawdown": -0.09054530298346286,
+      "netReturn": 0.019409154302028497,
+      "cumulativeWealth": 1.677342085541674,
+      "drawdown": -0.07474037759665808,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1064,9 +1070,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-11",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.02241329215548582,
-      "cumulativeWealth": 1.7086581464042645,
-      "drawdown": -0.07016142915705215,
+      "netReturn": 0.02146956409588907,
+      "cumulativeWealth": 1.7133538889579432,
+      "drawdown": -0.05487545682813155,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1074,9 +1080,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-12",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.019286182541958685,
-      "cumulativeWealth": 1.675704653490907,
-      "drawdown": -0.08809446556888334,
+      "netReturn": -0.020468916480290367,
+      "cumulativeWealth": 1.6782833913036819,
+      "drawdown": -0.0742211321657893,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1084,9 +1090,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-01",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.04194810901075652,
-      "cumulativeWealth": 1.7459972949653753,
-      "drawdown": -0.049841752803054806,
+      "netReturn": 0.04523628545314162,
+      "cumulativeWealth": 1.7542026978639624,
+      "drawdown": -0.03234233503395434,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1094,9 +1100,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-02",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.026768957335053578,
-      "cumulativeWealth": 1.699258767869328,
-      "drawdown": -0.07527649838381922,
+      "netReturn": -0.03028718136619679,
+      "cumulativeWealth": 1.7010728426006847,
+      "drawdown": -0.06164995823317154,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1104,9 +1110,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-03",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.025215077486105963,
-      "cumulativeWealth": 1.7421057093700985,
-      "drawdown": -0.051959523637343796,
+      "netReturn": 0.027217474121155938,
+      "cumulativeWealth": 1.747371748672369,
+      "drawdown": -0.036110440254797926,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1114,9 +1120,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-04",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.0081007379400575,
-      "cumulativeWealth": 1.7562180511855832,
-      "drawdown": -0.04427969618176286,
+      "netReturn": 0.007938284039948673,
+      "cumulativeWealth": 1.7612428819367123,
+      "drawdown": -0.028458811146399254,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1124,9 +1130,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-05",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.004313563678173482,
-      "cumulativeWealth": 1.763793609582131,
-      "drawdown": -0.040157135792718957,
+      "netReturn": 0.0038925860770693266,
+      "cumulativeWealth": 1.7680986714572764,
+      "drawdown": -0.024677003441368472,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1134,9 +1140,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-06",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.021122639407784582,
-      "cumulativeWealth": 1.8010495859870892,
-      "drawdown": -0.019882721083933408,
+      "netReturn": 0.020713068505350485,
+      "cumulativeWealth": 1.8047214203633903,
+      "drawdown": -0.004680928114070282,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1144,9 +1150,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-07",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.019447787671447836,
-      "cumulativeWealth": 1.836076015921116,
-      "drawdown": -0.0008216083504560823,
+      "netReturn": 0.022128664610366222,
+      "cumulativeWealth": 1.844657495389754,
+      "drawdown": 0.0,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1154,9 +1160,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-08",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.014406071523781705,
-      "cumulativeWealth": 1.8096253735126566,
-      "drawdown": -0.015215843725576383,
+      "netReturn": -0.014819840447568344,
+      "cumulativeWealth": 1.8173199656276673,
+      "drawdown": -0.014819840447568122,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1164,9 +1170,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-09",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.021891593759300165,
-      "cumulativeWealth": 1.770009789979196,
-      "drawdown": -0.036774338415331065,
+      "netReturn": -0.025578982931775296,
+      "cumulativeWealth": 1.7708347692453026,
+      "drawdown": -0.040019746933483535,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1174,9 +1180,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-10",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.0046099665302503645,
-      "cumulativeWealth": 1.761850104089177,
-      "drawdown": -0.04121477647631433,
+      "netReturn": -0.006979273416172993,
+      "cumulativeWealth": 1.7584756292158743,
+      "drawdown": -0.04671971159376154,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1184,9 +1190,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-11",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.036167133217476,
-      "cumulativeWealth": 1.8255711715129948,
-      "drawdown": -0.0065382635701853875,
+      "netReturn": 0.03909458360008311,
+      "cumulativeWealth": 1.827222501710962,
+      "drawdown": -0.009451615664353041,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1194,9 +1200,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-12",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.04280913926991481,
-      "cumulativeWealth": 1.9037223020414373,
-      "drawdown": -0.0036419403184986265,
+      "netReturn": 0.04130568428548509,
+      "cumulativeWealth": 1.902697177485968,
+      "drawdown": -0.0035348830779340368,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1204,9 +1210,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-01",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.009344152638432579,
-      "cumulativeWealth": 1.8859336302699752,
-      "drawdown": -0.014933389057089519,
+      "netReturn": -0.008773414770066768,
+      "cumulativeWealth": 1.8860040259660487,
+      "drawdown": -0.012483500791481195,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1214,8 +1220,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-02",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.022879403776520757,
-      "cumulativeWealth": 1.9290826672926413,
+      "netReturn": 0.026517041788358675,
+      "cumulativeWealth": 1.9360152735356027,
       "drawdown": 0.0,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -1224,8 +1230,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-03",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.027720029398094592,
-      "cumulativeWealth": 1.9825568955413482,
+      "netReturn": 0.030118317825067464,
+      "cumulativeWealth": 1.9943247968581317,
       "drawdown": 0.0,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -1234,9 +1240,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-04",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.03268980906865859,
-      "cumulativeWealth": 1.9177474891583495,
-      "drawdown": -0.03412064347252275,
+      "netReturn": -0.026707692621150025,
+      "cumulativeWealth": 1.9410609831969063,
+      "drawdown": -0.03099038877476723,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1244,9 +1250,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-05",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.020566463987060413,
-      "cumulativeWealth": 1.9571887738304,
-      "drawdown": -0.014255920470655381,
+      "netReturn": 0.02038511699764367,
+      "cumulativeWealth": 1.9806297384389366,
+      "drawdown": -0.01430684359331047,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1254,9 +1260,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-06",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.023441263738578355,
-      "cumulativeWealth": 2.003067752063943,
-      "drawdown": -0.005216814515499157,
+      "netReturn": 0.02161545727454839,
+      "cumulativeWealth": 2.023441955926863,
+      "drawdown": -0.004505476666379238,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1264,9 +1270,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-07",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.009532332101041208,
-      "cumulativeWealth": 2.022161659097503,
-      "drawdown": -0.025555971644209863,
+      "netReturn": 0.011225756102778872,
+      "cumulativeWealth": 2.046156621812228,
+      "drawdown": -0.022582924081183342,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1274,9 +1280,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-08",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.017251811670709882,
-      "cumulativeWealth": 2.0570476112079836,
-      "drawdown": -0.008745046783367738,
+      "netReturn": 0.015639621557894667,
+      "cumulativeWealth": 2.0781577370255504,
+      "drawdown": -0.007296490909589393,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1284,9 +1290,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-09",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.026164887007178894,
-      "cumulativeWealth": 2.1108700295236282,
-      "drawdown": -0.0050825571639435685,
+      "netReturn": 0.02743461208546627,
+      "cumulativeWealth": 2.1351711883932576,
+      "drawdown": -0.0053336888466206656,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1294,9 +1300,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-10",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.009156946541365785,
-      "cumulativeWealth": 2.091540905507509,
-      "drawdown": -0.019516262563997855,
+      "netReturn": -0.007650677997305233,
+      "cumulativeWealth": 2.118835681161738,
+      "drawdown": -0.017941116420242542,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1304,9 +1310,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-11",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.024725441575388363,
-      "cumulativeWealth": 2.14325517796917,
-      "drawdown": -0.0014989322725005305,
+      "netReturn": 0.021895761029427918,
+      "cumulativeWealth": 2.1652292008970813,
+      "drawdown": -9.121301562564632e-05,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1314,9 +1320,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-12",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.022161386512800307,
-      "cumulativeWealth": 2.0957576715746336,
-      "drawdown": -0.031566101964042526,
+      "netReturn": -0.020418599824947536,
+      "cumulativeWealth": 2.121018252314673,
+      "drawdown": -0.030133573382019385,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1324,9 +1330,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-01",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.01805594297346924,
-      "cumulativeWealth": 2.133598552578796,
-      "drawdown": -0.014080114727530568,
+      "netReturn": 0.021915731209786182,
+      "cumulativeWealth": 2.1675019182234516,
+      "drawdown": -0.008878241466864,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1334,9 +1340,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-02",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.001800039111796492,
-      "cumulativeWealth": 2.129757991735281,
-      "drawdown": -0.03292846166137997,
+      "netReturn": -0.0010774275834237734,
+      "cumulativeWealth": 2.1651665918696335,
+      "drawdown": -0.030814252194786618,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1344,9 +1350,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-03",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.014208533044851812,
-      "cumulativeWealth": 2.099497254932173,
-      "drawdown": -0.04666912957059999,
+      "netReturn": -0.007239608570913547,
+      "cumulativeWealth": 2.149491633253678,
+      "drawdown": -0.03783077764140452,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1354,9 +1360,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-04",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.0030785447153443,
-      "cumulativeWealth": 2.1059606511112245,
-      "drawdown": -0.043734257857464875,
+      "netReturn": 0.001446753647325938,
+      "cumulativeWealth": 2.1526014181139845,
+      "drawdown": -0.03643875580961253,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1364,9 +1370,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-05",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.015016681203334326,
-      "cumulativeWealth": 2.1375851908357295,
-      "drawdown": -0.029374320062039994,
+      "netReturn": 0.018182980514090286,
+      "cumulativeWealth": 2.191742127754153,
+      "drawdown": -0.018918340482366625,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1374,8 +1380,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-06",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.03618929926901249,
-      "cumulativeWealth": 2.2149429010198927,
+      "netReturn": 0.03583654897348243,
+      "cumulativeWealth": 2.270286601852661,
       "drawdown": 0.0,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -1384,9 +1390,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-07",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.0027143213167113434,
-      "cumulativeWealth": 2.220954967751428,
-      "drawdown": -0.019731884393565435,
+      "netReturn": 0.004552775269022646,
+      "cumulativeWealth": 2.28062270654717,
+      "drawdown": -0.01810207846929457,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1394,9 +1400,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-08",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.02345683340285598,
-      "cumulativeWealth": 2.273051538425219,
-      "drawdown": -0.00507622568230548,
+      "netReturn": 0.023223826241456802,
+      "cumulativeWealth": 2.333587492006342,
+      "drawdown": -0.003844742744710916,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1404,8 +1410,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-09",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.06395477191540988,
-      "cumulativeWealth": 2.418424031117175,
+      "netReturn": 0.0655138773843238,
+      "cumulativeWealth": 2.486469856823238,
       "drawdown": 0.0,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -1414,9 +1420,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-10",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.040267240510095004,
-      "cumulativeWealth": 2.515807293233564,
-      "drawdown": -0.006629269426536855,
+      "netReturn": 0.03809770302286486,
+      "cumulativeWealth": 2.581198647003796,
+      "drawdown": -0.010382408022859169,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1424,9 +1430,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-11",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.0019551174294130114,
-      "cumulativeWealth": 2.5207259919216085,
-      "drawdown": -0.005869698419309066,
+      "netReturn": 0.0055003736332257525,
+      "cumulativeWealth": 2.595396203983894,
+      "drawdown": -0.004939141512971701,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1434,9 +1440,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-12",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.01744586041651508,
-      "cumulativeWealth": 2.564702225724955,
-      "drawdown": -0.012742470205211465,
+      "netReturn": 0.014914156772620979,
+      "cumulativeWealth": 2.6341043498571746,
+      "drawdown": -0.01504857685078742,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1444,9 +1450,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-01",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.07062108460583105,
-      "cumulativeWealth": 2.74582427859664,
-      "drawdown": -0.033354376036613065,
+      "netReturn": 0.07087577026355096,
+      "cumulativeWealth": 2.8207985246078717,
+      "drawdown": -0.03641612541109074,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1454,8 +1460,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-02",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.05146309417983197,
-      "cumulativeWealth": 2.8871328920473287,
+      "netReturn": 0.04814642777611122,
+      "cumulativeWealth": 2.9566098970438666,
       "drawdown": 0.0,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -1464,9 +1470,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-03",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.06511498369499225,
-      "cumulativeWealth": 2.6991372808563905,
-      "drawdown": -0.06511498369499247,
+      "netReturn": -0.05654409343787192,
+      "cumulativeWealth": 2.78943107076608,
+      "drawdown": -0.05654409343787237,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1474,8 +1480,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-04",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.0791381776771507,
-      "cumulativeWealth": 2.9127420865638256,
+      "netReturn": 0.07032170946275995,
+      "cumulativeWealth": 2.9855886320908875,
       "drawdown": 0.0,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -1484,8 +1490,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-05",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.05615782216135612,
-      "cumulativeWealth": 3.076315338662976,
+      "netReturn": 0.046204705831101256,
+      "cumulativeWealth": 3.1235368765693265,
       "drawdown": 0.0,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -1494,9 +1500,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-06",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.023347923491326195,
-      "cumulativeWealth": 3.0044897635006795,
-      "drawdown": -0.037028793602170484,
+      "netReturn": -0.03143025894000506,
+      "cumulativeWealth": 3.025363303730099,
+      "drawdown": -0.043107281932485475,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1504,9 +1510,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-07",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.040497843928804844,
-      "cumulativeWealth": 2.882814405972737,
-      "drawdown": -0.07602705122680276,
+      "netReturn": -0.028289740117753426,
+      "cumulativeWealth": 2.9397765621057865,
+      "drawdown": -0.07017752824718615,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1514,9 +1520,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-08",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": 0.04842867481915225,
-      "cumulativeWealth": 3.0224252874035584,
-      "drawdown": -0.03128026574897236,
+      "netReturn": 0.0463527010469682,
+      "cumulativeWealth": 3.0760431462339595,
+      "drawdown": -0.027077745187275126,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1524,9 +1530,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-09",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.004638967785118853,
-      "cumulativeWealth": 3.0084043538623657,
-      "drawdown": -0.0357741253889714,
+      "netReturn": -0.003638177321275915,
+      "cumulativeWealth": 3.064851955820065,
+      "drawdown": -0.03061740887009934,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1534,9 +1540,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-10",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.02065114116499056,
-      "cumulativeWealth": 2.946277370869382,
-      "drawdown": -0.05568649004050019,
+      "netReturn": -0.017199915259716425,
+      "cumulativeWealth": 3.0121367618963855,
+      "drawdown": -0.04729070729177742,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1544,9 +1550,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-11",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "netReturn": -0.03792182517145681,
-      "cumulativeWealth": 2.834549155504653,
-      "drawdown": -0.09149658187222931,
+      "netReturn": -0.04054655780561012,
+      "cumulativeWealth": 2.8900049845617506,
+      "drawdown": -0.08591978970051328,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -1554,8 +1560,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-05",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.017241755069333342,
-      "cumulativeWealth": 1.0172417550693333,
+      "netReturn": 0.017984466710814218,
+      "cumulativeWealth": 1.0179844667108142,
       "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -1564,9 +1570,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-06",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.009566033924862216,
-      "cumulativeWealth": 1.0269727242081133,
-      "drawdown": -0.007276435879667975,
+      "netReturn": 0.008187435875056215,
+      "cumulativeWealth": 1.0263191492538117,
+      "drawdown": -0.008036259471708496,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1574,9 +1580,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-07",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.011237028467576016,
-      "cumulativeWealth": 1.0385128459454644,
-      "drawdown": -0.0055996738906227694,
+      "netReturn": 0.012873742997214555,
+      "cumulativeWealth": 1.0395317182144252,
+      "drawdown": -0.005500168666591421,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1584,9 +1590,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-08",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.012384409863474,
-      "cumulativeWealth": 1.0513742146781355,
-      "drawdown": -0.0003071742594112914,
+      "netReturn": 0.010470871256698988,
+      "cumulativeWealth": 1.050416521003103,
+      "drawdown": -0.0007445519280093738,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1594,9 +1600,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-09",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.03917036533622842,
-      "cumulativeWealth": 1.0101915025841026,
-      "drawdown": -0.04527188104212143,
+      "netReturn": -0.03213942043010087,
+      "cumulativeWealth": 1.0166567428078606,
+      "drawdown": -0.0373564648877478,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1604,9 +1610,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-10",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.045447220572890634,
-      "cumulativeWealth": 1.0561018986229016,
-      "drawdown": -0.0019139638790766078,
+      "netReturn": 0.043340964958960004,
+      "cumulativeWealth": 1.0607196270731862,
+      "drawdown": -0.0015174013690202326,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1614,9 +1620,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-11",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.01651280757029372,
-      "cumulativeWealth": 1.03866269119632,
-      "drawdown": -0.03370047968960321,
+      "netReturn": -0.015705182507362858,
+      "cumulativeWealth": 1.04406083174086,
+      "drawdown": -0.03223595136659918,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1624,9 +1630,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-12",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.026765277653893582,
-      "cumulativeWealth": 1.06646278651493,
-      "drawdown": -0.007837204731670933,
+      "netReturn": 0.026641128203092057,
+      "cumulativeWealth": 1.071875790211095,
+      "drawdown": -0.006453625276613528,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1634,9 +1640,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-01",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.03682379723098028,
-      "cumulativeWealth": 1.0271915771099183,
-      "drawdown": -0.044372406324754365,
+      "netReturn": -0.02770085320709359,
+      "cumulativeWealth": 1.0421839162902198,
+      "drawdown": -0.0339757075572662,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1644,9 +1650,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-02",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.0027244229702905187,
-      "cumulativeWealth": 1.0299900814374854,
-      "drawdown": -0.04176887255750206,
+      "netReturn": 0.004102797942761471,
+      "cumulativeWealth": 1.046459786317954,
+      "drawdown": -0.030012305077574797,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1654,9 +1660,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-03",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.019049061467092843,
-      "cumulativeWealth": 1.0496104258092844,
-      "drawdown": -0.023515468911167847,
+      "netReturn": 0.02219041337785388,
+      "cumulativeWealth": 1.06968116155965,
+      "drawdown": -0.008487877155814672,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1664,9 +1670,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-04",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.02312735159711099,
-      "cumulativeWealth": 1.0253357164515993,
-      "drawdown": -0.046098969990799765,
+      "netReturn": -0.02018564564622094,
+      "cumulativeWealth": 1.0480889566779688,
+      "drawdown": -0.02850218952147987,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1674,9 +1680,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-05",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.0016085004308088457,
-      "cumulativeWealth": 1.0236864635099634,
-      "drawdown": -0.047633320208518404,
+      "netReturn": -0.0010242817194950904,
+      "cumulativeWealth": 1.0470154183192388,
+      "drawdown": -0.029497276969282504,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1684,9 +1690,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-06",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.025371890394086494,
-      "cumulativeWealth": 0.9977136027598791,
-      "drawdown": -0.07179666322316747,
+      "netReturn": -0.03087643917510463,
+      "cumulativeWealth": 1.0146873104401082,
+      "drawdown": -0.05946294526621376,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1694,9 +1700,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-07",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.017783009506696645,
-      "cumulativeWealth": 1.0154559532427188,
-      "drawdown": -0.055290414461117376,
+      "netReturn": 0.02087087045441005,
+      "cumulativeWealth": 1.0358647178480374,
+      "drawdown": -0.039833118239292586,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1704,9 +1710,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-08",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.01787777081524211,
-      "cumulativeWealth": 0.9973018644376725,
-      "drawdown": -0.07217971591834349,
+      "netReturn": -0.018521095930761122,
+      "cumulativeWealth": 1.0166793680374826,
+      "drawdown": -0.057616461165922894,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1714,9 +1720,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-09",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.03218633945931748,
-      "cumulativeWealth": 0.9652023680854713,
-      "drawdown": -0.10204285453903617,
+      "netReturn": -0.03686450238866712,
+      "cumulativeWealth": 0.979199989045956,
+      "drawdown": -0.0923569613843126,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1724,9 +1730,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-10",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.012804120568215227,
-      "cumulativeWealth": 0.9775609355791648,
-      "drawdown": -0.09054530298346342,
+      "netReturn": 0.019409154302028497,
+      "cumulativeWealth": 0.9982054327258937,
+      "drawdown": -0.07474037759665852,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1734,9 +1740,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-11",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.02241329215548582,
-      "cumulativeWealth": 0.999471294428091,
-      "drawdown": -0.07016142915705259,
+      "netReturn": 0.02146956409588907,
+      "cumulativeWealth": 1.0196364682446666,
+      "drawdown": -0.05487545682813222,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1744,9 +1750,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-12",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.019286182541958685,
-      "cumulativeWealth": 0.9801953085983034,
-      "drawdown": -0.08809446556888345,
+      "netReturn": -0.020468916480290367,
+      "cumulativeWealth": 0.9987656145359082,
+      "drawdown": -0.07422113216578985,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1754,9 +1760,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-01",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.04194810901075652,
-      "cumulativeWealth": 1.0213126482552166,
-      "drawdown": -0.04984175280305525,
+      "netReturn": 0.04523628545314162,
+      "cumulativeWealth": 1.0439460609758375,
+      "drawdown": -0.03234233503395467,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1764,9 +1770,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-02",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.026768957335053578,
-      "cumulativeWealth": 0.9939731735483216,
-      "drawdown": -0.07527649838382,
+      "netReturn": -0.03028718136619679,
+      "cumulativeWealth": 1.0123278772905353,
+      "drawdown": -0.0616499582331721,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1774,9 +1780,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-03",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.025215077486105963,
-      "cumulativeWealth": 1.0190362841384528,
-      "drawdown": -0.05195952363734513,
+      "netReturn": 0.027217474121155938,
+      "cumulativeWealth": 1.0398808850928154,
+      "drawdown": -0.03611044025479759,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1784,9 +1790,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-04",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.0081007379400575,
-      "cumulativeWealth": 1.0272912300276686,
-      "drawdown": -0.04427969618176375,
+      "netReturn": 0.007938284039948673,
+      "cumulativeWealth": 1.048135754926396,
+      "drawdown": -0.028458811146398477,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1794,9 +1800,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-05",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.004313563678173482,
-      "cumulativeWealth": 1.0317225161644226,
-      "drawdown": -0.04015713579272018,
+      "netReturn": 0.0038925860770693266,
+      "cumulativeWealth": 1.0522157135729018,
+      "drawdown": -0.024677003441366918,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1804,9 +1810,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-06",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.021122639407784582,
-      "cumulativeWealth": 1.053515218842256,
-      "drawdown": -0.019882721083934407,
+      "netReturn": 0.020713068505350485,
+      "cumulativeWealth": 1.074010329730543,
+      "drawdown": -0.004680928114070726,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1814,9 +1820,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-07",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.019447787671447836,
-      "cumulativeWealth": 1.0740037591269398,
-      "drawdown": -0.0008216083504569704,
+      "netReturn": 0.022128664610366222,
+      "cumulativeWealth": 1.0977767441052182,
+      "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1824,9 +1830,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-08",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.014406071523781705,
-      "cumulativeWealth": 1.058531584156147,
-      "drawdown": -0.015215843725577272,
+      "netReturn": -0.014819840447568344,
+      "cumulativeWealth": 1.081507867910528,
+      "drawdown": -0.014819840447568011,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1834,9 +1840,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-09",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.021891593759300165,
-      "cumulativeWealth": 1.0353586407344122,
-      "drawdown": -0.03677433841533195,
+      "netReturn": -0.025578982931775296,
+      "cumulativeWealth": 1.053843996616664,
+      "drawdown": -0.040019746933483424,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1844,9 +1850,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-10",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.0046099665302503645,
-      "cumulativeWealth": 1.0305856720538207,
-      "drawdown": -0.041214776476315884,
+      "netReturn": -0.006979273416172993,
+      "cumulativeWealth": 1.0464889312262835,
+      "drawdown": -0.04671971159376187,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1854,9 +1860,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-11",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.036167133217476,
-      "cumulativeWealth": 1.0678590013470133,
-      "drawdown": -0.006538263570187275,
+      "netReturn": 0.03909458360008311,
+      "cumulativeWealth": 1.087400980234671,
+      "drawdown": -0.00945161566435293,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1864,9 +1870,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-12",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.04280913926991481,
-      "cumulativeWealth": 1.1135731260563098,
-      "drawdown": -0.0036419403184986265,
+      "netReturn": 0.04130568428548509,
+      "cumulativeWealth": 1.1323168218159707,
+      "drawdown": -0.0035348830779340368,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1874,9 +1880,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-01",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.009344152638432579,
-      "cumulativeWealth": 1.1031677287923836,
-      "drawdown": -0.01493338905708963,
+      "netReturn": -0.008773414770066768,
+      "cumulativeWealth": 1.1223825366870555,
+      "drawdown": -0.012483500791481084,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1884,8 +1890,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-02",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.022879403776520757,
-      "cumulativeWealth": 1.1284075486926513,
+      "netReturn": 0.026517041788358675,
+      "cumulativeWealth": 1.1521448013149094,
       "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -1894,8 +1900,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-03",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.027720029398094592,
-      "cumulativeWealth": 1.1596870391154428,
+      "netReturn": 0.030118317825067464,
+      "cumulativeWealth": 1.1868454646214106,
       "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -1904,9 +1910,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-04",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.03268980906865859,
-      "cumulativeWealth": 1.1217770912273615,
-      "drawdown": -0.034120643472522416,
+      "netReturn": -0.026707692621150025,
+      "cumulativeWealth": 1.155147560763496,
+      "drawdown": -0.030990388774766897,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1914,9 +1920,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-05",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.020566463987060413,
-      "cumulativeWealth": 1.1448480793755984,
-      "drawdown": -0.014255920470654937,
+      "netReturn": 0.02038511699764367,
+      "cumulativeWealth": 1.1786953789392023,
+      "drawdown": -0.01430684359331058,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1924,9 +1930,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-06",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.023441263738578355,
-      "cumulativeWealth": 1.171684765144847,
-      "drawdown": -0.005216814515498935,
+      "netReturn": 0.02161545727454839,
+      "cumulativeWealth": 1.20417341854237,
+      "drawdown": -0.00450547666637946,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1934,9 +1940,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-07",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.009532332101041208,
-      "cumulativeWealth": 1.1828536534439387,
-      "drawdown": -0.02555597164420953,
+      "netReturn": 0.011225756102778872,
+      "cumulativeWealth": 1.2176911756443762,
+      "drawdown": -0.02258292408118312,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1944,9 +1950,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-08",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.017251811670709882,
-      "cumulativeWealth": 1.2032600219071647,
-      "drawdown": -0.008745046783367405,
+      "netReturn": 0.015639621557894667,
+      "cumulativeWealth": 1.2367354048058414,
+      "drawdown": -0.007296490909589393,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1954,9 +1960,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-09",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.026164887007178894,
-      "cumulativeWealth": 1.234743184420621,
-      "drawdown": -0.0050825571639435685,
+      "netReturn": 0.02743461208546627,
+      "cumulativeWealth": 1.2706647608890518,
+      "drawdown": -0.0053336888466206656,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1964,9 +1970,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-10",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.009156946541365785,
-      "cumulativeWealth": 1.2234367070885654,
-      "drawdown": -0.019516262563997966,
+      "netReturn": -0.007650677997305233,
+      "cumulativeWealth": 1.2609433139609671,
+      "drawdown": -0.017941116420242653,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1974,9 +1980,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-11",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.024725441575388363,
-      "cumulativeWealth": 1.2536867199108694,
-      "drawdown": -0.0014989322725003085,
+      "netReturn": 0.021895761029427918,
+      "cumulativeWealth": 1.2885526274351118,
+      "drawdown": -9.12130156255353e-05,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1984,9 +1990,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-12",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.022161386512800307,
-      "cumulativeWealth": 1.2259032839449595,
-      "drawdown": -0.03156610196404264,
+      "netReturn": -0.020418599824947536,
+      "cumulativeWealth": 1.262242186982129,
+      "drawdown": -0.030133573382019718,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -1994,9 +2000,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-01",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.01805594297346924,
-      "cumulativeWealth": 1.2480381237308587,
-      "drawdown": -0.01408011472753068,
+      "netReturn": 0.021915731209786182,
+      "cumulativeWealth": 1.2899051474736822,
+      "drawdown": -0.008878241466864112,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2004,9 +2010,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-02",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.001800039111796492,
-      "cumulativeWealth": 1.2457916062951295,
-      "drawdown": -0.03292846166137986,
+      "netReturn": -0.0010774275834237734,
+      "cumulativeWealth": 1.2885153680877937,
+      "drawdown": -0.030814252194786507,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2014,9 +2020,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-03",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.014208533044851812,
-      "cumulativeWealth": 1.2280907350900865,
-      "drawdown": -0.046669129570599543,
+      "netReturn": -0.007239608570913547,
+      "cumulativeWealth": 1.2791870211852314,
+      "drawdown": -0.0378307776414043,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2024,9 +2030,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-04",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.0030785447153443,
-      "cumulativeWealth": 1.231871467332561,
-      "drawdown": -0.043734257857464764,
+      "netReturn": 0.001446753647325938,
+      "cumulativeWealth": 1.281037689673744,
+      "drawdown": -0.036438755809611534,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2034,9 +2040,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-05",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.015016681203334326,
-      "cumulativeWealth": 1.250370088440978,
-      "drawdown": -0.029374320062040216,
+      "netReturn": 0.018182980514090286,
+      "cumulativeWealth": 1.3043307730228972,
+      "drawdown": -0.01891834048236496,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2044,8 +2050,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-06",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.03618929926901249,
-      "cumulativeWealth": 1.2956201057685908,
+      "netReturn": 0.03583654897348243,
+      "cumulativeWealth": 1.3510734866479528,
       "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -2054,9 +2060,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-07",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.0027143213167113434,
-      "cumulativeWealth": 1.2991368350400379,
-      "drawdown": -0.019731884393565435,
+      "netReturn": 0.004552775269022646,
+      "cumulativeWealth": 1.357224620604596,
+      "drawdown": -0.018102078469294347,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2064,9 +2070,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-08",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.02345683340285598,
-      "cumulativeWealth": 1.3296104713470864,
-      "drawdown": -0.00507622568230548,
+      "netReturn": 0.023223826241456802,
+      "cumulativeWealth": 1.3887445693641431,
+      "drawdown": -0.003844742744710916,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2074,8 +2080,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-09",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.06395477191540988,
-      "cumulativeWealth": 1.4146454057784301,
+      "netReturn": 0.0655138773843238,
+      "cumulativeWealth": 1.4797266107996117,
       "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -2084,9 +2090,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-10",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.040267240510095004,
-      "cumulativeWealth": 1.4716092725694103,
-      "drawdown": -0.006629269426537299,
+      "netReturn": 0.03809770302286486,
+      "cumulativeWealth": 1.5361007957728863,
+      "drawdown": -0.010382408022859169,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2094,9 +2100,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-11",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.0019551174294130114,
-      "cumulativeWealth": 1.4744864415074972,
-      "drawdown": -0.005869698419308844,
+      "netReturn": 0.0055003736332257525,
+      "cumulativeWealth": 1.5445499240879326,
+      "drawdown": -0.004939141512971701,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2104,9 +2110,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-12",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.01744586041651508,
-      "cumulativeWealth": 1.5002101261520817,
-      "drawdown": -0.012742470205211576,
+      "netReturn": 0.014914156772620979,
+      "cumulativeWealth": 1.5675855837989203,
+      "drawdown": -0.015048576850787532,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2114,9 +2120,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-01",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.07062108460583105,
-      "cumulativeWealth": 1.6061565923975916,
-      "drawdown": -0.033354376036613065,
+      "netReturn": 0.07087577026355096,
+      "cumulativeWealth": 1.6786894195047073,
+      "drawdown": -0.03641612541109085,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2124,8 +2130,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-02",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.05146309417983197,
-      "cumulativeWealth": 1.6888143803797069,
+      "netReturn": 0.04814642777611122,
+      "cumulativeWealth": 1.7595123183994137,
       "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -2134,9 +2140,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-03",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.06511498369499225,
-      "cumulativeWealth": 1.5788472595374134,
-      "drawdown": -0.06511498369499247,
+      "netReturn": -0.05654409343787192,
+      "cumulativeWealth": 1.66002228946275,
+      "drawdown": -0.056544093437872145,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2144,8 +2150,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-04",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.0791381776771507,
-      "cumulativeWealth": 1.7037943544877685,
+      "netReturn": 0.07032170946275995,
+      "cumulativeWealth": 1.7767578946040554,
       "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -2154,8 +2160,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-05",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.05615782216135612,
-      "cumulativeWealth": 1.7994757348466164,
+      "netReturn": 0.046204705831101256,
+      "cumulativeWealth": 1.8588524704573217,
       "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -2164,9 +2170,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-06",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.023347923491326195,
-      "cumulativeWealth": 1.7574617130649197,
-      "drawdown": -0.03702879360217037,
+      "netReturn": -0.03143025894000506,
+      "cumulativeWealth": 1.8004282559795803,
+      "drawdown": -0.043107281932485475,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2174,9 +2180,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-07",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.040497843928804844,
-      "cumulativeWealth": 1.6862883028983673,
-      "drawdown": -0.0760270512268022,
+      "netReturn": -0.028289740117753426,
+      "cumulativeWealth": 1.749494608517258,
+      "drawdown": -0.07017752824718615,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2184,9 +2190,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-08",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": 0.04842867481915225,
-      "cumulativeWealth": 1.7679530107707715,
-      "drawdown": -0.03128026574897225,
+      "netReturn": 0.0463527010469682,
+      "cumulativeWealth": 1.8305884090891409,
+      "drawdown": -0.027077745187275015,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2194,9 +2200,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-09",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.004638967785118853,
-      "cumulativeWealth": 1.7597515337082017,
-      "drawdown": -0.035774125388971845,
+      "netReturn": -0.003638177321275915,
+      "cumulativeWealth": 1.8239284038546024,
+      "drawdown": -0.030617408870099228,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2204,9 +2210,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-10",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.02065114116499056,
-      "cumulativeWealth": 1.7234106563702847,
-      "drawdown": -0.05568649004050086,
+      "netReturn": -0.017199915259716425,
+      "cumulativeWealth": 1.792556989868514,
+      "drawdown": -0.047290707291777534,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2214,9 +2220,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-11",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "netReturn": -0.03792182517145681,
-      "cumulativeWealth": 1.6580557787607848,
-      "drawdown": -0.09149658187222987,
+      "netReturn": -0.04054655780561012,
+      "cumulativeWealth": 1.7198749742589599,
+      "drawdown": -0.0859197897005134,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2224,8 +2230,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-05",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.017241755069333342,
-      "cumulativeWealth": 1.0172417550693333,
+      "netReturn": 0.017984466710814218,
+      "cumulativeWealth": 1.0179844667108142,
       "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -2234,9 +2240,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-06",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.009566033924862216,
-      "cumulativeWealth": 1.0269727242081133,
-      "drawdown": -0.007276435879667975,
+      "netReturn": 0.008187435875056215,
+      "cumulativeWealth": 1.0263191492538117,
+      "drawdown": -0.008036259471708496,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2244,9 +2250,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-07",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.011237028467576016,
-      "cumulativeWealth": 1.0385128459454644,
-      "drawdown": -0.0055996738906227694,
+      "netReturn": 0.012873742997214555,
+      "cumulativeWealth": 1.0395317182144252,
+      "drawdown": -0.005500168666591421,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2254,9 +2260,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-08",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.012384409863474,
-      "cumulativeWealth": 1.0513742146781355,
-      "drawdown": -0.0003071742594112914,
+      "netReturn": 0.010470871256698988,
+      "cumulativeWealth": 1.050416521003103,
+      "drawdown": -0.0007445519280093738,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2264,9 +2270,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-09",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.03917036533622842,
-      "cumulativeWealth": 1.0101915025841026,
-      "drawdown": -0.04527188104212143,
+      "netReturn": -0.03213942043010087,
+      "cumulativeWealth": 1.0166567428078606,
+      "drawdown": -0.0373564648877478,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2274,9 +2280,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-10",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.045447220572890634,
-      "cumulativeWealth": 1.0561018986229016,
-      "drawdown": -0.0019139638790766078,
+      "netReturn": 0.043340964958960004,
+      "cumulativeWealth": 1.0607196270731862,
+      "drawdown": -0.0015174013690202326,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2284,9 +2290,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-11",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.01651280757029372,
-      "cumulativeWealth": 1.03866269119632,
-      "drawdown": -0.03370047968960321,
+      "netReturn": -0.015705182507362858,
+      "cumulativeWealth": 1.04406083174086,
+      "drawdown": -0.03223595136659918,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2294,9 +2300,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-12",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.026765277653893582,
-      "cumulativeWealth": 1.06646278651493,
-      "drawdown": -0.007837204731670933,
+      "netReturn": 0.026641128203092057,
+      "cumulativeWealth": 1.071875790211095,
+      "drawdown": -0.006453625276613528,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2304,9 +2310,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-01",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.03682379723098028,
-      "cumulativeWealth": 1.0271915771099183,
-      "drawdown": -0.044372406324754365,
+      "netReturn": -0.02770085320709359,
+      "cumulativeWealth": 1.0421839162902198,
+      "drawdown": -0.0339757075572662,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2314,9 +2320,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-02",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.0027244229702905187,
-      "cumulativeWealth": 1.0299900814374854,
-      "drawdown": -0.04176887255750206,
+      "netReturn": 0.004102797942761471,
+      "cumulativeWealth": 1.046459786317954,
+      "drawdown": -0.030012305077574797,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2324,9 +2330,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-03",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.019049061467092843,
-      "cumulativeWealth": 1.0496104258092844,
-      "drawdown": -0.023515468911167847,
+      "netReturn": 0.02219041337785388,
+      "cumulativeWealth": 1.06968116155965,
+      "drawdown": -0.008487877155814672,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2334,9 +2340,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-04",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.02312735159711099,
-      "cumulativeWealth": 1.0253357164515993,
-      "drawdown": -0.046098969990799765,
+      "netReturn": -0.02018564564622094,
+      "cumulativeWealth": 1.0480889566779688,
+      "drawdown": -0.02850218952147987,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2344,9 +2350,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-05",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.0016085004308088457,
-      "cumulativeWealth": 1.0236864635099634,
-      "drawdown": -0.047633320208518404,
+      "netReturn": -0.0010242817194950904,
+      "cumulativeWealth": 1.0470154183192388,
+      "drawdown": -0.029497276969282504,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2354,9 +2360,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-06",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.025371890394086494,
-      "cumulativeWealth": 0.9977136027598791,
-      "drawdown": -0.07179666322316747,
+      "netReturn": -0.03087643917510463,
+      "cumulativeWealth": 1.0146873104401082,
+      "drawdown": -0.05946294526621376,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2364,9 +2370,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-07",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.017783009506696645,
-      "cumulativeWealth": 1.0154559532427188,
-      "drawdown": -0.055290414461117376,
+      "netReturn": 0.02087087045441005,
+      "cumulativeWealth": 1.0358647178480374,
+      "drawdown": -0.039833118239292586,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2374,9 +2380,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-08",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.01787777081524211,
-      "cumulativeWealth": 0.9973018644376725,
-      "drawdown": -0.07217971591834349,
+      "netReturn": -0.018521095930761122,
+      "cumulativeWealth": 1.0166793680374826,
+      "drawdown": -0.057616461165922894,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2384,9 +2390,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-09",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.03218633945931748,
-      "cumulativeWealth": 0.9652023680854713,
-      "drawdown": -0.10204285453903617,
+      "netReturn": -0.03686450238866712,
+      "cumulativeWealth": 0.979199989045956,
+      "drawdown": -0.0923569613843126,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2394,9 +2400,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-10",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.012804120568215227,
-      "cumulativeWealth": 0.9775609355791648,
-      "drawdown": -0.09054530298346342,
+      "netReturn": 0.019409154302028497,
+      "cumulativeWealth": 0.9982054327258937,
+      "drawdown": -0.07474037759665852,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2404,9 +2410,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-11",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.02241329215548582,
-      "cumulativeWealth": 0.999471294428091,
-      "drawdown": -0.07016142915705259,
+      "netReturn": 0.02146956409588907,
+      "cumulativeWealth": 1.0196364682446666,
+      "drawdown": -0.05487545682813222,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2414,9 +2420,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-12",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.019286182541958685,
-      "cumulativeWealth": 0.9801953085983034,
-      "drawdown": -0.08809446556888345,
+      "netReturn": -0.020468916480290367,
+      "cumulativeWealth": 0.9987656145359082,
+      "drawdown": -0.07422113216578985,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2424,9 +2430,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-01",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.04194810901075652,
-      "cumulativeWealth": 1.0213126482552166,
-      "drawdown": -0.04984175280305525,
+      "netReturn": 0.04523628545314162,
+      "cumulativeWealth": 1.0439460609758375,
+      "drawdown": -0.03234233503395467,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2434,9 +2440,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-02",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.026768957335053578,
-      "cumulativeWealth": 0.9939731735483216,
-      "drawdown": -0.07527649838382,
+      "netReturn": -0.03028718136619679,
+      "cumulativeWealth": 1.0123278772905353,
+      "drawdown": -0.0616499582331721,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2444,9 +2450,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-03",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.025215077486105963,
-      "cumulativeWealth": 1.0190362841384528,
-      "drawdown": -0.05195952363734513,
+      "netReturn": 0.027217474121155938,
+      "cumulativeWealth": 1.0398808850928154,
+      "drawdown": -0.03611044025479759,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2454,9 +2460,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-04",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.0081007379400575,
-      "cumulativeWealth": 1.0272912300276686,
-      "drawdown": -0.04427969618176375,
+      "netReturn": 0.007938284039948673,
+      "cumulativeWealth": 1.048135754926396,
+      "drawdown": -0.028458811146398477,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2464,9 +2470,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-05",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.004313563678173482,
-      "cumulativeWealth": 1.0317225161644226,
-      "drawdown": -0.04015713579272018,
+      "netReturn": 0.0038925860770693266,
+      "cumulativeWealth": 1.0522157135729018,
+      "drawdown": -0.024677003441366918,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2474,9 +2480,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-06",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.021122639407784582,
-      "cumulativeWealth": 1.053515218842256,
-      "drawdown": -0.019882721083934407,
+      "netReturn": 0.020713068505350485,
+      "cumulativeWealth": 1.074010329730543,
+      "drawdown": -0.004680928114070726,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2484,9 +2490,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-07",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.019447787671447836,
-      "cumulativeWealth": 1.0740037591269398,
-      "drawdown": -0.0008216083504569704,
+      "netReturn": 0.022128664610366222,
+      "cumulativeWealth": 1.0977767441052182,
+      "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2494,9 +2500,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-08",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.014406071523781705,
-      "cumulativeWealth": 1.058531584156147,
-      "drawdown": -0.015215843725577272,
+      "netReturn": -0.014819840447568344,
+      "cumulativeWealth": 1.081507867910528,
+      "drawdown": -0.014819840447568011,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2504,9 +2510,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-09",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.021891593759300165,
-      "cumulativeWealth": 1.0353586407344122,
-      "drawdown": -0.03677433841533195,
+      "netReturn": -0.025578982931775296,
+      "cumulativeWealth": 1.053843996616664,
+      "drawdown": -0.040019746933483424,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2514,9 +2520,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-10",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.0046099665302503645,
-      "cumulativeWealth": 1.0305856720538207,
-      "drawdown": -0.041214776476315884,
+      "netReturn": -0.006979273416172993,
+      "cumulativeWealth": 1.0464889312262835,
+      "drawdown": -0.04671971159376187,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2524,9 +2530,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-11",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.036167133217476,
-      "cumulativeWealth": 1.0678590013470133,
-      "drawdown": -0.006538263570187275,
+      "netReturn": 0.03909458360008311,
+      "cumulativeWealth": 1.087400980234671,
+      "drawdown": -0.00945161566435293,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2534,9 +2540,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-12",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.04280913926991481,
-      "cumulativeWealth": 1.1135731260563098,
-      "drawdown": -0.0036419403184986265,
+      "netReturn": 0.04130568428548509,
+      "cumulativeWealth": 1.1323168218159707,
+      "drawdown": -0.0035348830779340368,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2544,9 +2550,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-01",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.009344152638432579,
-      "cumulativeWealth": 1.1031677287923836,
-      "drawdown": -0.01493338905708963,
+      "netReturn": -0.008773414770066768,
+      "cumulativeWealth": 1.1223825366870555,
+      "drawdown": -0.012483500791481084,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2554,8 +2560,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-02",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.022879403776520757,
-      "cumulativeWealth": 1.1284075486926513,
+      "netReturn": 0.026517041788358675,
+      "cumulativeWealth": 1.1521448013149094,
       "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -2564,8 +2570,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-03",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.027720029398094592,
-      "cumulativeWealth": 1.1596870391154428,
+      "netReturn": 0.030118317825067464,
+      "cumulativeWealth": 1.1868454646214106,
       "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -2574,9 +2580,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-04",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.03268980906865859,
-      "cumulativeWealth": 1.1217770912273615,
-      "drawdown": -0.034120643472522416,
+      "netReturn": -0.026707692621150025,
+      "cumulativeWealth": 1.155147560763496,
+      "drawdown": -0.030990388774766897,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2584,9 +2590,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-05",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.020566463987060413,
-      "cumulativeWealth": 1.1448480793755984,
-      "drawdown": -0.014255920470654937,
+      "netReturn": 0.02038511699764367,
+      "cumulativeWealth": 1.1786953789392023,
+      "drawdown": -0.01430684359331058,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2594,9 +2600,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-06",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.023441263738578355,
-      "cumulativeWealth": 1.171684765144847,
-      "drawdown": -0.005216814515498935,
+      "netReturn": 0.02161545727454839,
+      "cumulativeWealth": 1.20417341854237,
+      "drawdown": -0.00450547666637946,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2604,9 +2610,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-07",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.009532332101041208,
-      "cumulativeWealth": 1.1828536534439387,
-      "drawdown": -0.02555597164420953,
+      "netReturn": 0.011225756102778872,
+      "cumulativeWealth": 1.2176911756443762,
+      "drawdown": -0.02258292408118312,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2614,9 +2620,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-08",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.017251811670709882,
-      "cumulativeWealth": 1.2032600219071647,
-      "drawdown": -0.008745046783367405,
+      "netReturn": 0.015639621557894667,
+      "cumulativeWealth": 1.2367354048058414,
+      "drawdown": -0.007296490909589393,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2624,9 +2630,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-09",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.026164887007178894,
-      "cumulativeWealth": 1.234743184420621,
-      "drawdown": -0.0050825571639435685,
+      "netReturn": 0.02743461208546627,
+      "cumulativeWealth": 1.2706647608890518,
+      "drawdown": -0.0053336888466206656,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2634,9 +2640,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-10",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.006617580017739488,
-      "cumulativeWealth": 1.2265721725963588,
-      "drawdown": -0.011666502952956126,
+      "netReturn": -0.007650677997305233,
+      "cumulativeWealth": 1.2609433139609671,
+      "drawdown": -0.017941116420242653,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2644,9 +2650,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-11",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.0239793615713495,
-      "cumulativeWealth": 1.2559845902164022,
-      "drawdown": -0.0014989322725004195,
+      "netReturn": 0.021895761029427918,
+      "cumulativeWealth": 1.2885526274351118,
+      "drawdown": -9.12130156255353e-05,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2654,9 +2660,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-12",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.022161386512800862,
-      "cumulativeWealth": 1.2281502302584955,
-      "drawdown": -0.031566101964042304,
+      "netReturn": -0.020418599824947536,
+      "cumulativeWealth": 1.262242186982129,
+      "drawdown": -0.030133573382019718,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2664,9 +2670,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-01",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.01805594297346902,
-      "cumulativeWealth": 1.2503256407788956,
-      "drawdown": -0.01408011472753079,
+      "netReturn": 0.021915731209786182,
+      "cumulativeWealth": 1.2899051474736822,
+      "drawdown": -0.008878241466864112,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2674,9 +2680,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-02",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.001800039111796825,
-      "cumulativeWealth": 1.2480750057230117,
-      "drawdown": -0.03292846166138019,
+      "netReturn": -0.0010774275834237734,
+      "cumulativeWealth": 1.2885153680877937,
+      "drawdown": -0.030814252194786507,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2684,9 +2690,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-03",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.014208533044851923,
-      "cumulativeWealth": 1.230341690761743,
-      "drawdown": -0.04666912957059988,
+      "netReturn": -0.007239608570913547,
+      "cumulativeWealth": 1.2791870211852314,
+      "drawdown": -0.0378307776414043,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2694,9 +2700,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-04",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.0030785447153445222,
-      "cumulativeWealth": 1.234129352671905,
-      "drawdown": -0.0437342578574651,
+      "netReturn": 0.001446753647325938,
+      "cumulativeWealth": 1.281037689673744,
+      "drawdown": -0.036438755809611534,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2704,9 +2710,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-05",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.015016681203334992,
-      "cumulativeWealth": 1.2526618797246567,
-      "drawdown": -0.02937432006204055,
+      "netReturn": 0.018182980514090286,
+      "cumulativeWealth": 1.3043307730228972,
+      "drawdown": -0.01891834048236496,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2714,8 +2720,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-06",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.036189299269012265,
-      "cumulativeWealth": 1.2979948353728963,
+      "netReturn": 0.03583654897348243,
+      "cumulativeWealth": 1.3510734866479528,
       "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -2724,9 +2730,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-07",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.002714321316710455,
-      "cumulativeWealth": 1.3015180104235287,
-      "drawdown": -0.01973188439356577,
+      "netReturn": 0.004552775269022646,
+      "cumulativeWealth": 1.357224620604596,
+      "drawdown": -0.018102078469294347,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2734,9 +2740,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-08",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.02345683340285598,
-      "cumulativeWealth": 1.3320475015648494,
-      "drawdown": -0.005076225682305591,
+      "netReturn": 0.023223826241456802,
+      "cumulativeWealth": 1.3887445693641431,
+      "drawdown": -0.003844742744710916,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2744,8 +2750,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-09",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.0639547719154101,
-      "cumulativeWealth": 1.417238295707921,
+      "netReturn": 0.0655138773843238,
+      "cumulativeWealth": 1.4797266107996117,
       "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -2754,9 +2760,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-10",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.04026724051009567,
-      "cumulativeWealth": 1.4743065710213097,
-      "drawdown": -0.0066292694265366325,
+      "netReturn": 0.03809770302286486,
+      "cumulativeWealth": 1.5361007957728863,
+      "drawdown": -0.010382408022859169,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2764,9 +2770,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-11",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.0019551174294132334,
-      "cumulativeWealth": 1.4771890134946124,
-      "drawdown": -0.005869698419308289,
+      "netReturn": 0.0055003736332257525,
+      "cumulativeWealth": 1.5445499240879326,
+      "drawdown": -0.004939141512971701,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2774,9 +2780,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-12",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.017445860416515524,
-      "cumulativeWealth": 1.5029598468328493,
-      "drawdown": -0.012742470205211687,
+      "netReturn": 0.014914156772620979,
+      "cumulativeWealth": 1.5675855837989203,
+      "drawdown": -0.015048576850787532,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2784,9 +2790,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-01",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.07062108460583127,
-      "cumulativeWealth": 1.6091005013351984,
-      "drawdown": -0.033354376036612954,
+      "netReturn": 0.07087577026355096,
+      "cumulativeWealth": 1.6786894195047073,
+      "drawdown": -0.03641612541109085,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2794,8 +2800,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-02",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.05146309417983197,
-      "cumulativeWealth": 1.6919097919802275,
+      "netReturn": 0.04814642777611122,
+      "cumulativeWealth": 1.7595123183994137,
       "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -2804,9 +2810,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-03",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.06511498369499247,
-      "cumulativeWealth": 1.5817411134620367,
-      "drawdown": -0.06511498369499258,
+      "netReturn": -0.030652505122942708,
+      "cumulativeWealth": 1.7055788580457951,
+      "drawdown": -0.030652505122942597,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2814,8 +2820,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-04",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.07913817767715048,
-      "cumulativeWealth": 1.7069172227384497,
+      "netReturn": 0.06606626557762763,
+      "cumulativeWealth": 1.8182600838450362,
       "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -2824,8 +2830,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-05",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.05615782216135612,
-      "cumulativeWealth": 1.8027739765771524,
+      "netReturn": 0.04620470583110148,
+      "cumulativeWealth": 1.9022722561435295,
       "drawdown": 0.0,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -2834,9 +2840,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-06",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.01063092269266741,
-      "cumulativeWealth": 1.7836088257998084,
-      "drawdown": -0.022706336168362817,
+      "netReturn": -0.019826662829948605,
+      "cumulativeWealth": 1.8645565455102058,
+      "drawdown": -0.030241089255154896,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2844,9 +2850,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-07",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.022783566572657454,
-      "cumulativeWealth": 1.7429718553776195,
-      "drawdown": -0.044972571419307106,
+      "netReturn": -0.01792839690196668,
+      "cumulativeWealth": 1.8311280357161392,
+      "drawdown": -0.04762731190620717,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2854,9 +2860,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-08",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": 0.04445988983801552,
-      "cumulativeWealth": 1.820464192058469,
-      "drawdown": -0.005607023955018442,
+      "netReturn": 0.04361472106229791,
+      "cumulativeWealth": 1.9109921742232532,
+      "drawdown": -0.006089842767645015,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2864,9 +2870,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-09",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.004638967785118631,
-      "cumulativeWealth": 1.8120191173175484,
-      "drawdown": -0.015663527422231316,
+      "netReturn": -0.003638177321276026,
+      "cumulativeWealth": 1.9040396458338587,
+      "drawdown": -0.01633759039835958,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2874,9 +2880,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-10",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.02065114116499045,
-      "cumulativeWealth": 1.7745988547321618,
-      "drawdown": -0.03599119887128377,
+      "netReturn": -0.017199915259716314,
+      "cumulativeWealth": 1.8712903252743769,
+      "drawdown": -0.0332565004876757,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2884,9 +2890,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-11",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "netReturn": -0.037921825171456924,
-      "cumulativeWealth": 1.7073028272135407,
-      "drawdown": -0.07254817209143294,
+      "netReturn": -0.04054655780561012,
+      "cumulativeWealth": 1.7954159439295603,
+      "drawdown": -0.07245462167384997,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -2894,9 +2900,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-06",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.00375206618707713,
-      "cumulativeWealth": 1.0145221571276082,
-      "drawdown": -0.008068508670430852,
+      "netReturn": 0.003751786139529756,
+      "cumulativeWealth": 1.014522345500715,
+      "drawdown": -0.00806849459286263,
       "seriesRole": "REFERENCE"
     },
     {
@@ -2904,9 +2910,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-07",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.013668603466160834,
-      "cumulativeWealth": 1.0283892582010195,
-      "drawdown": -0.0015769749680293321,
+      "netReturn": 0.013668418921673586,
+      "cumulativeWealth": 1.028389261924417,
+      "drawdown": -0.0015771491922929037,
       "seriesRole": "REFERENCE"
     },
     {
@@ -2914,8 +2920,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-08",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.005515753508311683,
-      "cumulativeWealth": 1.0340615998598517,
+      "netReturn": 0.005515816836917153,
+      "cumulativeWealth": 1.0340616687302444,
       "drawdown": 0.0,
       "seriesRole": "REFERENCE"
     },
@@ -2924,8 +2930,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-09",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.009803227501706147,
-      "cumulativeWealth": 1.0441987409740556,
+      "netReturn": 0.009803355744405273,
+      "cumulativeWealth": 1.0441989431304601,
       "drawdown": 0.0,
       "seriesRole": "REFERENCE"
     },
@@ -2934,9 +2940,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-10",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.014530071108838083,
-      "cumulativeWealth": 1.0593710229321684,
-      "drawdown": -0.000488703207500385,
+      "netReturn": 0.01452998559331542,
+      "cumulativeWealth": 1.0593711387307012,
+      "drawdown": -0.0004888055106092581,
       "seriesRole": "REFERENCE"
     },
     {
@@ -2944,8 +2950,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-11",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.01774629777402348,
-      "cumulativeWealth": 1.0781709365582943,
+      "netReturn": 0.017746301987278335,
+      "cumulativeWealth": 1.0781710588752234,
       "drawdown": 0.0,
       "seriesRole": "REFERENCE"
     },
@@ -2954,9 +2960,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-12",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.009177259285634731,
-      "cumulativeWealth": 1.0880655907973256,
-      "drawdown": -0.0028816486528843166,
+      "netReturn": 0.00917714054647667,
+      "cumulativeWealth": 1.088065586215665,
+      "drawdown": -0.0028816426177059595,
       "seriesRole": "REFERENCE"
     },
     {
@@ -2964,9 +2970,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-01",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.029315342702297853,
-      "cumulativeWealth": 1.1199626064741273,
-      "drawdown": -0.011058509433528596,
+      "netReturn": 0.029315653273705333,
+      "cumulativeWealth": 1.1199629396802133,
+      "drawdown": -0.011058776224997291,
       "seriesRole": "REFERENCE"
     },
     {
@@ -2974,9 +2980,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-02",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.025851176922600083,
-      "cumulativeWealth": 1.091010254987468,
-      "drawdown": -0.03662381087226241,
+      "netReturn": -0.025851393269010092,
+      "cumulativeWealth": 1.0910103372798237,
+      "drawdown": -0.03662428472074086,
       "seriesRole": "REFERENCE"
     },
     {
@@ -2984,9 +2990,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-03",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.013761685525962797,
-      "cumulativeWealth": 1.07599611495273,
-      "drawdown": -0.04988149103023887,
+      "netReturn": -0.013761420514407208,
+      "cumulativeWealth": 1.0759964852429509,
+      "drawdown": -0.049881703052066406,
       "seriesRole": "REFERENCE"
     },
     {
@@ -2994,9 +3000,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-04",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.0006631918829940187,
-      "cumulativeWealth": 1.0752825230631604,
-      "drawdown": -0.050511601913269866,
+      "netReturn": -0.0006633850246046125,
+      "cumulativeWealth": 1.0752826852881132,
+      "drawdown": -0.05051199730186484,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3004,9 +3010,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-05",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.01723300771496472,
-      "cumulativeWealth": 1.0938128750788743,
-      "drawdown": -0.03414906102377202,
+      "netReturn": 0.017232815589194095,
+      "cumulativeWealth": 1.0938128335099366,
+      "drawdown": -0.034149645647215676,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3014,9 +3020,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-06",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.003860846723950706,
-      "cumulativeWealth": 1.0980359189342377,
-      "drawdown": -0.030420058590200916,
+      "netReturn": 0.0038613344038687103,
+      "cumulativeWealth": 1.0980364106353613,
+      "drawdown": -0.03042017444496481,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3024,9 +3030,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-07",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.022111292602445154,
-      "cumulativeWealth": 1.1223149124257872,
-      "drawdown": -0.008981392804227384,
+      "netReturn": 0.0221108783162276,
+      "cumulativeWealth": 1.1223149600977074,
+      "drawdown": -0.00898191290424799,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3034,9 +3040,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-08",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.021423833126913427,
-      "cumulativeWealth": 1.1463591998254437,
-      "drawdown": -0.002289658289417962,
+      "netReturn": 0.02142368980718934,
+      "cumulativeWealth": 1.1463590876688092,
+      "drawdown": -0.002289839427001783,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3044,9 +3050,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-09",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.0010882057771499642,
-      "cumulativeWealth": 1.1476066745293823,
-      "drawdown": -0.0026534425719867416,
+      "netReturn": 0.0010886459566434858,
+      "cumulativeWealth": 1.1476070668544618,
+      "drawdown": -0.0026536156508010222,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3054,9 +3060,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-10",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.044038729201186566,
-      "cumulativeWealth": 1.0970675349603087,
-      "drawdown": -0.04657531753429456,
+      "netReturn": -0.044039059943200454,
+      "cumulativeWealth": 1.0970675304460173,
+      "drawdown": -0.04657581285528989,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3064,9 +3070,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-11",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.014215876912696768,
-      "cumulativeWealth": 1.1126633120022202,
-      "drawdown": -0.03302154960283499,
+      "netReturn": 0.014216072696153548,
+      "cumulativeWealth": 1.1126635222114276,
+      "drawdown": -0.03302186530056961,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3074,9 +3080,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-12",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.04490447724479496,
-      "cumulativeWealth": 1.0626997476272986,
-      "drawdown": -0.0764432114249014,
+      "netReturn": -0.04490454901802787,
+      "cumulativeWealth": 1.062699868537713,
+      "drawdown": -0.0764435823495414,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3084,9 +3090,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-01",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.05168289231812806,
-      "cumulativeWealth": 1.1176231442504216,
-      "drawdown": -0.02871112537129883,
+      "netReturn": 0.05168301980684986,
+      "cumulativeWealth": 1.1176234068920834,
+      "drawdown": -0.02871139772337017,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3094,9 +3100,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-02",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.01899437896173084,
-      "cumulativeWealth": 1.1388517017887152,
-      "drawdown": -0.010262096405288301,
+      "netReturn": 0.018994267885370064,
+      "cumulativeWealth": 1.1388518452775522,
+      "drawdown": -0.010262481817720603,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3104,9 +3110,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-03",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.019350433876824447,
-      "cumulativeWealth": 1.1608889763396868,
-      "drawdown": -0.0011346809977275107,
+      "netReturn": 0.019350688827779017,
+      "cumulativeWealth": 1.1608894129564606,
+      "drawdown": -0.0011345694460332956,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3114,8 +3120,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-04",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.02371047071570853,
-      "cumulativeWealth": 1.1884142004173777,
+      "netReturn": 0.023710217696723213,
+      "cumulativeWealth": 1.1884143536594796,
       "drawdown": 0.0,
       "seriesRole": "REFERENCE"
     },
@@ -3124,9 +3130,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-05",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.030619548735555613,
-      "cumulativeWealth": 1.152025493889671,
-      "drawdown": -0.03067478627114406,
+      "netReturn": -0.030619481519869707,
+      "cumulativeWealth": 1.1520257223196553,
+      "drawdown": -0.030674851657635727,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3134,9 +3140,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-06",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.04614619335455772,
-      "cumulativeWealth": 1.2051870850800834,
-      "drawdown": -0.0031877810564271414,
+      "netReturn": 0.046146212109189566,
+      "cumulativeWealth": 1.2051873456570599,
+      "drawdown": -0.0031876735660688604,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3144,9 +3150,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-07",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.009799030902450712,
-      "cumulativeWealth": 1.2169967505700174,
-      "drawdown": -0.008886903533185109,
+      "netReturn": 0.00979892906676838,
+      "cumulativeWealth": 1.2169968909693198,
+      "drawdown": -0.008887473346474106,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3154,9 +3160,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-08",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.0010850555494112957,
-      "cumulativeWealth": 1.2183172596478382,
-      "drawdown": -0.007811490767770102,
+      "netReturn": 0.0010850614843358475,
+      "cumulativeWealth": 1.2183174074222674,
+      "drawdown": -0.00781205531715945,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3164,9 +3170,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-09",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.009226065765694624,
-      "cumulativeWealth": 1.2295575348088292,
-      "drawdown": -0.003778027380577975,
+      "netReturn": 0.009226376996511965,
+      "cumulativeWealth": 1.2295580631245582,
+      "drawdown": -0.0037777335690017955,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3174,9 +3180,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-10",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.01409546700575337,
-      "cumulativeWealth": 1.2468887224724032,
-      "drawdown": -7.784103829411304e-05,
+      "netReturn": 0.01409496076081651,
+      "cumulativeWealth": 1.246888635777443,
+      "drawdown": -7.810783767692175e-05,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3184,9 +3190,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-11",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.02158080744498947,
-      "cumulativeWealth": 1.2737975878974086,
-      "drawdown": -0.0027435190894736783,
+      "netReturn": 0.021580943348015413,
+      "cumulativeWealth": 1.2737976687874406,
+      "drawdown": -0.0027435844075458515,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3194,9 +3200,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-12",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.017246021355384,
-      "cumulativeWealth": 1.2957655283007243,
-      "drawdown": -0.0027875339672635002,
+      "netReturn": 0.017246390620157426,
+      "cumulativeWealth": 1.2957660809543954,
+      "drawdown": -0.002787241862889034,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3204,9 +3210,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-01",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.00787358736040944,
-      "cumulativeWealth": 1.3059678513864073,
-      "drawdown": -0.01448561642806323,
+      "netReturn": 0.007873665081776782,
+      "cumulativeWealth": 1.3059685091001563,
+      "drawdown": -0.014485466861684393,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3214,9 +3220,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-02",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.041160542666556665,
-      "cumulativeWealth": 1.2522135059182655,
-      "drawdown": -0.06997912099095704,
+      "netReturn": -0.041160845236994925,
+      "cumulativeWealth": 1.2522137414126957,
+      "drawdown": -0.06997908596577262,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3224,9 +3230,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-03",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.07702985058661227,
-      "cumulativeWealth": 1.1557556866548433,
-      "drawdown": -0.14161849034345375,
+      "netReturn": -0.07702988766253338,
+      "cumulativeWealth": 1.155755857582195,
+      "drawdown": -0.14161849249763592,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3234,9 +3240,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-04",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.0830660847782605,
-      "cumulativeWealth": 1.2517597865054717,
-      "drawdown": -0.0703160990902314,
+      "netReturn": 0.08306620882323879,
+      "cumulativeWealth": 1.2517601149967992,
+      "drawdown": -0.07031599494543783,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3244,9 +3250,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-05",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.03127761777621996,
-      "cumulativeWealth": 1.290911850655433,
-      "drawdown": -0.04123780138487021,
+      "netReturn": 0.03127757479767834,
+      "cumulativeWealth": 1.2909121356223623,
+      "drawdown": -0.04123773393913843,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3254,9 +3260,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-06",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.013276707550321953,
-      "cumulativeWealth": 1.308050909769831,
-      "drawdown": -0.028508596063552716,
+      "netReturn": 0.01327683837356508,
+      "cumulativeWealth": 1.3080513674014933,
+      "drawdown": -0.028508402293976,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3264,8 +3270,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-07",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.04066839222186314,
-      "cumulativeWealth": 1.361247237214515,
+      "netReturn": 0.040668222660206865,
+      "cumulativeWealth": 1.3612474916619655,
       "drawdown": 0.0,
       "seriesRole": "REFERENCE"
     },
@@ -3274,9 +3280,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-08",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.03858359406905909,
-      "cumulativeWealth": 1.4137690480428284,
-      "drawdown": -0.0014059795793206487,
+      "netReturn": 0.03858355731990781,
+      "cumulativeWealth": 1.4137692622830857,
+      "drawdown": -0.0014061566444517615,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3284,9 +3290,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-09",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.022855277307272215,
-      "cumulativeWealth": 1.3814569644013717,
-      "drawdown": -0.03829329014386906,
+      "netReturn": -0.02285553184412692,
+      "cumulativeWealth": 1.3814568138887267,
+      "drawdown": -0.038293734657724565,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3294,9 +3300,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-10",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.01719342463240181,
-      "cumulativeWealth": 1.3577049882010301,
-      "drawdown": -0.0548283219782556,
+      "netReturn": -0.017193275392780927,
+      "cumulativeWealth": 1.357705046444304,
+      "drawdown": -0.05482861532471728,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3304,9 +3310,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-11",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.07009291082072444,
-      "cumulativeWealth": 1.4528704828598578,
-      "drawdown": -0.0022484815448684525,
+      "netReturn": 0.07009340934878838,
+      "cumulativeWealth": 1.45287122203964,
+      "drawdown": -0.002248143339998565,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3314,8 +3320,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-12",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.022572050421360457,
-      "cumulativeWealth": 1.485664748654677,
+      "netReturn": 0.02257184461630346,
+      "cumulativeWealth": 1.4856652055110189,
       "drawdown": 0.0,
       "seriesRole": "REFERENCE"
     },
@@ -3324,9 +3330,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-01",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.009092612359363872,
-      "cumulativeWealth": 1.4721561749991887,
-      "drawdown": -0.023448392101508952,
+      "netReturn": -0.009092726345385271,
+      "cumulativeWealth": 1.472156458356446,
+      "drawdown": -0.02344837884155282,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3334,9 +3340,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-02",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.010610733823774199,
-      "cumulativeWealth": 1.4877768323191314,
-      "drawdown": -0.02333417693313833,
+      "netReturn": 0.01061094144558039,
+      "cumulativeWealth": 1.4877774243348003,
+      "drawdown": -0.02333375382173819,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3344,9 +3350,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-03",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.02265468008959859,
-      "cumulativeWealth": 1.5214819405000375,
-      "drawdown": -0.0012081251571142149,
+      "netReturn": 0.022654349841249477,
+      "cumulativeWealth": 1.5214820545915946,
+      "drawdown": -0.0012080150026755332,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3354,9 +3360,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-04",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.03467397892169122,
-      "cumulativeWealth": 1.5742377732346695,
-      "drawdown": -0.003617272959121176,
+      "netReturn": 0.034674289911904355,
+      "cumulativeWealth": 1.5742383644482627,
+      "drawdown": -0.003616876068588515,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3364,9 +3370,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-05",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.004755124361162322,
-      "cumulativeWealth": 1.5817234696204392,
-      "drawdown": -0.0031751513535555054,
+      "netReturn": 0.004754837254308031,
+      "cumulativeWealth": 1.5817236116707016,
+      "drawdown": -0.003175293019226255,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3374,8 +3380,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-06",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.016767926525893317,
-      "cumulativeWealth": 1.6082456925433162,
+      "netReturn": 0.016768022436296492,
+      "cumulativeWealth": 1.6082459886792164,
       "drawdown": 0.0,
       "seriesRole": "REFERENCE"
     },
@@ -3384,9 +3390,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-07",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.01911396486810535,
-      "cumulativeWealth": 1.638985644209871,
-      "drawdown": -0.002392213526527076,
+      "netReturn": 0.01911385533476051,
+      "cumulativeWealth": 1.6389857698495398,
+      "drawdown": -0.002392457473328613,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3394,9 +3400,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-08",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.017054438779673164,
-      "cumulativeWealth": 1.6669376245398106,
-      "drawdown": -0.0014741059596758976,
+      "netReturn": 0.017054559374464207,
+      "cumulativeWealth": 1.6669379499753414,
+      "drawdown": -0.001474171425775772,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3404,9 +3410,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-09",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.03163216022893833,
-      "cumulativeWealth": 1.6142087865087218,
-      "drawdown": -0.03424715487307883,
+      "netReturn": -0.031631956879831336,
+      "cumulativeWealth": 1.6142094406203664,
+      "drawdown": -0.03424683793450567,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3414,8 +3420,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-10",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.04206319128765035,
-      "cumulativeWealth": 1.6821075594738442,
+      "netReturn": 0.04206310807792568,
+      "cumulativeWealth": 1.6821081067815888,
       "drawdown": 0.0,
       "seriesRole": "REFERENCE"
     },
@@ -3424,9 +3430,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-11",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.003737554623451156,
-      "cumulativeWealth": 1.6758205905877923,
-      "drawdown": -0.01824804016252557,
+      "netReturn": -0.0037376292201239947,
+      "cumulativeWealth": 1.6758210103702755,
+      "drawdown": -0.018248001119846702,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3434,9 +3440,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-12",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.026313789731367443,
-      "cumulativeWealth": 1.7199177812360147,
-      "drawdown": -0.00356180702299036,
+      "netReturn": 0.026313835032013566,
+      "cumulativeWealth": 1.7199182879803416,
+      "drawdown": -0.0035618206651538697,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3444,9 +3450,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-01",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.03963915926978501,
-      "cumulativeWealth": 1.6517416863746652,
-      "drawdown": -0.04305977925690274,
+      "netReturn": -0.039639211258805096,
+      "cumulativeWealth": 1.6517420836152068,
+      "drawdown": -0.04305984416214681,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3454,9 +3460,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-02",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.022292740136881317,
-      "cumulativeWealth": 1.6149198381870606,
-      "drawdown": -0.06439259892445848,
+      "netReturn": -0.022292792393582728,
+      "cumulativeWealth": 1.6149201402574291,
+      "drawdown": -0.06439271238932276,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3464,9 +3470,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-03",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.011305561701956623,
-      "cumulativeWealth": 1.6331774140613988,
-      "drawdown": -0.05381503172279134,
+      "netReturn": 0.01130532352584468,
+      "cumulativeWealth": 1.6331773349114425,
+      "drawdown": -0.05381536930974573,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3474,9 +3480,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-04",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.06788497585819897,
-      "cumulativeWealth": 1.5223092047356848,
-      "drawdown": -0.11804677545168052,
+      "netReturn": -0.06788490119212232,
+      "cumulativeWealth": 1.5223092529017654,
+      "drawdown": -0.11804701947365848,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3484,9 +3490,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-05",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.004396718096507213,
-      "cumulativeWealth": 1.5290023691646248,
-      "drawdown": -0.11416907574903645,
+      "netReturn": 0.004396600665752093,
+      "cumulativeWealth": 1.529002238776554,
+      "drawdown": -0.11416942441231415,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3494,9 +3500,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-06",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.055688444832295736,
-      "cumulativeWealth": 1.4438546050809513,
-      "drawdown": -0.16349962230492776,
+      "netReturn": -0.0556884710508978,
+      "cumulativeWealth": 1.4438544418656885,
+      "drawdown": -0.1634999747769289,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3504,9 +3510,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-07",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.06540469770612689,
-      "cumulativeWealth": 1.5382894790578692,
-      "drawdown": -0.10878856797072112,
+      "netReturn": 0.06540516821111608,
+      "cumulativeWealth": 1.5382899845082805,
+      "drawdown": -0.10878854991861142,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3514,9 +3520,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-08",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.036650277000707,
-      "cumulativeWealth": 1.4819107435431251,
-      "drawdown": -0.14145171382079091,
+      "netReturn": -0.036650253967297264,
+      "cumulativeWealth": 1.481911265900702,
+      "drawdown": -0.14145167590265761,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3524,9 +3530,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-09",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.0720476008829386,
-      "cumulativeWealth": 1.3751426297481908,
-      "drawdown": -0.2033080580821618,
+      "netReturn": -0.07204777160168119,
+      "cumulativeWealth": 1.3751428614811303,
+      "drawdown": -0.20330816946622898,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3534,9 +3540,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-10",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.0436513801547711,
-      "cumulativeWealth": 1.4351695034463618,
-      "drawdown": -0.16853135525926277,
+      "netReturn": 0.043651323754194005,
+      "cumulativeWealth": 1.435169667735912,
+      "drawdown": -0.16853151643927777,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3544,9 +3550,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-11",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.04858874123035495,
-      "cumulativeWealth": 1.5049025830710148,
-      "drawdown": -0.1281313404388007,
+      "netReturn": 0.04858877032605724,
+      "cumulativeWealth": 1.5049027971004558,
+      "drawdown": -0.12813148525819096,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3554,9 +3560,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-12",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.0389705696581798,
-      "cumulativeWealth": 1.4462556721286706,
-      "drawdown": -0.16210855876901464,
+      "netReturn": -0.038970485144773304,
+      "cumulativeWealth": 1.4462560050017252,
+      "drawdown": -0.16210862426013184,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3564,9 +3570,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-01",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.051053458843482336,
-      "cumulativeWealth": 1.5200920265628457,
-      "drawdown": -0.11933130255882174,
+      "netReturn": 0.05105318349725918,
+      "cumulativeWealth": 1.5200919782090914,
+      "drawdown": -0.11933160210371341,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3574,9 +3580,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-02",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.025748369665913096,
-      "cumulativeWealth": 1.4809521351366985,
-      "drawdown": -0.14200708573373533,
+      "netReturn": -0.025748161164127148,
+      "cumulativeWealth": 1.4809524049698668,
+      "drawdown": -0.1420071939449007,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3584,9 +3590,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-03",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.03281169401709705,
-      "cumulativeWealth": 1.5295446834487714,
-      "drawdown": -0.11385488476199279,
+      "netReturn": 0.03281166722728357,
+      "cumulativeWealth": 1.5295449224611832,
+      "drawdown": -0.1138550195092175,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3594,9 +3600,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-04",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.011887041618540817,
-      "cumulativeWealth": 1.5477264447583452,
-      "drawdown": -0.10332124089709172,
+      "netReturn": 0.01188695870243639,
+      "cumulativeWealth": 1.5477265597880008,
+      "drawdown": -0.10332145072175225,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3604,9 +3610,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-05",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.0018075587415817829,
-      "cumulativeWealth": 1.544928838293545,
-      "drawdown": -0.1049420404264988,
+      "netReturn": -0.0018074777108529894,
+      "cumulativeWealth": 1.5449290785286884,
+      "drawdown": -0.10494217721337284,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3614,9 +3620,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-06",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.037407113356401345,
-      "cumulativeWealth": 1.602720166475165,
-      "drawdown": -0.07146050587218367,
+      "netReturn": 0.037407004149709655,
+      "cumulativeWealth": 1.6027202469802186,
+      "drawdown": -0.07146074552216308,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3624,9 +3630,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-07",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.01957843537473769,
-      "cumulativeWealth": 1.6340989196782876,
-      "drawdown": -0.05328115539351064,
+      "netReturn": 0.019578476939593248,
+      "cumulativeWealth": 1.634099068376341,
+      "drawdown": -0.05328136114086113,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3634,9 +3640,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-08",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.012276344657610405,
-      "cumulativeWealth": 1.6140381581356886,
-      "drawdown": -0.06490340222375435,
+      "netReturn": -0.012276355807624317,
+      "cumulativeWealth": 1.614038286788045,
+      "drawdown": -0.06490361600120609,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3644,9 +3650,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-09",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.038819155103819836,
-      "cumulativeWealth": 1.551382560531536,
-      "drawdown": -0.1012030620898845,
+      "netReturn": -0.03881911928401949,
+      "cumulativeWealth": 1.5513827420042456,
+      "drawdown": -0.10120323407371046,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3654,9 +3660,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-10",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.019307816170972658,
-      "cumulativeWealth": 1.5214287512419393,
-      "drawdown": -0.11855686814208666,
+      "netReturn": -0.019307682349091637,
+      "cumulativeWealth": 1.5214291368197643,
+      "drawdown": -0.11855691652660638,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3664,9 +3670,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-11",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.07317803905399933,
-      "cumulativeWealth": 1.6327639238181997,
-      "drawdown": -0.05405458821510856,
+      "netReturn": 0.07317773121916948,
+      "cumulativeWealth": 1.6327638692629738,
+      "drawdown": -0.05405491147919461,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3674,9 +3680,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-12",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.040995194685775393,
-      "cumulativeWealth": 1.6996993987510374,
-      "drawdown": -0.015275371896871004,
+      "netReturn": 0.0409951623132776,
+      "cumulativeWealth": 1.6996992891026648,
+      "drawdown": -0.015275739035836344,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3684,9 +3690,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-01",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.008951380580683788,
-      "cumulativeWealth": 1.714914054942018,
-      "drawdown": -0.008157032415347931,
+      "netReturn": 0.008951392049226792,
+      "cumulativeWealth": 1.7149139638052149,
+      "drawdown": -0.008157023021835408,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3694,8 +3700,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-02",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.0254138595225617,
-      "cumulativeWealth": 1.7584966398275814,
+      "netReturn": 0.025413671512887648,
+      "cumulativeWealth": 1.7584962239542246,
       "drawdown": 0.0,
       "seriesRole": "REFERENCE"
     },
@@ -3704,9 +3710,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-03",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.023230914308685735,
-      "cumulativeWealth": 1.799348124579527,
-      "drawdown": -0.0005987914302596486,
+      "netReturn": 0.023231138162326914,
+      "cumulativeWealth": 1.7993480926908354,
+      "drawdown": -0.0005987827466404916,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3714,9 +3720,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-04",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.03410467819188878,
-      "cumulativeWealth": 1.7379819358355642,
-      "drawdown": -0.03468304803311506,
+      "netReturn": -0.034104712551264016,
+      "cumulativeWealth": 1.7379818432099485,
+      "drawdown": -0.03468307398445014,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3724,9 +3730,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-05",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.03702608740949165,
-      "cumulativeWealth": 1.8023326069079284,
-      "drawdown": -0.0059446411599256566,
+      "netReturn": 0.037026200854241464,
+      "cumulativeWealth": 1.8023327080176657,
+      "drawdown": -0.005944561187634978,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3734,9 +3740,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-06",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.024710204720858275,
-      "cumulativeWealth": 1.8468686145997009,
-      "drawdown": -0.006201144937317715,
+      "netReturn": 0.024710056383896006,
+      "cumulativeWealth": 1.8468684508553221,
+      "drawdown": -0.00620100850721228,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3744,9 +3750,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-07",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.01694198636532329,
-      "cumulativeWealth": 1.8781582374867927,
-      "drawdown": -0.012393790529877435,
+      "netReturn": 0.016942089271399396,
+      "cumulativeWealth": 1.8781582610222445,
+      "drawdown": -0.012393690014368075,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3754,9 +3760,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-08",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.01986513012616009,
-      "cumulativeWealth": 1.9154680952719865,
-      "drawdown": -0.00040839968778894065,
+      "netReturn": 0.01986509318396701,
+      "cumulativeWealth": 1.9154680498916885,
+      "drawdown": -0.00040833317339972197,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3764,8 +3770,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-09",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.01793422419504398,
-      "cumulativeWealth": 1.9498205295310478,
+      "netReturn": 0.017934122616308112,
+      "cumulativeWealth": 1.9498202887660663,
       "drawdown": 0.0,
       "seriesRole": "REFERENCE"
     },
@@ -3774,9 +3780,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-10",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.015429133433511932,
-      "cumulativeWealth": 1.9197364884095112,
-      "drawdown": -0.020919999625662156,
+      "netReturn": -0.015429264520854358,
+      "cumulativeWealth": 1.9197359957625661,
+      "drawdown": -0.020920096363068463,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3784,8 +3790,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-11",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.04022390673285292,
-      "cumulativeWealth": 1.9969557898709493,
+      "netReturn": 0.040224112253202104,
+      "cumulativeWealth": 1.9969556719526331,
       "drawdown": 0.0,
       "seriesRole": "REFERENCE"
     },
@@ -3794,9 +3800,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-12",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.022446475152398282,
-      "cumulativeWealth": 1.9521311713531733,
-      "drawdown": -0.028046763279817366,
+      "netReturn": -0.02244640426574185,
+      "cumulativeWealth": 1.9521311976392175,
+      "drawdown": -0.02804678498259605,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3804,9 +3810,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-01",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.018177755822244013,
-      "cumulativeWealth": 1.987616535119023,
-      "drawdown": -0.010378834672077897,
+      "netReturn": 0.018177849071981278,
+      "cumulativeWealth": 1.9876167439186092,
+      "drawdown": -0.010378766134982786,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3814,9 +3820,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-02",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.0013326863934757238,
-      "cumulativeWealth": 1.9902654046308235,
-      "drawdown": -0.01113622607042708,
+      "netReturn": 0.0013326259227730564,
+      "cumulativeWealth": 1.9902654935160924,
+      "drawdown": -0.011136129337091627,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3824,9 +3830,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-03",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.03353667017595707,
-      "cumulativeWealth": 1.9235185301931024,
-      "drawdown": -0.04429942430565503,
+      "netReturn": -0.03353669975911444,
+      "cumulativeWealth": 1.9235185572191171,
+      "drawdown": -0.04429936007014945,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3834,9 +3840,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-04",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.0034778378036247615,
-      "cumulativeWealth": 1.9168288447328243,
-      "drawdown": -0.04762319589675068,
+      "netReturn": -0.0034779370945667853,
+      "cumulativeWealth": 1.916828680676877,
+      "drawdown": -0.047623226777062766,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3844,9 +3850,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-05",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.035279409284525665,
-      "cumulativeWealth": 1.9844534340745374,
-      "drawdown": -0.014023904831703904,
+      "netReturn": 0.03527944768624036,
+      "cumulativeWealth": 1.9844533378403029,
+      "drawdown": -0.014023900228553376,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3854,8 +3860,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-06",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.036653179213773424,
-      "cumulativeWealth": 2.05718996143506,
+      "netReturn": 0.03665305336720337,
+      "cumulativeWealth": 2.0571896119368884,
       "drawdown": 0.0,
       "seriesRole": "REFERENCE"
     },
@@ -3864,9 +3870,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-07",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.012763148406060187,
-      "cumulativeWealth": 2.083446182212313,
-      "drawdown": -0.004117374126541673,
+      "netReturn": 0.012763265965214377,
+      "cumulativeWealth": 2.0834460700949156,
+      "drawdown": -0.004117347718879505,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3874,9 +3880,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-08",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.017072961272840415,
-      "cumulativeWealth": 2.1190167781952716,
-      "drawdown": -0.004115074434177357,
+      "netReturn": 0.01707304036933066,
+      "cumulativeWealth": 2.1190168289569695,
+      "drawdown": -0.0041150992074945325,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3884,9 +3890,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-09",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.02587940896133989,
-      "cumulativeWealth": 2.173855679994128,
-      "drawdown": -0.00028532905318590096,
+      "netReturn": 0.02587930557010365,
+      "cumulativeWealth": 2.173855512981739,
+      "drawdown": -0.00028541681959082243,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3894,9 +3900,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-10",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.016764292632858835,
-      "cumulativeWealth": 2.210298832755153,
-      "drawdown": -0.007250036653568714,
+      "netReturn": 0.01676429302696847,
+      "cumulativeWealth": 2.2102986637996564,
+      "drawdown": -0.0072500991732560305,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3904,9 +3910,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-11",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.0035928355287286884,
-      "cumulativeWealth": 2.2182400729305836,
-      "drawdown": -0.003683249314113457,
+      "netReturn": 0.003592867735737526,
+      "cumulativeWealth": 2.2182399745551664,
+      "drawdown": -0.003683280084918805,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3914,9 +3920,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-12",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.000637531821086057,
-      "cumulativeWealth": 2.2168258742972844,
-      "drawdown": -0.007968155415478573,
+      "netReturn": -0.0006374370195613155,
+      "cumulativeWealth": 2.2168259862771156,
+      "drawdown": -0.007968154715386477,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3924,9 +3930,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-01",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.00984396305199553,
-      "cumulativeWealth": 2.238648226296575,
-      "drawdown": -0.0032939472113550083,
+      "netReturn": 0.00984386773795709,
+      "cumulativeWealth": 2.2386481280840935,
+      "drawdown": -0.003294031928683272,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3934,9 +3940,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-02",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.0012072545586323535,
-      "cumulativeWealth": 2.241350844572945,
-      "drawdown": -0.004737293662854691,
+      "netReturn": 0.001207318342706598,
+      "cumulativeWealth": 2.2413508890319944,
+      "drawdown": -0.004737209178733215,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3944,9 +3950,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-03",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.03680595296197242,
-      "cumulativeWealth": 2.1588557908163164,
-      "drawdown": -0.04136888601710498,
+      "netReturn": -0.03680592974339769,
+      "cumulativeWealth": 2.1588558856799813,
+      "drawdown": -0.04136878153391843,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3954,8 +3960,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-04",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.06370686093123923,
-      "cumulativeWealth": 2.296389716452452,
+      "netReturn": 0.06370676667913,
+      "cumulativeWealth": 2.296389613882863,
       "drawdown": 0.0,
       "seriesRole": "REFERENCE"
     },
@@ -3964,8 +3970,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-05",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.03274989771862247,
-      "cumulativeWealth": 2.3715962447883667,
+      "netReturn": 0.032749897811571005,
+      "cumulativeWealth": 2.3715961390730804,
       "drawdown": 0.0,
       "seriesRole": "REFERENCE"
     },
@@ -3974,9 +3980,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-06",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.005158603888724134,
-      "cumulativeWealth": 2.3593621191775185,
-      "drawdown": -0.0075146652984257045,
+      "netReturn": -0.005158540679494394,
+      "cumulativeWealth": 2.3593621639143403,
+      "drawdown": -0.007514602232880807,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3984,9 +3990,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-07",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.004977151396358681,
-      "cumulativeWealth": 2.347619216711539,
-      "drawdown": -0.012454415067900904,
+      "netReturn": -0.004977182472597708,
+      "cumulativeWealth": 2.347619187905595,
+      "drawdown": -0.01245438315895675,
       "seriesRole": "REFERENCE"
     },
     {
@@ -3994,9 +4000,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-08",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.017637897359419563,
-      "cumulativeWealth": 2.3890262834949,
-      "drawdown": -0.009589103812202793,
+      "netReturn": 0.01763789735942045,
+      "cumulativeWealth": 2.389026254180879,
+      "drawdown": -0.009589103812203237,
       "seriesRole": "REFERENCE"
     },
     {
@@ -4004,9 +4010,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-09",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.01241353408765733,
-      "cumulativeWealth": 2.359370024288426,
-      "drawdown": -0.02188360323281746,
+      "netReturn": -0.012413565861882359,
+      "cumulativeWealth": 2.359369919428839,
+      "drawdown": -0.021883634702356214,
       "seriesRole": "REFERENCE"
     },
     {
@@ -4014,9 +4020,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-10",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": 0.003709409809241171,
-      "cumulativeWealth": 2.368121894600151,
-      "drawdown": -0.018255368676069694,
+      "netReturn": 0.0037094431807642714,
+      "cumulativeWealth": 2.3681218680873646,
+      "drawdown": -0.01825536762110891,
       "seriesRole": "REFERENCE"
     },
     {
@@ -4024,9 +4030,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-11",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "netReturn": -0.017343727819966515,
-      "cumulativeWealth": 2.3270498330157037,
-      "drawdown": -0.035282480350464884,
+      "netReturn": -0.017343727819966848,
+      "cumulativeWealth": 2.3270498069627465,
+      "drawdown": -0.035282479313801574,
       "seriesRole": "REFERENCE"
     },
     {
@@ -4034,9 +4040,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-06",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0010286963213927969,
-      "cumulativeWealth": 1.0012474259860746,
-      "drawdown": 0.0,
+      "netReturn": 0.001029223157604564,
+      "cumulativeWealth": 1.001247636724578,
+      "drawdown": -4.440892098500626e-16,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4044,9 +4050,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-07",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.00032803261100577963,
-      "cumulativeWealth": 1.0015758677934834,
-      "drawdown": -0.00021853388047743394,
+      "netReturn": 0.0003279274041512181,
+      "cumulativeWealth": 1.0015759732630012,
+      "drawdown": -0.00021842878853572945,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4054,8 +4060,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-08",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0011380123894468852,
-      "cumulativeWealth": 1.0027156735400031,
+      "netReturn": 0.0011375918379357142,
+      "cumulativeWealth": 1.0027153579152572,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4064,8 +4070,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-09",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0007217912268495663,
-      "cumulativeWealth": 1.0034394249161886,
+      "netReturn": 0.0007221065852840436,
+      "cumulativeWealth": 1.0034394252783736,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4074,8 +4080,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-10",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0006997573831595272,
-      "cumulativeWealth": 1.004141589062327,
+      "netReturn": 0.0006999673418532915,
+      "cumulativeWealth": 1.0041418001055968,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4084,9 +4090,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-11",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0005469979346008902,
-      "cumulativeWealth": 1.0046908524375906,
-      "drawdown": -0.00021900890402171136,
+      "netReturn": 0.0005468930080116952,
+      "cumulativeWealth": 1.0046909582351269,
+      "drawdown": -0.00021848507374977455,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4094,9 +4100,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-12",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0007442693305377279,
-      "cumulativeWealth": 1.0054386130257322,
-      "drawdown": -0.00021874137115540648,
+      "netReturn": 0.0007440597067294163,
+      "cumulativeWealth": 1.0054385082948651,
+      "drawdown": -0.000218532040598296,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4104,8 +4110,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-01",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.001312630642515522,
-      "cumulativeWealth": 1.006758382558358,
+      "netReturn": 0.001312735651445518,
+      "cumulativeWealth": 1.00675838327004,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4114,8 +4120,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-02",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0008311250364123612,
-      "cumulativeWealth": 1.00759512465572,
+      "netReturn": 0.0008313343166812537,
+      "cumulativeWealth": 1.0075953360626597,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4124,8 +4130,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-03",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0013015650028462833,
-      "cumulativeWealth": 1.0089065752070103,
+      "netReturn": 0.001302191925531826,
+      "cumulativeWealth": 1.0089074185734839,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4134,9 +4140,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-04",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0010389382664632851,
-      "cumulativeWealth": 1.0099547668552795,
-      "drawdown": -0.00010904994664828749,
+      "netReturn": 0.0010383112641743075,
+      "cumulativeWealth": 1.0099549785106974,
+      "drawdown": -0.00010925842097808669,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4144,8 +4150,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-05",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0014988183055815174,
-      "cumulativeWealth": 1.011468505547652,
+      "netReturn": 0.001498401086864165,
+      "cumulativeWealth": 1.011468296148182,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4154,8 +4160,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-06",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.001486580691587358,
-      "cumulativeWealth": 1.0129721350981478,
+      "netReturn": 0.0014871017039514989,
+      "cumulativeWealth": 1.0129724523748773,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4164,8 +4170,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-07",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0013886314557767232,
-      "cumulativeWealth": 1.0143787800687707,
+      "netReturn": 0.0013883193020043372,
+      "cumulativeWealth": 1.0143787815829077,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4174,9 +4180,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-08",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0015860227360378065,
-      "cumulativeWealth": 1.0159876078769141,
-      "drawdown": -0.00010902423208636325,
+      "netReturn": 0.0015860229006843252,
+      "cumulativeWealth": 1.0159876095604663,
+      "drawdown": -0.00010943873886759548,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4184,8 +4190,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-09",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0013994350643784514,
-      "cumulativeWealth": 1.0174094165603513,
+      "netReturn": 0.0013995388559375765,
+      "cumulativeWealth": 1.0174095236971976,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4194,8 +4200,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-10",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0017065353327232469,
-      "cumulativeWealth": 1.0191456616775574,
+      "netReturn": 0.0017058108211192025,
+      "cumulativeWealth": 1.01914503187223,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4204,8 +4210,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-11",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0018589260013954778,
-      "cumulativeWealth": 1.0210401780472593,
+      "netReturn": 0.0018593406475320151,
+      "cumulativeWealth": 1.0210399696557204,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4214,9 +4220,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-12",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 7.668037770880431e-05,
-      "cumulativeWealth": 1.0211184717937678,
-      "drawdown": -0.0008736898676622307,
+      "netReturn": 7.740194249050703e-05,
+      "cumulativeWealth": 1.0211190001327328,
+      "drawdown": -0.0008739987381758407,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4224,8 +4230,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-01",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0017494554184327438,
-      "cumulativeWealth": 1.0229048730371086,
+      "netReturn": 0.0017497642548596204,
+      "cumulativeWealth": 1.0229057176591227,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4234,8 +4240,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-02",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0018482409699271951,
-      "cumulativeWealth": 1.0247954477317947,
+      "netReturn": 0.0018479321031392715,
+      "cumulativeWealth": 1.0247959779732703,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4244,8 +4250,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-03",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.001749538074148127,
-      "cumulativeWealth": 1.0265883663858149,
+      "netReturn": 0.0017495380741474609,
+      "cumulativeWealth": 1.0265888975549677,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4254,8 +4260,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-04",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0019250628333336017,
-      "cumulativeWealth": 1.0285646134950772,
+      "netReturn": 0.0019250628333340458,
+      "cumulativeWealth": 1.0285651456867642,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4265,7 +4271,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
       "netReturn": 0.002122289714110437,
-      "cumulativeWealth": 1.030747525594596,
+      "cumulativeWealth": 1.0307480589157474,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4274,8 +4280,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-06",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.001815515220517705,
-      "cumulativeWealth": 1.032618863415824,
+      "netReturn": 0.0018152092691829935,
+      "cumulativeWealth": 1.0326190823464836,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4284,8 +4290,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-07",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0018043865782957358,
-      "cumulativeWealth": 1.034482107033466,
+      "netReturn": 0.0018046925263253133,
+      "cumulativeWealth": 1.0344826422869353,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4294,8 +4300,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-08",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0016945418599396689,
-      "cumulativeWealth": 1.036235080267193,
+      "netReturn": 0.0016945418599394468,
+      "cumulativeWealth": 1.0362356164276714,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4304,8 +4310,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-09",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0016186357769225612,
-      "cumulativeWealth": 1.037912367441416,
+      "netReturn": 0.0016185343332164592,
+      "cumulativeWealth": 1.0379127993501616,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4314,8 +4320,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-10",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0016066010103670259,
-      "cumulativeWealth": 1.0395798784996197,
+      "netReturn": 0.0016076139708978143,
+      "cumulativeWealth": 1.0395813624669707,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4324,8 +4330,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-11",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0010828653371155461,
-      "cumulativeWealth": 1.0407056035152096,
+      "netReturn": 0.0010819542966324924,
+      "cumulativeWealth": 1.040706141988791,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4334,8 +4340,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-12",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0011161377150314955,
-      "cumulativeWealth": 1.0418671742895371,
+      "netReturn": 0.0011156326753400947,
+      "cumulativeWealth": 1.0418671877662213,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4344,8 +4350,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-01",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0012026722732181305,
-      "cumulativeWealth": 1.043120199052431,
+      "netReturn": 0.0012036818336969013,
+      "cumulativeWealth": 1.0431212643732606,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4354,9 +4360,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-02",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0011811735388915778,
-      "cumulativeWealth": 1.044352305029435,
-      "drawdown": -0.0001097021706836232,
+      "netReturn": 0.0011810721696565718,
+      "cumulativeWealth": 1.0443532658681887,
+      "drawdown": -0.00010909832748440262,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4364,9 +4370,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-03",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0020454150382749337,
-      "cumulativeWealth": 1.0464884389393991,
-      "drawdown": -0.00032705791174381105,
+      "netReturn": 0.002044910938775013,
+      "cumulativeWealth": 1.0464888752855073,
+      "drawdown": -0.00032685717636726785,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4374,9 +4380,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-04",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": -0.00019688155685937403,
-      "cumulativeWealth": 1.046282404666306,
-      "drawdown": -0.0005238750769318568,
+      "netReturn": -0.0001966806770680174,
+      "cumulativeWealth": 1.0462830511449714,
+      "drawdown": -0.000523473566945043,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4384,9 +4390,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-05",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": -0.00017461608573721144,
-      "cumulativeWealth": 1.0460997069282272,
-      "drawdown": -0.0006983996856538832,
+      "netReturn": -0.00017491747682907288,
+      "cumulativeWealth": 1.0461000379536163,
+      "drawdown": -0.0006982994790984964,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4394,9 +4400,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-06",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 4.440892098500626e-16,
-      "cumulativeWealth": 1.0460997069282272,
-      "drawdown": -0.0006983996856538832,
+      "netReturn": -3.3306690738754696e-16,
+      "cumulativeWealth": 1.0461000379536156,
+      "drawdown": -0.0006982994790990515,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4404,9 +4410,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-07",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.00010943045317990396,
-      "cumulativeWealth": 1.0462141820932276,
-      "drawdown": -0.0005890456586682413,
+      "netReturn": 0.00010943047517031346,
+      "cumulativeWealth": 1.0462145131778446,
+      "drawdown": -0.0005889454191725374,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4414,9 +4420,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-08",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 1.1102230246251565e-15,
-      "cumulativeWealth": 1.0462141820932287,
-      "drawdown": -0.0005890456586671311,
+      "netReturn": -5.551115123125783e-16,
+      "cumulativeWealth": 1.0462145131778435,
+      "drawdown": -0.0005889454191735366,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4424,9 +4430,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-09",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": -0.0002187364828237781,
-      "cumulativeWealth": 1.0459853368827567,
-      "drawdown": -0.00080765329571586,
+      "netReturn": -0.00021833462227427436,
+      "cumulativeWealth": 1.0459860883272905,
+      "drawdown": -0.000807151454272681,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4434,9 +4440,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-10",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0001093419204258872,
-      "cumulativeWealth": 1.0460997069282278,
-      "drawdown": -0.0006983996856532171,
+      "netReturn": 0.00010893990617577565,
+      "cumulativeWealth": 1.046100037953614,
+      "drawdown": -0.0006982994791006059,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4444,9 +4450,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-11",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": -0.00010932996607748713,
-      "cumulativeWealth": 1.0459853368827547,
-      "drawdown": -0.0008076532957177474,
+      "netReturn": -0.00010892803956341623,
+      "cumulativeWealth": 1.0459860883272925,
+      "drawdown": -0.0008071514542707936,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4454,9 +4460,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-12",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 3.286287498127649e-05,
-      "cumulativeWealth": 1.0460197109681124,
-      "drawdown": -0.0007748169625462209,
+      "netReturn": 3.2762370307359845e-05,
+      "cumulativeWealth": 1.0460203573108546,
+      "drawdown": -0.0007744155281582676,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4464,9 +4470,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-01",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 1.1102230246251565e-15,
-      "cumulativeWealth": 1.0460197109681124,
-      "drawdown": -0.0007748169625462209,
+      "netReturn": -5.551115123125783e-16,
+      "cumulativeWealth": 1.0460203573108546,
+      "drawdown": -0.0007744155281582676,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4474,9 +4480,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-02",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": -0.00010923783246719054,
-      "cumulativeWealth": 1.0459054460421675,
-      "drawdown": -0.0008839701556886403,
+      "netReturn": -0.0001093383162668049,
+      "cumulativeWealth": 1.045905987206206,
+      "drawdown": -0.0008836691711345823,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4484,9 +4490,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-03",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": -0.00010935027244085571,
-      "cumulativeWealth": 1.0457910759966966,
-      "drawdown": -0.0009932237657510612,
+      "netReturn": -0.00010924976667581188,
+      "cumulativeWealth": 1.0457917222211388,
+      "drawdown": -0.0009928223971596983,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4495,8 +4501,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
       "netReturn": 0.0,
-      "cumulativeWealth": 1.0457910759966969,
-      "drawdown": -0.0009932237657508391,
+      "cumulativeWealth": 1.0457917222211388,
+      "drawdown": -0.0009928223971596983,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4504,9 +4510,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-05",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": -0.00010875913069097187,
-      "cumulativeWealth": 1.0456773366683871,
-      "drawdown": -0.0011018748742883666,
+      "netReturn": -0.00010916118674442199,
+      "cumulativeWealth": 1.0456775623556536,
+      "drawdown": -0.0011018752062330606,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4514,9 +4520,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-06",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": -0.00021894930871158014,
-      "cumulativeWealth": 1.0454483863383888,
-      "drawdown": -0.00132058292825743,
+      "netReturn": -0.000218748319301465,
+      "cumulativeWealth": 1.0454488221463574,
+      "drawdown": -0.0013203824921848017,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4524,9 +4530,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-07",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": -0.00010969972841523568,
-      "cumulativeWealth": 1.0453337009343353,
-      "drawdown": -0.0014301377890840739,
+      "netReturn": -0.00010969973944652267,
+      "cumulativeWealth": 1.0453341366829645,
+      "drawdown": -0.0014299373860147124,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4534,9 +4540,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-08",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": -0.00010920896008270731,
-      "cumulativeWealth": 1.045219541127917,
-      "drawdown": -0.0015391905653059368,
+      "netReturn": -0.00010870616733049676,
+      "cumulativeWealth": 1.0452205024153864,
+      "drawdown": -0.0015384881103319703,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4544,9 +4550,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-09",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.00010922088798070995,
-      "cumulativeWealth": 1.0453337009343349,
-      "drawdown": -0.001430137789084518,
+      "netReturn": 0.00010871798564671131,
+      "cumulativeWealth": 1.045334136682965,
+      "drawdown": -0.0014299373860143794,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4554,9 +4560,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-10",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": -0.00010920896008237424,
-      "cumulativeWealth": 1.0452195411279162,
-      "drawdown": -0.001539190565306714,
+      "netReturn": -0.00010870616733027472,
+      "cumulativeWealth": 1.0452205024153864,
+      "drawdown": -0.0015384881103319703,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4564,9 +4570,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-11",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": -0.00021864291940365543,
-      "cumulativeWealth": 1.044991011276026,
-      "drawdown": -0.001757496951591997,
+      "netReturn": -0.00021924626152325377,
+      "cumulativeWealth": 1.0449913417277643,
+      "drawdown": -0.0017573970640888392,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4574,9 +4580,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-12",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0,
-      "cumulativeWealth": 1.044991011276026,
-      "drawdown": -0.001757496951591997,
+      "netReturn": 8.881784197001252e-16,
+      "cumulativeWealth": 1.0449913417277656,
+      "drawdown": -0.001757397064087507,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4584,9 +4590,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-01",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 2.220446049250313e-16,
-      "cumulativeWealth": 1.0449910112760266,
-      "drawdown": -0.0017574969515913308,
+      "netReturn": 8.881784197001252e-16,
+      "cumulativeWealth": 1.044991341727767,
+      "drawdown": -0.0017573970640862857,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4594,9 +4600,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-02",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": -0.00021879132829893955,
-      "cumulativeWealth": 1.0447623763046092,
-      "drawdown": -0.0019759037547975034,
+      "netReturn": -0.00021828840364446211,
+      "cumulativeWealth": 1.044763232235959,
+      "drawdown": -0.001975301848330946,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4604,9 +4610,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-03",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0004595120298176436,
-      "cumulativeWealth": 1.0452424571848224,
-      "drawdown": -0.001517299676524586,
+      "netReturn": 0.00045921004402194043,
+      "cumulativeWealth": 1.0452429980058262,
+      "drawdown": -0.001516998882758136,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4614,9 +4620,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-04",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": -0.00010921849340639334,
-      "cumulativeWealth": 1.045128297378405,
-      "drawdown": -0.0016263524527455608,
+      "netReturn": -0.00010911792389101116,
+      "cumulativeWealth": 1.045128943259922,
+      "drawdown": -0.0016259512748806326,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4624,9 +4630,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-05",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0003281941726671622,
-      "cumulativeWealth": 1.0454713023952948,
-      "drawdown": -0.0012986920394755241,
+      "netReturn": 0.00032839530063855094,
+      "cumulativeWealth": 1.0454721586934501,
+      "drawdown": -0.0012980899289996017,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4634,9 +4640,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-06",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0007769305421885253,
-      "cumulativeWealth": 1.0462835609811074,
-      "drawdown": -0.0005227704907972974,
+      "netReturn": 0.0007761259280656407,
+      "cumulativeWealth": 1.0462835767428835,
+      "drawdown": -0.0005229714821841647,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4644,9 +4650,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-07",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0003604843631868082,
-      "cumulativeWealth": 1.0466607298443005,
-      "drawdown": -0.00016247457819806854,
+      "netReturn": 0.00036108736123940943,
+      "cumulativeWealth": 1.0466613765187176,
+      "drawdown": -0.0001620729593374559,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4654,8 +4660,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-08",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0019373571776575282,
-      "cumulativeWealth": 1.0486884855218366,
+      "netReturn": 0.0019370556833957497,
+      "cumulativeWealth": 1.048688817886694,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4664,8 +4670,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-09",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.002067329961759512,
-      "cumulativeWealth": 1.0508564706485082,
+      "netReturn": 0.002067631093394473,
+      "cumulativeWealth": 1.0508571194938516,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4674,9 +4680,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-10",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.001585711074679308,
-      "cumulativeWealth": 1.0525228253919137,
-      "drawdown": -0.00010905037198483125,
+      "netReturn": 0.0015858109482875804,
+      "cumulativeWealth": 1.0525235802190314,
+      "drawdown": -0.00010905035020447595,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4684,8 +4690,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-11",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.003151719693199384,
-      "cumulativeWealth": 1.0558400823082437,
+      "netReturn": 0.003151519315951923,
+      "cumulativeWealth": 1.0558406286125868,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4694,9 +4700,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-12",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0036261773726609103,
-      "cumulativeWealth": 1.059668745723858,
-      "drawdown": -0.0001093068536985875,
+      "netReturn": 0.0036261773726615765,
+      "cumulativeWealth": 1.0596692940091985,
+      "drawdown": -0.00010930685369825444,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4704,8 +4710,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-01",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.002842388078179381,
-      "cumulativeWealth": 1.0626807355335233,
+      "netReturn": 0.0028421896774477595,
+      "cumulativeWealth": 1.0626810751381406,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4714,8 +4720,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-02",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0034570281645716072,
-      "cumulativeWealth": 1.06635445276621,
+      "netReturn": 0.0034573256061596336,
+      "cumulativeWealth": 1.066355109630397,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4724,9 +4730,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-03",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.003991341266726733,
-      "cumulativeWealth": 1.0706106372984932,
-      "drawdown": -0.00021773027283233937,
+      "netReturn": 0.003991045138064253,
+      "cumulativeWealth": 1.0706109810061375,
+      "drawdown": -0.00021792660310537837,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4734,8 +4740,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-04",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.003630740940968602,
-      "cumulativeWealth": 1.0744977471711692,
+      "netReturn": 0.0036308398404822917,
+      "cumulativeWealth": 1.0744981980096326,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4744,8 +4750,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-05",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.003751439587793337,
-      "cumulativeWealth": 1.0785286605569018,
+      "netReturn": 0.00375183128009815,
+      "cumulativeWealth": 1.0785295339593346,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4754,8 +4760,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-06",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.004606325405540623,
-      "cumulativeWealth": 1.0834967145266288,
+      "netReturn": 0.0046058367304173675,
+      "cumulativeWealth": 1.0834970649016844,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4764,8 +4770,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-07",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0038599890970298922,
-      "cumulativeWealth": 1.0876790000313687,
+      "netReturn": 0.003859989846012768,
+      "cumulativeWealth": 1.0876793525703896,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4774,8 +4780,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-08",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.004966720527330715,
-      "cumulativeWealth": 1.0930811976479713,
+      "netReturn": 0.004967108070335513,
+      "cumulativeWealth": 1.0930819734604793,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4784,8 +4790,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-09",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.003991456427201667,
-      "cumulativeWealth": 1.0974441836197766,
+      "netReturn": 0.003990974819161552,
+      "cumulativeWealth": 1.0974444360918392,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4794,8 +4800,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-10",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.004309018277360854,
-      "cumulativeWealth": 1.1021730906653775,
+      "netReturn": 0.0043093068729558315,
+      "cumulativeWealth": 1.102173660942977,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4804,8 +4810,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-11",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.004682139191685808,
-      "cumulativeWealth": 1.1073336184892042,
+      "netReturn": 0.004682043816895298,
+      "cumulativeWealth": 1.10733408631734,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4814,9 +4820,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-12",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": -0.00033875726229881664,
-      "cumulativeWealth": 1.1069585011841534,
-      "drawdown": -0.0026189764705982777,
+      "netReturn": -0.00033866254025638476,
+      "cumulativeWealth": 1.1069590737427555,
+      "drawdown": -0.002618976646318383,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -4824,8 +4830,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-01",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.004267195257054324,
-      "cumulativeWealth": 1.1116821092501625,
+      "netReturn": 0.004267572958369659,
+      "cumulativeWealth": 1.1116831023518818,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4834,8 +4840,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-02",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.004443336703305212,
-      "cumulativeWealth": 1.1166216871686014,
+      "netReturn": 0.004443052238712886,
+      "cumulativeWealth": 1.1166223684485264,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4844,8 +4850,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-03",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.004101605876625447,
-      "cumulativeWealth": 1.1212016292426603,
+      "netReturn": 0.0041015113997824315,
+      "cumulativeWealth": 1.12120220782197,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4854,8 +4860,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-04",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.004322177840824226,
-      "cumulativeWealth": 1.1260476620796693,
+      "netReturn": 0.004322084112095004,
+      "cumulativeWealth": 1.1260481380708427,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4864,8 +4870,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-05",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0045731487756413,
-      "cumulativeWealth": 1.1311972455668227,
+      "netReturn": 0.004573148775641522,
+      "cumulativeWealth": 1.1311977237347746,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4874,8 +4880,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-06",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0039927934541308385,
-      "cumulativeWealth": 1.1357138825242534,
+      "netReturn": 0.003992793454131061,
+      "cumulativeWealth": 1.1357143626014308,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4884,8 +4890,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-07",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.004508060334486252,
-      "cumulativeWealth": 1.1408337492293867,
+      "netReturn": 0.004508244600185396,
+      "cumulativeWealth": 1.1408344407439823,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4894,8 +4900,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-08",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.004617244966486522,
-      "cumulativeWealth": 1.1461012581156145,
+      "netReturn": 0.004617060680792262,
+      "cumulativeWealth": 1.1461017425836355,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4904,8 +4910,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-09",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.004222250686856555,
-      "cumulativeWealth": 1.1509403849399,
+      "netReturn": 0.004222068091199294,
+      "cumulativeWealth": 1.1509406621802654,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4914,8 +4920,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-10",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.003948120853754844,
-      "cumulativeWealth": 1.15548443667511,
+      "netReturn": 0.003948030657650481,
+      "cumulativeWealth": 1.1554846111996888,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4924,8 +4930,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-11",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0037071089612206176,
-      "cumulativeWealth": 1.1597679433848591,
+      "netReturn": 0.0037072910812570026,
+      "cumulativeWealth": 1.159768328993319,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4934,8 +4940,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-12",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.004031208142642129,
-      "cumulativeWealth": 1.1644432093618076,
+      "netReturn": 0.004031118284360868,
+      "cumulativeWealth": 1.164443492309946,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4944,8 +4950,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-01",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0034999467581078303,
-      "cumulativeWealth": 1.168518698597414,
+      "netReturn": 0.0034999473871173414,
+      "cumulativeWealth": 1.1685189832683014,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4954,8 +4960,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-02",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0032377265119096776,
-      "cumulativeWealth": 1.172302042567525,
+      "netReturn": 0.003237816638104407,
+      "cumulativeWealth": 1.1723024334742684,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4964,8 +4970,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-03",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0032703887630010087,
-      "cumulativeWealth": 1.1761359259943813,
+      "netReturn": 0.0032703890549077297,
+      "cumulativeWealth": 1.176136318521744,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4974,8 +4980,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-04",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0034022523262704496,
-      "cumulativeWealth": 1.180137437184606,
+      "netReturn": 0.003402074696179147,
+      "cumulativeWealth": 1.1801376221302442,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4984,8 +4990,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-05",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0036320616241083403,
-      "cumulativeWealth": 1.1844237690813784,
+      "netReturn": 0.0036319739254717653,
+      "cumulativeWealth": 1.184423851202289,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -4994,8 +5000,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-06",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0033465534016043907,
-      "cumulativeWealth": 1.1883875064747385,
+      "netReturn": 0.003347349679130973,
+      "cumulativeWealth": 1.1883885320005658,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -5004,8 +5010,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-07",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0035660802121069146,
-      "cumulativeWealth": 1.1926253916458927,
+      "netReturn": 0.0035654622981018402,
+      "cumulativeWealth": 1.192625686506911,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -5014,8 +5020,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-08",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.003707824385940972,
-      "cumulativeWealth": 1.1970474371563289,
+      "netReturn": 0.0037079127728916195,
+      "cumulativeWealth": 1.1970478385231884,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -5024,8 +5030,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-09",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0033022582943253997,
-      "cumulativeWealth": 1.2010003969843797,
+      "netReturn": 0.0033023459951964096,
+      "cumulativeWealth": 1.201000904658794,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -5034,8 +5040,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-10",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.003510507388680084,
-      "cumulativeWealth": 1.205216517751801,
+      "netReturn": 0.0035107687621733774,
+      "cumulativeWealth": 1.2052173411182119,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -5044,8 +5050,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-11",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0028757294701111658,
-      "cumulativeWealth": 1.2086823944097642,
+      "netReturn": 0.0028756419014071,
+      "cumulativeWealth": 1.2086831146046333,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -5054,8 +5060,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-12",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0033518467794459994,
-      "cumulativeWealth": 1.2127337126008402,
+      "netReturn": 0.0033518461991022264,
+      "cumulativeWealth": 1.2127344345082403,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -5064,8 +5070,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-01",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.002954884580294248,
-      "cumulativeWealth": 1.2163172007482077,
+      "netReturn": 0.0029547977888455534,
+      "cumulativeWealth": 1.2163178195337827,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -5074,8 +5080,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-02",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.002670289221400335,
-      "cumulativeWealth": 1.2195651194591692,
+      "netReturn": 0.002670116936978495,
+      "cumulativeWealth": 1.2195655303444692,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -5084,8 +5090,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-03",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0028781023897466174,
-      "cumulativeWealth": 1.223075152743936,
+      "netReturn": 0.002878274233204081,
+      "cumulativeWealth": 1.2230757743861633,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -5094,8 +5100,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-04",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0028891774463641884,
-      "cumulativeWealth": 1.2266088338904524,
+      "netReturn": 0.002889091647171327,
+      "cumulativeWealth": 1.2266093523898005,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -5104,8 +5110,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-05",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0031739640599133256,
-      "cumulativeWealth": 1.230502046244793,
+      "netReturn": 0.0031740493654754953,
+      "cumulativeWealth": 1.23050267102644,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -5114,8 +5120,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-06",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0027244575830207562,
-      "cumulativeWealth": 1.2338544968756076,
+      "netReturn": 0.0027243723156895605,
+      "cumulativeWealth": 1.233855018437767,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -5124,8 +5130,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-07",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0033709834731918686,
-      "cumulativeWealth": 1.2380137999928986,
+      "netReturn": 0.0033709834731912025,
+      "cumulativeWealth": 1.238014323313235,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -5134,8 +5140,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-08",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.002767851173653302,
-      "cumulativeWealth": 1.241440437942208,
+      "netReturn": 0.002767766653952064,
+      "cumulativeWealth": 1.2414408580744163,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -5144,9 +5150,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-09",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.0028451720197104624,
-      "cumulativeWealth": 1.244972549540378,
-      "drawdown": -0.00010916549825701338,
+      "netReturn": 0.002845256545936259,
+      "cumulativeWealth": 1.244973075802245,
+      "drawdown": -0.00010916549825690236,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -5154,8 +5160,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-10",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "netReturn": 0.003534776453145927,
-      "cumulativeWealth": 1.2493732491933063,
+      "netReturn": 0.003534776453146149,
+      "cumulativeWealth": 1.2493737773153921,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -5165,7 +5171,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
       "netReturn": 0.0030418449660731817,
-      "cumulativeWealth": 1.2531736489221108,
+      "cumulativeWealth": 1.253174178650663,
       "drawdown": 0.0,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -5174,8 +5180,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-05",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.017241755069333342,
-      "cumulativeWealth": 1.0172417550693333,
+      "netReturn": 0.017984466710814218,
+      "cumulativeWealth": 1.0179844667108142,
       "drawdown": 0.0,
       "seriesRole": "MONITORING_COMPOSITE"
     },
@@ -5184,9 +5190,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-06",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.009566033924862216,
-      "cumulativeWealth": 1.0269727242081133,
-      "drawdown": -0.007276435879667975,
+      "netReturn": 0.008187435875056215,
+      "cumulativeWealth": 1.0263191492538117,
+      "drawdown": -0.008036259471708496,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5194,9 +5200,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-07",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.011237028467576016,
-      "cumulativeWealth": 1.0385128459454644,
-      "drawdown": -0.0055996738906227694,
+      "netReturn": 0.012873742997214555,
+      "cumulativeWealth": 1.0395317182144252,
+      "drawdown": -0.005500168666591421,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5204,9 +5210,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-08",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.012384409863474,
-      "cumulativeWealth": 1.0513742146781355,
-      "drawdown": -0.0003071742594112914,
+      "netReturn": 0.010470871256698988,
+      "cumulativeWealth": 1.050416521003103,
+      "drawdown": -0.0007445519280093738,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5214,9 +5220,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-09",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.03917036533622842,
-      "cumulativeWealth": 1.0101915025841026,
-      "drawdown": -0.04527188104212143,
+      "netReturn": -0.03213942043010087,
+      "cumulativeWealth": 1.0166567428078606,
+      "drawdown": -0.0373564648877478,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5224,9 +5230,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-10",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.045447220572890634,
-      "cumulativeWealth": 1.0561018986229016,
-      "drawdown": -0.0019139638790766078,
+      "netReturn": 0.043340964958960004,
+      "cumulativeWealth": 1.0607196270731862,
+      "drawdown": -0.0015174013690202326,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5234,9 +5240,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-11",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.01651280757029372,
-      "cumulativeWealth": 1.03866269119632,
-      "drawdown": -0.03370047968960321,
+      "netReturn": -0.015705182507362858,
+      "cumulativeWealth": 1.04406083174086,
+      "drawdown": -0.03223595136659918,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5244,9 +5250,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-12",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.026765277653893582,
-      "cumulativeWealth": 1.06646278651493,
-      "drawdown": -0.007837204731670933,
+      "netReturn": 0.026641128203092057,
+      "cumulativeWealth": 1.071875790211095,
+      "drawdown": -0.006453625276613528,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5254,9 +5260,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-01",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.03682379723098028,
-      "cumulativeWealth": 1.0271915771099183,
-      "drawdown": -0.044372406324754365,
+      "netReturn": -0.02770085320709359,
+      "cumulativeWealth": 1.0421839162902198,
+      "drawdown": -0.0339757075572662,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5264,9 +5270,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-02",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.0027244229702905187,
-      "cumulativeWealth": 1.0299900814374854,
-      "drawdown": -0.04176887255750206,
+      "netReturn": 0.004102797942761471,
+      "cumulativeWealth": 1.046459786317954,
+      "drawdown": -0.030012305077574797,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5274,9 +5280,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-03",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.019049061467092843,
-      "cumulativeWealth": 1.0496104258092844,
-      "drawdown": -0.023515468911167847,
+      "netReturn": 0.02219041337785388,
+      "cumulativeWealth": 1.06968116155965,
+      "drawdown": -0.008487877155814672,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5284,9 +5290,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-04",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.02312735159711099,
-      "cumulativeWealth": 1.0253357164515993,
-      "drawdown": -0.046098969990799765,
+      "netReturn": -0.02018564564622094,
+      "cumulativeWealth": 1.0480889566779688,
+      "drawdown": -0.02850218952147987,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5294,9 +5300,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-05",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.0016085004308088457,
-      "cumulativeWealth": 1.0236864635099634,
-      "drawdown": -0.047633320208518404,
+      "netReturn": -0.0010242817194950904,
+      "cumulativeWealth": 1.0470154183192388,
+      "drawdown": -0.029497276969282504,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5304,9 +5310,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-06",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.025371890394086494,
-      "cumulativeWealth": 0.9977136027598791,
-      "drawdown": -0.07179666322316747,
+      "netReturn": -0.03087643917510463,
+      "cumulativeWealth": 1.0146873104401082,
+      "drawdown": -0.05946294526621376,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5314,9 +5320,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-07",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.017783009506696645,
-      "cumulativeWealth": 1.0154559532427188,
-      "drawdown": -0.055290414461117376,
+      "netReturn": 0.02087087045441005,
+      "cumulativeWealth": 1.0358647178480374,
+      "drawdown": -0.039833118239292586,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5324,9 +5330,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-08",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.01787777081524211,
-      "cumulativeWealth": 0.9973018644376725,
-      "drawdown": -0.07217971591834349,
+      "netReturn": -0.018521095930761122,
+      "cumulativeWealth": 1.0166793680374826,
+      "drawdown": -0.057616461165922894,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5334,9 +5340,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-09",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.03218633945931748,
-      "cumulativeWealth": 0.9652023680854713,
-      "drawdown": -0.10204285453903617,
+      "netReturn": -0.03686450238866712,
+      "cumulativeWealth": 0.979199989045956,
+      "drawdown": -0.0923569613843126,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5344,9 +5350,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-10",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.012804120568215227,
-      "cumulativeWealth": 0.9775609355791648,
-      "drawdown": -0.09054530298346342,
+      "netReturn": 0.019409154302028497,
+      "cumulativeWealth": 0.9982054327258937,
+      "drawdown": -0.07474037759665852,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5354,9 +5360,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-11",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.02241329215548582,
-      "cumulativeWealth": 0.999471294428091,
-      "drawdown": -0.07016142915705259,
+      "netReturn": 0.02146956409588907,
+      "cumulativeWealth": 1.0196364682446666,
+      "drawdown": -0.05487545682813222,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5364,9 +5370,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-12",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.019286182541958685,
-      "cumulativeWealth": 0.9801953085983034,
-      "drawdown": -0.08809446556888345,
+      "netReturn": -0.020468916480290367,
+      "cumulativeWealth": 0.9987656145359082,
+      "drawdown": -0.07422113216578985,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5374,9 +5380,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-01",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.04194810901075652,
-      "cumulativeWealth": 1.0213126482552166,
-      "drawdown": -0.04984175280305525,
+      "netReturn": 0.04523628545314162,
+      "cumulativeWealth": 1.0439460609758375,
+      "drawdown": -0.03234233503395467,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5384,9 +5390,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-02",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.026768957335053578,
-      "cumulativeWealth": 0.9939731735483216,
-      "drawdown": -0.07527649838382,
+      "netReturn": -0.03028718136619679,
+      "cumulativeWealth": 1.0123278772905353,
+      "drawdown": -0.0616499582331721,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5394,9 +5400,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-03",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.025215077486105963,
-      "cumulativeWealth": 1.0190362841384528,
-      "drawdown": -0.05195952363734513,
+      "netReturn": 0.027217474121155938,
+      "cumulativeWealth": 1.0398808850928154,
+      "drawdown": -0.03611044025479759,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5404,9 +5410,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-04",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.0081007379400575,
-      "cumulativeWealth": 1.0272912300276686,
-      "drawdown": -0.04427969618176375,
+      "netReturn": 0.007938284039948673,
+      "cumulativeWealth": 1.048135754926396,
+      "drawdown": -0.028458811146398477,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5414,9 +5420,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-05",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.004313563678173482,
-      "cumulativeWealth": 1.0317225161644226,
-      "drawdown": -0.04015713579272018,
+      "netReturn": 0.0038925860770693266,
+      "cumulativeWealth": 1.0522157135729018,
+      "drawdown": -0.024677003441366918,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5424,9 +5430,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-06",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.021122639407784582,
-      "cumulativeWealth": 1.053515218842256,
-      "drawdown": -0.019882721083934407,
+      "netReturn": 0.020713068505350485,
+      "cumulativeWealth": 1.074010329730543,
+      "drawdown": -0.004680928114070726,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5434,9 +5440,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-07",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.019447787671447836,
-      "cumulativeWealth": 1.0740037591269398,
-      "drawdown": -0.0008216083504569704,
+      "netReturn": 0.022128664610366222,
+      "cumulativeWealth": 1.0977767441052182,
+      "drawdown": 0.0,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5444,9 +5450,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-08",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.014406071523781705,
-      "cumulativeWealth": 1.058531584156147,
-      "drawdown": -0.015215843725577272,
+      "netReturn": -0.014819840447568344,
+      "cumulativeWealth": 1.081507867910528,
+      "drawdown": -0.014819840447568011,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5454,9 +5460,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-09",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.021891593759300165,
-      "cumulativeWealth": 1.0353586407344122,
-      "drawdown": -0.03677433841533195,
+      "netReturn": -0.025578982931775296,
+      "cumulativeWealth": 1.053843996616664,
+      "drawdown": -0.040019746933483424,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5464,9 +5470,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-10",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.0046099665302503645,
-      "cumulativeWealth": 1.0305856720538207,
-      "drawdown": -0.041214776476315884,
+      "netReturn": -0.006979273416172993,
+      "cumulativeWealth": 1.0464889312262835,
+      "drawdown": -0.04671971159376187,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5474,9 +5480,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-11",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.036167133217476,
-      "cumulativeWealth": 1.0678590013470133,
-      "drawdown": -0.006538263570187275,
+      "netReturn": 0.03909458360008311,
+      "cumulativeWealth": 1.087400980234671,
+      "drawdown": -0.00945161566435293,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5484,9 +5490,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-12",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.04280913926991481,
-      "cumulativeWealth": 1.1135731260563098,
-      "drawdown": -0.0036419403184986265,
+      "netReturn": 0.04130568428548509,
+      "cumulativeWealth": 1.1323168218159707,
+      "drawdown": -0.0035348830779340368,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5494,9 +5500,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-01",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.009344152638432579,
-      "cumulativeWealth": 1.1031677287923836,
-      "drawdown": -0.01493338905708963,
+      "netReturn": -0.008773414770066768,
+      "cumulativeWealth": 1.1223825366870555,
+      "drawdown": -0.012483500791481084,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5504,8 +5510,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-02",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.022879403776520757,
-      "cumulativeWealth": 1.1284075486926513,
+      "netReturn": 0.026517041788358675,
+      "cumulativeWealth": 1.1521448013149094,
       "drawdown": 0.0,
       "seriesRole": "MONITORING_COMPOSITE"
     },
@@ -5514,8 +5520,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-03",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.027720029398094592,
-      "cumulativeWealth": 1.1596870391154428,
+      "netReturn": 0.030118317825067464,
+      "cumulativeWealth": 1.1868454646214106,
       "drawdown": 0.0,
       "seriesRole": "MONITORING_COMPOSITE"
     },
@@ -5524,9 +5530,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-04",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.03268980906865859,
-      "cumulativeWealth": 1.1217770912273615,
-      "drawdown": -0.034120643472522416,
+      "netReturn": -0.026707692621150025,
+      "cumulativeWealth": 1.155147560763496,
+      "drawdown": -0.030990388774766897,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5534,9 +5540,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-05",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.020566463987060413,
-      "cumulativeWealth": 1.1448480793755984,
-      "drawdown": -0.014255920470654937,
+      "netReturn": 0.02038511699764367,
+      "cumulativeWealth": 1.1786953789392023,
+      "drawdown": -0.01430684359331058,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5544,9 +5550,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-06",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.023441263738578355,
-      "cumulativeWealth": 1.171684765144847,
-      "drawdown": -0.005216814515498935,
+      "netReturn": 0.02161545727454839,
+      "cumulativeWealth": 1.20417341854237,
+      "drawdown": -0.00450547666637946,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5554,9 +5560,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-07",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.009532332101041208,
-      "cumulativeWealth": 1.1828536534439387,
-      "drawdown": -0.02555597164420953,
+      "netReturn": 0.011225756102778872,
+      "cumulativeWealth": 1.2176911756443762,
+      "drawdown": -0.02258292408118312,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5564,9 +5570,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-08",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.017251811670709882,
-      "cumulativeWealth": 1.2032600219071647,
-      "drawdown": -0.008745046783367405,
+      "netReturn": 0.015639621557894667,
+      "cumulativeWealth": 1.2367354048058414,
+      "drawdown": -0.007296490909589393,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5574,9 +5580,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-09",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.026164887007178894,
-      "cumulativeWealth": 1.234743184420621,
-      "drawdown": -0.0050825571639435685,
+      "netReturn": 0.02743461208546627,
+      "cumulativeWealth": 1.2706647608890518,
+      "drawdown": -0.0053336888466206656,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5584,9 +5590,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-10",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.007887263279552692,
-      "cumulativeWealth": 1.2250044398424618,
-      "drawdown": -0.015085426313322103,
+      "netReturn": -0.007650677997305233,
+      "cumulativeWealth": 1.2609433139609671,
+      "drawdown": -0.017941116420242653,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5594,9 +5600,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-11",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.02435240157336871,
-      "cumulativeWealth": 1.2548362398906652,
-      "drawdown": -0.0014989322725005305,
+      "netReturn": 0.021895761029427918,
+      "cumulativeWealth": 1.2885526274351118,
+      "drawdown": -9.12130156255353e-05,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5604,9 +5610,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-12",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.022161386512800862,
-      "cumulativeWealth": 1.2270273289681783,
-      "drawdown": -0.03156610196404275,
+      "netReturn": -0.020418599824947536,
+      "cumulativeWealth": 1.262242186982129,
+      "drawdown": -0.030133573382019718,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5614,9 +5620,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-01",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.01805594297346924,
-      "cumulativeWealth": 1.2491824644469156,
-      "drawdown": -0.014080114727531345,
+      "netReturn": 0.021915731209786182,
+      "cumulativeWealth": 1.2899051474736822,
+      "drawdown": -0.008878241466864112,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5624,9 +5630,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-02",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.001800039111796603,
-      "cumulativeWealth": 1.24693388715314,
-      "drawdown": -0.03292846166138019,
+      "netReturn": -0.0010774275834237734,
+      "cumulativeWealth": 1.2885153680877937,
+      "drawdown": -0.030814252194786507,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5634,9 +5640,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-03",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.014208533044851812,
-      "cumulativeWealth": 1.229216785812779,
-      "drawdown": -0.04666912957060021,
+      "netReturn": -0.007239608570913547,
+      "cumulativeWealth": 1.2791870211852314,
+      "drawdown": -0.0378307776414043,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5644,9 +5650,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-04",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.0030785447153443,
-      "cumulativeWealth": 1.233000984652755,
-      "drawdown": -0.04373425785746554,
+      "netReturn": 0.001446753647325938,
+      "cumulativeWealth": 1.281037689673744,
+      "drawdown": -0.036438755809611534,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5654,9 +5660,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-05",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.01501668120333477,
-      "cumulativeWealth": 1.2515165673626831,
-      "drawdown": -0.029374320062040882,
+      "netReturn": 0.018182980514090286,
+      "cumulativeWealth": 1.3043307730228972,
+      "drawdown": -0.01891834048236496,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5664,8 +5670,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-06",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.036189299269012265,
-      "cumulativeWealth": 1.2968080749590982,
+      "netReturn": 0.03583654897348243,
+      "cumulativeWealth": 1.3510734866479528,
       "drawdown": 0.0,
       "seriesRole": "MONITORING_COMPOSITE"
     },
@@ -5674,9 +5680,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-07",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.0027143213167108993,
-      "cumulativeWealth": 1.3003280287606422,
-      "drawdown": -0.019731884393565324,
+      "netReturn": 0.004552775269022646,
+      "cumulativeWealth": 1.357224620604596,
+      "drawdown": -0.018102078469294347,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5684,9 +5690,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-08",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.02345683340285598,
-      "cumulativeWealth": 1.3308296067003444,
-      "drawdown": -0.005076225682305591,
+      "netReturn": 0.023223826241456802,
+      "cumulativeWealth": 1.3887445693641431,
+      "drawdown": -0.003844742744710916,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5694,8 +5700,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-09",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.0639547719154101,
-      "cumulativeWealth": 1.415942510655139,
+      "netReturn": 0.0655138773843238,
+      "cumulativeWealth": 1.4797266107996117,
       "drawdown": 0.0,
       "seriesRole": "MONITORING_COMPOSITE"
     },
@@ -5704,9 +5710,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-10",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.04026724051009545,
-      "cumulativeWealth": 1.4729586082801571,
-      "drawdown": -0.006629269426537077,
+      "netReturn": 0.03809770302286486,
+      "cumulativeWealth": 1.5361007957728863,
+      "drawdown": -0.010382408022859169,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5714,9 +5720,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-11",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.0019551174294134555,
-      "cumulativeWealth": 1.47583841532801,
-      "drawdown": -0.005869698419308622,
+      "netReturn": 0.0055003736332257525,
+      "cumulativeWealth": 1.5445499240879326,
+      "drawdown": -0.004939141512971701,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5724,9 +5730,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-12",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.017445860416515302,
-      "cumulativeWealth": 1.5015856863191532,
-      "drawdown": -0.012742470205211687,
+      "netReturn": 0.014914156772620979,
+      "cumulativeWealth": 1.5675855837989203,
+      "drawdown": -0.015048576850787532,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5734,9 +5740,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-01",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.07062108460583127,
-      "cumulativeWealth": 1.6076292961156025,
-      "drawdown": -0.033354376036613065,
+      "netReturn": 0.07087577026355096,
+      "cumulativeWealth": 1.6786894195047073,
+      "drawdown": -0.03641612541109085,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5744,8 +5750,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-02",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.05146309417983219,
-      "cumulativeWealth": 1.6903628739878573,
+      "netReturn": 0.04814642777611122,
+      "cumulativeWealth": 1.7595123183994137,
       "drawdown": 0.0,
       "seriesRole": "MONITORING_COMPOSITE"
     },
@@ -5754,9 +5760,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-03",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.06511498369499225,
-      "cumulativeWealth": 1.5802949230095178,
-      "drawdown": -0.06511498369499225,
+      "netReturn": -0.04359829928040715,
+      "cumulativeWealth": 1.682800573754273,
+      "drawdown": -0.04359829928040715,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5764,8 +5770,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-04",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.07913817767715048,
-      "cumulativeWealth": 1.7053565834089444,
+      "netReturn": 0.06819398752019379,
+      "cumulativeWealth": 1.7975574550798477,
       "drawdown": 0.0,
       "seriesRole": "MONITORING_COMPOSITE"
     },
@@ -5774,8 +5780,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-05",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.05615782216135634,
-      "cumulativeWealth": 1.801125695141723,
+      "netReturn": 0.046204705831101256,
+      "cumulativeWealth": 1.8806130685063145,
       "drawdown": 0.0,
       "seriesRole": "MONITORING_COMPOSITE"
     },
@@ -5784,9 +5790,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-06",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.01698942309199669,
-      "cumulativeWealth": 1.7705256086650936,
-      "drawdown": -0.029874105601412904,
+      "netReturn": -0.0256284608849765,
+      "cumulativeWealth": 1.8324158500403245,
+      "drawdown": -0.03667884081010675,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5794,9 +5800,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-07",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.03164070525073104,
-      "cumulativeWealth": 1.71450492974245,
-      "drawdown": -0.06056957308218047,
+      "netReturn": -0.02310906850985961,
+      "cumulativeWealth": 1.7900704266231902,
+      "drawdown": -0.05894029547482327,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5804,9 +5810,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-08",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": 0.04644428232858311,
-      "cumulativeWealth": 1.7941338807531566,
-      "drawdown": -0.016938401106347478,
+      "netReturn": 0.04498371105463295,
+      "cumulativeWealth": 1.8705944374618515,
+      "drawdown": -0.016607937641304304,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5814,9 +5820,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-09",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.004638967785118853,
-      "cumulativeWealth": 1.7858109514781524,
-      "drawdown": -0.02149879219440265,
+      "netReturn": -0.003638177321275804,
+      "cumulativeWealth": 1.8637888832021736,
+      "drawdown": -0.02018569234050016,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5824,9 +5830,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-10",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.02065114116499045,
-      "cumulativeWealth": 1.748931917425191,
-      "drawdown": -0.041705958766909745,
+      "netReturn": -0.017199915259716314,
+      "cumulativeWealth": 1.8317318723490954,
+      "drawdown": -0.03703841540250086,
       "seriesRole": "MONITORING_COMPOSITE"
     },
     {
@@ -5834,9 +5840,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-11",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "netReturn": -0.037921825171457035,
-      "cumulativeWealth": 1.6826092270158113,
-      "drawdown": -0.07804621786140031,
+      "netReturn": -0.04054655780561023,
+      "cumulativeWealth": 1.757461450102514,
+      "drawdown": -0.07608319295696542,
       "seriesRole": "MONITORING_COMPOSITE"
     }
   ],
@@ -5850,13 +5856,13 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "startDate": "2017-05-01",
       "endDate": "2026-11-30",
       "days": 2410,
-      "cagr": 0.11485898077218049,
-      "annVol": 0.10685750476942663,
-      "sharpeRf0": 1.0732766879845126,
-      "maxDrawdown": -0.1342808415785316,
-      "calmar": 0.8553638733713729,
-      "cumulativeReturn": 1.8345491555046531,
-      "terminalWealth": 2.834549155504653,
+      "cagr": 0.11711545495825626,
+      "annVol": 0.10244968834472909,
+      "sharpeRf0": 1.1347131586333832,
+      "maxDrawdown": -0.12440421533121282,
+      "calmar": 0.9414106639911596,
+      "cumulativeReturn": 1.8900049845617506,
+      "terminalWealth": 2.8900049845617506,
       "seriesRole": "ACTIVE_CORE"
     },
     {
@@ -5868,13 +5874,13 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "startDate": "2021-05-03",
       "endDate": "2026-11-30",
       "days": 1402,
-      "cagr": 0.09490348800872583,
-      "annVol": 0.11133377528659753,
-      "sharpeRf0": 0.872214654096775,
-      "maxDrawdown": -0.12453269587165017,
-      "calmar": 0.7620768774373782,
-      "cumulativeReturn": 0.6580557787607848,
-      "terminalWealth": 1.6580557787607848,
+      "cagr": 0.10211376922357829,
+      "annVol": 0.10710729831609489,
+      "sharpeRf0": 0.9637634748787016,
+      "maxDrawdown": -0.1180921065791356,
+      "calmar": 0.864695974875764,
+      "cumulativeReturn": 0.7198749742589599,
+      "terminalWealth": 1.7198749742589599,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -5886,13 +5892,13 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "startDate": "2021-05-03",
       "endDate": "2026-11-30",
       "days": 1402,
-      "cagr": 0.10066484808346088,
-      "annVol": 0.10572220857739484,
-      "sharpeRf0": 0.9624911722335715,
-      "maxDrawdown": -0.10627331137478269,
-      "calmar": 0.9472260418089068,
-      "cumulativeReturn": 0.7073028272135407,
-      "terminalWealth": 1.7073028272135407,
+      "cagr": 0.11064120620709361,
+      "annVol": 0.10107651115876655,
+      "sharpeRf0": 1.0914831490131005,
+      "maxDrawdown": -0.10510086375914074,
+      "calmar": 1.052714528214056,
+      "cumulativeReturn": 0.7954159439295603,
+      "terminalWealth": 1.7954159439295603,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
     {
@@ -5904,13 +5910,13 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "startDate": "2017-05-02",
       "endDate": "2026-11-30",
       "days": 2409,
-      "cagr": 0.09216871744794153,
-      "annVol": 0.11494893139184179,
-      "sharpeRf0": 0.826337606769963,
-      "maxDrawdown": -0.21630710131440756,
-      "calmar": 0.42610120928934314,
-      "cumulativeReturn": 1.3270498330157037,
-      "terminalWealth": 2.3270498330157037,
+      "cagr": 0.09216871617153988,
+      "annVol": 0.11494909295269361,
+      "sharpeRf0": 0.8263365981456321,
+      "maxDrawdown": -0.21630692987860345,
+      "calmar": 0.42610154109841575,
+      "cumulativeReturn": 1.3270498069627465,
+      "terminalWealth": 2.3270498069627465,
       "seriesRole": "REFERENCE"
     },
     {
@@ -5922,13 +5928,13 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "startDate": "2017-05-02",
       "endDate": "2026-11-30",
       "days": 2409,
-      "cagr": 0.02383765384166847,
-      "annVol": 0.002952071530274011,
-      "sharpeRf0": 7.99887687618665,
+      "cagr": 0.023837699018880443,
+      "annVol": 0.0029519178024662927,
+      "sharpeRf0": 7.9993082631501835,
       "maxDrawdown": -0.004474473916886823,
-      "calmar": 5.327476321116617,
-      "cumulativeReturn": 0.2531736489221108,
-      "terminalWealth": 1.2531736489221108,
+      "calmar": 5.327486417769947,
+      "cumulativeReturn": 0.25317417865066294,
+      "terminalWealth": 1.253174178650663,
       "seriesRole": "CASH_COMPARATOR"
     },
     {
@@ -5940,13 +5946,13 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "startDate": "2021-05-03",
       "endDate": "2026-11-30",
       "days": 1402,
-      "cagr": 0.09779326882447714,
-      "annVol": 0.10820095358876812,
-      "sharpeRf0": 0.918695535213705,
-      "maxDrawdown": -0.11157143047061036,
-      "calmar": 0.8765081563621021,
-      "cumulativeReturn": 0.6826092270158113,
-      "terminalWealth": 1.6826092270158113,
+      "cagr": 0.10639431807667132,
+      "annVol": 0.10376390943244701,
+      "sharpeRf0": 1.0288572032239844,
+      "maxDrawdown": -0.10860172245880695,
+      "calmar": 0.9796743151751308,
+      "cumulativeReturn": 0.7574614501025141,
+      "terminalWealth": 1.757461450102514,
       "seriesRole": "MONITORING_COMPOSITE"
     }
   ],
@@ -5955,7 +5961,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2017",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "annualReturn": 0.06629043688817071,
+      "annualReturn": 0.0661038113415795,
       "monthsObserved": 7,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -5963,7 +5969,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2018",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "annualReturn": 0.008113566715958198,
+      "annualReturn": -0.004103234727900085,
       "monthsObserved": 12,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -5971,7 +5977,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2019",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "annualReturn": 0.1499450630949264,
+      "annualReturn": 0.15205497112784605,
       "monthsObserved": 12,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -5979,7 +5985,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2020",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "annualReturn": 0.26428408204119025,
+      "annualReturn": 0.25868429584474817,
       "monthsObserved": 12,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -5987,7 +5993,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2021",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "annualReturn": 0.13891336133495846,
+      "annualReturn": 0.1463237852836614,
       "monthsObserved": 12,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -5995,7 +6001,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2022",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "annualReturn": -0.08089122190427323,
+      "annualReturn": -0.06820769378585056,
       "monthsObserved": 12,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -6003,7 +6009,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2023",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "annualReturn": 0.13607269519453102,
+      "annualReturn": 0.13371626469351283,
       "monthsObserved": 12,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -6011,7 +6017,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2024",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "annualReturn": 0.10087362496476926,
+      "annualReturn": 0.11474294354983683,
       "monthsObserved": 12,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -6019,7 +6025,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2025",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "annualReturn": 0.2237589586385642,
+      "annualReturn": 0.24190555502413402,
       "monthsObserved": 12,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -6027,7 +6033,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2026",
       "seriesId": "PDS_ACTIVE_CORE",
       "displayName": "PDS Core",
-      "annualReturn": 0.10521569602623893,
+      "annualReturn": 0.09714901185234015,
       "monthsObserved": 11,
       "seriesRole": "ACTIVE_CORE"
     },
@@ -6035,7 +6041,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2021",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "annualReturn": 0.06646278651492987,
+      "annualReturn": 0.07187579021109647,
       "monthsObserved": 8,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -6043,7 +6049,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2022",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "annualReturn": -0.08089122190427323,
+      "annualReturn": -0.06820769378585056,
       "monthsObserved": 12,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -6051,7 +6057,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2023",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "annualReturn": 0.13607269519453102,
+      "annualReturn": 0.13371626469351283,
       "monthsObserved": 12,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -6059,7 +6065,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2024",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "annualReturn": 0.10087362496476926,
+      "annualReturn": 0.11474294354983683,
       "monthsObserved": 12,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -6067,7 +6073,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2025",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "annualReturn": 0.2237589586385642,
+      "annualReturn": 0.24190555502413402,
       "monthsObserved": 12,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -6075,7 +6081,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2026",
       "seriesId": "PDS_CORE_COMMON_ADAPTIVE",
       "displayName": "PDS Core · common support",
-      "annualReturn": 0.10521569602623893,
+      "annualReturn": 0.09714901185234015,
       "monthsObserved": 11,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -6083,7 +6089,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2021",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "annualReturn": 0.06646278651492987,
+      "annualReturn": 0.07187579021109647,
       "monthsObserved": 8,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -6091,7 +6097,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2022",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "annualReturn": -0.08089122190427323,
+      "annualReturn": -0.06820769378585056,
       "monthsObserved": 12,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -6099,7 +6105,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2023",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "annualReturn": 0.13607269519453102,
+      "annualReturn": 0.13371626469351283,
       "monthsObserved": 12,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -6107,7 +6113,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2024",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "annualReturn": 0.10289140562143162,
+      "annualReturn": 0.11474294354983683,
       "monthsObserved": 12,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -6115,7 +6121,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2025",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "annualReturn": 0.22375895863856554,
+      "annualReturn": 0.24190555502413402,
       "monthsObserved": 12,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -6123,7 +6129,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2026",
       "seriesId": "PDS_ADAPTIVE",
       "displayName": "PDS Adaptive · USD",
-      "annualReturn": 0.13596037233549318,
+      "annualReturn": 0.14533838693419643,
       "monthsObserved": 11,
       "seriesRole": "VARIANT_COMMON_SUPPORT"
     },
@@ -6131,7 +6137,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2017",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "annualReturn": 0.07651476829451465,
+      "annualReturn": 0.07651426352950552,
       "monthsObserved": 7,
       "seriesRole": "REFERENCE"
     },
@@ -6139,7 +6145,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2018",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "annualReturn": -0.023312788663262807,
+      "annualReturn": -0.023312673426401087,
       "monthsObserved": 12,
       "seriesRole": "REFERENCE"
     },
@@ -6147,7 +6153,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2019",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "annualReturn": 0.21931479817681043,
+      "annualReturn": 0.21931517949407975,
       "monthsObserved": 12,
       "seriesRole": "REFERENCE"
     },
@@ -6155,7 +6161,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2020",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "annualReturn": 0.14655369062255064,
+      "annualReturn": 0.14655355418529958,
       "monthsObserved": 12,
       "seriesRole": "REFERENCE"
     },
@@ -6163,7 +6169,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2021",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "annualReturn": 0.15767556764974078,
+      "annualReturn": 0.1576755527425484,
       "monthsObserved": 12,
       "seriesRole": "REFERENCE"
     },
@@ -6171,7 +6177,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2022",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "annualReturn": -0.1591134832681812,
+      "annualReturn": -0.15911353748088386,
       "monthsObserved": 12,
       "seriesRole": "REFERENCE"
     },
@@ -6179,7 +6185,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2023",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "annualReturn": 0.17524130173286223,
+      "annualReturn": 0.17524095542174578,
       "monthsObserved": 12,
       "seriesRole": "REFERENCE"
     },
@@ -6187,7 +6193,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2024",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "annualReturn": 0.14851553915217552,
+      "annualReturn": 0.14851562870854762,
       "monthsObserved": 12,
       "seriesRole": "REFERENCE"
     },
@@ -6195,7 +6201,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2025",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "annualReturn": 0.1355926829243883,
+      "annualReturn": 0.13559272499614772,
       "monthsObserved": 12,
       "seriesRole": "REFERENCE"
     },
@@ -6203,7 +6209,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2026",
       "seriesId": "SPY_AGG_60_40",
       "displayName": "60/40",
-      "annualReturn": 0.049721523010171076,
+      "annualReturn": 0.049721458232604876,
       "monthsObserved": 11,
       "seriesRole": "REFERENCE"
     },
@@ -6211,7 +6217,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2017",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "annualReturn": 0.0052189677662519696,
+      "annualReturn": 0.005219180525276146,
       "monthsObserved": 7,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -6219,7 +6225,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2018",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "annualReturn": 0.015595043362068184,
+      "annualReturn": 0.015595674632015388,
       "monthsObserved": 12,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -6227,7 +6233,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2019",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "annualReturn": 0.02031958393556499,
+      "annualReturn": 0.02031906920818294,
       "monthsObserved": 12,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -6235,7 +6241,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2020",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "annualReturn": 0.003985668020888511,
+      "annualReturn": 0.003986275403815798,
       "monthsObserved": 12,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -6243,7 +6249,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2021",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "annualReturn": -0.0009834419765711866,
+      "annualReturn": -0.0009837433620668579,
       "monthsObserved": 12,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -6251,7 +6257,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2022",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "annualReturn": 0.014045799714493823,
+      "annualReturn": 0.014046003727804734,
       "monthsObserved": 12,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -6259,7 +6265,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2023",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "annualReturn": 0.04462692294278403,
+      "annualReturn": 0.04462692275873814,
       "monthsObserved": 12,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -6267,7 +6273,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2024",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "annualReturn": 0.05193031908256529,
+      "annualReturn": 0.051930030595287,
       "monthsObserved": 12,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -6275,7 +6281,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2025",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "annualReturn": 0.04147089600488041,
+      "annualReturn": 0.0414712628970082,
       "monthsObserved": 12,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -6283,7 +6289,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2026",
       "seriesId": "BIL_CASH",
       "displayName": "BIL Cash",
-      "annualReturn": 0.03334609725208626,
+      "annualReturn": 0.033345918934690744,
       "monthsObserved": 11,
       "seriesRole": "CASH_COMPARATOR"
     },
@@ -6291,7 +6297,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2021",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "annualReturn": 0.06646278651492987,
+      "annualReturn": 0.07187579021109647,
       "monthsObserved": 8,
       "seriesRole": "MONITORING_COMPOSITE"
     },
@@ -6299,7 +6305,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2022",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "annualReturn": -0.08089122190427323,
+      "annualReturn": -0.06820769378585056,
       "monthsObserved": 12,
       "seriesRole": "MONITORING_COMPOSITE"
     },
@@ -6307,7 +6313,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2023",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "annualReturn": 0.13607269519453102,
+      "annualReturn": 0.13371626469351283,
       "monthsObserved": 12,
       "seriesRole": "MONITORING_COMPOSITE"
     },
@@ -6315,7 +6321,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2024",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "annualReturn": 0.10188302883499345,
+      "annualReturn": 0.11474294354983683,
       "monthsObserved": 12,
       "seriesRole": "MONITORING_COMPOSITE"
     },
@@ -6323,7 +6329,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2025",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "annualReturn": 0.22375895863856599,
+      "annualReturn": 0.24190555502413402,
       "monthsObserved": 12,
       "seriesRole": "MONITORING_COMPOSITE"
     },
@@ -6331,7 +6337,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2026",
       "seriesId": "PDS_BLEND_USD",
       "displayName": "50:50 monitoring · USD",
-      "annualReturn": 0.12055491894065762,
+      "annualReturn": 0.1211263156959137,
       "monthsObserved": 11,
       "seriesRole": "MONITORING_COMPOSITE"
     }
@@ -6342,9 +6348,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-06",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.005085686659922706,
-      "cumulativeWealth": 1.0191047272023155,
-      "drawdown": -0.01767424622211078,
+      "netReturn": -0.005098612334619723,
+      "cumulativeWealth": 1.0153483694604952,
+      "drawdown": -0.017175156214846332,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6352,9 +6358,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-07",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.01765975226133354,
-      "cumulativeWealth": 1.0371018642130618,
-      "drawdown": -0.004727145521766674,
+      "netReturn": 0.015809301618869176,
+      "cumulativeWealth": 1.031400318081523,
+      "drawdown": -0.004173902671086416,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6362,8 +6368,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-08",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.009940907040460134,
-      "cumulativeWealth": 1.047411597436692,
+      "netReturn": 0.010424393781769847,
+      "cumulativeWealth": 1.0421520411438472,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -6372,9 +6378,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-09",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.001849265927952981,
-      "cumulativeWealth": 1.0493485400163742,
-      "drawdown": -0.0070579511050328225,
+      "netReturn": -0.0008977530631804065,
+      "cumulativeWealth": 1.0412164459566104,
+      "drawdown": -0.007595353716762898,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6382,8 +6388,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-10",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.01768458966565367,
-      "cumulativeWealth": 1.0679058383628157,
+      "netReturn": 0.019027582136706078,
+      "cumulativeWealth": 1.061028277404139,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -6392,9 +6398,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-11",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.010326358942473357,
-      "cumulativeWealth": 1.0789334173665124,
-      "drawdown": -0.008868195028895354,
+      "netReturn": 0.01244769995716144,
+      "cumulativeWealth": 1.0742356390473298,
+      "drawdown": -0.007300530745240286,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6402,9 +6408,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-12",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.01231111861256351,
-      "cumulativeWealth": 1.0922162946427703,
-      "drawdown": -0.0016272905201631938,
+      "netReturn": 0.012826319692215371,
+      "cumulativeWealth": 1.088014128778522,
+      "drawdown": -0.0009657853839357688,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6412,9 +6418,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-01",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.05249156994934623,
-      "cumulativeWealth": 1.149548442672827,
-      "drawdown": -0.013306357312855899,
+      "netReturn": 0.04678515095822555,
+      "cumulativeWealth": 1.1389170340381074,
+      "drawdown": -0.012398305498930506,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6422,9 +6428,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-02",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.03664016923693214,
-      "cumulativeWealth": 1.1074287931872429,
-      "drawdown": -0.04945897936591792,
+      "netReturn": -0.03571772642125992,
+      "cumulativeWealth": 1.0982375069998218,
+      "drawdown": -0.047673192636292216,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6432,9 +6438,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-03",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.006404804340710668,
-      "cumulativeWealth": 1.100335928445609,
-      "drawdown": -0.05554700862089901,
+      "netReturn": -0.005190323062005842,
+      "cumulativeWealth": 1.092537299539681,
+      "drawdown": -0.05261607642711841,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6442,9 +6448,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-04",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.008964843646068754,
-      "cumulativeWealth": 1.1102002680022758,
-      "drawdown": -0.04708013522212329,
+      "netReturn": 0.008847077369509071,
+      "cumulativeWealth": 1.1022030615577827,
+      "drawdown": -0.04423449755664022,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6452,9 +6458,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-05",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.009376900889233486,
-      "cumulativeWealth": 1.1206105058825335,
-      "drawdown": -0.038144700094719486,
+      "netReturn": 0.010185413156966305,
+      "cumulativeWealth": 1.1134294551226216,
+      "drawdown": -0.0344996310330794,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6462,9 +6468,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-06",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.0032032337884447815,
-      "cumulativeWealth": 1.1170209284464043,
-      "drawdown": -0.04122574749097074,
+      "netReturn": -0.00351274073983876,
+      "cumulativeWealth": 1.1095182661146763,
+      "drawdown": -0.03789118351347853,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6472,9 +6478,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-07",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.009371369458186507,
-      "cumulativeWealth": 1.1274889442594023,
-      "drawdown": -0.0322407197437119,
+      "netReturn": 0.007785515120164899,
+      "cumulativeWealth": 1.1181564373516113,
+      "drawdown": -0.0304006707754787,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6482,9 +6488,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-08",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.023336899032088132,
-      "cumulativeWealth": 1.153801039911379,
-      "drawdown": -0.009656219133005184,
+      "netReturn": 0.02212292820036388,
+      "cumulativeWealth": 1.142893331931915,
+      "drawdown": -0.008950294431924188,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6492,9 +6498,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-09",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.0033490050359678003,
-      "cumulativeWealth": 1.1499369544182108,
-      "drawdown": -0.012972885442468218,
+      "netReturn": -0.0004657975524977598,
+      "cumulativeWealth": 1.1423609750151356,
+      "drawdown": -0.00941192295918103,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6502,9 +6508,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-10",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.032839816622483586,
-      "cumulativeWealth": 1.1121732357076997,
-      "drawdown": -0.04538667488595649,
+      "netReturn": -0.03472967952427275,
+      "cumulativeWealth": 1.1026871444518245,
+      "drawdown": -0.04381472941537401,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6512,9 +6518,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-11",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.004229242814950629,
-      "cumulativeWealth": 1.1168768863737966,
-      "drawdown": -0.04134938333966198,
+      "netReturn": 0.0049514612475682895,
+      "cumulativeWealth": 1.1081470571157699,
+      "drawdown": -0.0390802151025782,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6522,9 +6528,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-12",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.014145535778326557,
-      "cumulativeWealth": 1.10107806441761,
-      "drawdown": -0.05491000993654582,
+      "netReturn": -0.022196788356698582,
+      "cumulativeWealth": 1.083549751420873,
+      "drawdown": -0.06040954819571043,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6532,9 +6538,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-01",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.02126386176593953,
-      "cumulativeWealth": 1.1244912361728938,
-      "drawdown": -0.03481374703146367,
+      "netReturn": 0.02347320029320943,
+      "cumulativeWealth": 1.1089841317636324,
+      "drawdown": -0.038354353326921276,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6542,9 +6548,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-02",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.00322380487033036,
-      "cumulativeWealth": 1.1281163764967115,
-      "drawdown": -0.03170217488836813,
+      "netReturn": 0.003555833857113999,
+      "cumulativeWealth": 1.11292749508636,
+      "drawdown": -0.03493490117793463,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6552,9 +6558,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-03",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.01717119689763691,
-      "cumulativeWealth": 1.147487484920985,
-      "drawdown": -0.015075342277822812,
+      "netReturn": 0.015283422763082255,
+      "cumulativeWealth": 1.1299368364984226,
+      "drawdown": -0.02018540327874152,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6562,9 +6568,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-04",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.01690282412493138,
-      "cumulativeWealth": 1.1668832640641642,
-      "drawdown": -0.0014419995114536288,
+      "netReturn": 0.014503154407529806,
+      "cumulativeWealth": 1.1463244849089154,
+      "drawdown": -0.005975000891741189,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6572,9 +6578,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-05",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.03439278009928415,
-      "cumulativeWealth": 1.1267509045616704,
-      "drawdown": -0.03811010622100919,
+      "netReturn": -0.027427061505535866,
+      "cumulativeWealth": 1.1148841727560168,
+      "drawdown": -0.03323818568032366,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6582,9 +6588,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-06",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.03721079586568532,
-      "cumulativeWealth": 1.168678202462791,
-      "drawdown": -0.0023174177383333827,
+      "netReturn": 0.03628261185091186,
+      "cumulativeWealth": 1.1553350824548492,
+      "drawdown": -0.0016862615151986837,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6592,9 +6598,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-07",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.005377272323984883,
-      "cumulativeWealth": 1.174962503416539,
-      "drawdown": -0.010129827491325738,
+      "netReturn": 0.006031823738293474,
+      "cumulativeWealth": 1.1623038600308835,
+      "drawdown": -0.009398003781398323,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6602,9 +6608,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-08",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.031481068419062286,
-      "cumulativeWealth": 1.2119515783764279,
-      "drawdown": -0.0006735300855729154,
+      "netReturn": 0.03539862712647679,
+      "cumulativeWealth": 1.2034478209797816,
+      "drawdown": -0.0005810161669482783,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6612,9 +6618,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-09",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.006248615280400993,
-      "cumulativeWealth": 1.204378559224679,
-      "drawdown": -0.01328122522042463,
+      "netReturn": -0.007612348041128758,
+      "cumulativeWealth": 1.1942867573171458,
+      "drawdown": -0.01452182207771402,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6622,8 +6628,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-10",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.016448207646557522,
-      "cumulativeWealth": 1.2241884278518682,
+      "netReturn": 0.01502612260392655,
+      "cumulativeWealth": 1.212232256556839,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -6632,9 +6638,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-11",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.008703012282796463,
-      "cumulativeWealth": 1.2348425547759208,
-      "drawdown": -0.0023153647532500043,
+      "netReturn": 0.0068980127491391485,
+      "cumulativeWealth": 1.2205942501174858,
+      "drawdown": -0.0019046256970767228,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6642,9 +6648,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-12",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.025377105252833765,
-      "cumulativeWealth": 1.266179284259148,
-      "drawdown": -0.0025813741219928854,
+      "netReturn": 0.022705847965945436,
+      "cumulativeWealth": 1.2483088775887603,
+      "drawdown": -0.00305022964370516,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6652,9 +6658,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-01",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.0031968843849721207,
-      "cumulativeWealth": 1.2702271130415714,
-      "drawdown": -0.024727679048307527,
+      "netReturn": 0.005108585848594194,
+      "cumulativeWealth": 1.2546859706554847,
+      "drawdown": -0.020597097218213234,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6662,9 +6668,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-02",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.010304397416833644,
-      "cumulativeWealth": 1.257138188059154,
-      "drawdown": -0.04164816574953378,
+      "netReturn": -0.007699436025886852,
+      "cumulativeWealth": 1.2450255962918446,
+      "drawdown": -0.037010482422194735,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6672,9 +6678,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-03",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.022683789589716397,
-      "cumulativeWealth": 1.2286215299160226,
-      "drawdown": -0.06338721711059025,
+      "netReturn": -0.01828195845311542,
+      "cumulativeWealth": 1.2222640900673716,
+      "drawdown": -0.054615816773338044,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6682,9 +6688,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-04",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.06405839465658048,
-      "cumulativeWealth": 1.3073250527629539,
-      "drawdown": -0.009332905433699246,
+      "netReturn": 0.06475150546017305,
+      "cumulativeWealth": 1.301407529969142,
+      "drawdown": -0.009718129835652567,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6692,8 +6698,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-05",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.019779543169183844,
-      "cumulativeWealth": 1.3331833450802344,
+      "netReturn": 0.017146793768910706,
+      "cumulativeWealth": 1.3237224964948298,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -6702,8 +6708,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-06",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.02406229051952624,
-      "cumulativeWealth": 1.365262790045349,
+      "netReturn": 0.022703728099569442,
+      "cumulativeWealth": 1.3537759321345315,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -6712,8 +6718,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-07",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.058500662373914825,
-      "cumulativeWealth": 1.4451315675774605,
+      "netReturn": 0.058202562362550614,
+      "cumulativeWealth": 1.432569160249511,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -6722,9 +6728,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-08",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.039133654846224664,
-      "cumulativeWealth": 1.5016848475504203,
-      "drawdown": -0.0006750231724651501,
+      "netReturn": 0.03413623088388951,
+      "cumulativeWealth": 1.481471671860928,
+      "drawdown": -0.00034001688848406264,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6732,9 +6738,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-09",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.03225833377376486,
-      "cumulativeWealth": 1.453242996515134,
-      "drawdown": -0.04585248859665114,
+      "netReturn": -0.031794166481272534,
+      "cumulativeWealth": 1.4343695148884923,
+      "drawdown": -0.04326214857665189,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6742,9 +6748,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-10",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.01750921315604237,
-      "cumulativeWealth": 1.4277978551216242,
-      "drawdown": -0.06255886075612005,
+      "netReturn": -0.01829514651787234,
+      "cumulativeWealth": 1.4081275144528373,
+      "drawdown": -0.060765807747636735,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6752,9 +6758,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-11",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.06675677684320802,
-      "cumulativeWealth": 1.52311303791319,
-      "drawdown": -0.007267045798720506,
+      "netReturn": 0.06233488943612753,
+      "cumulativeWealth": 1.4959029873782246,
+      "drawdown": -0.006925661032933461,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6762,8 +6768,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-12",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.05101215356439326,
-      "cumulativeWealth": 1.6008103140991472,
+      "netReturn": 0.05035339446600373,
+      "cumulativeWealth": 1.5712267805845541,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -6772,9 +6778,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-01",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.0011453219802850523,
-      "cumulativeWealth": 1.6026437573381516,
-      "drawdown": -0.03652185482327208,
+      "netReturn": -0.0016455875015723986,
+      "cumulativeWealth": 1.5686411894322885,
+      "drawdown": -0.0323963254975822,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6782,9 +6788,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-02",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.014251805267088802,
-      "cumulativeWealth": 1.6254843240802501,
-      "drawdown": -0.03711303090510054,
+      "netReturn": 0.014568161287984438,
+      "cumulativeWealth": 1.591493407282913,
+      "drawdown": -0.03410332646925884,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6792,9 +6798,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-03",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.011762477975635344,
-      "cumulativeWealth": 1.6446040476419845,
-      "drawdown": -0.025787094138095545,
+      "netReturn": 0.01199295848688453,
+      "cumulativeWealth": 1.610580121648608,
+      "drawdown": -0.0225193677609844,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6802,9 +6808,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-04",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.03949762486056185,
-      "cumulativeWealth": 1.709562001359908,
-      "drawdown": -0.008081247755816645,
+      "netReturn": 0.043324438016739464,
+      "cumulativeWealth": 1.6803576002999663,
+      "drawdown": -0.007885938205807741,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6812,8 +6818,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-05",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.017241755069333342,
-      "cumulativeWealth": 1.7390378506631947,
+      "netReturn": 0.017984466710814218,
+      "cumulativeWealth": 1.710577935624824,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -6822,9 +6828,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-06",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.009566033924862216,
-      "cumulativeWealth": 1.7556735457392578,
-      "drawdown": -0.007276435879668086,
+      "netReturn": 0.008187435875056215,
+      "cumulativeWealth": 1.724583182782038,
+      "drawdown": -0.008036259471708496,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6832,9 +6838,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-07",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.011237028467576016,
-      "cumulativeWealth": 1.7754020993525002,
-      "drawdown": -0.0055996738906228805,
+      "netReturn": 0.012873742997214555,
+      "cumulativeWealth": 1.7467850234544924,
+      "drawdown": -0.005500168666591421,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6842,9 +6848,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-08",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.012384409863474,
-      "cumulativeWealth": 1.7973894066233542,
-      "drawdown": -0.00030717425941118037,
+      "netReturn": 0.010470871256698988,
+      "cumulativeWealth": 1.7650753845482139,
+      "drawdown": -0.0007445519280094848,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6852,9 +6858,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-09",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.03917036533622842,
-      "cumulativeWealth": 1.7269850069144503,
-      "drawdown": -0.04527188104212165,
+      "netReturn": -0.03213942043010087,
+      "cumulativeWealth": 1.7083468846733973,
+      "drawdown": -0.0373564648877478,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6862,9 +6868,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-10",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.045447220572890634,
-      "cumulativeWealth": 1.805471675449765,
-      "drawdown": -0.0019139638790766078,
+      "netReturn": 0.043340964958960004,
+      "cumulativeWealth": 1.7823882871397756,
+      "drawdown": -0.0015174013690202326,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6872,9 +6878,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-11",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.01651280757029372,
-      "cumulativeWealth": 1.775658269099448,
-      "drawdown": -0.03370047968960277,
+      "netReturn": -0.015705182507362858,
+      "cumulativeWealth": 1.7543955537912594,
+      "drawdown": -0.03223595136659918,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6882,9 +6888,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-12",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.026765277653893582,
-      "cumulativeWealth": 1.823184255690328,
-      "drawdown": -0.007837204731670266,
+      "netReturn": 0.026641128203092057,
+      "cumulativeWealth": 1.8011346306587468,
+      "drawdown": -0.006453625276613528,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6892,9 +6898,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-01",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.03682379723098028,
-      "cumulativeWealth": 1.7560476883440717,
-      "drawdown": -0.04437240632475381,
+      "netReturn": -0.02770085320709359,
+      "cumulativeWealth": 1.7512416646486562,
+      "drawdown": -0.03397570755726598,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6902,9 +6908,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-02",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.0027244229702905187,
-      "cumulativeWealth": 1.7608319050031211,
-      "drawdown": -0.041768872557501835,
+      "netReturn": 0.004102797942761471,
+      "cumulativeWealth": 1.7584266553476546,
+      "drawdown": -0.030012305077574464,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6912,9 +6918,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-03",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.019049061467092843,
-      "cumulativeWealth": 1.7943741001947446,
-      "drawdown": -0.023515468911167625,
+      "netReturn": 0.02219041337785388,
+      "cumulativeWealth": 1.7974468697244557,
+      "drawdown": -0.00848787715581445,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6922,9 +6928,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-04",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.02312735159711099,
-      "cumulativeWealth": 1.7528749794827907,
-      "drawdown": -0.04609896999079932,
+      "netReturn": -0.02018564564622094,
+      "cumulativeWealth": 1.7611642441442883,
+      "drawdown": -0.02850218952147976,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6932,9 +6938,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-05",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.0016085004308088457,
-      "cumulativeWealth": 1.750055479323139,
-      "drawdown": -0.04763332020851785,
+      "netReturn": -0.0010242817194950904,
+      "cumulativeWealth": 1.7593603158039823,
+      "drawdown": -0.029497276969282726,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6942,9 +6948,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-06",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.025371890394086494,
-      "cumulativeWealth": 1.7056532635181827,
-      "drawdown": -0.07179666322316691,
+      "netReturn": -0.03087643917510463,
+      "cumulativeWealth": 1.7050375340259674,
+      "drawdown": -0.05946294526621432,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6952,9 +6958,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-07",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.017783009506696645,
-      "cumulativeWealth": 1.7359849117184551,
-      "drawdown": -0.05529041446111671,
+      "netReturn": 0.02087087045441005,
+      "cumulativeWealth": 1.74062315151853,
+      "drawdown": -0.03983311823929314,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6962,9 +6968,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-08",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.01787777081524211,
-      "cumulativeWealth": 1.7049493713280348,
-      "drawdown": -0.07217971591834293,
+      "netReturn": -0.018521095930761122,
+      "cumulativeWealth": 1.7083849031499518,
+      "drawdown": -0.05761646116592278,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6972,9 +6978,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-09",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.03218633945931748,
-      "cumulativeWealth": 1.6500732921015207,
-      "drawdown": -0.10204285453903561,
+      "netReturn": -0.03686450238866712,
+      "cumulativeWealth": 1.645406143807017,
+      "drawdown": -0.09235696138431249,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6982,9 +6988,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-10",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.012804120568215227,
-      "cumulativeWealth": 1.6712010294799806,
-      "drawdown": -0.09054530298346286,
+      "netReturn": 0.019409154302028497,
+      "cumulativeWealth": 1.677342085541674,
+      "drawdown": -0.07474037759665808,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -6992,9 +6998,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-11",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.02241329215548582,
-      "cumulativeWealth": 1.7086581464042645,
-      "drawdown": -0.07016142915705215,
+      "netReturn": 0.02146956409588907,
+      "cumulativeWealth": 1.7133538889579432,
+      "drawdown": -0.05487545682813155,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7002,9 +7008,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-12",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.019286182541958685,
-      "cumulativeWealth": 1.675704653490907,
-      "drawdown": -0.08809446556888334,
+      "netReturn": -0.020468916480290367,
+      "cumulativeWealth": 1.6782833913036819,
+      "drawdown": -0.0742211321657893,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7012,9 +7018,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-01",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.04194810901075652,
-      "cumulativeWealth": 1.7459972949653753,
-      "drawdown": -0.049841752803054806,
+      "netReturn": 0.04523628545314162,
+      "cumulativeWealth": 1.7542026978639624,
+      "drawdown": -0.03234233503395434,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7022,9 +7028,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-02",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.026768957335053578,
-      "cumulativeWealth": 1.699258767869328,
-      "drawdown": -0.07527649838381922,
+      "netReturn": -0.03028718136619679,
+      "cumulativeWealth": 1.7010728426006847,
+      "drawdown": -0.06164995823317154,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7032,9 +7038,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-03",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.025215077486105963,
-      "cumulativeWealth": 1.7421057093700985,
-      "drawdown": -0.051959523637343796,
+      "netReturn": 0.027217474121155938,
+      "cumulativeWealth": 1.747371748672369,
+      "drawdown": -0.036110440254797926,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7042,9 +7048,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-04",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.0081007379400575,
-      "cumulativeWealth": 1.7562180511855832,
-      "drawdown": -0.04427969618176286,
+      "netReturn": 0.007938284039948673,
+      "cumulativeWealth": 1.7612428819367123,
+      "drawdown": -0.028458811146399254,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7052,9 +7058,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-05",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.004313563678173482,
-      "cumulativeWealth": 1.763793609582131,
-      "drawdown": -0.040157135792718957,
+      "netReturn": 0.0038925860770693266,
+      "cumulativeWealth": 1.7680986714572764,
+      "drawdown": -0.024677003441368472,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7062,9 +7068,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-06",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.021122639407784582,
-      "cumulativeWealth": 1.8010495859870892,
-      "drawdown": -0.019882721083933408,
+      "netReturn": 0.020713068505350485,
+      "cumulativeWealth": 1.8047214203633903,
+      "drawdown": -0.004680928114070282,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7072,9 +7078,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-07",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.019447787671447836,
-      "cumulativeWealth": 1.836076015921116,
-      "drawdown": -0.0008216083504560823,
+      "netReturn": 0.022128664610366222,
+      "cumulativeWealth": 1.844657495389754,
+      "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7082,9 +7088,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-08",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.014406071523781705,
-      "cumulativeWealth": 1.8096253735126566,
-      "drawdown": -0.015215843725576383,
+      "netReturn": -0.014819840447568344,
+      "cumulativeWealth": 1.8173199656276673,
+      "drawdown": -0.014819840447568122,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7092,9 +7098,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-09",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.021891593759300165,
-      "cumulativeWealth": 1.770009789979196,
-      "drawdown": -0.036774338415331065,
+      "netReturn": -0.025578982931775296,
+      "cumulativeWealth": 1.7708347692453026,
+      "drawdown": -0.040019746933483535,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7102,9 +7108,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-10",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.0046099665302503645,
-      "cumulativeWealth": 1.761850104089177,
-      "drawdown": -0.04121477647631433,
+      "netReturn": -0.006979273416172993,
+      "cumulativeWealth": 1.7584756292158743,
+      "drawdown": -0.04671971159376154,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7112,9 +7118,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-11",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.036167133217476,
-      "cumulativeWealth": 1.8255711715129948,
-      "drawdown": -0.0065382635701853875,
+      "netReturn": 0.03909458360008311,
+      "cumulativeWealth": 1.827222501710962,
+      "drawdown": -0.009451615664353041,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7122,9 +7128,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-12",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.04280913926991481,
-      "cumulativeWealth": 1.9037223020414373,
-      "drawdown": -0.0036419403184986265,
+      "netReturn": 0.04130568428548509,
+      "cumulativeWealth": 1.902697177485968,
+      "drawdown": -0.0035348830779340368,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7132,9 +7138,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-01",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.009344152638432579,
-      "cumulativeWealth": 1.8859336302699752,
-      "drawdown": -0.014933389057089519,
+      "netReturn": -0.008773414770066768,
+      "cumulativeWealth": 1.8860040259660487,
+      "drawdown": -0.012483500791481195,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7142,8 +7148,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-02",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.022879403776520757,
-      "cumulativeWealth": 1.9290826672926413,
+      "netReturn": 0.026517041788358675,
+      "cumulativeWealth": 1.9360152735356027,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -7152,8 +7158,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-03",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.027720029398094592,
-      "cumulativeWealth": 1.9825568955413482,
+      "netReturn": 0.030118317825067464,
+      "cumulativeWealth": 1.9943247968581317,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -7162,9 +7168,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-04",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.03268980906865859,
-      "cumulativeWealth": 1.9177474891583495,
-      "drawdown": -0.03412064347252275,
+      "netReturn": -0.026707692621150025,
+      "cumulativeWealth": 1.9410609831969063,
+      "drawdown": -0.03099038877476723,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7172,9 +7178,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-05",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.020566463987060413,
-      "cumulativeWealth": 1.9571887738304,
-      "drawdown": -0.014255920470655381,
+      "netReturn": 0.02038511699764367,
+      "cumulativeWealth": 1.9806297384389366,
+      "drawdown": -0.01430684359331047,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7182,9 +7188,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-06",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.023441263738578355,
-      "cumulativeWealth": 2.003067752063943,
-      "drawdown": -0.005216814515499157,
+      "netReturn": 0.02161545727454839,
+      "cumulativeWealth": 2.023441955926863,
+      "drawdown": -0.004505476666379238,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7192,9 +7198,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-07",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.009532332101041208,
-      "cumulativeWealth": 2.022161659097503,
-      "drawdown": -0.025555971644209863,
+      "netReturn": 0.011225756102778872,
+      "cumulativeWealth": 2.046156621812228,
+      "drawdown": -0.022582924081183342,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7202,9 +7208,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-08",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.017251811670709882,
-      "cumulativeWealth": 2.0570476112079836,
-      "drawdown": -0.008745046783367738,
+      "netReturn": 0.015639621557894667,
+      "cumulativeWealth": 2.0781577370255504,
+      "drawdown": -0.007296490909589393,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7212,9 +7218,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-09",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.026164887007178894,
-      "cumulativeWealth": 2.1108700295236282,
-      "drawdown": -0.0050825571639435685,
+      "netReturn": 0.02743461208546627,
+      "cumulativeWealth": 2.1351711883932576,
+      "drawdown": -0.0053336888466206656,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7222,9 +7228,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-10",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.009156946541365785,
-      "cumulativeWealth": 2.091540905507509,
-      "drawdown": -0.019516262563997855,
+      "netReturn": -0.007650677997305233,
+      "cumulativeWealth": 2.118835681161738,
+      "drawdown": -0.017941116420242542,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7232,9 +7238,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-11",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.024725441575388363,
-      "cumulativeWealth": 2.14325517796917,
-      "drawdown": -0.0014989322725005305,
+      "netReturn": 0.021895761029427918,
+      "cumulativeWealth": 2.1652292008970813,
+      "drawdown": -9.121301562564632e-05,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7242,9 +7248,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-12",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.022161386512800307,
-      "cumulativeWealth": 2.0957576715746336,
-      "drawdown": -0.031566101964042526,
+      "netReturn": -0.020418599824947536,
+      "cumulativeWealth": 2.121018252314673,
+      "drawdown": -0.030133573382019385,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7252,9 +7258,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-01",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.01805594297346924,
-      "cumulativeWealth": 2.133598552578796,
-      "drawdown": -0.014080114727530568,
+      "netReturn": 0.021915731209786182,
+      "cumulativeWealth": 2.1675019182234516,
+      "drawdown": -0.008878241466864,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7262,9 +7268,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-02",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.001800039111796492,
-      "cumulativeWealth": 2.129757991735281,
-      "drawdown": -0.03292846166137997,
+      "netReturn": -0.0010774275834237734,
+      "cumulativeWealth": 2.1651665918696335,
+      "drawdown": -0.030814252194786618,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7272,9 +7278,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-03",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.014208533044851812,
-      "cumulativeWealth": 2.099497254932173,
-      "drawdown": -0.04666912957059999,
+      "netReturn": -0.007239608570913547,
+      "cumulativeWealth": 2.149491633253678,
+      "drawdown": -0.03783077764140452,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7282,9 +7288,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-04",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.0030785447153443,
-      "cumulativeWealth": 2.1059606511112245,
-      "drawdown": -0.043734257857464875,
+      "netReturn": 0.001446753647325938,
+      "cumulativeWealth": 2.1526014181139845,
+      "drawdown": -0.03643875580961253,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7292,9 +7298,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-05",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.015016681203334326,
-      "cumulativeWealth": 2.1375851908357295,
-      "drawdown": -0.029374320062039994,
+      "netReturn": 0.018182980514090286,
+      "cumulativeWealth": 2.191742127754153,
+      "drawdown": -0.018918340482366625,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7302,8 +7308,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-06",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.03618929926901249,
-      "cumulativeWealth": 2.2149429010198927,
+      "netReturn": 0.03583654897348243,
+      "cumulativeWealth": 2.270286601852661,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -7312,9 +7318,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-07",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.0027143213167113434,
-      "cumulativeWealth": 2.220954967751428,
-      "drawdown": -0.019731884393565435,
+      "netReturn": 0.004552775269022646,
+      "cumulativeWealth": 2.28062270654717,
+      "drawdown": -0.01810207846929457,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7322,9 +7328,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-08",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.02345683340285598,
-      "cumulativeWealth": 2.273051538425219,
-      "drawdown": -0.00507622568230548,
+      "netReturn": 0.023223826241456802,
+      "cumulativeWealth": 2.333587492006342,
+      "drawdown": -0.003844742744710916,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7332,8 +7338,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-09",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.06395477191540988,
-      "cumulativeWealth": 2.418424031117175,
+      "netReturn": 0.0655138773843238,
+      "cumulativeWealth": 2.486469856823238,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -7342,9 +7348,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-10",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.040267240510095004,
-      "cumulativeWealth": 2.515807293233564,
-      "drawdown": -0.006629269426536855,
+      "netReturn": 0.03809770302286486,
+      "cumulativeWealth": 2.581198647003796,
+      "drawdown": -0.010382408022859169,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7352,9 +7358,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-11",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.0019551174294130114,
-      "cumulativeWealth": 2.5207259919216085,
-      "drawdown": -0.005869698419309066,
+      "netReturn": 0.0055003736332257525,
+      "cumulativeWealth": 2.595396203983894,
+      "drawdown": -0.004939141512971701,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7362,9 +7368,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-12",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.01744586041651508,
-      "cumulativeWealth": 2.564702225724955,
-      "drawdown": -0.012742470205211465,
+      "netReturn": 0.014914156772620979,
+      "cumulativeWealth": 2.6341043498571746,
+      "drawdown": -0.01504857685078742,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7372,9 +7378,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-01",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.07062108460583105,
-      "cumulativeWealth": 2.74582427859664,
-      "drawdown": -0.033354376036613065,
+      "netReturn": 0.07087577026355096,
+      "cumulativeWealth": 2.8207985246078717,
+      "drawdown": -0.03641612541109074,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7382,8 +7388,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-02",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.05146309417983197,
-      "cumulativeWealth": 2.8871328920473287,
+      "netReturn": 0.04814642777611122,
+      "cumulativeWealth": 2.9566098970438666,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -7392,9 +7398,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-03",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.06511498369499225,
-      "cumulativeWealth": 2.6991372808563905,
-      "drawdown": -0.06511498369499247,
+      "netReturn": -0.05654409343787192,
+      "cumulativeWealth": 2.78943107076608,
+      "drawdown": -0.05654409343787237,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7402,8 +7408,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-04",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.0791381776771507,
-      "cumulativeWealth": 2.9127420865638256,
+      "netReturn": 0.07032170946275995,
+      "cumulativeWealth": 2.9855886320908875,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -7412,8 +7418,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-05",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.05615782216135612,
-      "cumulativeWealth": 3.076315338662976,
+      "netReturn": 0.046204705831101256,
+      "cumulativeWealth": 3.1235368765693265,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -7422,9 +7428,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-06",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.023347923491326195,
-      "cumulativeWealth": 3.0044897635006795,
-      "drawdown": -0.037028793602170484,
+      "netReturn": -0.03143025894000506,
+      "cumulativeWealth": 3.025363303730099,
+      "drawdown": -0.043107281932485475,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7432,9 +7438,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-07",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.040497843928804844,
-      "cumulativeWealth": 2.882814405972737,
-      "drawdown": -0.07602705122680276,
+      "netReturn": -0.028289740117753426,
+      "cumulativeWealth": 2.9397765621057865,
+      "drawdown": -0.07017752824718615,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7442,9 +7448,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-08",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": 0.04842867481915225,
-      "cumulativeWealth": 3.0224252874035584,
-      "drawdown": -0.03128026574897236,
+      "netReturn": 0.0463527010469682,
+      "cumulativeWealth": 3.0760431462339595,
+      "drawdown": -0.027077745187275126,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7452,9 +7458,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-09",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.004638967785118853,
-      "cumulativeWealth": 3.0084043538623657,
-      "drawdown": -0.0357741253889714,
+      "netReturn": -0.003638177321275915,
+      "cumulativeWealth": 3.064851955820065,
+      "drawdown": -0.03061740887009934,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7462,9 +7468,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-10",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.02065114116499056,
-      "cumulativeWealth": 2.946277370869382,
-      "drawdown": -0.05568649004050019,
+      "netReturn": -0.017199915259716425,
+      "cumulativeWealth": 3.0121367618963855,
+      "drawdown": -0.04729070729177742,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7472,9 +7478,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-11",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "netReturn": -0.03792182517145681,
-      "cumulativeWealth": 2.834549155504653,
-      "drawdown": -0.09149658187222931,
+      "netReturn": -0.04054655780561012,
+      "cumulativeWealth": 2.8900049845617506,
+      "drawdown": -0.08591978970051328,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7482,9 +7488,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-06",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.006701697064686041,
-      "cumulativeWealth": 1.0231000530317114,
-      "drawdown": -0.008199826196521598,
+      "netReturn": 0.0066886182512855274,
+      "cumulativeWealth": 1.0193289687630587,
+      "drawdown": -0.008557352731235035,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7492,9 +7498,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-07",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.00527683302082127,
-      "cumulativeWealth": 1.0284987811751531,
-      "drawdown": -0.003705830568591084,
+      "netReturn": 0.00344889872609766,
+      "cumulativeWealth": 1.0228445311449,
+      "drawdown": -0.005137967448071046,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7502,8 +7508,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-08",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.011847908482760738,
-      "cumulativeWealth": 1.0406843406091466,
+      "netReturn": 0.012332308158585104,
+      "cumulativeWealth": 1.0354585651013035,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -7512,9 +7518,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-09",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.011583189840926433,
-      "cumulativeWealth": 1.0527387848909018,
-      "drawdown": -0.00019429552179095477,
+      "netReturn": 0.008809480932699287,
+      "cumulativeWealth": 1.0445804175871638,
+      "drawdown": -0.0007354128985881392,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7522,9 +7528,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-10",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.00741707782592349,
-      "cumulativeWealth": 1.060547030388806,
-      "drawdown": -0.0029732119214296304,
+      "netReturn": 0.008746520724508322,
+      "cumulativeWealth": 1.0537168618580055,
+      "drawdown": -0.0006534557867734492,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7532,9 +7538,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-11",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.009183649737046329,
-      "cumulativeWealth": 1.0508073379320504,
-      "drawdown": -0.013682556373284305,
+      "netReturn": -0.007103273091190188,
+      "cumulativeWealth": 1.046232023227437,
+      "drawdown": -0.01260080781672146,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7542,9 +7548,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-12",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.000376182392116009,
-      "cumulativeWealth": 1.0512026331500863,
-      "drawdown": -0.014660518740203021,
+      "netReturn": 0.0008853093588649941,
+      "cumulativeWealth": 1.0471582622291442,
+      "drawdown": -0.011726654070946085,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7552,9 +7558,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-01",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.05514912468404698,
-      "cumulativeWealth": 1.1091755382338784,
-      "drawdown": -0.006927109851051938,
+      "netReturn": 0.049428296911666836,
+      "cumulativeWealth": 1.098917511728112,
+      "drawdown": -0.0060131872308513135,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7562,9 +7568,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-02",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.031150405835485784,
-      "cumulativeWealth": 1.0746242700750992,
-      "drawdown": -0.037861733403410924,
+      "netReturn": -0.030222706424460677,
+      "cumulativeWealth": 1.0657052503864541,
+      "drawdown": -0.03605415886295893,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7572,9 +7578,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-03",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.020845485119535545,
-      "cumulativeWealth": 1.0522232058441567,
-      "drawdown": -0.05791797232268603,
+      "netReturn": -0.019648654828410717,
+      "cumulativeWealth": 1.0447655757727856,
+      "drawdown": -0.054994397968742725,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7582,9 +7588,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-04",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.015301556170097763,
-      "cumulativeWealth": 1.068323858331862,
-      "drawdown": -0.04350265125934161,
+      "netReturn": 0.015183050273080312,
+      "cumulativeWealth": 1.0606283040333273,
+      "drawdown": -0.040646330404759845,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7592,9 +7598,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-05",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.01824661983591369,
-      "cumulativeWealth": 1.0878171576364801,
-      "drawdown": -0.026049807762811295,
+      "netReturn": 0.019062236760560625,
+      "cumulativeWealth": 1.0808462518797628,
+      "drawdown": -0.022358903617822445,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7602,8 +7608,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-06",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.030463526639825877,
-      "cumulativeWealth": 1.120955904597399,
+      "netReturn": 0.030143566106782593,
+      "cumulativeWealth": 1.113426812324568,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -7612,9 +7618,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-07",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.0045023630055494035,
-      "cumulativeWealth": 1.1260028549931107,
-      "drawdown": -0.009349038582873503,
+      "netReturn": 0.0029241585130042047,
+      "cumulativeWealth": 1.1166826488164343,
+      "drawdown": -0.009552447774154316,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7622,8 +7628,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-08",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.024572132564181448,
-      "cumulativeWealth": 1.1536711464136489,
+      "netReturn": 0.02335669639149307,
+      "cumulativeWealth": 1.1427646664104885,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -7632,9 +7638,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-09",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.0049937542251047295,
-      "cumulativeWealth": 1.1479099962518642,
-      "drawdown": -0.004993754225104841,
+      "netReturn": -0.0021153048296659316,
+      "cumulativeWealth": 1.140347370792459,
+      "drawdown": -0.0021153048296658206,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7642,9 +7648,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-10",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.022045630350970735,
-      "cumulativeWealth": 1.1226035967983108,
-      "drawdown": -0.0269292941163658,
+      "netReturn": -0.02395658544879875,
+      "cumulativeWealth": 1.1130285415627557,
+      "drawdown": -0.030925827160536823,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7652,9 +7658,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-11",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.005115160116320849,
-      "cumulativeWealth": 1.1168612996535299,
-      "drawdown": -0.031906706581461886,
+      "netReturn": -0.004399661962051993,
+      "cumulativeWealth": 1.108131592225764,
+      "drawdown": -0.03518942593718555,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7662,9 +7668,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-12",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.014710220507491045,
-      "cumulativeWealth": 1.1004320236593435,
-      "drawdown": -0.04614757239947176,
+      "netReturn": -0.022756861432168707,
+      "cumulativeWealth": 1.0829139951328741,
+      "drawdown": -0.05714548647942386,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7672,9 +7678,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-01",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.017668071558163412,
-      "cumulativeWealth": 1.1198745353982515,
-      "drawdown": -0.029294839452697508,
+      "netReturn": 0.019869631177219516,
+      "cumulativeWealth": 1.104431096812814,
+      "drawdown": -0.03841131504199291,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7682,9 +7688,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-02",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.0057270542706595595,
-      "cumulativeWealth": 1.126288117638807,
-      "drawdown": -0.02373555831743368,
+      "netReturn": 0.0060599117379456224,
+      "cumulativeWealth": 1.1111238517801418,
+      "drawdown": -0.03258417248294043,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7692,9 +7698,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-03",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.025668722704926594,
-      "cumulativeWealth": 1.155198495016331,
-      "drawdown": -7.202468493094916e-05,
+      "netReturn": 0.023765177961181383,
+      "cumulativeWealth": 1.1375299078546093,
+      "drawdown": -0.009593363179534742,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7702,8 +7708,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-04",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.02962418042848647,
-      "cumulativeWealth": 1.189420303663411,
+      "netReturn": 0.027194491074241656,
+      "cumulativeWealth": 1.1684644547804437,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -7712,9 +7718,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-05",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.024208976172376828,
-      "cumulativeWealth": 1.1606256558730825,
-      "drawdown": -0.02891948915199627,
+      "netReturn": -0.017169793429948954,
+      "cumulativeWealth": 1.1484021614616255,
+      "drawdown": -0.021260839163773526,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7722,9 +7728,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-06",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.022524637931401026,
-      "cumulativeWealth": 1.1867683285455193,
-      "drawdown": -0.007046252242904449,
+      "netReturn": 0.02160959633385673,
+      "cumulativeWealth": 1.1732186685997392,
+      "drawdown": -0.0020304128950486833,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7732,9 +7738,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-07",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.01848234339519217,
-      "cumulativeWealth": 1.2087025883242362,
-      "drawdown": -0.006769560649009909,
+      "netReturn": 0.019145426873074856,
+      "cumulativeWealth": 1.1956804408255433,
+      "drawdown": -0.006042252879160048,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7742,9 +7748,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-08",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.040308015866634905,
-      "cumulativeWealth": 1.2574229914324535,
-      "drawdown": -0.0006735300855729154,
+      "netReturn": 0.04425909926576921,
+      "cumulativeWealth": 1.2486001801461792,
+      "drawdown": -0.0005810161669485003,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7752,9 +7758,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-09",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.01025238119735239,
-      "cumulativeWealth": 1.2445314115979726,
-      "drawdown": -0.015198890941439336,
+      "netReturn": -0.011610619558946711,
+      "cumulativeWealth": 1.2341031584732698,
+      "drawdown": -0.01643707672667083,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7762,9 +7768,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-10",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.0016634784716962336,
-      "cumulativeWealth": 1.2466016628085153,
-      "drawdown": -0.01356069549761818,
+      "netReturn": 0.0002620783415483441,
+      "cumulativeWealth": 1.2344265901823424,
+      "drawdown": -0.016179306186930642,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7772,9 +7778,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-11",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.01417653744318259,
-      "cumulativeWealth": 1.2642741579580534,
-      "drawdown": -0.00043602199601644465,
+      "netReturn": 0.012361743440546746,
+      "cumulativeWealth": 1.2496862549863648,
+      "drawdown": -0.004017567178513315,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7782,9 +7788,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-12",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.016151376387389282,
-      "cumulativeWealth": 1.2846939257400833,
-      "drawdown": -0.004646306931903488,
+      "netReturn": 0.013504153473154812,
+      "cumulativeWealth": 1.266562209966993,
+      "drawdown": -0.005114191792827016,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7792,9 +7798,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-01",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.016316160893527165,
-      "cumulativeWealth": 1.3056551985313958,
-      "drawdown": -0.015585267360071486,
+      "netReturn": 0.01825286257444847,
+      "cumulativeWealth": 1.2896805959275106,
+      "drawdown": -0.011402083804720187,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7802,9 +7808,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-02",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.0004469494637986404,
-      "cumulativeWealth": 1.305071636640507,
-      "drawdown": -0.03877338344475234,
+      "netReturn": 0.0021839575525144372,
+      "cumulativeWealth": 1.292497203605317,
+      "drawdown": -0.03423701781546995,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7812,9 +7818,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-03",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.020770319164994944,
-      "cumulativeWealth": 1.277964882214302,
-      "drawdown": -0.058738367060492735,
+      "netReturn": -0.016359869759705936,
+      "cumulativeWealth": 1.2713521176895497,
+      "drawdown": -0.05003677442275423,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7822,9 +7828,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-04",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.06229808731858322,
-      "cumulativeWealth": 1.357579650036571,
-      "drawdown": -0.008453881675081876,
+      "netReturn": 0.06299005148582593,
+      "cumulativeWealth": 1.3514346530394286,
+      "drawdown": -0.008839447888531415,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7832,8 +7838,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-05",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.030039588960381725,
-      "cumulativeWealth": 1.398360784704649,
+      "netReturn": 0.027380351355295263,
+      "cumulativeWealth": 1.38843740867337,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -7842,9 +7848,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-06",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.015294755906554602,
-      "cumulativeWealth": 1.4197483715760044,
-      "drawdown": -0.0002510983944706835,
+      "netReturn": 0.013947824852337254,
+      "cumulativeWealth": 1.407803090467979,
+      "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7852,8 +7858,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-07",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.05352631839406086,
-      "cumulativeWealth": 1.4957422749524312,
+      "netReturn": 0.05322961928120318,
+      "cumulativeWealth": 1.482739912996491,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -7862,9 +7868,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-08",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.037770906076668886,
-      "cumulativeWealth": 1.5522378159345631,
-      "drawdown": -0.000481706637517898,
+      "netReturn": 0.03278003587507783,
+      "cumulativeWealth": 1.5313441805379258,
+      "drawdown": -0.0001466355475375769,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7872,9 +7878,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-09",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.04198533947931349,
-      "cumulativeWealth": 1.487066584279923,
-      "drawdown": -0.05584993685655104,
+      "netReturn": -0.04152583764461848,
+      "cumulativeWealth": 1.4677538307188764,
+      "drawdown": -0.053286738122376276,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7882,9 +7888,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-10",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.03221664653874312,
-      "cumulativeWealth": 1.4391582857546,
-      "drawdown": -0.08626728572037601,
+      "netReturn": -0.03299081484107658,
+      "cumulativeWealth": 1.41933143585735,
+      "drawdown": -0.08451958005257199,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7892,9 +7898,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-11",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.05459731986494165,
-      "cumulativeWealth": 1.517732471018225,
-      "drawdown": -0.03637992844779003,
+      "netReturn": 0.05022583546523407,
+      "cumulativeWealth": 1.490618543025356,
+      "drawdown": -0.038538811108648874,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7902,9 +7908,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-12",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.03403686092251568,
-      "cumulativeWealth": 1.569391320051859,
-      "drawdown": -0.004249678657602063,
+      "netReturn": 0.033388741690124624,
+      "cumulativeWealth": 1.5403884205169391,
+      "drawdown": -0.0064368318276757375,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7912,9 +7918,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-01",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.022556140828833948,
-      "cumulativeWealth": 1.6047907316824985,
-      "drawdown": -0.03050582603065477,
+      "netReturn": 0.019705544050810042,
+      "cumulativeWealth": 1.5707426123927937,
+      "drawdown": -0.026354536594751177,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7922,9 +7928,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-02",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.019824038662564547,
-      "cumulativeWealth": 1.6366041651926984,
-      "drawdown": -0.028624538127749566,
+      "netReturn": 0.020142132722844375,
+      "cumulativeWealth": 1.6023807185650374,
+      "drawdown": -0.02645250047511194,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7932,9 +7938,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-03",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.018277066910477924,
-      "cumulativeWealth": 1.666516489025892,
-      "drawdown": -0.018822572484306743,
+      "netReturn": 0.018509031451646063,
+      "cumulativeWealth": 1.6320392336824694,
+      "drawdown": -0.01906013735751999,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7942,9 +7948,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-04",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.030073564432091526,
-      "cumulativeWealth": 1.7166345800357548,
-      "drawdown": -0.008081247755816534,
+      "netReturn": 0.03386568379237387,
+      "cumulativeWealth": 1.6873093583071088,
+      "drawdown": -0.00788593820580763,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7952,9 +7958,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-05",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.02091018071472872,
-      "cumulativeWealth": 1.7525297193254545,
-      "drawdown": 0.0,
+      "netReturn": 0.02165557075828972,
+      "cumulativeWealth": 1.7238490055070532,
+      "drawdown": -0.0006309612722494862,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7962,9 +7968,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-06",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.019536496994109864,
-      "cumulativeWealth": 1.7867680109191448,
-      "drawdown": -0.001377673659476164,
+      "netReturn": 0.01814428392509737,
+      "cumulativeWealth": 1.7551270113069692,
+      "drawdown": -0.0003663809777412208,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7972,9 +7978,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-07",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.017596314639343413,
-      "cumulativeWealth": 1.8182085430267916,
-      "drawdown": -0.0063989149781786825,
+      "netReturn": 0.019243321845953565,
+      "cumulativeWealth": 1.7889014852660754,
+      "drawdown": -0.0059506321235208715,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7982,9 +7988,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-08",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.019350757860983947,
-      "cumulativeWealth": 1.8533922562836753,
-      "drawdown": -0.0033730834745122618,
+      "netReturn": 0.017424051947688257,
+      "cumulativeWealth": 1.8200713976746483,
+      "drawdown": -0.003809119770850966,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -7992,9 +7998,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-09",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.028905745608847733,
-      "cumulativeWealth": 1.7998185712101307,
-      "drawdown": -0.03429364289423875,
+      "netReturn": -0.021799688556735308,
+      "cumulativeWealth": 1.7803944080543195,
+      "drawdown": -0.02628720886592051,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8002,9 +8008,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-10",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.03796761302696483,
-      "cumulativeWealth": 1.8681533862405828,
-      "drawdown": -0.0019139638790764968,
+      "netReturn": 0.03587642652898326,
+      "cumulativeWealth": 1.844268597227491,
+      "drawdown": -0.0015174013690202326,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8012,9 +8018,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-11",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.00695798638428069,
-      "cumulativeWealth": 1.8551548004153728,
-      "drawdown": -0.037412255644524106,
+      "netReturn": -0.0061425150442243615,
+      "cumulativeWealth": 1.832940149623431,
+      "drawdown": -0.03595335290748036,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8022,9 +8028,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-12",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.026128743219891337,
-      "cumulativeWealth": 1.9036276638285758,
-      "drawdown": -0.012261047645645062,
+      "netReturn": 0.02600467073449031,
+      "cumulativeWealth": 1.8806051546904154,
+      "drawdown": -0.010883637277150138,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8032,9 +8038,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-01",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.02984945689382812,
-      "cumulativeWealth": 1.8468054119352268,
-      "drawdown": -0.04174451892630082,
+      "netReturn": -0.020660453807936907,
+      "cumulativeWealth": 1.8417509987609657,
+      "drawdown": -0.03131923019986038,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8042,9 +8048,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-02",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.0017386414840651065,
-      "cumulativeWealth": 1.8435944794330406,
-      "drawdown": -0.04341058165802825,
+      "netReturn": -0.0003664015734345938,
+      "cumulativeWealth": 1.8410761782971443,
+      "drawdown": -0.03167415635807125,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8052,9 +8058,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-03",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.025974509793293965,
-      "cumulativeWealth": 1.8914809422939376,
-      "drawdown": -0.018563640443142848,
+      "netReturn": 0.029137210303601613,
+      "cumulativeWealth": 1.8947200020891397,
+      "drawdown": -0.011139406126532747,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8062,9 +8068,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-04",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.00013591923094369296,
-      "cumulativeWealth": 1.8912238536589157,
-      "drawdown": -0.018697036518354415,
+      "netReturn": 0.002875021981596282,
+      "cumulativeWealth": 1.9001673637441154,
+      "drawdown": -0.010491603715166553,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8072,9 +8078,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-05",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.00624687197046192,
-      "cumulativeWealth": 1.8794096203776243,
-      "drawdown": -0.02482711049545938,
+      "netReturn": -0.005665367448366765,
+      "cumulativeWealth": 1.8894022174151102,
+      "drawdown": -0.01609753237336453,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8082,9 +8088,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-06",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.009282215427800833,
-      "cumulativeWealth": 1.8619645354041974,
-      "drawdown": -0.03387887533519174,
+      "netReturn": -0.01487763620383964,
+      "cumulativeWealth": 1.86129237858168,
+      "drawdown": -0.030735675346773794,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8092,9 +8098,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-07",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.01791279189114925,
-      "cumulativeWealth": 1.8953175186355935,
-      "drawdown": -0.016572948687427758,
+      "netReturn": 0.021001046586796246,
+      "cumulativeWealth": 1.9003814665359222,
+      "drawdown": -0.01038011010981199,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8102,9 +8108,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-08",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.01476586859217588,
-      "cumulativeWealth": 1.8673315092149718,
-      "drawdown": -0.03109410329710005,
+      "netReturn": -0.015411232114725615,
+      "cumulativeWealth": 1.8710942466486142,
+      "drawdown": -0.027072708890932384,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8112,9 +8118,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-09",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.026309547586420456,
-      "cumulativeWealth": 1.818202862013658,
-      "drawdown": -0.056585579093168414,
+      "netReturn": -0.03101611741991306,
+      "cumulativeWealth": 1.8130601677908367,
+      "drawdown": -0.057249135993009403,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8122,9 +8128,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-10",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.01175803134046638,
-      "cumulativeWealth": 1.8395813482485401,
-      "drawdown": -0.04549288276509811,
+      "netReturn": 0.018356242970678727,
+      "cumulativeWealth": 1.8463411407512638,
+      "drawdown": -0.03994377207248023,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8132,9 +8138,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-11",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.015044150383217936,
-      "cumulativeWealth": 1.8672562866937543,
-      "drawdown": -0.031133134151564268,
+      "netReturn": 0.014107224334040325,
+      "cumulativeWealth": 1.8723878894210102,
+      "drawdown": -0.026400043491814018,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8142,9 +8148,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-12",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.02437690559475647,
-      "cumulativeWealth": 1.8217383564718053,
-      "drawdown": -0.05475111027423907,
+      "netReturn": -0.025553500157036058,
+      "cumulativeWealth": 1.8245418251946575,
+      "drawdown": -0.05127893013333651,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8152,9 +8158,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-01",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.026648462437442788,
-      "cumulativeWealth": 1.8702848826350924,
-      "drawdown": -0.029561680742347884,
+      "netReturn": 0.02988835630509734,
+      "cumulativeWealth": 1.8790743813596285,
+      "drawdown": -0.022923216763008236,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8162,9 +8168,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-02",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.007284014769487923,
-      "cumulativeWealth": 1.8839080653433558,
-      "drawdown": -0.02249299369199842,
+      "netReturn": 0.0036426894607060056,
+      "cumulativeWealth": 1.885919265804491,
+      "drawdown": -0.019364029462409782,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8172,9 +8178,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-03",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.016519368940085766,
-      "cumulativeWealth": 1.9150290377239667,
-      "drawdown": -0.006345194813277333,
+      "netReturn": 0.018504781570594764,
+      "cumulativeWealth": 1.9208177898779795,
+      "drawdown": -0.0012175750273435426,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8182,8 +8188,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-04",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.024421893260409666,
-      "cumulativeWealth": 1.9617976724738473,
+      "netReturn": 0.024256809230953857,
+      "cumulativeWealth": 1.967410700574473,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -8192,9 +8198,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-05",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.0025281541990318512,
-      "cumulativeWealth": 1.956837945450531,
-      "drawdown": -0.004232699075441659,
+      "netReturn": -0.0029462639607648056,
+      "cumulativeWealth": 1.9616141893313475,
+      "drawdown": -0.0046729172471359215,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8202,8 +8208,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-06",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.02142155619749575,
-      "cumulativeWealth": 1.998756459468391,
+      "netReturn": 0.021011865399943375,
+      "cumulativeWealth": 2.0028313626441965,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -8212,9 +8218,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-07",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.001711192770140979,
-      "cumulativeWealth": 2.0021767170711064,
-      "drawdown": -0.001043512821849002,
+      "netReturn": 0.004345427174913263,
+      "cumulativeWealth": 2.011534520474199,
+      "drawdown": -0.0008713509629173499,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8222,9 +8228,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-08",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.0032488178798992795,
-      "cumulativeWealth": 2.0086814245882456,
-      "drawdown": -0.00011043092093665496,
+      "netReturn": 0.00282763713631784,
+      "cumulativeWealth": 2.017222410185277,
+      "drawdown": -0.0002403160660077175,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8232,9 +8238,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-09",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.013569196192260824,
-      "cumulativeWealth": 1.9814252322502581,
-      "drawdown": -0.014474980934886306,
+      "netReturn": -0.017287960126962765,
+      "cumulativeWealth": 1.9823487495907783,
+      "drawdown": -0.018143596973213993,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8242,9 +8248,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-10",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.0047520409493554405,
-      "cumulativeWealth": 1.9720094184085177,
-      "drawdown": -0.019158236182098554,
+      "netReturn": -0.007121009658395461,
+      "cumulativeWealth": 1.9682324249986347,
+      "drawdown": -0.025135405902324992,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8252,9 +8258,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-11",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.012982993455698644,
-      "cumulativeWealth": 1.9976120037822918,
-      "drawdown": -0.006423973981374731,
+      "netReturn": 0.015844942418080876,
+      "cumulativeWealth": 1.9994189544381376,
+      "drawdown": -0.009688732543421619,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8262,9 +8268,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-12",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.03823829108640675,
-      "cumulativeWealth": 2.0739972730606206,
-      "drawdown": -0.01014741680212139,
+      "netReturn": 0.036741426056194015,
+      "cumulativeWealth": 2.0728804581079783,
+      "drawdown": -0.010041058565648853,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8272,9 +8278,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-01",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.009189170648522538,
-      "cumulativeWealth": 2.0930555879273456,
-      "drawdown": -0.018730898724889755,
+      "netReturn": 0.009770585957954214,
+      "cumulativeWealth": 2.0931337148044844,
+      "drawdown": -0.016290454972241908,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8282,8 +8288,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-02",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.025265182140984166,
-      "cumulativeWealth": 2.1459370185875346,
+      "netReturn": 0.028911304631084267,
+      "cumulativeWealth": 2.15364894126679,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -8292,8 +8298,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-03",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.033785525090600066,
-      "cumulativeWealth": 2.218438627571872,
+      "netReturn": 0.03619796796402408,
+      "cumulativeWealth": 2.231606656648519,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -8302,9 +8308,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-04",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.0201686863993098,
-      "cumulativeWealth": 2.1736956345962586,
-      "drawdown": -0.025409962432337174,
+      "netReturn": -0.01410913583132567,
+      "cumulativeWealth": 2.2001206152077737,
+      "drawdown": -0.023474486456472432,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8312,9 +8318,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-05",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.016646840818572484,
-      "cumulativeWealth": 2.209880799813409,
-      "drawdown": -0.009186117213581535,
+      "netReturn": 0.01646619031673091,
+      "cumulativeWealth": 2.236348219977549,
+      "drawdown": -0.009749411472151137,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8322,9 +8328,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-06",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.027409191561639012,
-      "cumulativeWealth": 2.2704518459838816,
-      "drawdown": -0.005705312176452759,
+      "netReturn": 0.02557630636380659,
+      "cumulativeWealth": 2.2935457471878475,
+      "drawdown": -0.0060400773134092756,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8332,9 +8338,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-07",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.002341262541628142,
-      "cumulativeWealth": 2.2757675698434543,
-      "drawdown": -0.03074161015002319,
+      "netReturn": 0.004022623997765429,
+      "cumulativeWealth": 2.302771819350457,
+      "drawdown": -0.027784384070298485,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8342,9 +8348,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-08",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.003974992907655572,
-      "cumulativeWealth": 2.284813729793054,
-      "drawdown": -0.02688881492468409,
+      "netReturn": 0.002383844542511282,
+      "cumulativeWealth": 2.3082612693846647,
+      "drawdown": -0.02546677318012014,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8352,9 +8358,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-09",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.01914303569136444,
-      "cumulativeWealth": 2.328552000570602,
-      "drawdown": -0.008260512777121365,
+      "netReturn": 0.020404072282232733,
+      "cumulativeWealth": 2.355359199171467,
+      "drawdown": -0.005582326778650226,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8362,9 +8368,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-10",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.014301729318539014,
-      "cumulativeWealth": 2.361854320986905,
-      "drawdown": -0.020732735836041183,
+      "netReturn": 0.01584365947965427,
+      "cumulativeWealth": 2.3926767082754097,
+      "drawdown": -0.01917468074818518,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8372,9 +8378,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-11",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.029916105075944666,
-      "cumulativeWealth": 2.4325118030276234,
-      "drawdown": -0.003839678288235504,
+      "netReturn": 0.02707209101299246,
+      "cumulativeWealth": 2.457451469886508,
+      "drawdown": -0.0024352590911693728,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8382,9 +8388,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-12",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.003548218094231892,
-      "cumulativeWealth": 2.44114288542156,
-      "drawdown": -0.02013820392268495,
+      "netReturn": 0.00533682661407342,
+      "cumulativeWealth": 2.470566462293792,
+      "drawdown": -0.018688770944182864,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8392,9 +8398,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-01",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.017568457752216604,
-      "cumulativeWealth": 2.4840300010712135,
-      "drawdown": -0.0029235433552893264,
+      "netReturn": 0.021426397770137218,
+      "cumulativeWealth": 2.523501802032459,
+      "drawdown": -0.0011906483434181991,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8402,9 +8408,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-02",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.0033960450274894693,
-      "cumulativeWealth": 2.4755941233379413,
-      "drawdown": -0.03006871329582972,
+      "netReturn": -0.002674588871105388,
+      "cumulativeWealth": 2.516752472196528,
+      "drawdown": -0.027542204164997752,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8412,9 +8418,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-03",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.006965878574689888,
-      "cumulativeWealth": 2.458349435274552,
-      "drawdown": -0.03682513686480415,
+      "netReturn": 5.424690238697849e-05,
+      "cumulativeWealth": 2.5168889982222193,
+      "drawdown": -0.02748945134187164,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8422,9 +8428,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-04",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.0012037942940690272,
-      "cumulativeWealth": 2.4553900882515403,
-      "drawdown": -0.037984601269237195,
+      "netReturn": -0.0028286189260264827,
+      "cumulativeWealth": 2.50976967836714,
+      "drawdown": -0.030240313085566406,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8432,9 +8438,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-05",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.007340007873244847,
-      "cumulativeWealth": 2.4373675056718858,
-      "drawdown": -0.045045801870104096,
+      "netReturn": -0.004243449257913423,
+      "cumulativeWealth": 2.4991195980879395,
+      "drawdown": -0.0343554391093579,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8442,9 +8448,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-06",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.027621653588485007,
-      "cumulativeWealth": 2.504691626581384,
-      "drawdown": -0.018668387816490828,
+      "netReturn": 0.027271819979653333,
+      "cumulativeWealth": 2.5672751378746175,
+      "drawdown": -0.00802055448041683,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8452,9 +8458,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-07",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.01838834894454844,
-      "cumulativeWealth": 2.5507487702094527,
-      "drawdown": -0.013342354265456935,
+      "netReturn": 0.0202555408708065,
+      "cumulativeWealth": 2.6192766843564423,
+      "drawdown": -0.01170192502916556,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8462,9 +8468,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-08",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.02059060281201508,
-      "cumulativeWealth": 2.603270225010073,
-      "drawdown": -0.006029785028981327,
+      "netReturn": 0.020358248196216566,
+      "cumulativeWealth": 2.6726005691911334,
+      "drawdown": -0.0038838169624885177,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8472,8 +8478,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-09",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.07086604498422511,
-      "cumulativeWealth": 2.787753689881731,
+      "netReturn": 0.07243527814270245,
+      "cumulativeWealth": 2.8661911347848386,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -8482,9 +8488,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-10",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.047743916633114614,
-      "cumulativeWealth": 2.9208519696451,
-      "drawdown": -0.006574043040075805,
+      "netReturn": 0.045558786105463156,
+      "cumulativeWealth": 2.9967713236318763,
+      "drawdown": -0.008881255333691995,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8492,9 +8498,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-11",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.01484734064107962,
-      "cumulativeWealth": 2.9642188538005882,
-      "drawdown": -0.005332498508313965,
+      "netReturn": 0.018438213892528976,
+      "cumulativeWealth": 3.0520264342839973,
+      "drawdown": -0.003394629939590388,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8502,9 +8508,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-12",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.009047646035943435,
-      "cumulativeWealth": 2.9910380567628465,
-      "drawdown": -0.021473825846744066,
+      "netReturn": 0.00653683961201601,
+      "cumulativeWealth": 3.0719770415765444,
+      "drawdown": -0.02388599445495332,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8512,9 +8518,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-01",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.0669386183080507,
-      "cumulativeWealth": 3.1912540115893484,
-      "drawdown": -0.03461471400893468,
+      "netReturn": 0.06719242795897107,
+      "cumulativeWealth": 3.2783906376342884,
+      "drawdown": -0.03767247139410135,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8522,9 +8528,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-02",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.05251378374720339,
-      "cumulativeWealth": 3.358838834636348,
-      "drawdown": -0.0014597855073775756,
+      "netReturn": 0.04919380311704202,
+      "cumulativeWealth": 3.439667141202822,
+      "drawdown": -0.00011203150107474968,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8532,9 +8538,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-03",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.04223736967957514,
-      "cumulativeWealth": 3.2169703170836987,
-      "drawdown": -0.04363549768682484,
+      "netReturn": -0.03345674077475913,
+      "cumulativeWealth": 3.324587089308142,
+      "drawdown": -0.03527640465925819,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8542,8 +8548,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-04",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.06845560600803213,
-      "cumulativeWealth": 3.4371899696495154,
+      "netReturn": 0.059726413506351106,
+      "cumulativeWealth": 3.523152752542036,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -8552,8 +8558,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-05",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.06351566128245745,
-      "cumulativeWealth": 3.655505363525235,
+      "netReturn": 0.053493205477385786,
+      "cumulativeWealth": 3.7116174866619827,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -8562,9 +8568,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-06",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.006210019317799742,
-      "cumulativeWealth": 3.6328046046014224,
-      "drawdown": -0.02684846295042076,
+      "netReturn": -0.014434180390719753,
+      "cumulativeWealth": 3.658043330318154,
+      "drawdown": -0.03299121179097109,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8572,9 +8578,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-07",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.048044309760353565,
-      "cumulativeWealth": 3.458269014879113,
-      "drawdown": -0.07360285684019485,
+      "netReturn": -0.03593222244879146,
+      "cumulativeWealth": 3.5266017036458437,
+      "drawdown": -0.06773798667883424,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8582,9 +8588,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-08",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": 0.025990738874531072,
-      "cumulativeWealth": 3.548151981802717,
-      "drawdown": -0.04952511059821707,
+      "netReturn": 0.02395919403456004,
+      "cumulativeWealth": 3.611096238146105,
+      "drawdown": -0.04540174021062282,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8592,9 +8598,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-09",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.0084852470380129,
-      "cumulativeWealth": 3.5180450357087065,
-      "drawdown": -0.057590124838219015,
+      "netReturn": -0.007488323833860555,
+      "cumulativeWealth": 3.5840551801196323,
+      "drawdown": -0.0525500811111651,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8602,9 +8608,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-10",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.02769735132647333,
-      "cumulativeWealth": 3.420604506372329,
-      "drawdown": -0.08369238224411224,
+      "netReturn": -0.024270956269597077,
+      "cumulativeWealth": 3.4970667335751253,
+      "drawdown": -0.07554559666014948,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8612,9 +8618,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-11",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "netReturn": -0.040454620256898166,
-      "cumulativeWealth": 3.282225250018002,
-      "drawdown": -0.12076125895892964,
+      "netReturn": -0.04307244294330448,
+      "cumulativeWealth": 3.3464395262242834,
+      "drawdown": -0.11536410620169146,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8622,9 +8628,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-05",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.02091018071472872,
-      "cumulativeWealth": 1.0209101807147287,
-      "drawdown": 0.0,
+      "netReturn": 0.02165557075828972,
+      "cumulativeWealth": 1.0216555707582897,
+      "drawdown": -0.0006309612722497082,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8632,9 +8638,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-06",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.019536496994109864,
-      "cumulativeWealth": 1.0408551893915183,
-      "drawdown": -0.001377673659476386,
+      "netReturn": 0.01814428392509737,
+      "cumulativeWealth": 1.0401927795077845,
+      "drawdown": -0.0003663809777411098,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8642,9 +8648,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-07",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.017596314639343413,
-      "cumulativeWealth": 1.059170404798045,
-      "drawdown": -0.0063989149781785715,
+      "netReturn": 0.019243321845953565,
+      "cumulativeWealth": 1.06020954394569,
+      "drawdown": -0.005950632123520649,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8652,9 +8658,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-08",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.019350757860983947,
-      "cumulativeWealth": 1.0796661548348123,
-      "drawdown": -0.0033730834745122618,
+      "netReturn": 0.017424051947688257,
+      "cumulativeWealth": 1.0786826901148343,
+      "drawdown": -0.003809119770850855,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8662,9 +8668,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-09",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.028905745608847733,
-      "cumulativeWealth": 1.0484575996206735,
-      "drawdown": -0.034293642894239196,
+      "netReturn": -0.021799688556735308,
+      "cumulativeWealth": 1.0551677434187898,
+      "drawdown": -0.026287208865920397,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8672,9 +8678,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-10",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.03796761302696483,
-      "cumulativeWealth": 1.0882650320382525,
-      "drawdown": -0.0019139638790766078,
+      "netReturn": 0.03587642652898326,
+      "cumulativeWealth": 1.0930233914413068,
+      "drawdown": -0.0015174013690201216,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8682,9 +8688,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-11",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.00695798638428069,
-      "cumulativeWealth": 1.0806928987628415,
-      "drawdown": -0.03741225564452444,
+      "netReturn": -0.0061425150442243615,
+      "cumulativeWealth": 1.0863094788156893,
+      "drawdown": -0.035953352907480474,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8692,9 +8698,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-12",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.026128743219891337,
-      "cumulativeWealth": 1.1089300460141762,
-      "drawdown": -0.012261047645645395,
+      "netReturn": 0.02600467073449031,
+      "cumulativeWealth": 1.1145585991280471,
+      "drawdown": -0.010883637277150027,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8702,9 +8708,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-01",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.02984945689382812,
-      "cumulativeWealth": 1.075829086407406,
-      "drawdown": -0.04174451892630093,
+      "netReturn": -0.020660453807936907,
+      "cumulativeWealth": 1.0915313126745236,
+      "drawdown": -0.031319230199859716,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8712,9 +8718,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-02",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.0017386414840651065,
-      "cumulativeWealth": 1.0739586053280143,
-      "drawdown": -0.04341058165802836,
+      "netReturn": -0.0003664015734345938,
+      "cumulativeWealth": 1.0911313738841066,
+      "drawdown": -0.03167415635807025,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8722,9 +8728,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-03",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.025974509793293965,
-      "cumulativeWealth": 1.1018541536396995,
-      "drawdown": -0.01856364044314318,
+      "netReturn": 0.029137210303601613,
+      "cumulativeWealth": 1.1229238981938254,
+      "drawdown": -0.011139406126532747,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8732,9 +8738,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-04",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.00013591923094369296,
-      "cumulativeWealth": 1.1017043904705248,
-      "drawdown": -0.018697036518354193,
+      "netReturn": 0.002875021981596282,
+      "cumulativeWealth": 1.1261523290847921,
+      "drawdown": -0.010491603715166442,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8742,9 +8748,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-05",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.00624687197046192,
-      "cumulativeWealth": 1.0948221841939594,
-      "drawdown": -0.02482711049545916,
+      "netReturn": -0.005665367448366765,
+      "cumulativeWealth": 1.1197722623376924,
+      "drawdown": -0.01609753237336442,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8752,9 +8758,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-06",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.009282215427800833,
-      "cumulativeWealth": 1.0846598088251358,
-      "drawdown": -0.03387887533519118,
+      "netReturn": -0.01487763620383964,
+      "cumulativeWealth": 1.103112697987482,
+      "drawdown": -0.03073567534677346,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8762,9 +8768,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-07",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.01791279189114925,
-      "cumulativeWealth": 1.1040890942533146,
-      "drawdown": -0.01657294868742698,
+      "netReturn": 0.021001046586796246,
+      "cumulativeWealth": 1.126279219148403,
+      "drawdown": -0.01038011010981199,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8772,9 +8778,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-08",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.01476586859217588,
-      "cumulativeWealth": 1.0877862597735155,
-      "drawdown": -0.031094103297099607,
+      "netReturn": -0.015411232114725615,
+      "cumulativeWealth": 1.1089218686761153,
+      "drawdown": -0.027072708890932162,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8782,9 +8788,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-09",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.026309547586420456,
-      "cumulativeWealth": 1.05916709540815,
-      "drawdown": -0.05658557909316786,
+      "netReturn": -0.03101611741991306,
+      "cumulativeWealth": 1.074527417787747,
+      "drawdown": -0.05724913599300929,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8792,9 +8798,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-10",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.01175803134046638,
-      "cumulativeWealth": 1.0716208153107498,
-      "drawdown": -0.04549288276509733,
+      "netReturn": 0.018356242970678727,
+      "cumulativeWealth": 1.0942517041473148,
+      "drawdown": -0.0399437720724799,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8802,9 +8808,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-11",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.015044150383217936,
-      "cumulativeWealth": 1.0877424400100717,
-      "drawdown": -0.03113313415156327,
+      "netReturn": 0.014107224334040325,
+      "cumulativeWealth": 1.1096885584156275,
+      "drawdown": -0.02640004349181324,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8812,9 +8818,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-12",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.02437690559475647,
-      "cumulativeWealth": 1.0612266452385366,
-      "drawdown": -0.054751110274237846,
+      "netReturn": -0.025553500157036058,
+      "cumulativeWealth": 1.0813321316638922,
+      "drawdown": -0.05127893013333584,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8822,9 +8828,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-01",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.026648462437442788,
-      "cumulativeWealth": 1.0895067036317887,
-      "drawdown": -0.029561680742346774,
+      "netReturn": 0.02988835630509734,
+      "cumulativeWealth": 1.113651371699213,
+      "drawdown": -0.022923216763008014,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8832,9 +8838,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-02",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.007284014769487923,
-      "cumulativeWealth": 1.0974426865524982,
-      "drawdown": -0.02249299369199742,
+      "netReturn": 0.0036426894607060056,
+      "cumulativeWealth": 1.1177080578138032,
+      "drawdown": -0.019364029462409338,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8842,9 +8848,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-03",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.016519368940085766,
-      "cumulativeWealth": 1.1155717471822582,
-      "drawdown": -0.006345194813276556,
+      "netReturn": 0.018504781570594764,
+      "cumulativeWealth": 1.138391001283341,
+      "drawdown": -0.0012175750273434316,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8852,8 +8858,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-04",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.024421893260409666,
-      "cumulativeWealth": 1.1428161213162726,
+      "netReturn": 0.024256809230953857,
+      "cumulativeWealth": 1.1660047346317055,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -8862,9 +8868,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-05",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.0025281541990318512,
-      "cumulativeWealth": 1.1399269059404453,
-      "drawdown": -0.00423269907544177,
+      "netReturn": -0.0029462639607648056,
+      "cumulativeWealth": 1.162569376903979,
+      "drawdown": -0.0046729172471359215,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8872,8 +8878,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-06",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.02142155619749575,
-      "cumulativeWealth": 1.1643459142170858,
+      "netReturn": 0.021011865399943375,
+      "cumulativeWealth": 1.1869971281695813,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -8882,9 +8888,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-07",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.001711192770140979,
-      "cumulativeWealth": 1.1663383345274378,
-      "drawdown": -0.001043512821849113,
+      "netReturn": 0.004345427174913263,
+      "cumulativeWealth": 1.1921551377468733,
+      "drawdown": -0.000871350962917572,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8892,9 +8898,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-08",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.0032488178798992795,
-      "cumulativeWealth": 1.1701275553626624,
-      "drawdown": -0.00011043092093643292,
+      "netReturn": 0.00282763713631784,
+      "cumulativeWealth": 1.195526119886619,
+      "drawdown": -0.00024031606600760647,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8902,9 +8908,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-09",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.013569196192260824,
-      "cumulativeWealth": 1.1542498649939763,
-      "drawdown": -0.014474980934886195,
+      "netReturn": -0.017287960126962765,
+      "cumulativeWealth": 1.174857911995277,
+      "drawdown": -0.01814359697321366,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8912,9 +8918,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-10",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.0047520409493554405,
-      "cumulativeWealth": 1.1487648223697369,
-      "drawdown": -0.019158236182097887,
+      "netReturn": -0.007121009658395461,
+      "cumulativeWealth": 1.166491737456717,
+      "drawdown": -0.025135405902324104,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8922,9 +8928,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-11",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.012982993455698644,
-      "cumulativeWealth": 1.1636792285407007,
-      "drawdown": -0.006423973981373621,
+      "netReturn": 0.015844942418080876,
+      "cumulativeWealth": 1.1849747318678858,
+      "drawdown": -0.00968873254342062,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8932,9 +8938,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-12",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.03823829108640675,
-      "cumulativeWealth": 1.2081763336128455,
-      "drawdown": -0.01014741680212139,
+      "netReturn": 0.036741426056194015,
+      "cumulativeWealth": 1.2285123933572684,
+      "drawdown": -0.010041058565648742,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8942,9 +8948,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-01",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.009189170648522538,
-      "cumulativeWealth": 1.219278472115921,
-      "drawdown": -0.018730898724889866,
+      "netReturn": 0.009770585957954214,
+      "cumulativeWealth": 1.2405156792969778,
+      "drawdown": -0.016290454972241686,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8952,8 +8958,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-02",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.025265182140984166,
-      "cumulativeWealth": 1.2500837647945109,
+      "netReturn": 0.028911304631084267,
+      "cumulativeWealth": 1.2763806060007692,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -8962,8 +8968,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-03",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.033785525090600066,
-      "cumulativeWealth": 1.2923185011953282,
+      "netReturn": 0.03619796796402408,
+      "cumulativeWealth": 1.3225829902866864,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -8972,9 +8978,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-04",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.0201686863993098,
-      "cumulativeWealth": 1.266254134616693,
-      "drawdown": -0.025409962432337174,
+      "netReturn": -0.01410913583132567,
+      "cumulativeWealth": 1.303922487228531,
+      "drawdown": -0.023474486456471877,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8982,9 +8988,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-05",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.016646840818572484,
-      "cumulativeWealth": 1.2873332656315164,
-      "drawdown": -0.009186117213581535,
+      "netReturn": 0.01646619031673091,
+      "cumulativeWealth": 1.3253931230615013,
+      "drawdown": -0.009749411472151026,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -8992,9 +8998,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-06",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.027409191561639012,
-      "cumulativeWealth": 1.3226180297128802,
-      "drawdown": -0.00570531217645287,
+      "netReturn": 0.02557630636380659,
+      "cumulativeWealth": 1.3592917836294038,
+      "drawdown": -0.006040077313409609,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9002,9 +9008,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-07",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.002341262541628142,
-      "cumulativeWealth": 1.3257146257627286,
-      "drawdown": -0.030741610150023302,
+      "netReturn": 0.004022623997765429,
+      "cumulativeWealth": 1.3647597033781964,
+      "drawdown": -0.027784384070298485,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9012,9 +9018,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-08",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.003974992907655572,
-      "cumulativeWealth": 1.3309843319977104,
-      "drawdown": -0.0268888149246842,
+      "netReturn": 0.002383844542511282,
+      "cumulativeWealth": 1.3680130783489344,
+      "drawdown": -0.025466773180119806,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9022,9 +9028,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-09",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.01914303569136444,
-      "cumulativeWealth": 1.3564634125697896,
-      "drawdown": -0.008260512777121365,
+      "netReturn": 0.020404072282232733,
+      "cumulativeWealth": 1.3959261160826055,
+      "drawdown": -0.005582326778649671,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9032,9 +9038,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-10",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.014301729318539014,
-      "cumulativeWealth": 1.3758631851268646,
-      "drawdown": -0.020732735836041072,
+      "netReturn": 0.01584365947965427,
+      "cumulativeWealth": 1.4180426941245743,
+      "drawdown": -0.01917468074818529,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9042,9 +9048,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-11",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.029916105075944666,
-      "cumulativeWealth": 1.4170236527432436,
-      "drawdown": -0.003839678288235837,
+      "netReturn": 0.02707209101299246,
+      "cumulativeWealth": 1.4564320750002233,
+      "drawdown": -0.002435259091169595,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9052,9 +9058,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-12",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.003548218094231892,
-      "cumulativeWealth": 1.422051561707862,
-      "drawdown": -0.02013820392268506,
+      "netReturn": 0.00533682661407342,
+      "cumulativeWealth": 1.4642048004596748,
+      "drawdown": -0.018688770944182642,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9062,9 +9068,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-01",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.017568457752216604,
-      "cumulativeWealth": 1.4470348144912009,
-      "drawdown": -0.0029235433552892154,
+      "netReturn": 0.021426397770137218,
+      "cumulativeWealth": 1.4955774349312678,
+      "drawdown": -0.0011906483434183102,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9072,9 +9078,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-02",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.0033960450274894693,
-      "cumulativeWealth": 1.4421206191048437,
-      "drawdown": -0.03006871329582972,
+      "netReturn": -0.002674588871105388,
+      "cumulativeWealth": 1.4915773801679242,
+      "drawdown": -0.027542204164997752,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9082,9 +9088,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-03",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.006965878574689888,
-      "cumulativeWealth": 1.4320749819821026,
-      "drawdown": -0.03682513686480382,
+      "netReturn": 5.424690238697849e-05,
+      "cumulativeWealth": 1.4916582936204683,
+      "drawdown": -0.027489451341871973,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9092,9 +9098,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-04",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.0012037942940690272,
-      "cumulativeWealth": 1.430351058290114,
-      "drawdown": -0.03798460126923631,
+      "netReturn": -0.0028286189260264827,
+      "cumulativeWealth": 1.4874389607399687,
+      "drawdown": -0.03024031308556696,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9102,9 +9108,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-05",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.007340007873244847,
-      "cumulativeWealth": 1.41985227026076,
-      "drawdown": -0.04504580187010321,
+      "netReturn": -0.004243449257913423,
+      "cumulativeWealth": 1.481127088985825,
+      "drawdown": -0.034355439109358454,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9112,9 +9118,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-06",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.027621653588485007,
-      "cumulativeWealth": 1.4590709378167273,
-      "drawdown": -0.018668387816489385,
+      "netReturn": 0.027271819979653333,
+      "cumulativeWealth": 1.5215201203236344,
+      "drawdown": -0.008020554480417497,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9122,9 +9128,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-07",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.01838834894454844,
-      "cumulativeWealth": 1.4859008433561514,
-      "drawdown": -0.013342354265457157,
+      "netReturn": 0.0202555408708065,
+      "cumulativeWealth": 1.5523393333066042,
+      "drawdown": -0.011701925029165228,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9132,9 +9138,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-08",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.02059060281201508,
-      "cumulativeWealth": 1.5164964374397365,
-      "drawdown": -0.006029785028981327,
+      "netReturn": 0.020358248196216566,
+      "cumulativeWealth": 1.5839422427388092,
+      "drawdown": -0.0038838169624885177,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9142,8 +9148,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-09",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.07086604498422511,
-      "cumulativeWealth": 1.6239645421937579,
+      "netReturn": 0.07243527814270245,
+      "cumulativeWealth": 1.698675539653571,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -9152,9 +9158,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-10",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.047743916633114614,
-      "cumulativeWealth": 1.7014989699113912,
-      "drawdown": -0.006574043040075694,
+      "netReturn": 0.045558786105463156,
+      "cumulativeWealth": 1.7760651352272308,
+      "drawdown": -0.008881255333691995,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9162,9 +9168,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-11",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.01484734064107962,
-      "cumulativeWealth": 1.7267617047181112,
-      "drawdown": -0.005332498508314187,
+      "netReturn": 0.018438213892528976,
+      "cumulativeWealth": 1.8088126040776131,
+      "drawdown": -0.003394629939590388,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9172,9 +9178,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-12",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.009047646035943435,
-      "cumulativeWealth": 1.742384833410823,
-      "drawdown": -0.021473825846744177,
+      "netReturn": 0.00653683961201601,
+      "cumulativeWealth": 1.8206365219586613,
+      "drawdown": -0.023885994454953097,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9182,9 +9188,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-01",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.0669386183080507,
-      "cumulativeWealth": 1.8590176667202456,
-      "drawdown": -0.034614714008934566,
+      "netReturn": 0.06719242795897107,
+      "cumulativeWealth": 1.9429695102998397,
+      "drawdown": -0.03767247139410135,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9192,9 +9198,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-02",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.05251378374720339,
-      "cumulativeWealth": 1.9566417184526232,
-      "drawdown": -0.0014597855073777977,
+      "netReturn": 0.04919380311704202,
+      "cumulativeWealth": 2.0385515698519447,
+      "drawdown": -0.00011203150107463866,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9202,9 +9208,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-03",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.04223736967957514,
-      "cumulativeWealth": 1.87399831885986,
-      "drawdown": -0.043635497686825286,
+      "netReturn": -0.03345674077475913,
+      "cumulativeWealth": 1.9703482784234303,
+      "drawdown": -0.035276404659257965,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9212,8 +9218,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-04",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.06845560600803213,
-      "cumulativeWealth": 2.0022840094354453,
+      "netReturn": 0.059726413506351106,
+      "cumulativeWealth": 2.0880301144520748,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -9222,8 +9228,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-05",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.06351566128245745,
-      "cumulativeWealth": 2.1294604023700283,
+      "netReturn": 0.053493205477385786,
+      "cumulativeWealth": 2.199725538407428,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -9232,9 +9238,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-06",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.006210019317799742,
-      "cumulativeWealth": 2.116236412134821,
-      "drawdown": -0.026848462950420537,
+      "netReturn": -0.014434180390719753,
+      "cumulativeWealth": 2.1679743031759826,
+      "drawdown": -0.032991211790970865,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9242,9 +9248,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-07",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.048044309760353565,
-      "cumulativeWealth": 2.0145632944240766,
-      "drawdown": -0.07360285684019474,
+      "netReturn": -0.03593222244879146,
+      "cumulativeWealth": 2.0900741682509985,
+      "drawdown": -0.06773798667883446,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9252,9 +9258,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-08",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": 0.025990738874531072,
-      "cumulativeWealth": 2.066923282955667,
-      "drawdown": -0.04952511059821707,
+      "netReturn": 0.02395919403456004,
+      "cumulativeWealth": 2.1401506607947454,
+      "drawdown": -0.045401740210623265,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9262,9 +9268,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-09",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.0084852470380129,
-      "cumulativeWealth": 2.0493849282911683,
-      "drawdown": -0.05759012483821879,
+      "netReturn": -0.007488323833860555,
+      "cumulativeWealth": 2.124124519593464,
+      "drawdown": -0.05255008111116577,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9272,9 +9278,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-10",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.02769735132647333,
-      "cumulativeWealth": 1.9926223939291094,
-      "drawdown": -0.08369238224411202,
+      "netReturn": -0.024270956269597077,
+      "cumulativeWealth": 2.072569986267233,
+      "drawdown": -0.0755455966601496,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9282,9 +9288,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-11",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "netReturn": -0.040454620256898166,
-      "cumulativeWealth": 1.912011611667316,
-      "drawdown": -0.12076125895892942,
+      "netReturn": -0.04307244294330448,
+      "cumulativeWealth": 1.9832993337877325,
+      "drawdown": -0.1153641062016918,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9292,9 +9298,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-05",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.02091018071472872,
-      "cumulativeWealth": 1.0209101807147287,
-      "drawdown": 0.0,
+      "netReturn": 0.02165557075828972,
+      "cumulativeWealth": 1.0216555707582897,
+      "drawdown": -0.0006309612722497082,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9302,9 +9308,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-06",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.019536496994109864,
-      "cumulativeWealth": 1.0408551893915183,
-      "drawdown": -0.001377673659476386,
+      "netReturn": 0.01814428392509737,
+      "cumulativeWealth": 1.0401927795077845,
+      "drawdown": -0.0003663809777411098,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9312,9 +9318,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-07",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.017596314639343413,
-      "cumulativeWealth": 1.059170404798045,
-      "drawdown": -0.0063989149781785715,
+      "netReturn": 0.019243321845953565,
+      "cumulativeWealth": 1.06020954394569,
+      "drawdown": -0.005950632123520649,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9322,9 +9328,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-08",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.019350757860983947,
-      "cumulativeWealth": 1.0796661548348123,
-      "drawdown": -0.0033730834745122618,
+      "netReturn": 0.017424051947688257,
+      "cumulativeWealth": 1.0786826901148343,
+      "drawdown": -0.003809119770850855,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9332,9 +9338,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-09",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.028905745608847733,
-      "cumulativeWealth": 1.0484575996206735,
-      "drawdown": -0.034293642894239196,
+      "netReturn": -0.021799688556735308,
+      "cumulativeWealth": 1.0551677434187898,
+      "drawdown": -0.026287208865920397,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9342,9 +9348,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-10",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.03796761302696483,
-      "cumulativeWealth": 1.0882650320382525,
-      "drawdown": -0.0019139638790766078,
+      "netReturn": 0.03587642652898326,
+      "cumulativeWealth": 1.0930233914413068,
+      "drawdown": -0.0015174013690201216,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9352,9 +9358,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-11",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.00695798638428069,
-      "cumulativeWealth": 1.0806928987628415,
-      "drawdown": -0.03741225564452444,
+      "netReturn": -0.0061425150442243615,
+      "cumulativeWealth": 1.0863094788156893,
+      "drawdown": -0.035953352907480474,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9362,9 +9368,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-12",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.026128743219891337,
-      "cumulativeWealth": 1.1089300460141762,
-      "drawdown": -0.012261047645645395,
+      "netReturn": 0.02600467073449031,
+      "cumulativeWealth": 1.1145585991280471,
+      "drawdown": -0.010883637277150027,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9372,9 +9378,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-01",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.02984945689382812,
-      "cumulativeWealth": 1.075829086407406,
-      "drawdown": -0.04174451892630093,
+      "netReturn": -0.020660453807936907,
+      "cumulativeWealth": 1.0915313126745236,
+      "drawdown": -0.031319230199859716,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9382,9 +9388,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-02",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.0017386414840651065,
-      "cumulativeWealth": 1.0739586053280143,
-      "drawdown": -0.04341058165802836,
+      "netReturn": -0.0003664015734345938,
+      "cumulativeWealth": 1.0911313738841066,
+      "drawdown": -0.03167415635807025,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9392,9 +9398,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-03",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.025974509793293965,
-      "cumulativeWealth": 1.1018541536396995,
-      "drawdown": -0.01856364044314318,
+      "netReturn": 0.029137210303601613,
+      "cumulativeWealth": 1.1229238981938254,
+      "drawdown": -0.011139406126532747,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9402,9 +9408,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-04",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.00013591923094369296,
-      "cumulativeWealth": 1.1017043904705248,
-      "drawdown": -0.018697036518354193,
+      "netReturn": 0.002875021981596282,
+      "cumulativeWealth": 1.1261523290847921,
+      "drawdown": -0.010491603715166442,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9412,9 +9418,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-05",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.00624687197046192,
-      "cumulativeWealth": 1.0948221841939594,
-      "drawdown": -0.02482711049545916,
+      "netReturn": -0.005665367448366765,
+      "cumulativeWealth": 1.1197722623376924,
+      "drawdown": -0.01609753237336442,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9422,9 +9428,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-06",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.009282215427800833,
-      "cumulativeWealth": 1.0846598088251358,
-      "drawdown": -0.03387887533519118,
+      "netReturn": -0.01487763620383964,
+      "cumulativeWealth": 1.103112697987482,
+      "drawdown": -0.03073567534677346,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9432,9 +9438,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-07",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.01791279189114925,
-      "cumulativeWealth": 1.1040890942533146,
-      "drawdown": -0.01657294868742698,
+      "netReturn": 0.021001046586796246,
+      "cumulativeWealth": 1.126279219148403,
+      "drawdown": -0.01038011010981199,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9442,9 +9448,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-08",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.01476586859217588,
-      "cumulativeWealth": 1.0877862597735155,
-      "drawdown": -0.031094103297099607,
+      "netReturn": -0.015411232114725615,
+      "cumulativeWealth": 1.1089218686761153,
+      "drawdown": -0.027072708890932162,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9452,9 +9458,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-09",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.026309547586420456,
-      "cumulativeWealth": 1.05916709540815,
-      "drawdown": -0.05658557909316786,
+      "netReturn": -0.03101611741991306,
+      "cumulativeWealth": 1.074527417787747,
+      "drawdown": -0.05724913599300929,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9462,9 +9468,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-10",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.01175803134046638,
-      "cumulativeWealth": 1.0716208153107498,
-      "drawdown": -0.04549288276509733,
+      "netReturn": 0.018356242970678727,
+      "cumulativeWealth": 1.0942517041473148,
+      "drawdown": -0.0399437720724799,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9472,9 +9478,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-11",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.015044150383217936,
-      "cumulativeWealth": 1.0877424400100717,
-      "drawdown": -0.03113313415156327,
+      "netReturn": 0.014107224334040325,
+      "cumulativeWealth": 1.1096885584156275,
+      "drawdown": -0.02640004349181324,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9482,9 +9488,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-12",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.02437690559475647,
-      "cumulativeWealth": 1.0612266452385366,
-      "drawdown": -0.054751110274237846,
+      "netReturn": -0.025553500157036058,
+      "cumulativeWealth": 1.0813321316638922,
+      "drawdown": -0.05127893013333584,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9492,9 +9498,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-01",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.026648462437442788,
-      "cumulativeWealth": 1.0895067036317887,
-      "drawdown": -0.029561680742346774,
+      "netReturn": 0.02988835630509734,
+      "cumulativeWealth": 1.113651371699213,
+      "drawdown": -0.022923216763008014,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9502,9 +9508,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-02",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.007284014769487923,
-      "cumulativeWealth": 1.0974426865524982,
-      "drawdown": -0.02249299369199742,
+      "netReturn": 0.0036426894607060056,
+      "cumulativeWealth": 1.1177080578138032,
+      "drawdown": -0.019364029462409338,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9512,9 +9518,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-03",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.016519368940085766,
-      "cumulativeWealth": 1.1155717471822582,
-      "drawdown": -0.006345194813276556,
+      "netReturn": 0.018504781570594764,
+      "cumulativeWealth": 1.138391001283341,
+      "drawdown": -0.0012175750273434316,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9522,8 +9528,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-04",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.024421893260409666,
-      "cumulativeWealth": 1.1428161213162726,
+      "netReturn": 0.024256809230953857,
+      "cumulativeWealth": 1.1660047346317055,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -9532,9 +9538,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-05",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.0025281541990318512,
-      "cumulativeWealth": 1.1399269059404453,
-      "drawdown": -0.00423269907544177,
+      "netReturn": -0.0029462639607648056,
+      "cumulativeWealth": 1.162569376903979,
+      "drawdown": -0.0046729172471359215,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9542,8 +9548,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-06",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.02142155619749575,
-      "cumulativeWealth": 1.1643459142170858,
+      "netReturn": 0.021011865399943375,
+      "cumulativeWealth": 1.1869971281695813,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -9552,9 +9558,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-07",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.001711192770140979,
-      "cumulativeWealth": 1.1663383345274378,
-      "drawdown": -0.001043512821849113,
+      "netReturn": 0.004345427174913263,
+      "cumulativeWealth": 1.1921551377468733,
+      "drawdown": -0.000871350962917572,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9562,9 +9568,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-08",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.0032488178798992795,
-      "cumulativeWealth": 1.1701275553626624,
-      "drawdown": -0.00011043092093643292,
+      "netReturn": 0.00282763713631784,
+      "cumulativeWealth": 1.195526119886619,
+      "drawdown": -0.00024031606600760647,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9572,9 +9578,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-09",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.013569196192260824,
-      "cumulativeWealth": 1.1542498649939763,
-      "drawdown": -0.014474980934886195,
+      "netReturn": -0.017287960126962765,
+      "cumulativeWealth": 1.174857911995277,
+      "drawdown": -0.01814359697321366,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9582,9 +9588,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-10",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.0047520409493554405,
-      "cumulativeWealth": 1.1487648223697369,
-      "drawdown": -0.019158236182097887,
+      "netReturn": -0.007121009658395461,
+      "cumulativeWealth": 1.166491737456717,
+      "drawdown": -0.025135405902324104,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9592,9 +9598,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-11",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.012982993455698644,
-      "cumulativeWealth": 1.1636792285407007,
-      "drawdown": -0.006423973981373621,
+      "netReturn": 0.015844942418080876,
+      "cumulativeWealth": 1.1849747318678858,
+      "drawdown": -0.00968873254342062,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9602,9 +9608,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-12",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.03823829108640675,
-      "cumulativeWealth": 1.2081763336128455,
-      "drawdown": -0.01014741680212139,
+      "netReturn": 0.036741426056194015,
+      "cumulativeWealth": 1.2285123933572684,
+      "drawdown": -0.010041058565648742,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9612,9 +9618,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-01",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.009189170648522538,
-      "cumulativeWealth": 1.219278472115921,
-      "drawdown": -0.018730898724889866,
+      "netReturn": 0.009770585957954214,
+      "cumulativeWealth": 1.2405156792969778,
+      "drawdown": -0.016290454972241686,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9622,8 +9628,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-02",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.025265182140984166,
-      "cumulativeWealth": 1.2500837647945109,
+      "netReturn": 0.028911304631084267,
+      "cumulativeWealth": 1.2763806060007692,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -9632,8 +9638,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-03",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.033785525090600066,
-      "cumulativeWealth": 1.2923185011953282,
+      "netReturn": 0.03619796796402408,
+      "cumulativeWealth": 1.3225829902866864,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -9642,9 +9648,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-04",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.0201686863993098,
-      "cumulativeWealth": 1.266254134616693,
-      "drawdown": -0.025409962432337174,
+      "netReturn": -0.01410913583132567,
+      "cumulativeWealth": 1.303922487228531,
+      "drawdown": -0.023474486456471877,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9652,9 +9658,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-05",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.016646840818572484,
-      "cumulativeWealth": 1.2873332656315164,
-      "drawdown": -0.009186117213581535,
+      "netReturn": 0.01646619031673091,
+      "cumulativeWealth": 1.3253931230615013,
+      "drawdown": -0.009749411472151026,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9662,9 +9668,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-06",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.027409191561639012,
-      "cumulativeWealth": 1.3226180297128802,
-      "drawdown": -0.00570531217645287,
+      "netReturn": 0.02557630636380659,
+      "cumulativeWealth": 1.3592917836294038,
+      "drawdown": -0.006040077313409609,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9672,9 +9678,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-07",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.002341262541628142,
-      "cumulativeWealth": 1.3257146257627286,
-      "drawdown": -0.030741610150023302,
+      "netReturn": 0.004022623997765429,
+      "cumulativeWealth": 1.3647597033781964,
+      "drawdown": -0.027784384070298485,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9682,9 +9688,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-08",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.003974992907655572,
-      "cumulativeWealth": 1.3309843319977104,
-      "drawdown": -0.0268888149246842,
+      "netReturn": 0.002383844542511282,
+      "cumulativeWealth": 1.3680130783489344,
+      "drawdown": -0.025466773180119806,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9692,9 +9698,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-09",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.01914303569136444,
-      "cumulativeWealth": 1.3564634125697896,
-      "drawdown": -0.008260512777121365,
+      "netReturn": 0.020404072282232733,
+      "cumulativeWealth": 1.3959261160826055,
+      "drawdown": -0.005582326778649671,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9702,9 +9708,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-10",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.01690121654035126,
-      "cumulativeWealth": 1.3793892944346964,
-      "drawdown": -0.0118839442075932,
+      "netReturn": 0.01584365947965427,
+      "cumulativeWealth": 1.4180426941245743,
+      "drawdown": -0.01917468074818529,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9712,9 +9718,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-11",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.02916624586423855,
-      "cumulativeWealth": 1.419620901738677,
-      "drawdown": -0.003839678288235726,
+      "netReturn": 0.02707209101299246,
+      "cumulativeWealth": 1.4564320750002233,
+      "drawdown": -0.002435259091169595,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9722,9 +9728,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-12",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.003548218094231448,
-      "cumulativeWealth": 1.4246580263091755,
-      "drawdown": -0.020138203922685616,
+      "netReturn": 0.00533682661407342,
+      "cumulativeWealth": 1.4642048004596748,
+      "drawdown": -0.018688770944182642,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9732,9 +9738,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-01",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.017568457752215938,
-      "cumulativeWealth": 1.4496870706557448,
-      "drawdown": -0.0029235433552901036,
+      "netReturn": 0.021426397770137218,
+      "cumulativeWealth": 1.4955774349312678,
+      "drawdown": -0.0011906483434183102,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9742,9 +9748,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-02",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.0033960450274895804,
-      "cumulativeWealth": 1.444763868088029,
-      "drawdown": -0.030068713295830163,
+      "netReturn": -0.002674588871105388,
+      "cumulativeWealth": 1.4915773801679242,
+      "drawdown": -0.027542204164997752,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9752,9 +9758,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-03",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.006965878574689888,
-      "cumulativeWealth": 1.4346998184138287,
-      "drawdown": -0.03682513686480404,
+      "netReturn": 5.424690238697849e-05,
+      "cumulativeWealth": 1.4916582936204683,
+      "drawdown": -0.027489451341871973,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9762,9 +9768,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-04",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.0012037942940690272,
-      "cumulativeWealth": 1.4329727349587202,
-      "drawdown": -0.03798460126923686,
+      "netReturn": -0.0028286189260264827,
+      "cumulativeWealth": 1.4874389607399687,
+      "drawdown": -0.03024031308556696,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9772,9 +9778,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-05",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.007340007873244625,
-      "cumulativeWealth": 1.4224547038019775,
-      "drawdown": -0.04504580187010376,
+      "netReturn": -0.004243449257913423,
+      "cumulativeWealth": 1.481127088985825,
+      "drawdown": -0.034355439109358454,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9782,9 +9788,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-06",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.027621653588485007,
-      "cumulativeWealth": 1.4617452548757075,
-      "drawdown": -0.01866838781648983,
+      "netReturn": 0.027271819979653333,
+      "cumulativeWealth": 1.5215201203236344,
+      "drawdown": -0.008020554480417497,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9792,9 +9798,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-07",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.018388348944547772,
-      "cumulativeWealth": 1.4886243366903997,
-      "drawdown": -0.013342354265457268,
+      "netReturn": 0.0202555408708065,
+      "cumulativeWealth": 1.5523393333066042,
+      "drawdown": -0.011701925029165228,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9802,9 +9808,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-08",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.020590602812014636,
-      "cumulativeWealth": 1.5192760091434918,
-      "drawdown": -0.006029785028981327,
+      "netReturn": 0.020358248196216566,
+      "cumulativeWealth": 1.5839422427388092,
+      "drawdown": -0.0038838169624885177,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9812,8 +9818,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-09",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.07086604498422511,
-      "cumulativeWealth": 1.626941091150909,
+      "netReturn": 0.07243527814270245,
+      "cumulativeWealth": 1.698675539653571,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -9822,9 +9828,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-10",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.04774391663311506,
-      "cumulativeWealth": 1.704617630973807,
-      "drawdown": -0.006574043040075583,
+      "netReturn": 0.045558786105463156,
+      "cumulativeWealth": 1.7760651352272308,
+      "drawdown": -0.008881255333691995,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9832,9 +9838,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-11",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.014847340641079176,
-      "cumulativeWealth": 1.7299266696036648,
-      "drawdown": -0.005332498508313188,
+      "netReturn": 0.018438213892528976,
+      "cumulativeWealth": 1.8088126040776131,
+      "drawdown": -0.003394629939590388,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9842,9 +9848,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-12",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.009047646035943657,
-      "cumulativeWealth": 1.745578433778377,
-      "drawdown": -0.021473825846744066,
+      "netReturn": 0.00653683961201601,
+      "cumulativeWealth": 1.8206365219586613,
+      "drawdown": -0.023885994454953097,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9852,9 +9858,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-01",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.06693861830805115,
-      "cumulativeWealth": 1.862425042283833,
-      "drawdown": -0.034614714008934566,
+      "netReturn": 0.06719242795897107,
+      "cumulativeWealth": 1.9429695102998397,
+      "drawdown": -0.03767247139410135,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9862,9 +9868,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-02",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.05251378374720361,
-      "cumulativeWealth": 1.9602280281997035,
-      "drawdown": -0.0014597855073776866,
+      "netReturn": 0.04919380311704202,
+      "cumulativeWealth": 2.0385515698519447,
+      "drawdown": -0.00011203150107463866,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9872,9 +9878,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-03",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.042237369679575365,
-      "cumulativeWealth": 1.8774331523163674,
-      "drawdown": -0.043635497686825064,
+      "netReturn": -0.006931558217346034,
+      "cumulativeWealth": 2.0244212309664533,
+      "drawdown": -0.014180689706914662,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9882,8 +9888,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-04",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.06845560600803191,
-      "cumulativeWealth": 2.005953976497754,
+      "netReturn": 0.05551309498127699,
+      "cumulativeWealth": 2.1368031190432077,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -9892,8 +9898,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-05",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.06351566128245745,
-      "cumulativeWealth": 2.1333634698171835,
+      "netReturn": 0.053493205477385786,
+      "cumulativeWealth": 2.251107567354904,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -9902,9 +9908,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-06",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.0067301343787071755,
-      "cumulativeWealth": 2.1477212926476783,
-      "drawdown": -0.012813025982679638,
+      "netReturn": -0.0026269689677126395,
+      "cumulativeWealth": 2.245193977632479,
+      "drawdown": -0.020332078446726132,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9912,9 +9918,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-07",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.03046935485174118,
-      "cumulativeWealth": 2.0822816104593547,
-      "drawdown": -0.04289197619903051,
+      "netReturn": -0.025652370996261276,
+      "cumulativeWealth": 2.1875994287596794,
+      "drawdown": -0.04546288342354676,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9922,9 +9928,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-08",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": 0.02210689180602765,
-      "cumulativeWealth": 2.1283143847314605,
-      "drawdown": -0.021733292670181648,
+      "netReturn": 0.021279810901529972,
+      "cumulativeWealth": 2.234151130931982,
+      "drawdown": -0.025150514084307463,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9932,9 +9938,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-09",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.008485247038012234,
-      "cumulativeWealth": 2.110255111402459,
-      "drawdown": -0.030034127350938022,
+      "netReturn": -0.007488323833860555,
+      "cumulativeWealth": 2.2174210837697785,
+      "drawdown": -0.032450502724116204,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9942,9 +9948,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-10",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.027697351326473107,
-      "cumulativeWealth": 2.05180663419346,
-      "drawdown": -0.05689961290038792,
+      "netReturn": -0.024270956269597077,
+      "cumulativeWealth": 2.1636021536143204,
+      "drawdown": -0.05593385426116948,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9952,9 +9958,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-11",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "netReturn": -0.040454620256898166,
-      "cumulativeWealth": 1.9688015759665796,
-      "drawdown": -0.09505238092463619,
+      "netReturn": -0.04307244294330437,
+      "cumulativeWealth": 2.0704105233007577,
+      "drawdown": -0.09659708945821033,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9962,9 +9968,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-05",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.02091018071472872,
-      "cumulativeWealth": 1.0209101807147287,
-      "drawdown": 0.0,
+      "netReturn": 0.02165557075828972,
+      "cumulativeWealth": 1.0216555707582897,
+      "drawdown": -0.0006309612722497082,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9972,9 +9978,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-06",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.019536496994109864,
-      "cumulativeWealth": 1.0408551893915183,
-      "drawdown": -0.001377673659476386,
+      "netReturn": 0.01814428392509737,
+      "cumulativeWealth": 1.0401927795077845,
+      "drawdown": -0.0003663809777411098,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9982,9 +9988,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-07",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.017596314639343413,
-      "cumulativeWealth": 1.059170404798045,
-      "drawdown": -0.0063989149781785715,
+      "netReturn": 0.019243321845953565,
+      "cumulativeWealth": 1.06020954394569,
+      "drawdown": -0.005950632123520649,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -9992,9 +9998,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-08",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.019350757860983947,
-      "cumulativeWealth": 1.0796661548348123,
-      "drawdown": -0.0033730834745122618,
+      "netReturn": 0.017424051947688257,
+      "cumulativeWealth": 1.0786826901148343,
+      "drawdown": -0.003809119770850855,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10002,9 +10008,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-09",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.028905745608847733,
-      "cumulativeWealth": 1.0484575996206735,
-      "drawdown": -0.034293642894239196,
+      "netReturn": -0.021799688556735308,
+      "cumulativeWealth": 1.0551677434187898,
+      "drawdown": -0.026287208865920397,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10012,9 +10018,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-10",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.03796761302696483,
-      "cumulativeWealth": 1.0882650320382525,
-      "drawdown": -0.0019139638790766078,
+      "netReturn": 0.03587642652898326,
+      "cumulativeWealth": 1.0930233914413068,
+      "drawdown": -0.0015174013690201216,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10022,9 +10028,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-11",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.00695798638428069,
-      "cumulativeWealth": 1.0806928987628415,
-      "drawdown": -0.03741225564452444,
+      "netReturn": -0.0061425150442243615,
+      "cumulativeWealth": 1.0863094788156893,
+      "drawdown": -0.035953352907480474,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10032,9 +10038,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-12",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.026128743219891337,
-      "cumulativeWealth": 1.1089300460141762,
-      "drawdown": -0.012261047645645395,
+      "netReturn": 0.02600467073449031,
+      "cumulativeWealth": 1.1145585991280471,
+      "drawdown": -0.010883637277150027,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10042,9 +10048,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-01",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.02984945689382812,
-      "cumulativeWealth": 1.075829086407406,
-      "drawdown": -0.04174451892630093,
+      "netReturn": -0.020660453807936907,
+      "cumulativeWealth": 1.0915313126745236,
+      "drawdown": -0.031319230199859716,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10052,9 +10058,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-02",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.0017386414840651065,
-      "cumulativeWealth": 1.0739586053280143,
-      "drawdown": -0.04341058165802836,
+      "netReturn": -0.0003664015734345938,
+      "cumulativeWealth": 1.0911313738841066,
+      "drawdown": -0.03167415635807025,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10062,9 +10068,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-03",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.025974509793293965,
-      "cumulativeWealth": 1.1018541536396995,
-      "drawdown": -0.01856364044314318,
+      "netReturn": 0.029137210303601613,
+      "cumulativeWealth": 1.1229238981938254,
+      "drawdown": -0.011139406126532747,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10072,9 +10078,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-04",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.00013591923094369296,
-      "cumulativeWealth": 1.1017043904705248,
-      "drawdown": -0.018697036518354193,
+      "netReturn": 0.002875021981596282,
+      "cumulativeWealth": 1.1261523290847921,
+      "drawdown": -0.010491603715166442,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10082,9 +10088,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-05",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.00624687197046192,
-      "cumulativeWealth": 1.0948221841939594,
-      "drawdown": -0.02482711049545916,
+      "netReturn": -0.005665367448366765,
+      "cumulativeWealth": 1.1197722623376924,
+      "drawdown": -0.01609753237336442,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10092,9 +10098,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-06",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.009282215427800833,
-      "cumulativeWealth": 1.0846598088251358,
-      "drawdown": -0.03387887533519118,
+      "netReturn": -0.01487763620383964,
+      "cumulativeWealth": 1.103112697987482,
+      "drawdown": -0.03073567534677346,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10102,9 +10108,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-07",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.01791279189114925,
-      "cumulativeWealth": 1.1040890942533146,
-      "drawdown": -0.01657294868742698,
+      "netReturn": 0.021001046586796246,
+      "cumulativeWealth": 1.126279219148403,
+      "drawdown": -0.01038011010981199,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10112,9 +10118,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-08",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.01476586859217588,
-      "cumulativeWealth": 1.0877862597735155,
-      "drawdown": -0.031094103297099607,
+      "netReturn": -0.015411232114725615,
+      "cumulativeWealth": 1.1089218686761153,
+      "drawdown": -0.027072708890932162,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10122,9 +10128,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-09",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.026309547586420456,
-      "cumulativeWealth": 1.05916709540815,
-      "drawdown": -0.05658557909316786,
+      "netReturn": -0.03101611741991306,
+      "cumulativeWealth": 1.074527417787747,
+      "drawdown": -0.05724913599300929,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10132,9 +10138,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-10",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.01175803134046638,
-      "cumulativeWealth": 1.0716208153107498,
-      "drawdown": -0.04549288276509733,
+      "netReturn": 0.018356242970678727,
+      "cumulativeWealth": 1.0942517041473148,
+      "drawdown": -0.0399437720724799,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10142,9 +10148,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-11",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.015044150383217936,
-      "cumulativeWealth": 1.0877424400100717,
-      "drawdown": -0.03113313415156327,
+      "netReturn": 0.014107224334040325,
+      "cumulativeWealth": 1.1096885584156275,
+      "drawdown": -0.02640004349181324,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10152,9 +10158,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-12",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.02437690559475647,
-      "cumulativeWealth": 1.0612266452385366,
-      "drawdown": -0.054751110274237846,
+      "netReturn": -0.025553500157036058,
+      "cumulativeWealth": 1.0813321316638922,
+      "drawdown": -0.05127893013333584,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10162,9 +10168,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-01",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.026648462437442788,
-      "cumulativeWealth": 1.0895067036317887,
-      "drawdown": -0.029561680742346774,
+      "netReturn": 0.02988835630509734,
+      "cumulativeWealth": 1.113651371699213,
+      "drawdown": -0.022923216763008014,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10172,9 +10178,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-02",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.007284014769487923,
-      "cumulativeWealth": 1.0974426865524982,
-      "drawdown": -0.02249299369199742,
+      "netReturn": 0.0036426894607060056,
+      "cumulativeWealth": 1.1177080578138032,
+      "drawdown": -0.019364029462409338,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10182,9 +10188,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-03",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.016519368940085766,
-      "cumulativeWealth": 1.1155717471822582,
-      "drawdown": -0.006345194813276556,
+      "netReturn": 0.018504781570594764,
+      "cumulativeWealth": 1.138391001283341,
+      "drawdown": -0.0012175750273434316,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10192,8 +10198,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-04",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.024421893260409666,
-      "cumulativeWealth": 1.1428161213162726,
+      "netReturn": 0.024256809230953857,
+      "cumulativeWealth": 1.1660047346317055,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -10202,9 +10208,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-05",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.0025281541990318512,
-      "cumulativeWealth": 1.1399269059404453,
-      "drawdown": -0.00423269907544177,
+      "netReturn": -0.0029462639607648056,
+      "cumulativeWealth": 1.162569376903979,
+      "drawdown": -0.0046729172471359215,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10212,8 +10218,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-06",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.02142155619749575,
-      "cumulativeWealth": 1.1643459142170858,
+      "netReturn": 0.021011865399943375,
+      "cumulativeWealth": 1.1869971281695813,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -10222,9 +10228,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-07",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.001711192770140979,
-      "cumulativeWealth": 1.1663383345274378,
-      "drawdown": -0.001043512821849113,
+      "netReturn": 0.004345427174913263,
+      "cumulativeWealth": 1.1921551377468733,
+      "drawdown": -0.000871350962917572,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10232,9 +10238,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-08",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.0032488178798992795,
-      "cumulativeWealth": 1.1701275553626624,
-      "drawdown": -0.00011043092093643292,
+      "netReturn": 0.00282763713631784,
+      "cumulativeWealth": 1.195526119886619,
+      "drawdown": -0.00024031606600760647,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10242,9 +10248,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-09",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.013569196192260824,
-      "cumulativeWealth": 1.1542498649939763,
-      "drawdown": -0.014474980934886195,
+      "netReturn": -0.017287960126962765,
+      "cumulativeWealth": 1.174857911995277,
+      "drawdown": -0.01814359697321366,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10252,9 +10258,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-10",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.0047520409493554405,
-      "cumulativeWealth": 1.1487648223697369,
-      "drawdown": -0.019158236182097887,
+      "netReturn": -0.007121009658395461,
+      "cumulativeWealth": 1.166491737456717,
+      "drawdown": -0.025135405902324104,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10262,9 +10268,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-11",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.012982993455698644,
-      "cumulativeWealth": 1.1636792285407007,
-      "drawdown": -0.006423973981373621,
+      "netReturn": 0.015844942418080876,
+      "cumulativeWealth": 1.1849747318678858,
+      "drawdown": -0.00968873254342062,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10272,9 +10278,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-12",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.03823829108640675,
-      "cumulativeWealth": 1.2081763336128455,
-      "drawdown": -0.01014741680212139,
+      "netReturn": 0.036741426056194015,
+      "cumulativeWealth": 1.2285123933572684,
+      "drawdown": -0.010041058565648742,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10282,9 +10288,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-01",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.009189170648522538,
-      "cumulativeWealth": 1.219278472115921,
-      "drawdown": -0.018730898724889866,
+      "netReturn": 0.009770585957954214,
+      "cumulativeWealth": 1.2405156792969778,
+      "drawdown": -0.016290454972241686,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10292,8 +10298,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-02",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.025265182140984166,
-      "cumulativeWealth": 1.2500837647945109,
+      "netReturn": 0.028911304631084267,
+      "cumulativeWealth": 1.2763806060007692,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -10302,8 +10308,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-03",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.033785525090600066,
-      "cumulativeWealth": 1.2923185011953282,
+      "netReturn": 0.03619796796402408,
+      "cumulativeWealth": 1.3225829902866864,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -10312,9 +10318,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-04",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.0201686863993098,
-      "cumulativeWealth": 1.266254134616693,
-      "drawdown": -0.025409962432337174,
+      "netReturn": -0.01410913583132567,
+      "cumulativeWealth": 1.303922487228531,
+      "drawdown": -0.023474486456471877,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10322,9 +10328,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-05",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.016646840818572484,
-      "cumulativeWealth": 1.2873332656315164,
-      "drawdown": -0.009186117213581535,
+      "netReturn": 0.01646619031673091,
+      "cumulativeWealth": 1.3253931230615013,
+      "drawdown": -0.009749411472151026,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10332,9 +10338,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-06",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.027409191561639012,
-      "cumulativeWealth": 1.3226180297128802,
-      "drawdown": -0.00570531217645287,
+      "netReturn": 0.02557630636380659,
+      "cumulativeWealth": 1.3592917836294038,
+      "drawdown": -0.006040077313409609,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10342,9 +10348,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-07",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.002341262541628142,
-      "cumulativeWealth": 1.3257146257627286,
-      "drawdown": -0.030741610150023302,
+      "netReturn": 0.004022623997765429,
+      "cumulativeWealth": 1.3647597033781964,
+      "drawdown": -0.027784384070298485,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10352,9 +10358,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-08",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.003974992907655572,
-      "cumulativeWealth": 1.3309843319977104,
-      "drawdown": -0.0268888149246842,
+      "netReturn": 0.002383844542511282,
+      "cumulativeWealth": 1.3680130783489344,
+      "drawdown": -0.025466773180119806,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10362,9 +10368,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-09",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.01914303569136444,
-      "cumulativeWealth": 1.3564634125697896,
-      "drawdown": -0.008260512777121365,
+      "netReturn": 0.020404072282232733,
+      "cumulativeWealth": 1.3959261160826055,
+      "drawdown": -0.005582326778649671,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10372,9 +10378,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-10",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.015601472929445359,
-      "cumulativeWealth": 1.3776262397807806,
-      "drawdown": -0.016322577674085514,
+      "netReturn": 0.01584365947965427,
+      "cumulativeWealth": 1.4180426941245743,
+      "drawdown": -0.01917468074818529,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10382,9 +10388,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-11",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.029541175470091607,
-      "cumulativeWealth": 1.4183229382623466,
-      "drawdown": -0.003839678288235948,
+      "netReturn": 0.02707209101299246,
+      "cumulativeWealth": 1.4564320750002233,
+      "drawdown": -0.002435259091169595,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10392,9 +10398,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-12",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.00354821809423167,
-      "cumulativeWealth": 1.4233554573753529,
-      "drawdown": -0.02013820392268517,
+      "netReturn": 0.00533682661407342,
+      "cumulativeWealth": 1.4642048004596748,
+      "drawdown": -0.018688770944182642,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10402,9 +10408,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-01",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.017568457752215938,
-      "cumulativeWealth": 1.4483616175946383,
-      "drawdown": -0.0029235433552901036,
+      "netReturn": 0.021426397770137218,
+      "cumulativeWealth": 1.4955774349312678,
+      "drawdown": -0.0011906483434183102,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10412,9 +10418,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-02",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.0033960450274898024,
-      "cumulativeWealth": 1.4434429163251996,
-      "drawdown": -0.030068713295830052,
+      "netReturn": -0.002674588871105388,
+      "cumulativeWealth": 1.4915773801679242,
+      "drawdown": -0.027542204164997752,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10422,9 +10428,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-03",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.006965878574689777,
-      "cumulativeWealth": 1.4333880682405817,
-      "drawdown": -0.03682513686480415,
+      "netReturn": 5.424690238697849e-05,
+      "cumulativeWealth": 1.4916582936204683,
+      "drawdown": -0.027489451341871973,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10432,9 +10438,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-04",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.0012037942940689161,
-      "cumulativeWealth": 1.4316625638628473,
-      "drawdown": -0.03798460126923686,
+      "netReturn": -0.0028286189260264827,
+      "cumulativeWealth": 1.4874389607399687,
+      "drawdown": -0.03024031308556696,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10442,9 +10448,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-05",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.007340007873245069,
-      "cumulativeWealth": 1.4211541493722635,
-      "drawdown": -0.045045801870103874,
+      "netReturn": -0.004243449257913423,
+      "cumulativeWealth": 1.481127088985825,
+      "drawdown": -0.034355439109358454,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10452,9 +10458,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-06",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.027621653588485007,
-      "cumulativeWealth": 1.4604087769820617,
-      "drawdown": -0.018668387816490717,
+      "netReturn": 0.027271819979653333,
+      "cumulativeWealth": 1.5215201203236344,
+      "drawdown": -0.008020554480417497,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10462,9 +10468,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-07",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.018388348944548216,
-      "cumulativeWealth": 1.487263283174889,
-      "drawdown": -0.013342354265457268,
+      "netReturn": 0.0202555408708065,
+      "cumulativeWealth": 1.5523393333066042,
+      "drawdown": -0.011701925029165228,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10472,9 +10478,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-08",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.020590602812014636,
-      "cumulativeWealth": 1.5178869307156369,
-      "drawdown": -0.006029785028981216,
+      "netReturn": 0.020358248196216566,
+      "cumulativeWealth": 1.5839422427388092,
+      "drawdown": -0.0038838169624885177,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10482,8 +10488,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-09",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.07086604498422489,
-      "cumulativeWealth": 1.6254535742286986,
+      "netReturn": 0.07243527814270245,
+      "cumulativeWealth": 1.698675539653571,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -10492,9 +10498,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-10",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.047743916633114614,
-      "cumulativeWealth": 1.7030590941676715,
-      "drawdown": -0.006574043040075694,
+      "netReturn": 0.045558786105463156,
+      "cumulativeWealth": 1.7760651352272308,
+      "drawdown": -0.008881255333691995,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10502,9 +10508,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-11",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.014847340641079176,
-      "cumulativeWealth": 1.7283449926706673,
-      "drawdown": -0.005332498508313632,
+      "netReturn": 0.018438213892528976,
+      "cumulativeWealth": 1.8088126040776131,
+      "drawdown": -0.003394629939590388,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10512,9 +10518,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-12",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.009047646035943435,
-      "cumulativeWealth": 1.7439824463923468,
-      "drawdown": -0.021473825846744066,
+      "netReturn": 0.00653683961201601,
+      "cumulativeWealth": 1.8206365219586613,
+      "drawdown": -0.023885994454953097,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10522,9 +10528,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-01",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.06693861830805115,
-      "cumulativeWealth": 1.860722221707345,
-      "drawdown": -0.034614714008934455,
+      "netReturn": 0.06719242795897107,
+      "cumulativeWealth": 1.9429695102998397,
+      "drawdown": -0.03767247139410135,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10532,9 +10538,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-02",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.05251378374720317,
-      "cumulativeWealth": 1.9584357860717014,
-      "drawdown": -0.0014597855073775756,
+      "netReturn": 0.04919380311704202,
+      "cumulativeWealth": 2.0385515698519447,
+      "drawdown": -0.00011203150107463866,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10542,9 +10548,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-03",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.04223736967957503,
-      "cumulativeWealth": 1.8757166097816815,
-      "drawdown": -0.04363549768682484,
+      "netReturn": -0.02019414949605236,
+      "cumulativeWealth": 1.997384754694941,
+      "drawdown": -0.021645212552071413,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10552,8 +10558,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-04",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.06845560600803191,
-      "cumulativeWealth": 2.004119927003618,
+      "netReturn": 0.057619754243813714,
+      "cumulativeWealth": 2.1124735733908033,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -10562,8 +10568,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-05",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.06351566128245767,
-      "cumulativeWealth": 2.1314129294566033,
+      "netReturn": 0.053493205477385786,
+      "cumulativeWealth": 2.2254765563177434,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -10572,9 +10578,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-06",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.0002600575304536612,
-      "cumulativeWealth": 2.131967219439415,
-      "drawdown": -0.0196181370810814,
+      "netReturn": -0.008530574679216585,
+      "cumulativeWealth": 2.2064919623572306,
+      "drawdown": -0.02649481053046354,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10582,9 +10588,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-07",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.03925683230604715,
-      "cumulativeWealth": 2.0482729398238915,
-      "drawdown": -0.05810482346957979,
+      "netReturn": -0.03079229672252637,
+      "cumulativeWealth": 2.1385490071364557,
+      "drawdown": -0.056471271185529415,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10592,9 +10598,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-08",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": 0.02404881534027914,
-      "cumulativeWealth": 2.097531477520208,
-      "drawdown": -0.035453360299299685,
+      "netReturn": 0.022619502468044894,
+      "cumulativeWealth": 2.186921921681414,
+      "drawdown": -0.03512912077543895,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10602,9 +10608,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-09",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.008485247038012678,
-      "cumulativeWealth": 2.0797334047634424,
-      "drawdown": -0.04363777681684455,
+      "netReturn": -0.007488323833860444,
+      "cumulativeWealth": 2.170545542132496,
+      "drawdown": -0.042354386376933895,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10612,9 +10618,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-10",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.027697351326473107,
-      "cumulativeWealth": 2.022130297986308,
-      "drawdown": -0.07012647730771504,
+      "netReturn": -0.024270956269597188,
+      "cumulativeWealth": 2.1178643261982297,
+      "drawdown": -0.06559736118695059,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10622,9 +10628,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-11",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "netReturn": -0.04045462025689828,
-      "cumulativeWealth": 1.9403257846713036,
-      "drawdown": -0.10774415755517552,
+      "netReturn": -0.04307244294330459,
+      "cumulativeWealth": 2.026642735846396,
+      "drawdown": -0.10584436553329901,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10632,9 +10638,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-06",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.019026546230342056,
-      "cumulativeWealth": 1.0279660437973979,
-      "drawdown": -0.005147291376269347,
+      "netReturn": 0.01901330729562334,
+      "cumulativeWealth": 1.0241770237841674,
+      "drawdown": -0.005505918296146772,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10642,9 +10648,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-07",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.00667766571227546,
-      "cumulativeWealth": 1.0211016301933484,
-      "drawdown": -0.013356121380313057,
+      "netReturn": -0.008483862673069997,
+      "cumulativeWealth": 1.0154880465614686,
+      "drawdown": -0.013943069514503414,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10652,9 +10658,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-08",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.014283219326624463,
-      "cumulativeWealth": 1.0356862487321739,
-      "drawdown": -0.0023620413381364447,
+      "netReturn": 0.014768784853338657,
+      "cumulativeWealth": 1.030485571042272,
+      "drawdown": -0.003101888006346143,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10662,8 +10668,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-09",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.021823031828338335,
-      "cumulativeWealth": 1.0582880627024287,
+      "netReturn": 0.019021245801763786,
+      "cumulativeWealth": 1.050086690384239,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -10672,9 +10678,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-10",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.002288286447873822,
-      "cumulativeWealth": 1.0558663964706,
-      "drawdown": -0.006796298521926758,
+      "netReturn": -0.0009716512809581079,
+      "cumulativeWealth": 1.0490663723064093,
+      "drawdown": -0.004578121789712619,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10682,9 +10688,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-11",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.028154911174699815,
-      "cumulativeWealth": 1.0261385718656202,
-      "drawdown": -0.03475986051542479,
+      "netReturn": -0.026114367712083753,
+      "cumulativeWealth": 1.0216706673056175,
+      "drawdown": -0.030572934745949576,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10692,9 +10698,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-12",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.0018475506785360363,
-      "cumulativeWealth": 1.0280344148803426,
-      "drawdown": -0.03297653044076965,
+      "netReturn": 0.002357426476861546,
+      "cumulativeWealth": 1.024079180787356,
+      "drawdown": -0.028287581714934062,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10702,9 +10708,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-01",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.05549314145430806,
-      "cumulativeWealth": 1.0850832740851954,
-      "drawdown": -0.006218084954281333,
+      "netReturn": 0.04977044848520351,
+      "cumulativeWealth": 1.0750480608995017,
+      "drawdown": -0.005303509820153707,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10712,9 +10718,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-02",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.030487493270662247,
-      "cumulativeWealth": 1.0520018050684155,
-      "drawdown": -0.03651600440174296,
+      "netReturn": -0.029559159103118127,
+      "cumulativeWealth": 1.0432705442238748,
+      "drawdown": -0.034705901632692826,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10722,9 +10728,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-03",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.022412581671097165,
-      "cumulativeWealth": 1.0284237286941782,
-      "drawdown": -0.058110168141883745,
+      "netReturn": -0.021217666857654915,
+      "cumulativeWealth": 1.021134777374128,
+      "drawdown": -0.055187190231510974,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10732,9 +10738,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-04",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.016042752138825556,
-      "cumulativeWealth": 1.044922475667305,
-      "drawdown": -0.04299966302730451,
+      "netReturn": 0.015924159729487686,
+      "cumulativeWealth": 1.0373954906743674,
+      "drawdown": -0.04014184013429245,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10742,9 +10748,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-05",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.01928709579617993,
-      "cumulativeWealth": 1.065075995555082,
-      "drawdown": -0.02454190585113558,
+      "netReturn": 0.020103546143484863,
+      "cumulativeWealth": 1.0582508187901827,
+      "drawdown": -0.0208452873262317,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10752,8 +10758,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-06",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.03426152863476606,
-      "cumulativeWealth": 1.1015671272749952,
+      "netReturn": 0.03394038881617689,
+      "cumulativeWealth": 1.0941682630449587,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -10762,9 +10768,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-07",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.0018587008858077514,
-      "cumulativeWealth": 1.1036146110702376,
-      "drawdown": -0.01775173609567804,
+      "netReturn": 0.0002846499319577589,
+      "cumulativeWealth": 1.094479717966585,
+      "drawdown": -0.01756732515579862,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10772,9 +10778,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-08",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.026327229069729396,
-      "cumulativeWealth": 1.1326697257405844,
-      "drawdown": -0.00018790565046522545,
+      "netReturn": 0.02510971084960789,
+      "cumulativeWealth": 1.121961787215487,
+      "drawdown": -0.0005914683029346612,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10782,9 +10788,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-09",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.006154489099852056,
-      "cumulativeWealth": 1.1256987222597814,
-      "drawdown": -0.012744369274054423,
+      "netReturn": -0.0032793975894648275,
+      "cumulativeWealth": 1.118282428435021,
+      "drawdown": -0.010618447240075435,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10792,9 +10798,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-10",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.010763154659321872,
-      "cumulativeWealth": 1.1135826528122983,
-      "drawdown": -0.023370354315844222,
+      "netReturn": -0.012696156086823729,
+      "cumulativeWealth": 1.1040845401744577,
+      "drawdown": -0.025698652449585913,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10802,9 +10808,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-11",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.014024596496146957,
-      "cumulativeWealth": 1.0979651054414967,
-      "drawdown": -0.0370671910227397,
+      "netReturn": -0.013315505802349636,
+      "cumulativeWealth": 1.0893830960734805,
+      "drawdown": -0.03867196769613024,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10812,9 +10818,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-12",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.01478096425711739,
-      "cumulativeWealth": 1.081736122462404,
-      "drawdown": -0.05130026645423802,
+      "netReturn": -0.022827027433438896,
+      "cumulativeWealth": 1.0645157182538867,
+      "drawdown": -0.06061622906206432,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10822,9 +10828,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-01",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.014585302479740436,
-      "cumulativeWealth": 1.0975135710117794,
-      "drawdown": -0.037463193878024215,
+      "netReturn": 0.016780193028490764,
+      "cumulativeWealth": 1.0823784974880488,
+      "drawdown": -0.04485318805789473,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10832,9 +10838,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-02",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.008741966021765801,
-      "cumulativeWealth": 1.1071079973579923,
-      "drawdown": -0.029048729824206032,
+      "netReturn": 0.009075821310365884,
+      "cumulativeWealth": 1.0922019713214328,
+      "drawdown": -0.03618444626754247,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10842,9 +10848,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-03",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.03470325772846694,
-      "cumulativeWealth": 1.1455282515235532,
-      "drawdown": -0.0018994560366264457,
+      "netReturn": 0.03278294573689999,
+      "cumulativeWealth": 1.1280075692809985,
+      "drawdown": -0.004587733269151073,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10852,8 +10858,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-04",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.042847208137525516,
-      "cumulativeWealth": 1.1946109389439983,
+      "netReturn": 0.04038631531092096,
+      "cumulativeWealth": 1.1735636386470865,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -10862,9 +10868,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-05",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.013540994217023039,
-      "cumulativeWealth": 1.1784347191281654,
-      "drawdown": -0.023844700988538414,
+      "netReturn": -0.006424854551808301,
+      "cumulativeWealth": 1.1660236629614877,
+      "drawdown": -0.01895127417182474,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10872,9 +10878,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-06",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.008522065278230073,
-      "cumulativeWealth": 1.1884774167307086,
-      "drawdown": -0.015525841808672447,
+      "netReturn": 0.007619554367942483,
+      "cumulativeWealth": 1.1749082436557305,
+      "drawdown": -0.011476120067775986,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10882,9 +10888,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-07",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.03217554219319374,
-      "cumulativeWealth": 1.226717321998385,
-      "drawdown": -0.00514174410325452,
+      "netReturn": 0.03284754063552486,
+      "cumulativeWealth": 1.2135010899322258,
+      "drawdown": -0.004338360833495591,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10892,9 +10898,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-08",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.04960984928718548,
-      "cumulativeWealth": 1.2875745834607053,
-      "drawdown": -0.0011866171221478483,
+      "netReturn": 0.05359626099202197,
+      "cumulativeWealth": 1.278540211062337,
+      "drawdown": -0.0016960510477462831,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10902,9 +10908,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-09",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.013789286270499357,
-      "cumulativeWealth": 1.2698198489347465,
-      "drawdown": -0.017128977728233963,
+      "netReturn": -0.015142670909730205,
+      "cumulativeWealth": 1.259179697401363,
+      "drawdown": -0.018828691537361775,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10912,9 +10918,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-10",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.012653815019161851,
-      "cumulativeWealth": 1.253751783458666,
-      "drawdown": -0.029566045831755483,
+      "netReturn": -0.014035184213378904,
+      "cumulativeWealth": 1.241506878390588,
+      "drawdown": -0.03259961159651703,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10922,9 +10928,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-11",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.02024026136804946,
-      "cumulativeWealth": 1.2791280472465274,
-      "drawdown": -0.009924208958960623,
+      "netReturn": 0.01841461677934042,
+      "cumulativeWealth": 1.264368751785066,
+      "drawdown": -0.01478530417188173,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10932,9 +10938,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-12",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.007378680544616323,
-      "cumulativeWealth": 1.2885663244828185,
-      "drawdown": -0.006747285410215187,
+      "netReturn": 0.004754311785770238,
+      "cumulativeWealth": 1.2703799550432378,
+      "drawdown": -0.010101286331991699,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10942,9 +10948,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-01",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.029891560199335254,
-      "cumulativeWealth": 1.3270835823419334,
-      "drawdown": -0.007954253774730247,
+      "netReturn": 0.03185413128946868,
+      "cumulativeWealth": 1.3108468049186943,
+      "drawdown": -0.003738642900402045,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10952,9 +10958,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-02",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.009862729366837408,
-      "cumulativeWealth": 1.3401722485617442,
-      "drawdown": -0.03603478875886157,
+      "netReturn": 0.012520772317912598,
+      "cumulativeWealth": 1.3272596193067445,
+      "drawdown": -0.0314854987404789,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10962,9 +10968,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-03",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.01836729124286951,
-      "cumulativeWealth": 1.3155569145567994,
-      "drawdown": -0.05374021854172184,
+      "netReturn": -0.013946018602463028,
+      "cumulativeWealth": 1.3087496319655945,
+      "drawdown": -0.04499241999179959,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10972,9 +10978,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-04",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.06082240934959926,
-      "cumulativeWealth": 1.3955722557366688,
-      "drawdown": -0.01239117787052535,
+      "netReturn": 0.06151341228355944,
+      "cumulativeWealth": 1.389255287652651,
+      "drawdown": -0.014122767558426674,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -10982,8 +10988,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-05",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.040814783333204874,
-      "cumulativeWealth": 1.4525322349803933,
+      "netReturn": 0.038127727572015324,
+      "cumulativeWealth": 1.4422244347882534,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -10992,9 +10998,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-06",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.008686697120956599,
-      "cumulativeWealth": 1.439914527396693,
-      "drawdown": -0.008686697120956266,
+      "netReturn": -0.01000181341042694,
+      "cumulativeWealth": 1.4277995750955432,
+      "drawdown": -0.010001813410426608,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11002,8 +11008,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-07",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.050701436563973745,
-      "cumulativeWealth": 1.5129202624650402,
+      "netReturn": 0.05040553300782724,
+      "cumulativeWealth": 1.4997685737065838,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -11012,9 +11018,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-08",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.03693230562734828,
-      "cumulativeWealth": 1.5687958959882078,
-      "drawdown": -0.0002875461728980566,
+      "netReturn": 0.031945468441108016,
+      "cumulativeWealth": 1.5476793833468925,
+      "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11022,9 +11028,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-09",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.051221199276428986,
-      "cumulativeWealth": 1.4884402887757513,
-      "drawdown": -0.06581601315163388,
+      "netReturn": -0.050766127326470234,
+      "cumulativeWealth": 1.469109694711351,
+      "drawdown": -0.0632798705340033,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11032,9 +11038,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-10",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.04643232843947964,
-      "cumulativeWealth": 1.419328540424761,
-      "drawdown": -0.10919235085188006,
+      "netReturn": -0.04719512505383738,
+      "cumulativeWealth": 1.3997748789516442,
+      "drawdown": -0.1074884941845976,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11042,9 +11048,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-11",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.04296643186651394,
-      "cumulativeWealth": 1.4803120234531206,
-      "drawdown": -0.0709175246885877,
+      "netReturn": 0.03864315946628949,
+      "cumulativeWealth": 1.4538666028158789,
+      "drawdown": -0.07299902973987471,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11052,9 +11058,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-12",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.03396694421095159,
-      "cumulativeWealth": 1.5305936993685538,
-      "drawdown": -0.039359432082312074,
+      "netReturn": 0.03331886880133572,
+      "cumulativeWealth": 1.502307793409745,
+      "drawdown": -0.04211240603306654,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11062,9 +11068,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-01",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.024984742778499713,
-      "cumulativeWealth": 1.5688351892456693,
-      "drawdown": -0.02984942648890576,
+      "netReturn": 0.022127375746387568,
+      "cumulativeWealth": 1.5355499224412492,
+      "drawdown": -0.025695326407454755,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11072,9 +11078,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-02",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.02048889041356894,
-      "cumulativeWealth": 1.6009788815150743,
-      "drawdown": -0.028381224778817438,
+      "netReturn": 0.020807191848243978,
+      "cumulativeWealth": 1.5675004042700404,
+      "drawdown": -0.02620864306698123,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11082,9 +11088,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-03",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.01905820663891511,
-      "cumulativeWealth": 1.631490667863528,
-      "drawdown": -0.019581173873523205,
+      "netReturn": 0.01929034912450045,
+      "cumulativeWealth": 1.5977380343212046,
+      "drawdown": -0.0198185550724721,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11092,9 +11098,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-04",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.020528132989337422,
-      "cumulativeWealth": 1.6649821252642947,
-      "drawdown": -0.01272802704703846,
+      "netReturn": 0.02428511173770076,
+      "cumulativeWealth": 1.6365392810122694,
+      "drawdown": -0.011257738124061278,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11102,9 +11108,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-05",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.027049924178884188,
-      "cumulativeWealth": 1.7100197655118912,
-      "drawdown": -0.0006734285420595398,
+      "netReturn": 0.027799796990601422,
+      "cumulativeWealth": 1.6820347407915555,
+      "drawdown": -0.0022376315154073456,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11112,9 +11118,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-06",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.020679958324563597,
-      "cumulativeWealth": 1.7453829029968566,
-      "drawdown": -0.0014817591498860194,
+      "netReturn": 0.01928618381874725,
+      "cumulativeWealth": 1.714474771991981,
+      "drawdown": -0.00047057187426113867,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11122,9 +11128,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-07",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.022445161984550044,
-      "cumulativeWealth": 1.784558304979685,
-      "drawdown": -0.010539291045912225,
+      "netReturn": 0.02410001718196586,
+      "cumulativeWealth": 1.7557936434550345,
+      "drawdown": -0.010092876204112922,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11132,9 +11138,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-08",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.026824032366754347,
-      "cumulativeWealth": 1.8324273547128216,
-      "drawdown": -0.006664559783370105,
+      "netReturn": 0.0248832009897062,
+      "cumulativeWealth": 1.7994834095815744,
+      "drawdown": -0.0072576537192055035,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11142,9 +11148,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-09",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.018177334936253287,
-      "cumulativeWealth": 1.799118708939853,
-      "drawdown": -0.024720750784238854,
+      "netReturn": -0.010992771912168298,
+      "cumulativeWealth": 1.7797020989003136,
+      "drawdown": -0.019766398604993296,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11152,9 +11158,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-10",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.03100711906595044,
-      "cumulativeWealth": 1.85490419696173,
-      "drawdown": -0.002127192708994974,
+      "netReturn": 0.02892995582920177,
+      "cumulativeWealth": 1.8311888020106373,
+      "drawdown": -0.0040279656288360055,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11162,9 +11168,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-11",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.003175972320433651,
-      "cumulativeWealth": 1.8607953213483368,
-      "drawdown": -0.04104520908682685,
+      "netReturn": 0.003999765516737419,
+      "cumulativeWealth": 1.838513127835555,
+      "drawdown": -0.03959181247195365,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11172,9 +11178,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-12",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.02603235071295451,
-      "cumulativeWealth": 1.9092361977587011,
-      "drawdown": -0.016081361651907433,
+      "netReturn": 0.025908289882677016,
+      "cumulativeWealth": 1.8861458589046256,
+      "drawdown": -0.014709278743780807,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11182,9 +11188,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-01",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.02239914622210859,
-      "cumulativeWealth": 1.866470936992561,
-      "drawdown": -0.03812029910292447,
+      "netReturn": -0.013139575812167514,
+      "cumulativeWealth": 1.8613627023987425,
+      "drawdown": -0.027655580872752106,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11192,9 +11198,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-02",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.00567789761375892,
-      "cumulativeWealth": 1.8558733061132606,
-      "drawdown": -0.04358175356137106,
+      "netReturn": -0.004311072722385512,
+      "cumulativeWealth": 1.853338232425965,
+      "drawdown": -0.03184742837481558,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11202,9 +11208,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-03",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.03343808855649977,
-      "cumulativeWealth": 1.9179301620727205,
-      "drawdown": -0.013368944009496397,
+      "netReturn": 0.036623796523754804,
+      "cumulativeWealth": 1.9212145147400297,
+      "drawdown": -0.018241117964719833,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11212,9 +11218,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-04",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.02335557018987222,
-      "cumulativeWealth": 1.9627245145922831,
-      "drawdown": -0.01006726703527483,
+      "netReturn": 0.026437252511129827,
+      "cumulativeWealth": 1.9720061479942597,
+      "drawdown": -0.010380668813276928,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11222,9 +11228,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-05",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.025581736190709914,
-      "cumulativeWealth": 1.9125146138449445,
-      "drawdown": -0.03539146505652668,
+      "netReturn": -0.025011545656626555,
+      "cumulativeWealth": 1.9226832261885538,
+      "drawdown": -0.03513257789793345,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11232,9 +11238,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-06",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.010709435807354728,
-      "cumulativeWealth": 1.9329965663325446,
-      "drawdown": -0.025061051872323215,
+      "netReturn": 0.005001105277993911,
+      "cumulativeWealth": 1.9322987674189553,
+      "drawdown": -0.03030717434069463,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11242,9 +11248,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-07",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.023663503116127194,
-      "cumulativeWealth": 1.978738036603418,
-      "drawdown": -0.001990581035270167,
+      "netReturn": 0.02676920494583679,
+      "cumulativeWealth": 1.984024869140582,
+      "drawdown": -0.004349268356112712,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11252,9 +11258,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-08",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.01784609356971001,
-      "cumulativeWealth": 2.0140507807545873,
-      "drawdown": -0.01490571028405574,
+      "netReturn": 0.017179368047908428,
+      "cumulativeWealth": 2.0181091625837517,
+      "drawdown": -0.017998617583460552,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11262,9 +11268,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-09",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.031199689595186708,
-      "cumulativeWealth": 2.0768885399430737,
-      "drawdown": -0.0034764737167751747,
+      "netReturn": 0.026215134863931677,
+      "cumulativeWealth": 2.071014166451021,
+      "drawdown": -0.008513638158891501,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11272,9 +11278,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-10",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.006770494759100298,
-      "cumulativeWealth": 2.090950102917994,
-      "drawdown": -0.010515791616646508,
+      "netReturn": 0.013336180013581389,
+      "cumulativeWealth": 2.098633584185488,
+      "drawdown": -0.009066711062865829,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11282,9 +11288,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-11",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.04682877166595978,
-      "cumulativeWealth": 1.9930334779835321,
-      "drawdown": -0.056852121678103495,
+      "netReturn": -0.047708586551663656,
+      "cumulativeWealth": 1.9985107421941462,
+      "drawdown": -0.05634273764504805,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11292,9 +11298,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-12",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.06746462518365204,
-      "cumulativeWealth": 1.858574221412903,
-      "drawdown": -0.12048123978184677,
+      "netReturn": -0.06858925626038048,
+      "cumulativeWealth": 1.861434376758669,
+      "drawdown": -0.12106748743468077,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11302,9 +11308,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-01",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.01817012862717493,
-      "cumulativeWealth": 1.8923447540791276,
-      "drawdown": -0.10450027077866919,
+      "netReturn": 0.021383266596657124,
+      "cumulativeWealth": 1.9012379242890824,
+      "drawdown": -0.10227303919802655,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11312,9 +11318,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-02",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.041866927597897785,
-      "cumulativeWealth": 1.9715714148884202,
-      "drawdown": -0.06700844845142262,
+      "netReturn": 0.03810058527912985,
+      "cumulativeWealth": 1.9736762019593739,
+      "drawdown": -0.0680691165706172,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11322,9 +11328,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-03",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.00822344034252187,
-      "cumulativeWealth": 1.9877845147997766,
-      "drawdown": -0.059336048087185955,
+      "netReturn": 0.010192649797839737,
+      "cumulativeWealth": 1.9937931923002763,
+      "drawdown": -0.05857027144003002,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11332,9 +11338,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-04",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.04145010578992481,
-      "cumulativeWealth": 2.0701783932258015,
-      "drawdown": -0.020345427767631152,
+      "netReturn": 0.04128227768992754,
+      "cumulativeWealth": 2.0761015165211028,
+      "drawdown": -0.01970590796006455,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11342,9 +11348,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-05",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.00892093764289481,
-      "cumulativeWealth": 2.051710460870166,
-      "drawdown": -0.02908486511809294,
+      "netReturn": -0.009336367744872898,
+      "cumulativeWealth": 2.056718269287174,
+      "drawdown": -0.028858294101475446,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11352,9 +11358,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-06",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.022150109444921462,
-      "cumulativeWealth": 2.097156072127732,
-      "drawdown": -0.0075789886187273,
+      "netReturn": 0.021740126425651818,
+      "cumulativeWealth": 2.101431584483424,
+      "drawdown": -0.007745550638018739,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11362,9 +11368,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-07",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.015333263590098234,
-      "cumulativeWealth": 2.064999825284222,
-      "drawdown": -0.022796041578588278,
+      "netReturn": -0.012743851578925436,
+      "cumulativeWealth": 2.0746512522675022,
+      "drawdown": -0.020390694069215676,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11372,9 +11378,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-08",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.021618634026945527,
-      "cumulativeWealth": 2.109642300772749,
-      "drawdown": -0.0023192412783471505,
+      "netReturn": 0.021189741325287503,
+      "cumulativeWealth": 2.1186125756432332,
+      "drawdown": -0.0013078248094130496,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11382,9 +11388,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-09",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.0047534598886334045,
-      "cumulativeWealth": 2.099614200716662,
-      "drawdown": -0.008428068469127692,
+      "netReturn": -0.008505458432491286,
+      "cumulativeWealth": 2.100592804446546,
+      "drawdown": -0.01179741599799855,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11392,9 +11398,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-10",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.0044475177047074155,
-      "cumulativeWealth": 2.0902761293859182,
-      "drawdown": -0.01544328453968491,
+      "netReturn": -0.006817211264304679,
+      "cumulativeWealth": 2.0862726195183563,
+      "drawdown": -0.018534201785071813,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11402,9 +11408,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-11",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.009727739833770399,
-      "cumulativeWealth": 2.0699424670185116,
-      "drawdown": -0.025020796119274324,
+      "netReturn": -0.006929954791209725,
+      "cumulativeWealth": 2.0718148445829554,
+      "drawdown": -0.025335715395819802,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11412,9 +11418,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-12",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.034294149176139044,
-      "cumulativeWealth": 2.14092938276847,
-      "drawdown": -0.016662439892104253,
+      "netReturn": 0.03280297055544312,
+      "cumulativeWealth": 2.1397765259261394,
+      "drawdown": -0.016556781685493016,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11422,9 +11428,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-01",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.028472962610738062,
-      "cumulativeWealth": 2.201887985036265,
-      "drawdown": -0.02240562774740762,
+      "netReturn": 0.029065487722173433,
+      "cumulativeWealth": 2.201970174268641,
+      "drawdown": -0.019974323148813977,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11432,8 +11438,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-02",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.028091653542114292,
-      "cumulativeWealth": 2.2637426594504486,
+      "netReturn": 0.031747827735054246,
+      "cumulativeWealth": 2.271877944039049,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -11442,8 +11448,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-03",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.04037599242768519,
-      "cumulativeWealth": 2.3551435159266485,
+      "netReturn": 0.04280381482188389,
+      "cumulativeWealth": 2.36912298685362,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -11452,9 +11458,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-04",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.007134767474855974,
-      "cumulativeWealth": 2.3383401145705967,
-      "drawdown": -0.019201355636268347,
+      "netReturn": -0.000994611511100918,
+      "cumulativeWealth": 2.3667666298596814,
+      "drawdown": -0.017253549748508235,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11462,9 +11468,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-05",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.013318084816151377,
-      "cumulativeWealth": 2.3694823265454574,
-      "drawdown": -0.006138996103065675,
+      "netReturn": 0.013138025809230625,
+      "cumulativeWealth": 2.3978612709272022,
+      "drawdown": -0.005320004042421722,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11472,9 +11478,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-06",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.031870586214170604,
-      "cumulativeWealth": 2.444999117316576,
-      "drawdown": -0.007434643515386252,
+      "netReturn": 0.0300297419438591,
+      "cumulativeWealth": 2.4698684261103208,
+      "drawdown": -0.0077688264106301474,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11482,9 +11488,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-07",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.004319145817014092,
-      "cumulativeWealth": 2.434438809606416,
-      "drawdown": -0.035930174182304486,
+      "netReturn": -0.002648956757259513,
+      "cumulativeWealth": 2.463325851453434,
+      "drawdown": -0.032988778511718,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11492,9 +11498,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-08",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.008805663965464783,
-      "cumulativeWealth": 2.413001959504535,
-      "drawdown": -0.04441944910769957,
+      "netReturn": -0.010376556924416191,
+      "cumulativeWealth": 2.4377650105324427,
+      "drawdown": -0.043023025498040046,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11502,9 +11508,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-09",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.012653360233048083,
-      "cumulativeWealth": 2.443534542541196,
-      "drawdown": -0.032328144165565065,
+      "netReturn": 0.013906366824269378,
+      "cumulativeWealth": 2.4716654650002763,
+      "drawdown": -0.029714952648236093,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11512,9 +11518,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-10",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.03848197838091494,
-      "cumulativeWealth": 2.5375665859802874,
-      "drawdown": -0.022088771277538277,
+      "netReturn": 0.040060667086608825,
+      "cumulativeWealth": 2.570682032343118,
+      "drawdown": -0.020357250092464918,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11522,9 +11528,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-11",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.035674694364064674,
-      "cumulativeWealth": 2.628093498363598,
-      "drawdown": -0.0061354922909550025,
+      "netReturn": 0.032814778511793596,
+      "cumulativeWealth": 2.6550383938587068,
+      "drawdown": -0.004734309807084447,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11532,9 +11538,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-12",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.02983604900870862,
-      "cumulativeWealth": 2.7065054247802434,
-      "drawdown": -0.00898198666998451,
+      "netReturn": 0.0316715099243734,
+      "cumulativeWealth": 2.7391274686993947,
+      "drawdown": -0.007516051171161053,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11542,9 +11548,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-01",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.00020482004956212663,
-      "cumulativeWealth": 2.7070597713554876,
-      "drawdown": -0.008779006311377069,
+      "netReturn": 0.003996928749463002,
+      "cumulativeWealth": 2.7500755660274825,
+      "drawdown": -0.0037458074002326702,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11552,9 +11558,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-02",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.003877576099131641,
-      "cumulativeWealth": 2.7175566016238157,
-      "drawdown": -0.029279859279333742,
+      "netReturn": 0.004604297736065632,
+      "cumulativeWealth": 2.762737732730152,
+      "drawdown": -0.026995641718709384,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11562,9 +11568,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-03",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.0008177229885921733,
-      "cumulativeWealth": 2.7197788101297626,
-      "drawdown": -0.028486079104777406,
+      "netReturn": 0.007892873623877028,
+      "cumulativeWealth": 2.784543672510508,
+      "drawdown": -0.01931584128331354,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11572,9 +11578,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-04",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.029774507501628467,
-      "cumulativeWealth": 2.638798735544785,
-      "drawdown": -0.057412427630408325,
+      "netReturn": -0.031352853784641366,
+      "cumulativeWealth": 2.6972402818893375,
+      "drawdown": -0.050063088320471905,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11582,9 +11588,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-05",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.023010328512156897,
-      "cumulativeWealth": 2.578079109762436,
-      "drawdown": -0.07910167732210893,
+      "netReturn": -0.01996265276383269,
+      "cumulativeWealth": 2.643396210721359,
+      "drawdown": -0.06902634903587768,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11592,9 +11598,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-06",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.019622766335529063,
-      "cumulativeWealth": 2.628668153727815,
-      "drawdown": -0.06103110471741924,
+      "netReturn": 0.019275655790759627,
+      "cumulativeWealth": 2.694349406197823,
+      "drawdown": -0.05108122138962623,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11602,9 +11608,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-07",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.03469559884875295,
-      "cumulativeWealth": 2.719871369496047,
-      "drawdown": -0.028453016595238245,
+      "netReturn": 0.036592689747629636,
+      "cumulativeWealth": 2.7929428980905295,
+      "drawdown": -0.016357730928237335,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11612,9 +11618,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-08",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.018234795128307946,
-      "cumulativeWealth": 2.7694676666941573,
-      "drawdown": -0.011440914348815001,
+      "netReturn": 0.018002976851750452,
+      "cumulativeWealth": 2.8432241844331143,
+      "drawdown": -0.009306628836335373,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11622,8 +11628,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-09",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.07835693712892655,
-      "cumulativeWealth": 2.986474670533905,
+      "netReturn": 0.07993714734321311,
+      "cumulativeWealth": 3.0705034149939308,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -11632,9 +11638,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-10",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.05573983563696672,
-      "cumulativeWealth": 3.1529402778034292,
-      "drawdown": -0.011015245931867534,
+      "netReturn": 0.053538029157842226,
+      "cumulativeWealth": 3.234892116355128,
+      "drawdown": -0.01087640210411378,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11642,9 +11648,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-11",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.02825607294139809,
-      "cumulativeWealth": 3.2420299882729156,
-      "drawdown": -0.004807320654211744,
+      "netReturn": 0.031894390824394936,
+      "cumulativeWealth": 3.3380670297889115,
+      "drawdown": -0.0028684289037166355,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11652,9 +11658,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-12",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.0010918211898036656,
-      "cumulativeWealth": 3.245569705312092,
-      "drawdown": -0.035089229174392944,
+      "netReturn": -0.001399188809038665,
+      "cumulativeWealth": 3.3333964437570094,
+      "drawdown": -0.037467834399871336,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11662,9 +11668,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-01",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.06380827376961595,
-      "cumulativeWealth": 3.4526639056070167,
-      "drawdown": -0.03588484428126815,
+      "netReturn": 0.06406133875571496,
+      "cumulativeWealth": 3.5469382825476234,
+      "drawdown": -0.03893857866103323,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11672,9 +11678,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-02",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.05408294765167887,
-      "cumulativeWealth": 3.639394146872802,
-      "drawdown": -0.004134337497638474,
+      "netReturn": 0.050758017353541796,
+      "cumulativeWealth": 3.7269738374451182,
+      "drawdown": -0.0027901933991864025,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11682,9 +11688,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-03",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.018766265093707157,
-      "cumulativeWealth": 3.571096311532101,
-      "drawdown": -0.028352213579505903,
+      "netReturn": -0.009770456505710623,
+      "cumulativeWealth": 3.690559601668439,
+      "drawdown": -0.02729831883546885,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11692,8 +11698,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-04",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.058091385334226864,
-      "cumulativeWealth": 3.7785462434309496,
+      "netReturn": 0.04944686764438,
+      "cumulativeWealth": 3.873046213825834,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -11702,9 +11708,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-05",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.07140539120689926,
-      "cumulativeWealth": 4.048354816136497,
-      "drawdown": -0.001414299882730785,
+      "netReturn": 0.06130858344598811,
+      "cumulativeWealth": 4.110497190816346,
+      "drawdown": -0.002008375200385215,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11712,9 +11718,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-06",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.011478120220695054,
-      "cumulativeWealth": 4.09482231941214,
-      "drawdown": -0.019132953708645428,
+      "netReturn": 0.0031075800219313443,
+      "cumulativeWealth": 4.123270889766731,
+      "drawdown": -0.02591152364335747,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11722,9 +11728,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-07",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.11981147455925945,
-      "cumulativeWealth": 3.604215619265205,
-      "drawdown": -0.1366520808713979,
+      "netReturn": -0.10861250765346775,
+      "cumulativeWealth": 3.6754320986946216,
+      "drawdown": -0.1317097157367979,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11732,9 +11738,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-08",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": 0.008590465356792532,
-      "cumulativeWealth": 3.6351775086809135,
-      "drawdown": -0.12923552048126463,
+      "netReturn": 0.006593374469025193,
+      "cumulativeWealth": 3.6996655988567917,
+      "drawdown": -0.125984752744834,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11742,9 +11748,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-09",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.011762133032821365,
-      "cumulativeWealth": 3.5924200672258872,
-      "drawdown": -0.13947756812961976,
+      "netReturn": -0.010768504589212191,
+      "cumulativeWealth": 3.6598257328769512,
+      "drawdown": -0.13539658994594284,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11752,9 +11758,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-10",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.03426402521688987,
-      "cumulativeWealth": 3.4693292954527966,
-      "drawdown": -0.16896253043492626,
+      "netReturn": -0.030860771122336317,
+      "cumulativeWealth": 3.5468806885869997,
+      "drawdown": -0.16207891789521245,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11762,9 +11768,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-11",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "netReturn": -0.04260286554938497,
-      "cumulativeWealth": 3.3215259259320775,
-      "drawdown": -0.2043671080173085,
+      "netReturn": -0.04521482741317562,
+      "cumulativeWealth": 3.3865090903974138,
+      "drawdown": -0.19996537500844158,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11772,9 +11778,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-06",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.006701697064686041,
-      "cumulativeWealth": 1.0231000530317114,
-      "drawdown": -0.008199826196521598,
+      "netReturn": 0.0066886182512855274,
+      "cumulativeWealth": 1.0193289687630587,
+      "drawdown": -0.008557352731235035,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11782,9 +11788,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-07",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.00527683302082127,
-      "cumulativeWealth": 1.0284987811751531,
-      "drawdown": -0.003705830568591084,
+      "netReturn": 0.00344889872609766,
+      "cumulativeWealth": 1.0228445311449,
+      "drawdown": -0.005137967448071046,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11792,8 +11798,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-08",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.011847908482760738,
-      "cumulativeWealth": 1.0406843406091466,
+      "netReturn": 0.012332308158585104,
+      "cumulativeWealth": 1.0354585651013035,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -11802,9 +11808,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-09",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.011583189840926433,
-      "cumulativeWealth": 1.0527387848909018,
-      "drawdown": -0.00019429552179095477,
+      "netReturn": 0.008809480932699287,
+      "cumulativeWealth": 1.0445804175871638,
+      "drawdown": -0.0007354128985881392,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11812,9 +11818,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-10",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.00741707782592349,
-      "cumulativeWealth": 1.060547030388806,
-      "drawdown": -0.0029732119214296304,
+      "netReturn": 0.008746520724508322,
+      "cumulativeWealth": 1.0537168618580055,
+      "drawdown": -0.0006534557867734492,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11822,9 +11828,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-11",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.009183649737046329,
-      "cumulativeWealth": 1.0508073379320504,
-      "drawdown": -0.013682556373284305,
+      "netReturn": -0.007103273091190188,
+      "cumulativeWealth": 1.046232023227437,
+      "drawdown": -0.01260080781672146,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11832,9 +11838,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2017-12",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.006801210801804958,
-      "cumulativeWealth": 1.05795410014941,
-      "drawdown": -0.007477360545983469,
+      "netReturn": 0.007313607693691715,
+      "cumulativeWealth": 1.0538837538019004,
+      "drawdown": -0.005379357488024317,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11842,9 +11848,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-01",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.05375341232311537,
-      "cumulativeWealth": 1.1148227431136717,
-      "drawdown": -0.009762770123620368,
+      "netReturn": 0.04804015185079824,
+      "cumulativeWealth": 1.1045124893676332,
+      "drawdown": -0.008851457154828157,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11852,9 +11858,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-02",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.033803212727879894,
-      "cumulativeWealth": 1.0771381527743211,
-      "drawdown": -0.0432359698561986,
+      "netReturn": -0.032878053450438594,
+      "cumulativeWealth": 1.0681982687055274,
+      "drawdown": -0.04143849192381599,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11862,9 +11868,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-03",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.014612495952176952,
-      "cumulativeWealth": 1.0613984758769714,
-      "drawdown": -0.05721668037386296,
+      "netReturn": -0.013408047016469804,
+      "cumulativeWealth": 1.0538758160958126,
+      "drawdown": -0.05429092969227911,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11872,9 +11878,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-04",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.012298469598623685,
-      "cumulativeWealth": 1.0744520527645702,
-      "drawdown": -0.045621888379351105,
+      "netReturn": 0.012180314221572841,
+      "cumulativeWealth": 1.0667123546863762,
+      "drawdown": -0.04277189605373943,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11882,9 +11888,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-05",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.014082485719340232,
-      "cumulativeWealth": 1.0895830084537428,
-      "drawdown": -0.03218187225160274,
+      "netReturn": 0.014894767166908407,
+      "cumulativeWealth": 1.0826007868434941,
+      "drawdown": -0.02851420631983892,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11892,9 +11898,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-06",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.01527526513630506,
-      "cumulativeWealth": 1.1062266777958871,
-      "drawdown": -0.017398193746523072,
+      "netReturn": 0.014960020582159395,
+      "cumulativeWealth": 1.0987965168969347,
+      "drawdown": -0.013980758851108277,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11902,9 +11908,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-07",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.005341150180185439,
-      "cumulativeWealth": 1.1121352006153218,
-      "drawdown": -0.012149969932002569,
+      "netReturn": 0.0037616278433656447,
+      "cumulativeWealth": 1.1029297804690879,
+      "drawdown": -0.01027172141950794,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11912,8 +11918,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-08",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.024572132564181448,
-      "cumulativeWealth": 1.1394627341941344,
+      "netReturn": 0.02335669639149307,
+      "cumulativeWealth": 1.128690576492641,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -11922,9 +11928,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-09",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.0049937542251047295,
-      "cumulativeWealth": 1.1337725373509033,
-      "drawdown": -0.0049937542251043965,
+      "netReturn": -0.0021153048296659316,
+      "cumulativeWealth": 1.1263030518649877,
+      "drawdown": -0.0021153048296658206,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11932,9 +11938,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-10",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.022045630350970735,
-      "cumulativeWealth": 1.1087778070903829,
-      "drawdown": -0.026929294116365132,
+      "netReturn": -0.02395658544879875,
+      "cumulativeWealth": 1.0993206765617414,
+      "drawdown": -0.030925827160536268,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11942,9 +11948,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-11",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.005115160116320849,
-      "cumulativeWealth": 1.1031062310736925,
-      "drawdown": -0.03190670658146122,
+      "netReturn": -0.004399661962051993,
+      "cumulativeWealth": 1.0944840371969753,
+      "drawdown": -0.035189425937185104,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11952,9 +11958,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2018-12",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.014710220507491045,
-      "cumulativeWealth": 1.0868792951714112,
-      "drawdown": -0.04614757239947109,
+      "netReturn": -0.022756861432168707,
+      "cumulativeWealth": 1.0695770156227633,
+      "drawdown": -0.057145486479423635,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11962,9 +11968,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-01",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.017668071558163412,
-      "cumulativeWealth": 1.1060823563335855,
-      "drawdown": -0.029294839452697397,
+      "netReturn": 0.019869631177219516,
+      "cumulativeWealth": 1.0908291164388186,
+      "drawdown": -0.03841131504199313,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11972,9 +11978,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-02",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.0057270542706595595,
-      "cumulativeWealth": 1.112416950016127,
-      "drawdown": -0.02373555831743379,
+      "netReturn": 0.0060599117379456224,
+      "cumulativeWealth": 1.097439444605619,
+      "drawdown": -0.03258417248294043,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11982,9 +11988,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-03",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.025668722704926594,
-      "cumulativeWealth": 1.1409712722383503,
-      "drawdown": -7.202468493106018e-05,
+      "netReturn": 0.023765177961181383,
+      "cumulativeWealth": 1.123520288308291,
+      "drawdown": -0.00959336317953452,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -11992,8 +11998,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-04",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.02962418042848647,
-      "cumulativeWealth": 1.1747716110708588,
+      "netReturn": 0.027194491074241656,
+      "cumulativeWealth": 1.1540738507604202,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -12002,9 +12008,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-05",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.024208976172376828,
-      "cumulativeWealth": 1.1463315931304592,
-      "drawdown": -0.028919489151996824,
+      "netReturn": -0.017169793429948954,
+      "cumulativeWealth": 1.1342586411399578,
+      "drawdown": -0.02126083916377386,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12012,9 +12018,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-06",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.022524637931401026,
-      "cumulativeWealth": 1.1721522972150489,
-      "drawdown": -0.007046252242905671,
+      "netReturn": 0.02160959633385673,
+      "cumulativeWealth": 1.1587695125131807,
+      "drawdown": -0.0020304128950487943,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12022,9 +12028,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-07",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.01848234339519217,
-      "cumulativeWealth": 1.1938164184836415,
-      "drawdown": -0.006769560649009798,
+      "netReturn": 0.019145426873074856,
+      "cumulativeWealth": 1.1809546494777519,
+      "drawdown": -0.006042252879160048,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12032,9 +12038,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-08",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.040308015866634905,
-      "cumulativeWealth": 1.2419367896217297,
-      "drawdown": -0.0006735300855729154,
+      "netReturn": 0.04425909926576921,
+      "cumulativeWealth": 1.2332226385373593,
+      "drawdown": -0.0005810161669483893,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12042,9 +12048,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-09",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.01025238119735239,
-      "cumulativeWealth": 1.2292039802315118,
-      "drawdown": -0.015198890941439225,
+      "netReturn": -0.011610619558946711,
+      "cumulativeWealth": 1.2189041596498218,
+      "drawdown": -0.016437076726670607,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12052,9 +12058,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-10",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.0016634784716962336,
-      "cumulativeWealth": 1.2312487345899497,
-      "drawdown": -0.01356069549761818,
+      "netReturn": 0.0002620783415483441,
+      "cumulativeWealth": 1.2192236080304892,
+      "drawdown": -0.016179306186930642,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12062,9 +12068,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-11",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.01417653744318259,
-      "cumulativeWealth": 1.2487035783777354,
-      "drawdown": -0.00043602199601644465,
+      "netReturn": 0.012361743440546746,
+      "cumulativeWealth": 1.23429533746962,
+      "drawdown": -0.00401756717851276,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12072,9 +12078,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2019-12",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.016151376387389282,
-      "cumulativeWealth": 1.2688718598683941,
-      "drawdown": -0.004646306931903488,
+      "netReturn": 0.013504153473154812,
+      "cumulativeWealth": 1.250963451138009,
+      "drawdown": -0.005114191792827016,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12082,9 +12088,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-01",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.016316160893527165,
-      "cumulativeWealth": 1.289574977287276,
-      "drawdown": -0.015585267360071375,
+      "netReturn": 0.01825286257444847,
+      "cumulativeWealth": 1.273797115097289,
+      "drawdown": -0.011402083804720409,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12092,9 +12098,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-02",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.0004469494637986404,
-      "cumulativeWealth": 1.2889986024426503,
-      "drawdown": -0.03877338344475234,
+      "netReturn": 0.0021839575525144372,
+      "cumulativeWealth": 1.2765790339271765,
+      "drawdown": -0.03423701781546995,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12102,9 +12108,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-03",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.020770319164994944,
-      "cumulativeWealth": 1.262225690066684,
-      "drawdown": -0.05873836706049307,
+      "netReturn": -0.016359869759705936,
+      "cumulativeWealth": 1.2556943671941563,
+      "drawdown": -0.05003677442275434,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12112,9 +12118,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-04",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.06229808731858322,
-      "cumulativeWealth": 1.340859936322217,
-      "drawdown": -0.008453881675081987,
+      "netReturn": 0.06299005148582593,
+      "cumulativeWealth": 1.3347906200341784,
+      "drawdown": -0.008839447888531304,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12122,8 +12128,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-05",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.030039588960381725,
-      "cumulativeWealth": 1.3811388176627806,
+      "netReturn": 0.027380351355295263,
+      "cumulativeWealth": 1.3713376561964663,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -12132,9 +12138,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-06",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.007310897729325916,
-      "cumulativeWealth": 1.3912361823087154,
-      "drawdown": -0.0034027350897516406,
+      "netReturn": 0.005974558384016948,
+      "cumulativeWealth": 1.379530793087613,
+      "drawdown": -0.002606223374290395,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12142,8 +12148,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-07",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.05433181688527999,
-      "cumulativeWealth": 1.466824571810088,
+      "netReturn": 0.054034890924090195,
+      "cumulativeWealth": 1.4540735890185268,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -12152,9 +12158,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-08",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.037770906076668886,
-      "cumulativeWealth": 1.5222278649428778,
-      "drawdown": -0.000481706637518009,
+      "netReturn": 0.03278003587507783,
+      "cumulativeWealth": 1.5017381734315576,
+      "drawdown": -0.00014663554753768793,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12162,9 +12168,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-09",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.04198533947931349,
-      "cumulativeWealth": 1.4583166112683803,
-      "drawdown": -0.055849936856551596,
+      "netReturn": -0.04152583764461848,
+      "cumulativeWealth": 1.4393772378569127,
+      "drawdown": -0.053286738122376276,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12172,9 +12178,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-10",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.03221664653874312,
-      "cumulativeWealth": 1.411334540461569,
-      "drawdown": -0.08626728572037623,
+      "netReturn": -0.03299081484107658,
+      "cumulativeWealth": 1.3918910099163158,
+      "drawdown": -0.08451958005257221,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12182,9 +12188,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-11",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.05459731986494165,
-      "cumulativeWealth": 1.4883896238035894,
-      "drawdown": -0.036379928447790366,
+      "netReturn": 0.05022583546523407,
+      "cumulativeWealth": 1.4617998987659113,
+      "drawdown": -0.038538811108649096,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12192,9 +12198,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2020-12",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.04222124699634633,
-      "cumulativeWealth": 1.5512312897369995,
-      "drawdown": -0.0019649074294868507,
+      "netReturn": 0.041567997910058274,
+      "cumulativeWealth": 1.5225639939027362,
+      "drawdown": -0.0015442978090991488,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12202,9 +12208,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-01",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.01282959054749,
-      "cumulativeWealth": 1.5711329520287807,
-      "drawdown": -0.033155301271586834,
+      "netReturn": 0.010006108635620459,
+      "cumulativeWealth": 1.5377989346304104,
+      "drawdown": -0.029015356657419944,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12212,9 +12218,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-02",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.0171436354814416,
-      "cumulativeWealth": 1.5980678826512429,
-      "drawdown": -0.029777436834197535,
+      "netReturn": 0.017460893495209406,
+      "cumulativeWealth": 1.5646502780450386,
+      "drawdown": -0.027427449721270536,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12222,9 +12228,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-03",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.015154682233506023,
-      "cumulativeWealth": 1.6222860936003942,
-      "drawdown": -0.01577119106211211,
+      "netReturn": 0.015385935492301384,
+      "cumulativeWealth": 1.5887238862910502,
+      "drawdown": -0.016160286570184756,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12232,9 +12238,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-04",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.029759810189074587,
-      "cumulativeWealth": 1.6705650198183177,
-      "drawdown": -0.008081247755816534,
+      "netReturn": 0.03355077449249522,
+      "cumulativeWealth": 1.6420268031308418,
+      "drawdown": -0.00788593820580763,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12242,8 +12248,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-05",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.0218384634873956,
-      "cumulativeWealth": 1.7070475930069393,
+      "netReturn": 0.022584531291595544,
+      "cumulativeWealth": 1.679111208847789,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -12252,9 +12258,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-06",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.014921673161773619,
-      "cumulativeWealth": 1.7325195992613813,
-      "drawdown": -0.0009569431815100726,
+      "netReturn": 0.013535761797574652,
+      "cumulativeWealth": 1.7018392582023896,
+      "drawdown": -0.00040552354168177374,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12262,9 +12268,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-07",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.016594134911134262,
-      "cumulativeWealth": 1.7612692632277076,
-      "drawdown": -0.0063989149781786825,
+      "netReturn": 0.01823952006269991,
+      "cumulativeWealth": 1.7328799894958615,
+      "drawdown": -0.0059506321235209825,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12272,9 +12278,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-08",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.019350757860983947,
-      "cumulativeWealth": 1.79535115826842,
-      "drawdown": -0.0033730834745122618,
+      "netReturn": 0.017424051947688257,
+      "cumulativeWealth": 1.7630737804519465,
+      "drawdown": -0.003809119770850966,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12282,9 +12288,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-09",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.028905745608847733,
-      "cumulativeWealth": 1.7434551944089622,
-      "drawdown": -0.03429364289423886,
+      "netReturn": -0.021799688556735308,
+      "cumulativeWealth": 1.7246393211355482,
+      "drawdown": -0.02628720886592062,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12292,9 +12298,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-10",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.03796761302696483,
-      "cumulativeWealth": 1.809650026560134,
-      "drawdown": -0.0019139638790764968,
+      "netReturn": 0.03587642652898326,
+      "cumulativeWealth": 1.7865132170292624,
+      "drawdown": -0.0015174013690202326,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12302,9 +12308,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-11",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.00695798638428069,
-      "cumulativeWealth": 1.7970585063150155,
-      "drawdown": -0.03741225564452422,
+      "netReturn": -0.0061425150442243615,
+      "cumulativeWealth": 1.7755395327169547,
+      "drawdown": -0.03595335290748025,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12312,9 +12318,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2021-12",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.026128743219891337,
-      "cumulativeWealth": 1.844013386577643,
-      "drawdown": -0.012261047645645173,
+      "netReturn": 0.02600467073449031,
+      "cumulativeWealth": 1.8217118536413297,
+      "drawdown": -0.010883637277150027,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12322,9 +12328,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-01",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.02984945689382812,
-      "cumulativeWealth": 1.7889705884833524,
-      "drawdown": -0.04174451892630093,
+      "netReturn": -0.020660453807936907,
+      "cumulativeWealth": 1.7840744600378022,
+      "drawdown": -0.03131923019985983,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12332,9 +12338,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-02",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.0017386414840651065,
-      "cumulativeWealth": 1.7858602100044432,
-      "drawdown": -0.04341058165802825,
+      "netReturn": -0.0003664015734345938,
+      "cumulativeWealth": 1.78342077234852,
+      "drawdown": -0.03167415635807036,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12342,9 +12348,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-03",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.025974509793293965,
-      "cumulativeWealth": 1.8322470535186584,
-      "drawdown": -0.01856364044314296,
+      "netReturn": 0.029137210303601613,
+      "cumulativeWealth": 1.8353846784522498,
+      "drawdown": -0.01113940612653308,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12352,9 +12358,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-04",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.00013591923094369296,
-      "cumulativeWealth": 1.8319980159082447,
-      "drawdown": -0.018697036518354415,
+      "netReturn": 0.002875021981596282,
+      "cumulativeWealth": 1.8406614497474847,
+      "drawdown": -0.010491603715166442,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12362,9 +12368,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-05",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.013913175030465408,
-      "cumulativeWealth": 1.8065091068574477,
-      "drawdown": -0.03235007640718912,
+      "netReturn": -0.013336156521818188,
+      "cumulativeWealth": 1.816114100549976,
+      "drawdown": -0.023687842567673978,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12372,9 +12378,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-06",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.0076335163316720855,
-      "cumulativeWealth": 1.7927190900869376,
-      "drawdown": -0.03973664790227571,
+      "netReturn": -0.013238248705140454,
+      "cumulativeWealth": 1.7920719304099828,
+      "drawdown": -0.03661250572161534,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12382,9 +12388,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-07",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.020468075497334537,
-      "cumulativeWealth": 1.8294125997683501,
-      "drawdown": -0.020081905114215814,
+      "netReturn": 0.02356408269069843,
+      "cumulativeWealth": 1.834300461565844,
+      "drawdown": -0.013911163143254357,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12392,9 +12398,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-08",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.00031274027843009033,
-      "cumulativeWealth": 1.8288404687625346,
-      "drawdown": -0.020388364972049322,
+      "netReturn": -0.0009675711159078393,
+      "cumulativeWealth": 1.832525645421336,
+      "drawdown": -0.021443538529298367,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12402,9 +12408,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-09",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.0008076342579917961,
-      "cumulativeWealth": 1.8273634345475602,
-      "drawdown": -0.02117953288802532,
+      "netReturn": -0.005637473797652781,
+      "cumulativeWealth": 1.822194830111746,
+      "drawdown": -0.026960124940363372,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12412,9 +12418,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-10",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.009569558009007828,
-      "cumulativeWealth": 1.8448504949380022,
-      "drawdown": -0.01181265364759343,
+      "netReturn": 0.01615349744197503,
+      "cumulativeWealth": 1.851629649638736,
+      "drawdown": -0.011242127807647995,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12422,9 +12428,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-11",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.012421141887331899,
-      "cumulativeWealth": 1.8219353451794624,
-      "drawdown": -0.024087068887902907,
+      "netReturn": -0.013332716381341259,
+      "cumulativeWealth": 1.8269423966768201,
+      "drawdown": -0.024424956087407357,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12432,9 +12438,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2022-12",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.04313924952136283,
-      "cumulativeWealth": 1.7433384217119752,
-      "drawdown": -0.06618722033427227,
+      "netReturn": -0.04429321682936105,
+      "cumulativeWealth": 1.7460212409660611,
+      "drawdown": -0.06763631304074125,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12442,9 +12448,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-01",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.02983259137014227,
-      "cumulativeWealth": 1.7953467244667767,
-      "drawdown": -0.038329165262288245,
+      "netReturn": 0.03308253370149239,
+      "cumulativeWealth": 1.8037840475138425,
+      "drawdown": -0.03679135994486382,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12452,9 +12458,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-02",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.007284014769487923,
-      "cumulativeWealth": 1.8084240565241447,
-      "drawdown": -0.03132434069867285,
+      "netReturn": 0.0036426894607060056,
+      "cumulativeWealth": 1.8103546726531117,
+      "drawdown": -0.03328268998327355,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12462,9 +12468,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-03",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.016519368940085766,
-      "cumulativeWealth": 1.8382980807139941,
-      "drawdown": -0.015322430099393047,
+      "netReturn": 0.018504781570594764,
+      "cumulativeWealth": 1.8438548904358631,
+      "drawdown": -0.01539379732090107,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12472,8 +12478,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-04",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.024421893260409666,
-      "cumulativeWealth": 1.8831928002220077,
+      "netReturn": 0.024256809230953857,
+      "cumulativeWealth": 1.888580926762728,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -12482,9 +12488,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-05",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.0025281541990318512,
-      "cumulativeWealth": 1.8784317984365395,
-      "drawdown": -0.004232699075441548,
+      "netReturn": -0.0029462639607648056,
+      "cumulativeWealth": 1.88301666884122,
+      "drawdown": -0.0046729172471356994,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12492,8 +12498,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-06",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.02142155619749575,
-      "cumulativeWealth": 1.9186707307699107,
+      "netReturn": 0.021011865399943375,
+      "cumulativeWealth": 1.9225823616327609,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -12502,9 +12508,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-07",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.001711192770140979,
-      "cumulativeWealth": 1.9219539462526856,
-      "drawdown": -0.001043512821849113,
+      "netReturn": 0.004345427174913263,
+      "cumulativeWealth": 1.9309368032730085,
+      "drawdown": -0.000871350962917461,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12512,9 +12518,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-08",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.0032488178798992795,
-      "cumulativeWealth": 1.9281980245976138,
-      "drawdown": -0.00011043092093654394,
+      "netReturn": 0.00282763713631784,
+      "cumulativeWealth": 1.9363967918858258,
+      "drawdown": -0.00024031606600760647,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12522,9 +12528,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-09",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.013569196192260824,
-      "cumulativeWealth": 1.9020339273043192,
-      "drawdown": -0.014474980934886306,
+      "netReturn": -0.017287960126962765,
+      "cumulativeWealth": 1.9029204413577252,
+      "drawdown": -0.018143596973213882,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12532,9 +12538,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-10",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.0047520409493554405,
-      "cumulativeWealth": 1.892995384194705,
-      "drawdown": -0.019158236182098443,
+      "netReturn": -0.007121009658395461,
+      "cumulativeWealth": 1.889369726515659,
+      "drawdown": -0.02513540590232477,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12542,9 +12548,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-11",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.012982993455698644,
-      "cumulativeWealth": 1.9175721308793727,
-      "drawdown": -0.00642397398137462,
+      "netReturn": 0.015844942418080876,
+      "cumulativeWealth": 1.919306681038765,
+      "drawdown": -0.009688732543421397,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12552,9 +12558,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2023-12",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.03823829108640675,
-      "cumulativeWealth": 1.9908968121991202,
-      "drawdown": -0.01014741680212139,
+      "netReturn": 0.036741426056194015,
+      "cumulativeWealth": 1.9898247455393092,
+      "drawdown": -0.010041058565648853,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12562,9 +12568,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-01",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.009189170648522538,
-      "cumulativeWealth": 2.0091915027500176,
-      "drawdown": -0.018730898724889866,
+      "netReturn": 0.009770585957954214,
+      "cumulativeWealth": 2.0092664992568654,
+      "drawdown": -0.016290454972241797,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12572,8 +12578,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-02",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.025265182140984166,
-      "cumulativeWealth": 2.0599540920231134,
+      "netReturn": 0.028911304631084267,
+      "cumulativeWealth": 2.0673570151019125,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -12582,8 +12588,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-03",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.033785525090600066,
-      "cumulativeWealth": 2.129550722684645,
+      "netReturn": 0.03619796796402408,
+      "cumulativeWealth": 2.142191138104771,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -12592,9 +12598,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-04",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.0201686863993098,
-      "cumulativeWealth": 2.0866004819873947,
-      "drawdown": -0.02540996243233684,
+      "netReturn": -0.01410913583132567,
+      "cumulativeWealth": 2.1119666723605888,
+      "drawdown": -0.02347448645647232,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12602,9 +12608,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-05",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.016646840818572484,
-      "cumulativeWealth": 2.1213357880629946,
-      "drawdown": -0.009186117213581757,
+      "netReturn": 0.01646619031673091,
+      "cumulativeWealth": 2.1467427175302722,
+      "drawdown": -0.009749411472151026,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12612,9 +12618,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-06",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.027409191561639012,
-      "cumulativeWealth": 2.1794798870445717,
-      "drawdown": -0.005705312176452981,
+      "netReturn": 0.02557630636380659,
+      "cumulativeWealth": 2.2016484669580962,
+      "drawdown": -0.006040077313409609,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12622,9 +12628,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-07",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.002341262541628142,
-      "cumulativeWealth": 2.1845826216643407,
-      "drawdown": -0.030741610150023302,
+      "netReturn": 0.004022623997765429,
+      "cumulativeWealth": 2.2105048709159254,
+      "drawdown": -0.027784384070298263,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12632,9 +12638,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-08",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.003974992907655572,
-      "cumulativeWealth": 2.1932663220916435,
-      "drawdown": -0.0268888149246842,
+      "netReturn": 0.002383844542511282,
+      "cumulativeWealth": 2.2157743708886524,
+      "drawdown": -0.02546677318012025,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12642,9 +12648,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-09",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.01914303569136444,
-      "cumulativeWealth": 2.235252097576111,
-      "drawdown": -0.008260512777121587,
+      "netReturn": 0.020404072282232733,
+      "cumulativeWealth": 2.2609851913133823,
+      "drawdown": -0.005582326778650337,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12652,9 +12658,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-10",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.014301729318539014,
-      "cumulativeWealth": 2.2672200680343413,
-      "drawdown": -0.020732735836041072,
+      "netReturn": 0.01584365947965427,
+      "cumulativeWealth": 2.296807470773093,
+      "drawdown": -0.01917468074818518,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12662,9 +12668,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-11",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.029916105075944666,
-      "cumulativeWealth": 2.335046461819946,
-      "drawdown": -0.003839678288236059,
+      "netReturn": 0.02707209101299246,
+      "cumulativeWealth": 2.358986851661183,
+      "drawdown": -0.0024352590911693728,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12672,9 +12678,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2024-12",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.003548218094231892,
-      "cumulativeWealth": 2.3433317159266482,
-      "drawdown": -0.02013820392268506,
+      "netReturn": 0.00533682661407342,
+      "cumulativeWealth": 2.3715763554733766,
+      "drawdown": -0.018688770944182864,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12682,9 +12688,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-01",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.008950610917878299,
-      "cumulativeWealth": 2.3643059663674313,
-      "drawdown": -0.011367842232703818,
+      "netReturn": 0.012775877815953907,
+      "cumulativeWealth": 2.401875325222109,
+      "drawdown": -0.006151658582342567,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12692,9 +12698,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-02",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.000743880446454348,
-      "cumulativeWealth": 2.3660647273452486,
-      "drawdown": -0.03006871329582972,
+      "netReturn": 0.001468333555344481,
+      "cumulativeWealth": 2.405402079357887,
+      "drawdown": -0.027542204164997752,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12702,9 +12708,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-03",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.006965878574689888,
-      "cumulativeWealth": 2.349583007754705,
-      "drawdown": -0.03682513686480371,
+      "netReturn": 5.424690238697849e-05,
+      "cumulativeWealth": 2.405532564969688,
+      "drawdown": -0.027489451341871307,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12712,9 +12718,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-04",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.013608068979402144,
-      "cumulativeWealth": 2.317609720112347,
-      "drawdown": -0.04993208684157391,
+      "netReturn": -0.0152127145488683,
+      "cumulativeWealth": 2.368937884720797,
+      "drawdown": -0.042283976714370786,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12722,9 +12728,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-05",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.004217810385794385,
-      "cumulativeWealth": 2.307834481764639,
-      "drawdown": -0.05393929315290358,
+      "netReturn": -0.0011115122145167744,
+      "cumulativeWealth": 2.366304781326498,
+      "drawdown": -0.04334848977229122,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12732,9 +12738,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-06",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.027621653588485007,
-      "cumulativeWealth": 2.3715806863595024,
-      "drawdown": -0.027807532034695992,
+      "netReturn": 0.027271819979653333,
+      "cumulativeWealth": 2.430838219339828,
+      "drawdown": -0.017258862002097364,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12742,9 +12748,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-07",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.01838834894454844,
-      "cumulativeWealth": 2.415190139570434,
-      "drawdown": -0.013342354265456935,
+      "netReturn": 0.0202555408708065,
+      "cumulativeWealth": 2.4800761622419847,
+      "drawdown": -0.011701925029165339,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12752,9 +12758,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-08",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.02059060281201508,
-      "cumulativeWealth": 2.464920360449825,
-      "drawdown": -0.006029785028981105,
+      "netReturn": 0.020358248196216566,
+      "cumulativeWealth": 2.530566168298429,
+      "drawdown": -0.0038838169624884067,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12762,8 +12768,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-09",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.07086604498422511,
-      "cumulativeWealth": 2.6395995175959945,
+      "netReturn": 0.07243527814270245,
+      "cumulativeWealth": 2.713868432557638,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -12772,9 +12778,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-10",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.047743916633114614,
-      "cumulativeWealth": 2.765624336908906,
-      "drawdown": -0.006574043040075583,
+      "netReturn": 0.045558786105463156,
+      "cumulativeWealth": 2.8375089839949,
+      "drawdown": -0.008881255333691773,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12782,9 +12788,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-11",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.01484734064107962,
-      "cumulativeWealth": 2.806686503524251,
-      "drawdown": -0.005332498508314076,
+      "netReturn": 0.018438213892528976,
+      "cumulativeWealth": 2.88982758156377,
+      "drawdown": -0.003394629939590388,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12792,9 +12798,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2025-12",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.009047646035943435,
-      "cumulativeWealth": 2.832080409542,
-      "drawdown": -0.021473825846743844,
+      "netReturn": 0.00653683961201601,
+      "cumulativeWealth": 2.9087179209708327,
+      "drawdown": -0.02388599445495332,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12802,9 +12808,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-01",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.0669386183080507,
-      "cumulativeWealth": 3.0216559590940384,
-      "drawdown": -0.03461471400893468,
+      "netReturn": 0.06719242795897107,
+      "cumulativeWealth": 3.1041617403286335,
+      "drawdown": -0.03767247139410124,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12812,9 +12818,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-02",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.05251378374720339,
-      "cumulativeWealth": 3.1803345466883526,
-      "drawdown": -0.0014597855073776866,
+      "netReturn": 0.04919380311704202,
+      "cumulativeWealth": 3.2568672618258137,
+      "drawdown": -0.00011203150107463866,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12822,9 +12828,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-03",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.04223736967957514,
-      "cumulativeWealth": 3.046005580735152,
-      "drawdown": -0.04363549768682495,
+      "netReturn": -0.03345674077475913,
+      "cumulativeWealth": 3.1479030981091074,
+      "drawdown": -0.0352764046592583,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12832,8 +12838,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-04",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.06845560600803213,
-      "cumulativeWealth": 3.2545217386682253,
+      "netReturn": 0.059726413506351106,
+      "cumulativeWealth": 3.335916060224695,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -12842,8 +12848,8 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-05",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.06351566128245745,
-      "cumulativeWealth": 3.4612348390578713,
+      "netReturn": 0.053493205477385786,
+      "cumulativeWealth": 3.5143649034896045,
       "drawdown": 0.0,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -12852,9 +12858,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-06",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.006210019317799742,
-      "cumulativeWealth": 3.43974050384388,
-      "drawdown": -0.02684846295042076,
+      "netReturn": -0.014434180390719753,
+      "cumulativeWealth": 3.4636379265138224,
+      "drawdown": -0.032991211790970865,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12862,9 +12868,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-07",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.08033113625785837,
-      "cumulativeWealth": 3.1634222407379213,
-      "drawdown": -0.10502283167269533,
+      "netReturn": -0.06862984628230795,
+      "cumulativeWealth": 3.2259289880396076,
+      "drawdown": -0.09935687627939727,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12872,9 +12878,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-08",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": 0.028189701869525186,
-      "cumulativeWealth": 3.2525981705917486,
-      "drawdown": -0.07979369211751675,
+      "netReturn": 0.02615380290455449,
+      "cumulativeWealth": 3.310299298976885,
+      "drawdown": -0.07580163353426606,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12882,9 +12888,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-09",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.0084852470380129,
-      "cumulativeWealth": 3.22499907159889,
-      "drawdown": -0.08760186996583708,
+      "netReturn": -0.007488323833860555,
+      "cumulativeWealth": 3.2855107058391457,
+      "drawdown": -0.08272233018908615,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12892,9 +12898,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-10",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.02769735132647333,
-      "cumulativeWealth": 3.1356751392852673,
-      "drawdown": -0.1128728815230099,
+      "netReturn": -0.024270956269597077,
+      "cumulativeWealth": 3.20576821917443,
+      "drawdown": -0.10498553640014496,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12902,9 +12908,9 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "holdingMonth": "2026-11",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "netReturn": -0.040454620256898166,
-      "cumulativeWealth": 3.008822592276485,
-      "drawdown": -0.148761272220593,
+      "netReturn": -0.04307244294330448,
+      "cumulativeWealth": 3.0676879504645806,
+      "drawdown": -0.14353599581698195,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     }
   ],
@@ -12918,13 +12924,13 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "startDate": "2017-05-01",
       "endDate": "2026-11-30",
       "days": 2410,
-      "cagr": 0.11485898077218049,
-      "annVol": 0.10685750476942663,
-      "sharpeRf0": 1.0732766879845126,
-      "maxDrawdown": -0.1342808415785316,
-      "calmar": 0.8553638733713729,
-      "cumulativeReturn": 1.8345491555046531,
-      "terminalWealth": 2.834549155504653,
+      "cagr": 0.11711545495825626,
+      "annVol": 0.10244968834472909,
+      "sharpeRf0": 1.1347131586333832,
+      "maxDrawdown": -0.12440421533121282,
+      "calmar": 0.9414106639911596,
+      "cumulativeReturn": 1.8900049845617506,
+      "terminalWealth": 2.8900049845617506,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12936,13 +12942,13 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "startDate": "2017-05-01",
       "endDate": "2026-11-30",
       "days": 2410,
-      "cagr": 0.132050647878178,
-      "annVol": 0.10940459929446902,
-      "sharpeRf0": 1.1910131983118613,
-      "maxDrawdown": -0.15167450426045637,
-      "calmar": 0.8706186219103761,
-      "cumulativeReturn": 2.282225250018002,
-      "terminalWealth": 3.282225250018002,
+      "cagr": 0.13434191799244655,
+      "annVol": 0.10537016850649246,
+      "sharpeRf0": 1.2517214853513035,
+      "maxDrawdown": -0.14543359031808156,
+      "calmar": 0.9237337653469454,
+      "cumulativeReturn": 2.3464395262242834,
+      "terminalWealth": 3.3464395262242834,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12954,13 +12960,13 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "startDate": "2021-05-03",
       "endDate": "2026-11-30",
       "days": 1402,
-      "cagr": 0.12324229557868205,
-      "annVol": 0.11288981320045417,
-      "sharpeRf0": 1.0887338184119635,
-      "maxDrawdown": -0.15167450426045637,
-      "calmar": 0.8125445748419895,
-      "cumulativeReturn": 0.912011611667316,
-      "terminalWealth": 1.912011611667316,
+      "cagr": 0.13063919668662227,
+      "annVol": 0.10888266218200969,
+      "sharpeRf0": 1.1851632737983486,
+      "maxDrawdown": -0.14543359031808167,
+      "calmar": 0.8982738884524394,
+      "cumulativeReturn": 0.9832993337877325,
+      "terminalWealth": 1.9832993337877325,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12972,13 +12978,13 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "startDate": "2021-05-03",
       "endDate": "2026-11-30",
       "days": 1402,
-      "cagr": 0.129152773887387,
-      "annVol": 0.10740917672965913,
-      "sharpeRf0": 1.1876260885343914,
-      "maxDrawdown": -0.1268695273124144,
-      "calmar": 1.0179968084010445,
-      "cumulativeReturn": 0.9688015759665796,
-      "terminalWealth": 1.9688015759665796,
+      "cagr": 0.1393873448089613,
+      "annVol": 0.10277770369667699,
+      "sharpeRf0": 1.3244432950952243,
+      "maxDrawdown": -0.12730447953776092,
+      "calmar": 1.0949131194367467,
+      "cumulativeReturn": 1.0704105233007577,
+      "terminalWealth": 2.0704105233007577,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -12990,13 +12996,13 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "startDate": "2021-05-03",
       "endDate": "2026-11-30",
       "days": 1402,
-      "cagr": 0.12620687106204964,
-      "annVol": 0.10982639217086516,
-      "sharpeRf0": 1.1400392832215793,
-      "maxDrawdown": -0.13911507246340415,
-      "calmar": 0.907212057092159,
-      "cumulativeReturn": 0.9403257846713036,
-      "terminalWealth": 1.9403257846713036,
+      "cagr": 0.1350305367204625,
+      "annVol": 0.10550806294994164,
+      "sharpeRf0": 1.2564627546065794,
+      "maxDrawdown": -0.13623743327638438,
+      "calmar": 0.9911412265564821,
+      "cumulativeReturn": 1.026642735846396,
+      "terminalWealth": 2.026642735846396,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -13008,13 +13014,13 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "startDate": "2017-05-01",
       "endDate": "2026-11-30",
       "days": 2410,
-      "cagr": 0.13345767423294164,
-      "annVol": 0.12691157308381523,
-      "sharpeRf0": 1.052869975344766,
-      "maxDrawdown": -0.2313870888432661,
-      "calmar": 0.5767723467204405,
-      "cumulativeReturn": 2.3215259259320775,
-      "terminalWealth": 3.3215259259320775,
+      "cagr": 0.13575179216805955,
+      "annVol": 0.1235697483013818,
+      "sharpeRf0": 1.0943463010795065,
+      "maxDrawdown": -0.22619899845037428,
+      "calmar": 0.600143206194797,
+      "cumulativeReturn": 2.3865090903974138,
+      "terminalWealth": 3.3865090903974138,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
     {
@@ -13026,13 +13032,13 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "startDate": "2017-05-01",
       "endDate": "2026-11-30",
       "days": 2410,
-      "cagr": 0.12182238152677205,
-      "annVol": 0.10836600217743163,
-      "sharpeRf0": 1.1174407108737439,
-      "maxDrawdown": -0.1786900621768298,
-      "calmar": 0.6817524155664454,
-      "cumulativeReturn": 2.008822592276485,
-      "terminalWealth": 3.008822592276485,
+      "cagr": 0.12409294963353479,
+      "annVol": 0.10422365183275502,
+      "sharpeRf0": 1.1770559824456008,
+      "maxDrawdown": -0.17264789479212417,
+      "calmar": 0.7187631785661116,
+      "cumulativeReturn": 2.0676879504645806,
+      "terminalWealth": 3.0676879504645806,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     }
   ],
@@ -13848,7 +13854,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2017",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "annualReturn": 0.06629043688817071,
+      "annualReturn": 0.0661038113415795,
       "monthsObserved": 7,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13856,7 +13862,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2018",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "annualReturn": 0.008113566715958198,
+      "annualReturn": -0.004103234727900085,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13864,7 +13870,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2019",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "annualReturn": 0.1499450630949264,
+      "annualReturn": 0.15205497112784605,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13872,7 +13878,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2020",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "annualReturn": 0.26428408204119025,
+      "annualReturn": 0.25868429584474817,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13880,7 +13886,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2021",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "annualReturn": 0.13891336133495846,
+      "annualReturn": 0.1463237852836614,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13888,7 +13894,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2022",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "annualReturn": -0.08089122190427323,
+      "annualReturn": -0.06820769378585056,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13896,7 +13902,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2023",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "annualReturn": 0.13607269519453102,
+      "annualReturn": 0.13371626469351283,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13904,7 +13910,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2024",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "annualReturn": 0.10087362496476926,
+      "annualReturn": 0.11474294354983683,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13912,7 +13918,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2025",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "annualReturn": 0.2237589586385642,
+      "annualReturn": 0.24190555502413402,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13920,7 +13926,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2026",
       "seriesId": "CORE_USD",
       "displayName": "PDS Core · USD",
-      "annualReturn": 0.10521569602623893,
+      "annualReturn": 0.09714901185234015,
       "monthsObserved": 11,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13928,7 +13934,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2017",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "annualReturn": 0.03435384605366543,
+      "annualReturn": 0.03417281015086204,
       "monthsObserved": 7,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13936,7 +13942,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2018",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "annualReturn": 0.04683149466790648,
+      "annualReturn": 0.034145490890378216,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13944,7 +13950,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2019",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "annualReturn": 0.16744505623164185,
+      "annualReturn": 0.1695870730820006,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13952,7 +13958,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2020",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "annualReturn": 0.22160717709299127,
+      "annualReturn": 0.2161964160900407,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13960,7 +13966,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2021",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "annualReturn": 0.21297195894117116,
+      "annualReturn": 0.2208642506279701,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13968,7 +13974,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2022",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "annualReturn": -0.04301750227356749,
+      "annualReturn": -0.029811323953848556,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13976,7 +13982,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2023",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "annualReturn": 0.138471540489145,
+      "annualReturn": 0.13611013432746333,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13984,7 +13990,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2024",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "annualReturn": 0.1770231895334835,
+      "annualReturn": 0.19185187579452,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -13992,7 +13998,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2025",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "annualReturn": 0.22526136205514513,
+      "annualReturn": 0.2434302369361785,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14000,7 +14006,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2026",
       "seriesId": "DYNAMIC_COSTED",
       "displayName": "Core · Dynamic FX",
-      "annualReturn": 0.09735322243619304,
+      "annualReturn": 0.0893439244281875,
       "monthsObserved": 11,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14008,7 +14014,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2021",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "annualReturn": 0.10893004601417555,
+      "annualReturn": 0.11455859912804822,
       "monthsObserved": 8,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14016,7 +14022,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2022",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "annualReturn": -0.04301750227356749,
+      "annualReturn": -0.029811323953848556,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14024,7 +14030,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2023",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "annualReturn": 0.138471540489145,
+      "annualReturn": 0.13611013432746333,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14032,7 +14038,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2024",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "annualReturn": 0.1770231895334835,
+      "annualReturn": 0.19185187579452,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14040,7 +14046,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2025",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "annualReturn": 0.22526136205514513,
+      "annualReturn": 0.2434302369361785,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14048,7 +14054,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2026",
       "seriesId": "CORE_DYNAMIC_ADAPTIVE_COMMON",
       "displayName": "Core · Dynamic FX · common support",
-      "annualReturn": 0.09735322243619304,
+      "annualReturn": 0.0893439244281875,
       "monthsObserved": 11,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14056,7 +14062,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2021",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "annualReturn": 0.10893004601417555,
+      "annualReturn": 0.11455859912804822,
       "monthsObserved": 8,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14064,7 +14070,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2022",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "annualReturn": -0.04301750227356749,
+      "annualReturn": -0.029811323953848556,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14072,7 +14078,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2023",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "annualReturn": 0.138471540489145,
+      "annualReturn": 0.13611013432746333,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14080,7 +14086,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2024",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "annualReturn": 0.17918054399309202,
+      "annualReturn": 0.19185187579452,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14088,7 +14094,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2025",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "annualReturn": 0.22526136205514358,
+      "annualReturn": 0.2434302369361785,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14096,7 +14102,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2026",
       "seriesId": "ADAPTIVE_DYNAMIC_COSTED",
       "displayName": "Adaptive · Dynamic FX",
-      "annualReturn": 0.1278791819769607,
+      "annualReturn": 0.1371904816417644,
       "monthsObserved": 11,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14104,7 +14110,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2021",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "annualReturn": 0.10893004601417555,
+      "annualReturn": 0.11455859912804822,
       "monthsObserved": 8,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14112,7 +14118,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2022",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "annualReturn": -0.04301750227356749,
+      "annualReturn": -0.029811323953848556,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14120,7 +14126,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2023",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "annualReturn": 0.138471540489145,
+      "annualReturn": 0.13611013432746333,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14128,7 +14134,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2024",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "annualReturn": 0.17810241582787056,
+      "annualReturn": 0.19185187579452,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14136,7 +14142,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2025",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "annualReturn": 0.22526136205514202,
+      "annualReturn": 0.2434302369361785,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14144,7 +14150,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2026",
       "seriesId": "BLEND_DYNAMIC_COSTED",
       "displayName": "50:50 monitoring · Dynamic FX",
-      "annualReturn": 0.11258332254726278,
+      "annualReturn": 0.11315065440196381,
       "monthsObserved": 11,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14152,7 +14158,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2017",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "annualReturn": 0.01909432273807332,
+      "annualReturn": 0.018915957605618594,
       "monthsObserved": 7,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14160,7 +14166,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2018",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "annualReturn": 0.0522372663840347,
+      "annualReturn": 0.03948575288430556,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14168,7 +14174,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2019",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "annualReturn": 0.19120208498686053,
+      "annualReturn": 0.19338769100284114,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14176,7 +14182,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2020",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "annualReturn": 0.18782686640742008,
+      "annualReturn": 0.18256572566796514,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14184,7 +14190,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2021",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "annualReturn": 0.2473827630065093,
+      "annualReturn": 0.2554989511328394,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14192,7 +14198,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2022",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "annualReturn": -0.026535206280539292,
+      "annualReturn": -0.013101575378856811,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14200,7 +14206,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2023",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "annualReturn": 0.15192030434002035,
+      "annualReturn": 0.14953100288829457,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14208,7 +14214,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2024",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "annualReturn": 0.26417314207739917,
+      "annualReturn": 0.2800997840248025,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14216,7 +14222,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2025",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "annualReturn": 0.19917354519088648,
+      "annualReturn": 0.21695557503199825,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14224,7 +14230,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2026",
       "seriesId": "UNHEDGED_KRW",
       "displayName": "KRW Unhedged",
-      "annualReturn": 0.023403047081586692,
+      "annualReturn": 0.01593349232128438,
       "monthsObserved": 11,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14232,7 +14238,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2017",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "annualReturn": 0.040997099825135885,
+      "annualReturn": 0.040814901198910514,
       "monthsObserved": 7,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14240,7 +14246,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2018",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "annualReturn": 0.027340689939115537,
+      "annualReturn": 0.014890885037602386,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14248,7 +14254,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2019",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "annualReturn": 0.16744505623164185,
+      "annualReturn": 0.1695870730820006,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14256,7 +14262,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2020",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "annualReturn": 0.22252793114813807,
+      "annualReturn": 0.2171130919273847,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14264,7 +14270,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2021",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "annualReturn": 0.1887417426258109,
+      "annualReturn": 0.19647637861959577,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14272,7 +14278,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2022",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "annualReturn": -0.05459557159317241,
+      "annualReturn": -0.041549168450528584,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14280,7 +14286,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2023",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "annualReturn": 0.1420024863812961,
+      "annualReturn": 0.13963375636733488,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14288,7 +14294,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2024",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "annualReturn": 0.1770231895334835,
+      "annualReturn": 0.19185187579452,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14296,7 +14302,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2025",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "annualReturn": 0.20856999898628503,
+      "annualReturn": 0.22649136480796028,
       "monthsObserved": 12,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     },
@@ -14304,7 +14310,7 @@ export const pdsPublicSnapshot: PdsPublicSnapshot | null = {
       "year": "2026",
       "seriesId": "FIXED50_COSTED",
       "displayName": "Fixed 50% Hedge · 5bp",
-      "annualReturn": 0.062407190890129804,
+      "annualReturn": 0.05465295494885569,
       "monthsObserved": 11,
       "layerStatus": "HISTORICAL_DELAYED_NON_CANONICAL_SPOT_SENSITIVITY"
     }
