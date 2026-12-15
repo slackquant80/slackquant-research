@@ -13,7 +13,7 @@ export const publishedDesignComponents: CoreComponent[] = [
 ];
 
 function displayId(id: string) {
-  return id === "RAMA" ? "TFAA" : id === "F2R" ? "MVAR" : id;
+  return id === "RAMA" ? "TFAA" : id === "F2R" ? "MVAR" : id === "DF_USDU" ? "DF" : id;
 }
 
 export function IntegratedPortfolioMap({ components, compact = false }: { components?: CoreComponent[]; compact?: boolean }) {
@@ -27,7 +27,7 @@ export function IntegratedPortfolioMap({ components, compact = false }: { compon
     <figure className={`allocation-map${compact ? " allocation-map-compact" : ""}`} aria-label="Integrated multi-asset portfolio structure" data-architecture-state={active ? "active" : "published-design"}>
       <figcaption className="allocation-map-heading">
         <div className="kicker">{active ? "Current portfolio architecture" : "Published portfolio design"}</div>
-        <h3>Seven strategies, one USD Core</h3>
+        <h3>{roster.length === 8 ? "Eight" : "Seven"} strategies, one USD Core</h3>
         {!active && <p>The operating dashboards still display the previous portfolio definition.</p>}
       </figcaption>
       <div className="allocation-map-flow">

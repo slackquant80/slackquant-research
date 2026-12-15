@@ -277,13 +277,13 @@ export default function PdsSystemPage() {
             <div className="kicker">{integrated ? "Current Active Core and independent strategy research" : "Strategies in the current Core"}</div>
             <h2>Portfolio architecture and constituent strategy research</h2>
             <p className="body-copy">
-              {integrated ? "ADAA combines seven constituent strategies, including MVAR and TFAA. Both retain independent research and performance records. PDS manages the integrated portfolio rather than allocating separately to those strategies." : "The current Core combines ADAA and MVAR. ADAA diversifies across allocation rules, while MVAR selects assets using forecast rankings. PDS manages portfolio-level risk and currency exposure."}
+              {integrated ? `ADAA combines ${version.components.length === 8 ? "eight" : "seven"} constituent strategies, including MVAR and TFAA. Both retain independent research and performance records. PDS manages the integrated portfolio rather than allocating separately to those strategies.` : "The current Core combines ADAA and MVAR. ADAA diversifies across allocation rules, while MVAR selects assets using forecast rankings. PDS manages portfolio-level risk and currency exposure."}
             </p>
             <div className="dual pds-provider-dual">
               <div className="dual-card">
                 <div className="kicker">Portfolio Architecture</div>
                 <h3>ADAA</h3>
-                <p>{integrated ? "Seven complementary allocation strategies form the USD Core, diversifying decision horizons, asset selection, defensive responses and portfolio persistence." : "A multi-asset allocation framework that diversifies decision horizons, asset selection, defensive responses and portfolio persistence."}</p>
+                <p>{integrated ? `${version.components.length === 8 ? "Eight" : "Seven"} complementary allocation strategies form the USD Core, diversifying decision horizons, asset selection, defensive responses and portfolio persistence.` : "A multi-asset allocation framework that diversifies decision horizons, asset selection, defensive responses and portfolio persistence."}</p>
                 <Link className="btn soft" href="/systems/adaa/">View System</Link>
               </div>
               <div className="dual-card">
@@ -378,7 +378,7 @@ export default function PdsSystemPage() {
           <section className="prose-section" id="system-documentation">
             <div className="kicker">System documentation</div>
             <h2>Integrated portfolio architecture and operating conventions</h2>
-            <p className="body-copy">The revised design uses ADAA as the sole USD Core allocation provider. Its seven constituent strategies include MVAR and TFAA; neither is a separate allocation on top of ADAA. Equity Alpha remains an independent investment strategy. PDS applies Adaptive risk control and the Dynamic FX overlay to the integrated Core.</p>
+            <p className="body-copy">The revised design uses ADAA as the sole USD Core allocation provider. Its constituent strategies include MVAR and TFAA; neither is a separate allocation on top of ADAA. Equity Alpha remains an independent investment strategy. PDS applies Adaptive risk control and the Dynamic FX overlay to the integrated Core.</p>
             {!integrated ? <div className="boundary-note">The seven-strategy design is published. The operational dashboard and performance tables currently represent the previous portfolio definition, with market data through {state.markThrough}. They are not results of the revised integrated Core.</div> : null}
             <div className="system-operating-list">
               <div><strong>Portfolio views.</strong><span> Core and Adaptive are USD model portfolios. Core + Dynamic FX and Adaptive + Dynamic FX represent their currency-managed KRW implementations.</span></div>

@@ -753,3 +753,339 @@ def check_adaa_v2_source(files, proposal, previous=None):
         meta=previous['snapshot_meta'];need(line['market_through']>=meta['market_data_through'],'ADAA_V2_CLOCK_REGRESSION')
         if KEY in meta:check_lineage_transition(meta[KEY],line)
     return {'market_data_through':line['market_through'],'official_signal_month':line['signal_period'],'source_commit':proposal['source_commit'],'files':len(files),'publication_authorized':False,KEY:line}
+
+
+# V3 additive source compatibility. Old V1/V2 validation is preserved.
+ARCH_V3='ADAA_INTEGRATED_USD_V3'
+LINEAGE_V3='SLACKQUANT_SHARED_CORE_LINEAGE_V3'
+VERSION_V3='ADAA_INTEGRATED_USD_V3_0'
+ADAA_TICKERS_V3=set('AGG BIL PDBC USDU EEM EFA EWY GLD HYG IEF IWM LQD QQQ SHY SPY TIP TLT VGK VNQ'.split())
+PUBLIC_MODEL_POLICY_V3='scripts/adaa-pds-public-model-v3-policy.json'
+_v2_clock=check_lineage_clock
+_v2_transition=check_lineage_transition
+_v2_read_state=read_state
+_v2_admit=admit
+_v2_public_policy=check_public_model_policy
+_v2_pds_source=check_pds_v2_source
+_v2_seal_binding=seal_pds_v2_binding
+_v2_adaa_source=check_adaa_v2_source
+
+def integrated_lineage(line):
+    return isinstance(line,dict) and ((line.get('contract')=='SLACKQUANT_SHARED_CORE_LINEAGE_V2' and line.get('architecture')==ARCH) or (line.get('contract')==LINEAGE_V3 and line.get('architecture')==ARCH_V3 and line.get('version_id')==VERSION_V3))
+
+def check_lineage_clock(line):
+    if isinstance(line,dict) and line.get('contract')==LINEAGE_V3:
+        need(integrated_lineage(line),'V3_ARCHITECTURE')
+        return _v2_clock(dict(line,contract='SLACKQUANT_SHARED_CORE_LINEAGE_V2'))
+    return _v2_clock(line)
+
+def check_lineage_transition(old,new):
+    if old.get('contract')==LINEAGE_V3:
+        need(new.get('contract')==LINEAGE_V3 and integrated_lineage(new),'V3_DOWNGRADE')
+        return _v2_transition(dict(old,contract='SLACKQUANT_SHARED_CORE_LINEAGE_V2'),dict(new,contract='SLACKQUANT_SHARED_CORE_LINEAGE_V2'))
+    return _v2_transition(old,new)
+
+def check_component_roster_v3(meta,line):
+    roster=component_roster(line,[r[0] for r in COMPONENT_CATALOG])
+    roster['entries'].append(dict(id='DF_USDU',name='Defense First',origin='Published-rule adaptation',role='Defensive allocation among Treasury bonds, gold, commodities and US dollar exposure.',system_url=None))
+    need(meta.get('component_roster')==roster,'V3_ROSTER')
+
+def _v3_snapshot(raw):
+    m=re.fullmatch(r'\s*window\.ADAA_SNAPSHOT\s*=\s*(\{.*\})\s*;\s*',raw.decode('utf-8-sig'),re.S)
+    need(m is not None,'V3_SNAPSHOT_PARSE')
+    return json.loads(m.group(1))
+
+from math import isfinite
+from collections import defaultdict
+from datetime import date
+
+DAILY_CONTRACT='ADAA_DAILY_CHART_EVIDENCE_V1'
+REFS=('CORE_USD','SPY_AGG_60_40','BIL_CASH')
+
+def close(a,b):
+    return isinstance(a,(float,int)) and isinstance(b,(float,int)) and isfinite(a) and isfinite(b) and abs(a-b)<=1e-10*max(1,abs(b))
+
+def validated_rows(series):
+    rows=series['completed_daily']
+    dates=[r['date'] for r in rows]
+    need(len(dates)>=2 and dates==sorted(set(dates)) and dates[0]==series['start'] and dates[-1]==series['end'],'DAILY_SUPPORT')
+    wealth=peak=1.
+    for row in rows:
+        need(date.fromisoformat(row['date']).isoformat()==row['date'],'DAILY_DATE')
+        ret=row['net_return']
+        need(isinstance(ret,(int,float)) and isfinite(ret) and ret>-1,'DAILY_RETURN')
+        wealth*=1+ret;peak=max(peak,wealth)
+        need(close(row['wealth'],wealth) and close(row['drawdown'],wealth/peak-1),'DAILY_LEDGER')
+    need(close(wealth,series['metrics']['terminal']) and close(min(r['drawdown'] for r in rows),series['metrics']['mdd']),'DAILY_METRICS')
+    return rows
+
+def build_daily_evidence(snapshot,payload):
+    line=snapshot['snapshot_meta'][KEY]
+    need(line==payload['meta'][KEY] and line['contract']=='SLACKQUANT_SHARED_CORE_LINEAGE_V3','DAILY_V3_PAIR')
+    c=payload['cockpit'];e=snapshot['performance'];core=c['full']['CORE_USD']
+    daily=validated_rows(core)
+    need(core['start']==e['supportStart'] and core['end']==e['supportEnd'] and core['end'][:7]==line['completed_holding_month_cutoff'],'DAILY_COMPLETED_CLOCK')
+    need(close(core['metrics']['terminal']-1,e['metrics']['primary']['cumulativeReturn']) and close(core['metrics']['mdd'],e['metrics']['primary']['mdd']),'DAILY_ADAA_METRICS')
+    ends={r['date'][:7]:r for r in daily}
+    for row in e['path']:
+        d=ends[row['date'][:7]]
+        need(row['date']==d['date'] and close(row['primary'],d['wealth']),'DAILY_MONTH_END_PARITY')
+    groups=defaultdict(lambda:1.)
+    for row in daily:groups[row['date'][:7]]*=1+row['net_return']
+    for row in snapshot['completed_returns']['monthly']:
+        need(close(groups[row['month']]-1,row['net_return']),'DAILY_MONTH_RETURN')
+    refs=c['references']['full']
+    need(set(refs)==set(REFS),'DAILY_REFERENCE_SET')
+    ref={k:validated_rows(refs[k]) for k in REFS}
+    dates=[r['date'] for r in ref['CORE_USD']]
+    need(all([r['date'] for r in rows]==dates for rows in ref.values()),'DAILY_REFERENCE_DATES')
+    lookup={r['date']:r for r in daily}
+    need(dates==[r['date'] for r in daily if r['date']>=dates[0]] and all(close(row['net_return'],lookup[row['date']]['net_return']) and close(row['wealth'],lookup[row['date']]['wealth']) for row in ref['CORE_USD']),'DAILY_REFERENCE_CORE_PARITY')
+    # The native Core and reference wealth basis is preserved. Reference
+    # dates begin after the zero-return Core establishment close.
+    primary=[dict(date=r['date'],wealth=r['wealth'],drawdown=r['drawdown']) for r in daily]
+    comparison=[dict(date=d,**{k:ref[k][i]['wealth'] for k in REFS}) for i,d in enumerate(dates)]
+    return dict(contract=DAILY_CONTRACT,frequency='DAILY',authority='DERIVED_COMPLETED_CHART_ONLY',
+        version_id=line['version_id'],shared_view_sha256=line['shared_view_sha256'],
+        support_start=core['start'],support_end=core['end'],comparison_start=dates[0],
+        primary=primary,comparison=comparison)
+
+
+def check_adaa_v3_snapshot(snap, evidence, line):
+    """Check V3 aggregate-only private review schema; no public approval."""
+    from math import isfinite, fsum
+    check_lineage_clock(line)
+    need(line['contract']=='SLACKQUANT_SHARED_CORE_LINEAGE_V3' and line['architecture']==ARCH_V3 and type(line['separate_f2r_capital']) in (int,float) and line['separate_f2r_capital']==0 and line['adaa_fx_applied'] is False,'ADAA_V3_ARCHITECTURE')
+    need(set(snap)=={'snapshot_meta','decision_clock','decision_monitor','portfolio_state','portfolio_history_display','performance','completed_returns','daily_chart'},'ADAA_V3_SNAPSHOT_SCOPE')
+    meta=snap['snapshot_meta'];clock=snap['decision_clock'];monitor=snap['decision_monitor'];ready=line['decision_state']=='TARGET_READY'
+    need(set(meta)=={'contract_id','snapshot_class','validation_status','canonical_calculation_source','final_decision_asset_count','market_data_through','official_signal_month',KEY,'public_git_blobs','component_roster'},'ADAA_V3_META_SCOPE')
+    need(meta['contract_id']=='ADAA_VIEW_SNAPSHOT_V3_0' and meta['snapshot_class']=='PUBLIC_SAFE' and meta['validation_status']=='PASS_RAW_PARITY' and meta['canonical_calculation_source']=='CANONICAL_ADAA_CALCULATION_AUTHORITY' and meta['final_decision_asset_count']==19 and meta[KEY]==line,'ADAA_V3_META')
+    check_component_roster_v3(meta,line)
+    need(meta['market_data_through']==line['market_through'] and meta['official_signal_month']==line['signal_period'],'ADAA_V3_META_CLOCK')
+    pending=not ready and clock.get('preview_status')=='NOT_ACTIVE'
+    clock_fields={'official_signal_month','executable_common_close','market_data_through','canonical_performance_support_end','decision_state','ready_execution_close'}
+    monitor_fields={'market_data_through','current_mtd_usd','current_mtd_through'}
+    if pending:
+        need(clock.get('preview_pending_dependency')=='UNRATE_LAA_INFORMATION_STATE'
+             and clock.get('preview_signal_month') is None and monitor.get('intramonth_preview_active') is False,'ADAA_V3_PENDING_SCOPE')
+        clock_fields|={'preview_status','preview_pending_dependency','preview_signal_month'}
+        monitor_fields.add('intramonth_preview_active')
+    need(set(clock)==clock_fields and clock['official_signal_month']==line['signal_period'] and clock['executable_common_close']==line['effective_execution_close'] and clock['market_data_through']==line['market_through'] and clock['decision_state']==line['decision_state'] and clock['ready_execution_close']==line['ready_execution_close'],'ADAA_V3_CLOCK')
+    need(set(monitor)==monitor_fields and monitor['market_data_through']==line['market_through'],'ADAA_V3_MONITOR')
+    def num(v):return type(v) in (int,float) and isfinite(v)
+    mt=monitor['current_mtd_usd']
+    need((mt is None and monitor['current_mtd_through'] is None) if ready else (num(mt) and mt>-1 and monitor['current_mtd_through']==line['market_through']),'ADAA_V3_MTD')
+    rows=snap['portfolio_state'];field='Target_Ready' if ready else 'Preview_Target';delta='Ready_Delta' if ready else 'Preview_Delta'
+    need(len(rows)==19 and {r['Asset'] for r in rows}==ADAA_TICKERS_V3 and all(set(r)=={'Asset','Official_Target','Current_Drift',field,delta} for r in rows),'ADAA_V3_PORTFOLIO_SCOPE')
+    def check_book(book):
+        need(set(book)==ADAA_TICKERS_V3 and all(num(v) and v>=0 for v in book.values()) and abs(fsum(book.values())-1)<=1e-10,'ADAA_V3_BOOK')
+    def hash_book(book):return byte_sha256(json.dumps(book,sort_keys=True,separators=(',',':'),allow_nan=False).encode('utf-8'))
+    books={k:{r['Asset']:r[k] for r in rows} for k in ('Official_Target','Current_Drift',field)}
+    for key in (('Official_Target','Current_Drift') if pending else books):check_book(books[key])
+    if pending:
+        need(all(r[field] is r[delta] is None for r in rows),'ADAA_V3_PENDING_BOOK')
+    else:
+        need(all(num(r[delta]) and abs(r[delta]-(r[field]-r['Official_Target']))<=1e-10 for r in rows),'ADAA_V3_TARGET_DELTA')
+    need(hash_book(books['Official_Target'])==line['core_target_sha256'] and (not ready or hash_book(books[field])==line['ready_target_sha256']),'ADAA_V3_TARGET_PIN')
+    hist=snap['portfolio_history_display'];states=[r['Status'] for r in hist];prospective='TARGET_READY' if ready else 'PREVIEW'
+    tail=['OFFICIAL'] if pending else ['OFFICIAL',prospective]
+    need(len(hist)>=len(tail) and states==['HISTORY']*(len(hist)-len(tail))+tail,'ADAA_V3_HISTORY_STATES')
+    months=[r['Holding Month'] for r in hist]
+    need(months==sorted(set(months)) and all(month_after(a)==b for a,b in zip(months,months[1:])) and months[-len(tail)]==line['effective_execution_close'][:7] and (pending or months[-1]==month_after(months[-2])),'ADAA_V3_HISTORY_CLOCK')
+    for r in hist:
+        need(set(r)==ADAA_TICKERS_V3|{'Status','Signal Month','Holding Month'} and month_after(r['Signal Month'])==r['Holding Month'],'ADAA_V3_HISTORY_SCOPE')
+        check_book({a:r[a] for a in ADAA_TICKERS_V3})
+    need(all(hist[-len(tail)][a]==books['Official_Target'][a] and (pending or hist[-1][a]==books[field][a]) for a in ADAA_TICKERS_V3),'ADAA_V3_HISTORY_PARITY')
+    need(snap['performance']==evidence and set(evidence)=={'schema','system','sourceAuthority','completedThrough','supportStart','supportEnd','primaryLabel','path','recentMonthly','metrics','boundary'},'ADAA_V3_EVIDENCE_SCOPE')
+    need(evidence['schema']=='SLACKQUANT_LIVE_EVIDENCE_V1' and evidence['system']=='ADAA' and evidence['sourceAuthority']=='ADAA source-owned integrated USD Core · completed history only' and evidence['primaryLabel']=='ADAA Core · USD' and evidence['boundary']=='Completed current-definition USD Core history only. PDS owns investor currency implementation. Current MTD, Official decision, and Preview are excluded.','ADAA_V3_EVIDENCE_IDENTITY')
+    end=evidence['completedThrough'];start=evidence['supportStart']
+    need(date.fromisoformat(start).isoformat()==start and date.fromisoformat(end).isoformat()==end and start<=end==evidence['supportEnd']==clock['canonical_performance_support_end'] and end[:7]==line['completed_holding_month_cutoff'] and end<=line['market_through'],'ADAA_V3_EVIDENCE_CLOCK')
+    points=evidence['path'];ds=[r['date'] for r in points]
+    need(len(ds)>=2 and ds==sorted(set(ds)) and ds[0]>=start and ds[-1]==end and all(set(r)=={'date','primary'} and date.fromisoformat(r['date']).isoformat()==r['date'] and num(r['primary']) and r['primary']>0 for r in points),'ADAA_V3_EVIDENCE_PATH')
+    recent=evidence['recentMonthly'];ms=[r['month'] for r in recent]
+    need(1<=len(ms)<=12 and ms==sorted(set(ms)) and ms[-1]==end[:7] and all(month_after(a)==b for a,b in zip(ms,ms[1:])) and all(set(r)=={'month','primary'} and num(r['primary']) and r['primary']>-1 for r in recent),'ADAA_V3_EVIDENCE_MONTHS')
+    metrics=evidence['metrics'];need(set(metrics)=={'primary'} and set(metrics['primary'])==set(CORE_METRIC_COLUMNS) and all(num(v) for v in metrics['primary'].values()) and abs(metrics['primary']['cumulativeReturn']-(points[-1]['primary']-1))<=1e-10*max(1,points[-1]['primary']),'ADAA_V3_EVIDENCE_METRICS')
+    check_adaa_completed_returns(snap)
+    return line
+
+def check_pds_v3_source(records):
+    """Check the public source contract BEFORE existing receiver writes.
+
+    This is not a substitute for the pinned private source receipt, leakage
+    scan, full dashboard validation, or independent portfolio admission.
+    The source supplies the clock receipt; the platform never invents it.
+    """
+    import csv
+    import io
+    need(set(records)==PDS_V2_SOURCE_PATHS, 'PDS_V2_SOURCE_SCOPE')
+    need(all(type(v) is bytes and v for v in records.values()), 'PDS_V2_SOURCE_BYTES')
+    export, disclosure, identity, mark, clock=(decode(records[p],p) for p in (PDS_SOURCE_MANIFEST,PDS_DISCLOSURE,PDS_IDENTITY,PDS_MARK,PDS_CLOCK_RECEIPT))
+    line=mark.get(KEY)
+    need(isinstance(line,dict) and line.get('contract')==LINEAGE_V3 and all(x.get(KEY)==line for x in (export,disclosure,identity,clock)), 'PDS_V2_SOURCE_LINEAGE')
+    check_lineage_clock(line)
+    need(line['architecture']==ARCH_V3 and type(line['separate_f2r_capital']) in (int,float) and line['separate_f2r_capital']==0 and line['adaa_fx_applied'] is False, 'PDS_V2_SOURCE_ARCHITECTURE')
+    need(isinstance(line['version_id'],str) and re.fullmatch(r'[A-Za-z0-9_.-]{1,80}',line['version_id']), 'PDS_V2_SOURCE_VERSION')
+    need(export.get('contract_id')=='PDS_PUBLIC_EXPORT_CONTRACT_V4_INTEGRATED_RECIPE_PROTECTED' and export.get('platform_deployment_authorized') is False and export.get('authority')=='PUBLIC_RESEARCH_NO_PORTFOLIO_AUTHORITY' and export.get('no_private_leakage_scan')==export.get('recipe_protection_scan')=='PASS', 'PDS_V2_SOURCE_AUTHORITY')
+    need(disclosure.get('public_component_identity')=='ADAA' and disclosure.get('current_decision_state')=='WITHHELD_BY_POLICY' and disclosure.get('intramonth_preview')=='PRIVATE_NOT_EXPORTED' and disclosure.get('completed_holding_month_cutoff')==export.get('completed_holding_month_cutoff')==line['completed_holding_month_cutoff'], 'PDS_V2_SOURCE_DISCLOSURE')
+    core=identity.get('active_core',{})
+    need(core.get('compact_label')=='ADAA' and core.get('composition_disclosure')=='RECIPE_PROTECTED', 'PDS_V2_SOURCE_IDENTITY')
+    names=DATA_NAMES-{'public_export_manifest.json','PDS_PERFORMANCE_CLOCK_RECEIPT.json'}
+    need(export.get('files_sha256')=={n:byte_sha256(records[PDS_DATA+n]) for n in names}, 'PDS_V2_SOURCE_EXPORT_HASH')
+    need(export.get('performance_clock_receipt_sha256')==byte_sha256(records[PDS_CLOCK_RECEIPT]), 'PDS_V2_SOURCE_CLOCK_HASH')
+    need(clock.get('schema_version')=='2.0' and clock.get('status')=='PASS' and clock.get('public_authority')=='PUBLIC_RESEARCH_NO_PORTFOLIO_AUTHORITY' and clock.get('performance_clock',{}).get('public_performance_key')=='realized holding month' and clock.get('protected_current_state') is True, 'PDS_V2_SOURCE_CLOCK_RECEIPT')
+    need(mark.get('status')=='PASS' and mark.get('artifact')=='PDS_PUBLIC_CANONICAL_MIRROR_V2' and mark.get('official_mark_through')==line['market_through'] and mark.get('official_signal_period')==line['signal_period'] and mark.get('environment_specific_values_embedded') is False, 'PDS_V2_SOURCE_MARK')
+    need(mark.get('html_sha256')==byte_sha256(records[PDS_HTML]) and mark.get('portfolio_history_xlsx_sha256')==byte_sha256(records[PDS_XLSX]), 'PDS_V2_SOURCE_MIRROR_HASH')
+    need(mark.get('public_git_blobs')=={p:git_blob_id(records[p]) for p in PDS_ASSETS}, 'PDS_V2_SOURCE_MIRROR_PINS')
+    roster=csv.DictReader(io.StringIO(records[PDS_DATA+'public_core_strategy_roster.csv'].decode('utf-8-sig')))
+    rows=list(roster)
+    need(roster.fieldnames and 'public_strategy_id' in roster.fieldnames and len(rows)==1 and rows[0]['public_strategy_id']=='ADAA', 'PDS_V2_SOURCE_ROSTER')
+    html=records[PDS_HTML].decode('utf-8-sig')
+    marker='window.PDL_DATA=';start=html.find(marker);end=html.find(';</script>',start+len(marker))
+    need(html.count(marker)==1 and start>=0 and end>start and 'window.PDS_PUBLIC_SURFACE=true' in html, 'PDS_V2_SOURCE_HTML')
+    payload=json.loads(html[start+len(marker):end])
+    need(payload.get('meta',{}).get(KEY)==line, 'PDS_V2_SOURCE_HTML_LINEAGE')
+    return line
+
+def seal_pds_v3_binding(records, provisional, summary_raw):
+    """Seal the EXISTING binder receipt after the existing summary is built.
+
+    Pure, deterministic and no filesystem writes. Caller must use exact
+    source-owned records and canonical binder output in the review workspace.
+    No receipt self-hash, no release authorization, no extra public artifact.
+    """
+    line=check_pds_v3_source(records)
+    need(isinstance(provisional,dict) and provisional.get('status')=='PDS_SLACKQUANT_PUBLIC_BINDING_PASS' and provisional.get('authority')=='PUBLIC_RESEARCH_NO_PORTFOLIO_AUTHORITY' and provisional.get('active_core_public_identity')=='ADAA' and provisional.get(KEY)==line and provisional.get('completed_holding_month_cutoff')==line['completed_holding_month_cutoff'], 'PDS_V2_BINDING_PROVISIONAL')
+    need(provisional.get('source_export_manifest_sha256')==byte_sha256(records[PDS_SOURCE_MANIFEST]), 'PDS_V2_BINDING_SOURCE_HASH')
+    names=DATA_NAMES-{'PDS_PERFORMANCE_CLOCK_RECEIPT.json'}
+    need(provisional.get('bound_files_sha256')=={n:byte_sha256(records[PDS_DATA+n]) for n in names}, 'PDS_V2_BINDING_SOURCE_BYTES')
+    match=re.search(r'export const pdsCanonicalSummary: PdsCanonicalSummary = (.*?) as PdsCanonicalSummary;\s*$',summary_raw.decode('utf-8-sig'),re.S)
+    need(match is not None, 'PDS_V2_BINDING_SUMMARY_PARSE')
+    s=json.loads(match.group(1))
+    need(s.get('contract')=='PDS_CANONICAL_PLATFORM_SUMMARY_V1' and s.get('coreProviders')==['ADAA'] and s.get('coreVersionId')==line['version_id'] and s.get('coreSharedViewSha256')==line['shared_view_sha256'], 'PDS_V2_BINDING_SUMMARY_IDENTITY')
+    completed=s.get('completedThrough','')
+    need(isinstance(completed,str) and date.fromisoformat(completed).isoformat()==completed and completed[:7]==line['completed_holding_month_cutoff'] and completed<=line['market_through'] and s.get('markThrough')==line['market_through'] and s.get('officialSignal')==line['signal_period'] and s.get('executionClose')==line['effective_execution_close'], 'PDS_V2_BINDING_SUMMARY_CLOCK')
+    result=dict(provisional)
+    result['bound_files_sha256']={n:byte_sha256(records[PDS_DATA+n]) for n in DATA_NAMES}
+    result['public_git_blobs']={PDS_DATA+n:git_blob_id(records[PDS_DATA+n]) for n in DATA_NAMES}
+    result['public_git_blobs'][PDS_SUMMARY]=git_blob_id(summary_raw)
+    return result
+
+def check_adaa_v3_source(files, proposal, previous=None):
+    """Existing hosted receiver V2 branch; independent approval stays external."""
+    need(set(files)==ADAA_V2_FILES and proposal.get('contract')=='ADAA_HOSTED_INTAKE_PROPOSAL_V3','ADAA_V2_SOURCE_SCOPE')
+    bundle=decode(files['bundle_manifest.json'],'bundle_manifest.json')
+    line=proposal.get(KEY)
+    need(bundle.get('bundle_id')=='ADAA_THIN_SHINY_PARALLEL_CANDIDATE_V3_0' and bundle.get('status')=='PARALLEL_NOT_PRODUCTION' and bundle.get('production_cutover_authorized') is False and bundle.get('public_snapshot_validation')=='PASS_RAW_PARITY' and set(bundle.get('files',[]))==ADAA_V2_FILES-{'bundle_manifest.json'} and bundle.get(KEY)==line,'ADAA_V2_BUNDLE')
+    match=re.fullmatch(r'\s*window\.ADAA_SNAPSHOT\s*=\s*(\{.*\})\s*;\s*',files['www/snapshot.js'].decode('utf-8-sig'),re.S)
+    need(match is not None,'ADAA_V2_SNAPSHOT_PARSE')
+    snap=json.loads(match.group(1));evidence=decode(files['www/live_evidence.json'],'live_evidence.json')
+    check_adaa_v3_snapshot(snap,evidence,line)
+    pins={p:git_blob_id(files['www/'+p.rsplit('/',1)[-1]]) for p in ADAA_ASSETS|{ADAA_EVIDENCE}}
+    need(snap['snapshot_meta']['public_git_blobs']==pins,'ADAA_V2_PUBLIC_PINS')
+    need(proposal.get('market_data_through')==line['market_through'],'ADAA_V2_PROPOSAL_CLOCK')
+    if previous is not None:
+        meta=previous['snapshot_meta'];need(line['market_through']>=meta['market_data_through'],'ADAA_V2_CLOCK_REGRESSION')
+        if KEY in meta and meta[KEY]['contract']==LINEAGE_V3:check_lineage_transition(meta[KEY],line)
+    return {'market_data_through':line['market_through'],'official_signal_month':line['signal_period'],'source_commit':proposal['source_commit'],'files':len(files),'publication_authorized':False,KEY:line}
+
+def read_state_v3(tree, read_blob):
+    need(all(path in tree for path in PATHS), 'PAIR_MISSING_RECEIPT')
+    mark, binding, meta = (decode(read_blob(tree[path]), path) for path in PATHS)
+    need(mark.get('status') == 'PASS' and binding.get('status') == 'PDS_SLACKQUANT_PUBLIC_BINDING_PASS'
+         and meta.get('validation_status') == 'PASS_RAW_PARITY', 'PAIR_SOURCE_STATUS')
+    present = [KEY in x for x in (mark, binding, meta)]
+    if not any(present):
+        need(mark.get('artifact') == 'PDS_PUBLIC_CANONICAL_MIRROR_V1'
+             and binding.get('active_core_public_identity') == 'ADAA + F2R'
+             and meta.get('contract_id') == 'ADAA_VIEW_SNAPSHOT_V1_0', 'PAIR_UNRECOGNIZED_LEGACY')
+        return dict(architecture=LEGACY, lineage=None)
+    need(all(present), 'PAIR_PARTIAL_VERSION')
+    line = mark[KEY]
+    need(isinstance(line, dict) and line == binding[KEY] == meta[KEY], 'PAIR_LINEAGE_MISMATCH')
+    check_lineage_clock(line)
+    need(line['architecture'] == ARCH_V3
+         and isinstance(line['version_id'], str) and re.fullmatch(r'[A-Za-z0-9_.-]{1,80}', line['version_id']) is not None,
+         'PAIR_VERSION_CONTRACT')
+    need(type(line['separate_f2r_capital']) in (int, float) and line['separate_f2r_capital'] == 0
+         and line['adaa_fx_applied'] is False, 'PAIR_DOUBLE_FUNDING_OR_FX')
+    d = line['market_through']
+    need(isinstance(d, str) and date.fromisoformat(d).isoformat() == d
+         and d == mark['official_mark_through'] == meta['market_data_through'], 'PAIR_MARK_CLOCK')
+    for k in ('signal_period', 'completed_holding_month_cutoff'):
+        need(isinstance(line[k], str) and date.fromisoformat(line[k]+'-01').isoformat() == line[k]+'-01', 'PAIR_MONTH_CLOCK')
+    need(line['signal_period'] == mark['official_signal_period'] == meta['official_signal_month']
+         and line['completed_holding_month_cutoff'] == binding['completed_holding_month_cutoff'], 'PAIR_COMPLETED_CLOCK')
+    need(binding.get('active_core_public_identity') == 'ADAA' and meta.get('contract_id') == 'ADAA_VIEW_SNAPSHOT_V3_0', 'PAIR_ARCHITECTURE_LABEL')
+    need(meta.get('snapshot_class') == 'PUBLIC_SAFE' and meta.get('canonical_calculation_source') == 'CANONICAL_ADAA_CALCULATION_AUTHORITY'
+         and meta.get('final_decision_asset_count') == 19 and binding.get('authority') == 'PUBLIC_RESEARCH_NO_PORTFOLIO_AUTHORITY'
+         and mark.get('environment_specific_values_embedded') is False, 'PAIR_PUBLIC_AUTHORITY')
+    # Git tree IDs bind the complete public deliverables without downloading every
+    # large artifact. Independent source receivers still validate SHA256/semantics.
+    require_tree_binding(tree, mark, PDS_ASSETS)
+    scope = {k for k in tree if k.startswith(('public/assets/systems/adaa/', 'public/assets/systems/pds/', PDS_DATA))}
+    need(scope == set(PATHS)|ADAA_ASSETS|PDS_ASSETS|{PDS_DATA+x for x in DATA_NAMES}, 'PAIR_UNBOUND_PUBLIC_PATH')
+    if line['contract']==LINEAGE_V3:
+        check_component_roster_v3(meta,line)
+        check_integrated_public_evidence(tree, meta, binding, line, read_blob)
+        snap=_v3_snapshot(read_blob(tree[ADAA_SNAPSHOT]))
+        evidence=json.loads(read_blob(tree[ADAA_EVIDENCE]))
+        check_adaa_v3_snapshot(snap,evidence,line)
+        pds={k:read_blob(tree[k]) for k in PDS_V2_SOURCE_PATHS}
+        need(check_pds_v3_source(pds)==line,'V3_PUBLIC_PDS_LINEAGE')
+        html=pds[PDS_HTML].decode('utf-8-sig');marker='window.PDL_DATA=';start=html.index(marker)+len(marker);end=html.index(';</script>',start)
+        need(snap['daily_chart']==build_daily_evidence(snap,json.loads(html[start:end])),'V3_PUBLIC_DAILY_PARITY')
+    else:
+        # Earlier research-only OPEN contract remains readable for regression.
+        require_tree_binding(tree, meta, ADAA_ASSETS)
+        require_tree_binding(tree, binding, {PDS_DATA+x for x in DATA_NAMES})
+    return dict(architecture=ARCH_V3, lineage=line)
+
+def read_state(tree,read_blob):
+    need(all(k in tree for k in PATHS),'PAIR_MISSING_RECEIPT')
+    line=decode(read_blob(tree[ADAA_SNAPSHOT]),ADAA_SNAPSHOT).get(KEY,{})
+    return read_state_v3(tree,read_blob) if line.get('contract')==LINEAGE_V3 else _v2_read_state(tree,read_blob)
+
+def check_pds_v2_source(records):
+    mark=decode(records[PDS_MARK],PDS_MARK)
+    return check_pds_v3_source(records) if mark.get(KEY,{}).get('contract')==LINEAGE_V3 else _v2_pds_source(records)
+
+def seal_pds_v2_binding(records,provisional,summary_raw):
+    mark=decode(records[PDS_MARK],PDS_MARK)
+    return seal_pds_v3_binding(records,provisional,summary_raw) if mark.get(KEY,{}).get('contract')==LINEAGE_V3 else _v2_seal_binding(records,provisional,summary_raw)
+
+def check_adaa_v2_source(files,proposal,previous=None):
+    return check_adaa_v3_source(files,proposal,previous) if proposal.get('contract')=='ADAA_HOSTED_INTAKE_PROPOSAL_V3' else _v2_adaa_source(files,proposal,previous)
+
+def _v3_policy(tree,read_blob,*,initial=False):
+    need(PUBLIC_MODEL_POLICY_V3 in tree,'V3_TRUSTED_POLICY_MISSING')
+    policy=decode(read_blob(tree[PUBLIC_MODEL_POLICY_V3]),PUBLIC_MODEL_POLICY_V3)
+    line=read_state_v3(tree,read_blob)['lineage']
+    need(policy.get('contract')=='SLACKQUANT_PAIRED_PUBLIC_MODEL_V3' and policy.get('architecture')==ARCH_V3 and policy.get('version_id')==VERSION_V3 and policy.get('authority')=='PUBLIC_RESEARCH_NO_PORTFOLIO_AUTHORITY' and policy.get('approved_from')=='ADAA_INTEGRATED_USD_V2_0' and policy.get('release_scope')=='PUBLIC_RESEARCH_ONLY' and policy.get('operational_install_authorized') is False and line['market_through']>=policy.get('initial_market_through','9999'),'V3_POLICY_SCOPE')
+    need(all(isinstance(policy.get(k),str) and HASH.fullmatch(policy[k]) for k in ('initial_shared_view_sha256','prior_shared_view_sha256','owner_final_approval_sha256','final_source_sha256')),'V3_POLICY_PINS')
+    if initial or line['market_through']==policy['initial_market_through']:
+        scope={k for k in tree if k.startswith(('public/assets/systems/adaa/','public/assets/systems/pds/','public/data/systems/adaa/',PDS_DATA)) or k in ('src/data/pdsCanonicalSummary.ts','src/data/pdsPublicSnapshot.ts')}
+        pins=policy['initial_blobs']
+        need(set(pins)==scope and all(tree[k]==v for k,v in pins.items()) and line['shared_view_sha256']==policy['initial_shared_view_sha256'] and line['market_through']==policy['initial_market_through'],'V3_INITIAL_EXACT_BYTES')
+    return dict(architecture=ARCH_V3,lineage=line)
+
+def check_public_model_policy(tree,read_blob,*,initial=False):
+    state=read_state(tree,read_blob)
+    if state['architecture']==ARCH_V3:return _v3_policy(tree,read_blob,initial=initial)
+    return _v2_public_policy(tree,read_blob,initial=initial)
+
+def admit(main,overlay,read_blob):
+    need(not ({POLICY,PUBLIC_MODEL_POLICY,PUBLIC_MODEL_POLICY_V3}&set(overlay)),'PAIR_POLICY_SELF_APPROVAL')
+    old=read_state(main,read_blob);merged={**main,**overlay};new=read_state(merged,read_blob)
+    if new['architecture']!=ARCH_V3:
+        need(old['architecture']!=ARCH_V3,'V3_DOWNGRADE')
+        return _v2_admit(main,overlay,read_blob)
+    initial=old['architecture']!=ARCH_V3
+    state=_v3_policy(merged,read_blob,initial=initial)
+    line=state['lineage'];prior=old['lineage']
+    need(prior is not None and line['market_through']>=prior['market_through'],'V3_STALE_MARK')
+    if initial:
+        policy=decode(read_blob(main[PUBLIC_MODEL_POLICY_V3]),PUBLIC_MODEL_POLICY_V3)
+        need(prior['version_id']==policy['approved_from'] and prior['shared_view_sha256']==policy['prior_shared_view_sha256'],'V3_PRIOR_MODEL_PIN')
+    else:check_lineage_transition(prior,line)
+    if old!=state:need(all(k in overlay and overlay[k]!=main.get(k) for k in PATHS),'V3_ATOMIC_RECEIPTS')
+    return state

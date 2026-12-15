@@ -127,12 +127,17 @@ def audit_built_links(root: Path, *, probe_external: bool = False) -> None:
 
 def main() -> int:
     require_build = "--require-build" in sys.argv[1:]
-    from paired_core_admission import (PUBLIC_MODEL_POLICY, POLICY, ADAA_SNAPSHOT,
-        KEY, check_public_model_policy, git_blob_id)
-    if (ROOT / PUBLIC_MODEL_POLICY).is_file() and not (ROOT / POLICY).exists() and b'"'+KEY.encode()+b'"' in (ROOT / ADAA_SNAPSHOT).read_bytes():
+    from paired_core_admission import (PUBLIC_MODEL_POLICY, PUBLIC_MODEL_POLICY_V3, POLICY, ADAA_SNAPSHOT,
+        KEY, check_public_model_policy, git_blob_id, decode, LINEAGE_V3)
+    meta = decode((ROOT / ADAA_SNAPSHOT).read_bytes(), ADAA_SNAPSHOT)
+    is_v3 = meta.get(KEY, {}).get('contract') == LINEAGE_V3
+    policy_path = PUBLIC_MODEL_POLICY_V3 if is_v3 else PUBLIC_MODEL_POLICY
+    if is_v3 and not (ROOT / policy_path).is_file():
+        raise RuntimeError('V3_TRUSTED_POLICY_REQUIRED')
+    if (ROOT / policy_path).is_file() and not (ROOT / POLICY).exists() and b'"'+KEY.encode()+b'"' in (ROOT / ADAA_SNAPSHOT).read_bytes():
         scope={p.relative_to(ROOT).as_posix() for root in ('public/assets/systems/adaa','public/assets/systems/pds','public/data/systems/adaa','public/data/systems/pds') for p in (ROOT / root).rglob('*') if p.is_file()}
-        scope.update((PUBLIC_MODEL_POLICY,'src/data/pdsCanonicalSummary.ts','src/data/pdsPublicSnapshot.ts'))
-        pins=json.loads((ROOT / PUBLIC_MODEL_POLICY).read_text(encoding='utf-8'))['initial_blobs']
+        scope.update((policy_path,'src/data/pdsCanonicalSummary.ts','src/data/pdsPublicSnapshot.ts'))
+        pins=json.loads((ROOT / policy_path).read_text(encoding='utf-8'))['initial_blobs']
         blobs={}
         for p in scope:
             raw=(ROOT / p).read_bytes()
@@ -725,7 +730,7 @@ def main() -> int:
         if slug == "adaa":
             # Bind evidence identity to the actual admitted snapshot and PDS
             # mirror, not a textual label alone. Preserve legacy checks.
-            from paired_core_admission import KEY, check_adaa_v2_snapshot
+            from paired_core_admission import KEY, check_adaa_v2_snapshot, check_adaa_v3_snapshot
             snap_text = need("public/assets/systems/adaa/snapshot.js")
             match = re.fullmatch(r'\s*window\.ADAA_SNAPSHOT\s*=\s*(\{.*\})\s*;\s*', snap_text, re.S)
             if match is None:
@@ -735,7 +740,7 @@ def main() -> int:
             if line is not None or KEY in receipt:
                 if not isinstance(line, dict) or line != receipt.get(KEY):
                     raise RuntimeError("ADAA/PDS public evidence lineage mismatch")
-                check_adaa_v2_snapshot(snap, payload, line)
+                (check_adaa_v3_snapshot if is_v3 else check_adaa_v2_snapshot)(snap, payload, line)
             else:
                 if payload.get("primaryLabel") != "ADAA Core + Dynamic FX" or payload.get("benchmarkLabel") != "ADAA Core":
                     raise RuntimeError("ADAA live evidence must present Core + Dynamic FX as primary and ADAA Core as the direct comparison")
@@ -786,7 +791,7 @@ def main() -> int:
         "For historical research results, including the seven-strategy extension",
         "ADAA Foundation Research page",
         "IntegratedPortfolioMap components={version.integrated ? version.components : undefined}",
-        "Seven constituent strategies.",
+        *(("designComponents.length === 8", '"Eight" : "Seven"', "constituent strategies.") if is_v3 else ("Seven constituent strategies.",)),
         "Before release, ADAA refreshes its",
         "market and FX inputs",
         "market inputs",

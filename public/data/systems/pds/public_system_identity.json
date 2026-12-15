@@ -1,1 +1,29 @@
-{"active_core":{"compact_label":"ADAA","composition_disclosure":"RECIPE_PROTECTED","provider_roles":"SOLE_INTEGRATED_CORE_PROVIDER"},"identity_contract":"F2R_PUBLIC_NAMING_LOCK_V1","pds":{"formal_name":"Portfolio Decision System"},"portfolio_version_lineage":{"adaa_fx_applied":false,"architecture":"ADAA_INTEGRATED_USD_V2","completed_holding_month_cutoff":"2026-11","completed_usd_ledger_sha256":"40037b9c9318557843a386be9a91772ff0a6cd244c76376d6413ee195eeb084b","contract":"SLACKQUANT_SHARED_CORE_LINEAGE_V2","core_target_sha256":"1678bd9b93d278a27774b99144a93d114cf495a83987c36222a0ac9c9bb6dd29","current_usd_ledger_sha256":"620c7d908fab963cc4aacc827c32259abc85740ed7b7cfd133076bbabd097bc2","decision_state":"OFFICIAL","effective_execution_close":"2026-12-01","market_through":"2026-12-10","ready_execution_close":null,"ready_target_sha256":null,"separate_f2r_capital":0,"shared_view_sha256":"82cb4bfe65e7a78fe1aeb72888af5a7f8a9d6921f930cf431fac9d8dc844c3e0","signal_period":"2026-11","version_id":"ADAA_INTEGRATED_USD_V2_0"}}
+{
+  "active_core": {
+    "compact_label": "ADAA",
+    "composition_disclosure": "RECIPE_PROTECTED",
+    "provider_roles": "SOLE_INTEGRATED_CORE_PROVIDER"
+  },
+  "identity_contract": "F2R_PUBLIC_NAMING_LOCK_V1",
+  "pds": {
+    "formal_name": "Portfolio Decision System"
+  },
+  "portfolio_version_lineage": {
+    "adaa_fx_applied": false,
+    "architecture": "ADAA_INTEGRATED_USD_V3",
+    "completed_holding_month_cutoff": "2026-11",
+    "completed_usd_ledger_sha256": "7d45854fd843eb09f3e0304924e3ade1de7f26c1084a332b052093271e008513",
+    "contract": "SLACKQUANT_SHARED_CORE_LINEAGE_V3",
+    "core_target_sha256": "04e7af1b6d8e2f88d8dc58db02de5f8251b7f2a398845e010f5f0711dcc50fbb",
+    "current_usd_ledger_sha256": "c67a647977eb26fa69d514e8830edcfaf28adcf6b42006bea8efceea196b3c64",
+    "decision_state": "OFFICIAL",
+    "effective_execution_close": "2026-12-01",
+    "market_through": "2026-12-14",
+    "ready_execution_close": null,
+    "ready_target_sha256": null,
+    "separate_f2r_capital": 0,
+    "shared_view_sha256": "b05b0fa0c964e70e589efe2a1bcf2f07782ff33e6147b663c55bc666e73eadc4",
+    "signal_period": "2026-11",
+    "version_id": "ADAA_INTEGRATED_USD_V3_0"
+  }
+}

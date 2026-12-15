@@ -461,8 +461,8 @@ def main() -> int:
     else:
         if not all(present) or not isinstance(lineage, dict) or lineage != binding_receipt[lineage_key] or lineage != receipt[lineage_key]:
             raise RuntimeError("PDS_V2_SUMMARY_LINEAGE_HOLD")
-        if (lineage.get("contract") != "SLACKQUANT_SHARED_CORE_LINEAGE_V2"
-            or lineage.get("architecture") != "ADAA_INTEGRATED_USD_V2"
+        from paired_core_admission import integrated_lineage
+        if (not integrated_lineage(lineage)
             or binding_receipt.get("active_core_public_identity") != "ADAA"
             or type(lineage.get("separate_f2r_capital")) not in (int, float)
             or lineage["separate_f2r_capital"] != 0 or lineage.get("adaa_fx_applied") is not False

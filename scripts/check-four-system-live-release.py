@@ -116,7 +116,11 @@ def audit(raw: dict[str, bytes], source_f2r: bytes) -> dict:
                 line["market_through"] == pds["official_mark_through"] and
                 line["signal_period"] == pds["official_signal_period"],
                 "PAIRED_PUBLIC_MODEL_CLOCK_HOLD")
-        check_adaa_v2_snapshot(adaa, ae, line)
+        if line.get('contract')=='SLACKQUANT_SHARED_CORE_LINEAGE_V3':
+            from paired_core_admission import check_adaa_v3_snapshot
+            check_adaa_v3_snapshot(adaa, ae, line)
+        else:
+            check_adaa_v2_snapshot(adaa, ae, line)
         binding = json_object(raw["pds_binding"])
         require(binding.get(KEY) == line and
                 binding.get("authority") == "PUBLIC_RESEARCH_NO_PORTFOLIO_AUTHORITY" and

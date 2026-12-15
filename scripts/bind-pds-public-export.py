@@ -147,8 +147,8 @@ def main() -> int:
     v2 = manifest.get("contract_id") == "PDS_PUBLIC_EXPORT_CONTRACT_V4_INTEGRATED_RECIPE_PROTECTED"
     line = manifest.get(key)
     if v2:
-        from paired_core_admission import check_lineage_clock, ARCH
-        if not isinstance(line, dict) or line.get("contract") != "SLACKQUANT_SHARED_CORE_LINEAGE_V2" or line.get("architecture") != ARCH or disclosure.get(key) != line or identity.get(key) != line:
+        from paired_core_admission import check_lineage_clock, integrated_lineage
+        if not integrated_lineage(line) or disclosure.get(key) != line or identity.get(key) != line:
             raise RuntimeError("PDS V2 export lineage mismatch")
         check_lineage_clock(line)
         if type(line["separate_f2r_capital"]) not in (int, float) or line["separate_f2r_capital"] != 0 or line["adaa_fx_applied"] is not False:

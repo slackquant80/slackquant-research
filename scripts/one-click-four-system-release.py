@@ -300,7 +300,7 @@ def _market_clock_from_blob(path, blob):
         meta=obj.get("snapshot_meta",{})
         if (meta.get("validation_status")!="PASS_RAW_PARITY" or
             meta.get("canonical_calculation_source")!="CANONICAL_ADAA_CALCULATION_AUTHORITY" or
-            meta.get("final_decision_asset_count")!=18):
+            meta.get("final_decision_asset_count")!=(19 if meta.get("portfolio_version_lineage",{}).get("contract")=="SLACKQUANT_SHARED_CORE_LINEAGE_V3" else 18)):
             raise Hold("ADAA_REVIEW_SOURCE_PARITY_HOLD")
         return meta.get("market_data_through","")
     if path == EQUITY_OVERLAY:
@@ -630,6 +630,103 @@ def ready_f2r_source(args, platform_main, required, deadline):
             raise Hold("F2R_CURRENT_REVIEW_NOT_READY_"+required)
         time.sleep(min(15.0,max(0,deadline-time.monotonic())))
 
+
+def reviewed_pair_v3_overlay(args, main, main_tree, raw, head):
+    """Versioned source-owned recurring pair. First migration is separate:
+    never allow a candidate to supply its own trusted policy or code."""
+    import paired_core_admission as gate
+    path=Path(args.paired_head_file)
+    current=gate.read_state(main_tree,lambda pin:pinned_git_blob_bytes(HOST,pin))
+    if current["architecture"]!=gate.ARCH_V3:
+        raise Hold("DF15_INITIAL_MIGRATION_REQUIRED")
+    gate.check_public_model_policy(main_tree,lambda pin:pinned_git_blob_bytes(HOST,pin))
+    expected=args.expected_market_close
+    if (head.get("authority")!="SHADOW_ONLY" or head.get("release") is not False
+        or head.get("installed") is not False or head.get("operationalBindingQualified") is not False
+        or head.get("market_through")!=expected):
+        raise Hold("DF15_PRIVATE_HEAD_SCOPE")
+    # Even no-change must validate the immutable registered head and prepared
+    # receipt. The active local file cannot substitute for its archived copy.
+    def exact(p,pin):
+        if not re.fullmatch(r"[a-f0-9]{64}",pin) or p.is_symlink() or not p.is_file():
+            raise Hold("DF15_REVIEW_FILE_SCOPE")
+        b=p.read_bytes()
+        if hashlib.sha256(b).hexdigest()!=pin: raise Hold("DF15_REVIEW_FILE_HASH")
+        return b
+    runtime=path.parent
+    if exact(runtime/("ADAA_DF15_PRIVATE_HEAD_"+args.paired_head_sha256+".json"),args.paired_head_sha256)!=raw:
+        raise Hold("DF15_HEAD_ARCHIVE")
+    admission=json.loads(exact(runtime/("ADAA_DF15_PRIVATE_APPROVAL_"+head["approval"]+".json"),head["approval"]))
+    expected_admission={"contract":"ADAA_DF15_PRIVATE_CONTINUITY_APPROVAL_V1","authority":"SHADOW_ONLY",
+        "decision":"APPROVE_V3_PRIVATE_CONTINUITY_ONLY","release":False,"installed":False,
+        "operationalBindingQualified":False,**{k:head[k] for k in ("prepared","candidate","shared",
+        "market_through","decision_state","previous_head","incumbent_at_migration")}}
+    if admission!=expected_admission: raise Hold("DF15_HEAD_APPROVAL_BINDING")
+    prepared=json.loads(exact(runtime/("ADAA_RECURRING_DISPATCH_"+head["prepared"]+".json"),head["prepared"]))
+    if (prepared.get("status")!="PASS_DF15_PRIVATE_PREPARED_ONLY" or prepared.get("authority")!="SHADOW_ONLY"
+        or any(prepared.get(k) is not False for k in ("release","installed","operationalBindingQualified"))
+        or any(prepared.get(k)!=head.get(k) for k in ("candidate","shared","market_through","decision_state","raw_parity"))):
+        raise Hold("DF15_PREPARED_BINDING")
+    line=current["lineage"]
+    if (line["market_through"],line["shared_view_sha256"],line["decision_state"])==(expected,head["shared"],head["decision_state"]):
+        if path.read_bytes()!=raw: raise Hold("DF15_HEAD_CHANGED")
+        return {},{"market_through":expected,"shared_view_sha256":head["shared"],"reuse":True}
+    # Transport/approval independently specified by the source-owner operator;
+    # no newest-file scan and no fabricated owner approval.
+    pin=getattr(args,"df15_transport_sha256","")
+    approval=getattr(args,"df15_approval_sha256","")
+    if not all(re.fullmatch(r"[a-f0-9]{64}",x) for x in (pin,approval)):
+        raise Hold("DF15_EXACT_TRANSPORT_APPROVAL_REQUIRED")
+    folder=runtime/("ADAA_PDS_PAIRED_TRANSPORT_V3_"+pin)
+    if folder.is_symlink() or not folder.is_dir(): raise Hold("DF15_TRANSPORT_SCOPE")
+    # Fetch immutable private validator, not candidate-supplied executable code.
+    import types
+    code=pinned_git_blob_bytes("slackquant80/research-multiasset","aea50103f2325f284acc2c4647f4e5fda020812f")
+    validator=types.ModuleType("df15_release_transport")
+    exec(compile(code,"df15_release_transport.py","exec"),validator.__dict__)
+    names={"adaa/"+k.rsplit("/",1)[-1] for k in gate.ADAA_V2_FILES}|{
+        "adaa/ADAA_HOSTED_INTAKE_PROPOSAL.json","pds.zip","transport_receipt.json",
+        "owner_draft_approval.json","owner_final_approval.json"}
+    actual=set()
+    for p in folder.rglob("*"):
+        if p.is_symlink() or not p.resolve().is_relative_to(folder.resolve()): raise Hold("DF15_TRANSPORT_PATH")
+        if p.is_file(): actual.add(p.relative_to(folder).as_posix())
+        elif not p.is_dir(): raise Hold("DF15_TRANSPORT_PATH")
+    if actual!=names: raise Hold("DF15_TRANSPORT_INVENTORY")
+    package={k:(folder/k).read_bytes() for k in names}
+    if sum(map(len,package.values()))>96*1024*1024: raise Hold("DF15_TRANSPORT_SIZE")
+    public,new_line=validator.validate(package,expected_transport=pin,expected_approval=approval,
+        head=head,expected_head=args.paired_head_sha256,prepared=prepared,gate=gate)
+    def run(cmd,cwd):
+        p=subprocess.run(cmd,cwd=cwd,capture_output=True,timeout=240,check=False,
+            env={**os.environ,"PYTHONDONTWRITEBYTECODE":"1","GIT_TERMINAL_PROMPT":"0"})
+        if p.returncode: raise Hold("DF15_TRUSTED_CHECKOUT_HOLD")
+        return p.stdout
+    with tempfile.TemporaryDirectory(prefix="sq_pair_v3_") as td:
+        app=Path(td)
+        run(["git","init","-q"],app)
+        run(["git","remote","add","origin","https://github.com/"+HOST+".git"],app)
+        run(["git","fetch","--depth=1","origin",main],app)
+        run(["git","-c","core.autocrlf=false","checkout","--detach",main],app)
+        if run(["git","rev-parse","HEAD"],app).decode().strip()!=main: raise Hold("DF15_BASE_CHANGED")
+        payload=validator.bind_workspace(app,public,new_line,gate)
+        allowed=(gate.ADAA_ASSETS|{gate.ADAA_SNAPSHOT,gate.ADAA_EVIDENCE}|gate.PDS_V2_SOURCE_PATHS|
+            {gate.PDS_BINDING,gate.PDS_SUMMARY,"src/data/pdsPublicSnapshot.ts","src/app/systems/pds/dashboard/page.tsx"})
+        changed=set(run(["git","diff","--name-only","--no-renames","-z"],app).decode("utf-8").split("\0"))-{""}
+        if set(payload)!=allowed or not changed<=allowed or not set(payload)<=set(main_tree) or run(["git","ls-files","--others","--exclude-standard","-z"],app):
+            raise Hold("DF15_PUBLIC_PATH_SCOPE")
+        blobs={gate.git_blob_id(v):v for v in payload.values()}
+        overlay={k:gate.git_blob_id(v) for k,v in payload.items() if gate.git_blob_id(v)!=main_tree[k]}
+        state=gate.admit(main_tree,overlay,lambda sha:blobs[sha] if sha in blobs else pinned_git_blob_bytes(HOST,sha))
+        if state["lineage"]!=new_line or path.read_bytes()!=raw or gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]!=main:
+            raise Hold("DF15_REVIEW_LINEAGE_OR_BASE_CHANGED")
+        if not args.stage: raise Hold("DF15_REVIEWED_BYTES_READY_NO_STAGE_REQUESTED")
+        for sha in set(overlay.values()):
+            item=gh(f"repos/{HOST}/git/blobs","POST",{"content":base64.b64encode(blobs[sha]).decode("ascii"),"encoding":"base64"})
+            if item.get("sha")!=sha: raise Hold("DF15_PUBLIC_BLOB_IMPORT_PARITY")
+    return overlay,{"market_through":expected,"shared_view_sha256":head["shared"],"source_review_sha256":approval}
+
+
 def reviewed_pair_overlay(args, main, main_tree):
     """Use existing reviewed paired transport, not a private draft or a new model run."""
     import paired_core_admission as gate
@@ -638,6 +735,8 @@ def reviewed_pair_overlay(args, main, main_tree):
     if path.is_symlink() or hashlib.sha256(raw).hexdigest()!=args.paired_head_sha256:
         raise Hold("PAIRED_ADMITTED_HEAD_CHANGED")
     head=json.loads(raw)
+    if head.get("contract")=="ADAA_DF15_PRIVATE_CONTINUITY_HEAD_V1":
+        return reviewed_pair_v3_overlay(args,main,main_tree,raw,head)
     expected=args.expected_market_close
     if (head.get("contract")!="ADAA_PRIVATE_CONTINUITY_HEAD_V1" or
         head.get("authority")!="SHADOW_ONLY" or head.get("release") is not False
@@ -1354,6 +1453,8 @@ def main():
     p.add_argument("--include-stress",action="store_true",help="Include reviewed Stress aggregate in the same Pages release")
     p.add_argument("--paired-head-file",type=Path)
     p.add_argument("--paired-head-sha256",default="")
+    p.add_argument("--df15-transport-sha256",default="")
+    p.add_argument("--df15-approval-sha256",default="")
     p.add_argument("--wait-seconds",type=int,default=900)
     p.add_argument("--expected-market-close",default="",
                    help="Source-owned PDS validated completed US market close")
@@ -1361,6 +1462,7 @@ def main():
     if a.include_stress and a.rama_only: p.error("Stress cannot be included in TFAA-only release")
     if bool(a.paired_head_file)!=bool(a.paired_head_sha256): p.error("paired head file and hash must be supplied together")
     if a.paired_head_file and (a.rama_only or not a.expected_market_close or not re.fullmatch(r"[a-f0-9]{64}",a.paired_head_sha256)): p.error("invalid paired release arguments")
+    if bool(a.df15_transport_sha256)!=bool(a.df15_approval_sha256) or (a.df15_transport_sha256 and (not a.paired_head_file or not all(re.fullmatch(r"[a-f0-9]{64}",x) for x in (a.df15_transport_sha256,a.df15_approval_sha256)))): p.error("invalid V3 transport arguments")
     if a.independent_only and (a.rama_only or not a.expected_market_close):
         p.error("independent-only requires an explicit market close and is not RAMA-only")
     if a.replay_current_pages and (not a.stage or not a.publish or not a.standing_operator_consent or a.rama_only or not a.expected_market_close):

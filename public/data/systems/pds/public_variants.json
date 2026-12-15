@@ -1,6 +1,6 @@
 {
   "backtested_vs_operational_history": "SEPARATE",
-  "contract_id": "PDS_PUBLIC_VARIANTS_V2_0",
+  "contract_id": "PDS_PUBLIC_VARIANTS_V3_0",
   "current_adaptive_risk_budget": "PRIVATE_NOT_EXPORTED",
   "current_adaptive_state": "PRIVATE_NOT_EXPORTED",
   "historical_future_inference_source": false,

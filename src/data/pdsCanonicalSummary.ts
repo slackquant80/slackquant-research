@@ -64,19 +64,19 @@ export const pdsCanonicalSummary: PdsCanonicalSummary = {
   "officialSignal": "2026-11",
   "holdingMonth": "2026-12",
   "executionClose": "2026-12-01",
-  "markThrough": "2026-12-10",
+  "markThrough": "2026-12-14",
   "completedThrough": "2026-11-30",
   "coreProviders": [
     "ADAA"
   ],
-  "coreVersionId": "ADAA_INTEGRATED_USD_V2_0",
-  "coreSharedViewSha256": "82cb4bfe65e7a78fe1aeb72888af5a7f8a9d6921f930cf431fac9d8dc844c3e0",
+  "coreVersionId": "ADAA_INTEGRATED_USD_V3_0",
+  "coreSharedViewSha256": "b05b0fa0c964e70e589efe2a1bcf2f07782ff33e6147b663c55bc666e73eadc4",
   "adaptiveState": "NORMAL",
   "adaptiveRiskBudget": 1.0,
   "previewAvailable": true,
   "previewSignal": "2026-12",
   "previewHolding": "2027-01",
-  "previewThrough": "2026-12-10",
+  "previewThrough": "2026-12-14",
   "adaptivePreviewAvailable": true,
   "adaptivePreviewState": "NORMAL",
   "adaptivePreviewRiskBudget": 1.0,
@@ -84,639 +84,639 @@ export const pdsCanonicalSummary: PdsCanonicalSummary = {
   "officialFxZscore": -0.23990221720328864,
   "previewFxAvailable": true,
   "previewFxHedge": 0.5,
-  "previewFxZscore": -0.42256523594059275,
+  "previewFxZscore": -0.35268007255558115,
   "recentMonthlyReturns": [
     {
       "holdingMonth": "2025-12",
-      "coreDynamicFx": 0.009047646035943435,
-      "adaptiveDynamicFx": 0.009047646035943657
+      "coreDynamicFx": 0.00653683961201601,
+      "adaptiveDynamicFx": 0.00653683961201601
     },
     {
       "holdingMonth": "2026-01",
-      "coreDynamicFx": 0.0669386183080507,
-      "adaptiveDynamicFx": 0.06693861830805115
+      "coreDynamicFx": 0.06719242795897107,
+      "adaptiveDynamicFx": 0.06719242795897107
     },
     {
       "holdingMonth": "2026-02",
-      "coreDynamicFx": 0.05251378374720339,
-      "adaptiveDynamicFx": 0.05251378374720361
+      "coreDynamicFx": 0.04919380311704202,
+      "adaptiveDynamicFx": 0.04919380311704202
     },
     {
       "holdingMonth": "2026-03",
-      "coreDynamicFx": -0.04223736967957514,
-      "adaptiveDynamicFx": -0.042237369679575365
+      "coreDynamicFx": -0.03345674077475913,
+      "adaptiveDynamicFx": -0.006931558217346034
     },
     {
       "holdingMonth": "2026-04",
-      "coreDynamicFx": 0.06845560600803213,
-      "adaptiveDynamicFx": 0.06845560600803191
+      "coreDynamicFx": 0.059726413506351106,
+      "adaptiveDynamicFx": 0.05551309498127699
     },
     {
       "holdingMonth": "2026-05",
-      "coreDynamicFx": 0.06351566128245745,
-      "adaptiveDynamicFx": 0.06351566128245745
+      "coreDynamicFx": 0.053493205477385786,
+      "adaptiveDynamicFx": 0.053493205477385786
     },
     {
       "holdingMonth": "2026-06",
-      "coreDynamicFx": -0.006210019317799742,
-      "adaptiveDynamicFx": 0.0067301343787071755
+      "coreDynamicFx": -0.014434180390719753,
+      "adaptiveDynamicFx": -0.0026269689677126395
     },
     {
       "holdingMonth": "2026-07",
-      "coreDynamicFx": -0.048044309760353565,
-      "adaptiveDynamicFx": -0.03046935485174118
+      "coreDynamicFx": -0.03593222244879146,
+      "adaptiveDynamicFx": -0.025652370996261276
     },
     {
       "holdingMonth": "2026-08",
-      "coreDynamicFx": 0.025990738874531072,
-      "adaptiveDynamicFx": 0.02210689180602765
+      "coreDynamicFx": 0.02395919403456004,
+      "adaptiveDynamicFx": 0.021279810901529972
     },
     {
       "holdingMonth": "2026-09",
-      "coreDynamicFx": -0.0084852470380129,
-      "adaptiveDynamicFx": -0.008485247038012234
+      "coreDynamicFx": -0.007488323833860555,
+      "adaptiveDynamicFx": -0.007488323833860555
     },
     {
       "holdingMonth": "2026-10",
-      "coreDynamicFx": -0.02769735132647333,
-      "adaptiveDynamicFx": -0.027697351326473107
+      "coreDynamicFx": -0.024270956269597077,
+      "adaptiveDynamicFx": -0.024270956269597077
     },
     {
       "holdingMonth": "2026-11",
-      "coreDynamicFx": -0.040454620256898166,
-      "adaptiveDynamicFx": -0.040454620256898166
+      "coreDynamicFx": -0.04307244294330448,
+      "adaptiveDynamicFx": -0.04307244294330437
     }
   ],
   "cumulativePath": [
     {
       "holdingMonth": "2017-06",
-      "coreDynamicFxWealth": 1.006701697064686,
-      "coreWealth": 0.9949143133400773
+      "coreDynamicFxWealth": 1.0066886182512855,
+      "coreWealth": 0.9949013876653803
     },
     {
       "holdingMonth": "2017-07",
-      "coreDynamicFxWealth": 1.0120138938218737,
-      "coreWealth": 1.012484253634918
+      "coreDynamicFxWealth": 1.0101605853443494,
+      "coreWealth": 1.0106300837840139
     },
     {
       "holdingMonth": "2017-08",
-      "coreDynamicFxWealth": 1.0240041418191577,
-      "coreWealth": 1.0225492654802322
+      "coreDynamicFxWealth": 1.0226181969724726,
+      "coreWealth": 1.0211652897450816
     },
     {
       "holdingMonth": "2017-09",
-      "coreDynamicFxWealth": 1.035865376191744,
-      "coreWealth": 1.0244402309965381
+      "coreDynamicFxWealth": 1.0316269324801328,
+      "coreWealth": 1.0202485354781994
     },
     {
       "holdingMonth": "2017-10",
-      "coreDynamicFxWealth": 1.0435484703041378,
-      "coreWealth": 1.0425570361186993
+      "coreDynamicFxWealth": 1.0406500788250312,
+      "coreWealth": 1.039661398286865
     },
     {
       "holdingMonth": "2017-11",
-      "coreDynamicFxWealth": 1.0339648866692341,
-      "coreWealth": 1.0533228542916622
+      "coreDynamicFxWealth": 1.0332580571227685,
+      "coreWealth": 1.0526027914297829
     },
     {
       "holdingMonth": "2017-12",
-      "coreDynamicFxWealth": 1.0343538460536654,
-      "coreWealth": 1.0662904368881707
+      "coreDynamicFxWealth": 1.034172810150862,
+      "coreWealth": 1.0661038113415795
     },
     {
       "holdingMonth": "2018-01",
-      "coreDynamicFxWealth": 1.0913975552771025,
-      "coreWealth": 1.122261695942405
+      "coreDynamicFxWealth": 1.0852902108689717,
+      "coreWealth": 1.115981639092335
     },
     {
       "holdingMonth": "2018-02",
-      "coreDynamicFxWealth": 1.0574000785023636,
-      "coreWealth": 1.0811418374749489
+      "coreDynamicFxWealth": 1.0524898034405377,
+      "coreWealth": 1.0761213122160858
     },
     {
       "holdingMonth": "2018-03",
-      "coreDynamicFxWealth": 1.0353580609005468,
-      "coreWealth": 1.0742173355413653
+      "coreDynamicFxWealth": 1.0318097945823126,
+      "coreWealth": 1.0705358949517747
     },
     {
       "holdingMonth": "2018-04",
-      "coreDynamicFxWealth": 1.05120065042558,
-      "coreWealth": 1.0838475259963902
+      "coreDynamicFxWealth": 1.0474758145657126,
+      "coreWealth": 1.0800070088412497
     },
     {
       "holdingMonth": "2018-05",
-      "coreDynamicFxWealth": 1.0703815090651607,
-      "coreWealth": 1.0940106568266994
+      "coreDynamicFxWealth": 1.0674430465439253,
+      "coreWealth": 1.0910073264387172
     },
     {
       "holdingMonth": "2018-06",
-      "coreDynamicFxWealth": 1.1029891046813443,
-      "coreWealth": 1.0905062849258333
+      "coreDynamicFxWealth": 1.0996195865826475,
+      "coreWealth": 1.0871749005556735
     },
     {
       "holdingMonth": "2018-07",
-      "coreDynamicFxWealth": 1.1079551620217856,
-      "coreWealth": 1.1007258222183478
+      "coreDynamicFxWealth": 1.1028350485578193,
+      "coreWealth": 1.0956391171822135
     },
     {
       "holdingMonth": "2018-08",
-      "coreDynamicFxWealth": 1.135179983138154,
-      "coreWealth": 1.1264133495934696
+      "coreDynamicFxWealth": 1.128593631956882,
+      "coreWealth": 1.1198778627051458
     },
     {
       "holdingMonth": "2018-09",
-      "coreDynamicFxWealth": 1.1295111733011034,
-      "coreWealth": 1.1226409856130997
+      "coreDynamicFxWealth": 1.1262063123964734,
+      "coreWealth": 1.1193562263376013
     },
     {
       "holdingMonth": "2018-10",
-      "coreDynamicFxWealth": 1.104610387497216,
-      "coreWealth": 1.0857736615126812
+      "coreDynamicFxWealth": 1.0992262546405707,
+      "coreWealth": 1.080481343323397
     },
     {
       "holdingMonth": "2018-11",
-      "coreDynamicFxWealth": 1.0989601284990165,
-      "coreWealth": 1.0903656619692963
+      "coreDynamicFxWealth": 1.0943900307003396,
+      "coreWealth": 1.0858313048235835
     },
     {
       "holdingMonth": "2018-12",
-      "coreDynamicFxWealth": 1.0827941826798553,
-      "coreWealth": 1.074941855486451
+      "coreDynamicFxWealth": 1.0694851484189452,
+      "coreWealth": 1.0617293371593366
     },
     {
       "holdingMonth": "2019-01",
-      "coreDynamicFxWealth": 1.1019250677822061,
-      "coreWealth": 1.0977992705079374
+      "coreDynamicFxWealth": 1.0907354238675435,
+      "coreWealth": 1.0866515225476543
     },
     {
       "holdingMonth": "2019-02",
-      "coreDynamicFxWealth": 1.108235852447595,
-      "coreWealth": 1.101338361142846
+      "coreDynamicFxWealth": 1.0973451842656314,
+      "coreWealth": 1.0905154748224137
     },
     {
       "holdingMonth": "2019-03",
-      "coreDynamicFxWealth": 1.1366828512357303,
-      "coreWealth": 1.1202496589929505
+      "coreDynamicFxWealth": 1.1234237878545494,
+      "coreWealth": 1.1071822838538081
     },
     {
       "holdingMonth": "2019-04",
-      "coreDynamicFxWealth": 1.170356149110704,
-      "coreWealth": 1.1391850419549228
+      "coreDynamicFxWealth": 1.1539747260259507,
+      "coreWealth": 1.1232399194738214
     },
     {
       "holdingMonth": "2019-05",
-      "coreDynamicFxWealth": 1.1420230249836882,
-      "coreWealth": 1.1000053013145734
+      "coreDynamicFxWealth": 1.1341612183567031,
+      "coreWealth": 1.0924327491169397
     },
     {
       "holdingMonth": "2019-06",
-      "coreDynamicFxWealth": 1.1677466801307692,
-      "coreWealth": 1.1409373740329616
+      "coreDynamicFxWealth": 1.1586699844629067,
+      "coreWealth": 1.132069062526374
     },
     {
       "holdingMonth": "2019-07",
-      "coreDynamicFxWealth": 1.1893293752715417,
-      "coreWealth": 1.147072504997749
+      "coreDynamicFxWealth": 1.180853215920468,
+      "coreWealth": 1.1388975035711082
     },
     {
       "holdingMonth": "2019-08",
-      "coreDynamicFxWealth": 1.237268882600642,
-      "coreWealth": 1.1831835730092084
+      "coreDynamicFxWealth": 1.233116715622195,
+      "coreWealth": 1.1792129116352972
     },
     {
       "holdingMonth": "2019-09",
-      "coreDynamicFxWealth": 1.2245839303725978,
-      "coreWealth": 1.1757903140553836
+      "coreDynamicFxWealth": 1.2187994665653277,
+      "coreWealth": 1.1702363325373364
     },
     {
       "holdingMonth": "2019-10",
-      "coreDynamicFxWealth": 1.2266209993775579,
-      "coreWealth": 1.1951299572897776
+      "coreDynamicFxWealth": 1.219118887508205,
+      "coreWealth": 1.1878204471456117
     },
     {
       "holdingMonth": "2019-11",
-      "coreDynamicFxWealth": 1.2440102379038278,
-      "coreWealth": 1.2055311879876085
+      "coreDynamicFxWealth": 1.2341893224191063,
+      "coreWealth": 1.1960140477337105
     },
     {
       "holdingMonth": "2019-12",
-      "coreDynamicFxWealth": 1.2641027154859783,
-      "coreWealth": 1.2361240798307438
+      "coreDynamicFxWealth": 1.250856004443983,
+      "coreWealth": 1.2231705608666872
     },
     {
       "holdingMonth": "2020-01",
-      "coreDynamicFxWealth": 1.284728018777792,
-      "coreWealth": 1.2400758255994426
+      "coreDynamicFxWealth": 1.2736877071935226,
+      "coreWealth": 1.2294192326843478
     },
     {
       "holdingMonth": "2020-02",
-      "coreDynamicFxWealth": 1.2841538102786723,
-      "coreWealth": 1.2272975914654578
+      "coreDynamicFxWealth": 1.2764693870811927,
+      "coreWealth": 1.2199533979532997
     },
     {
       "holdingMonth": "2020-03",
-      "coreDynamicFxWealth": 1.2574815257822398,
-      "coreWealth": 1.1994578311366897
+      "coreDynamicFxWealth": 1.2555865141562927,
+      "coreWealth": 1.1976502606171806
     },
     {
       "holdingMonth": "2020-04",
-      "coreDynamicFxWealth": 1.335820219676927,
-      "coreWealth": 1.2762931742575698
+      "coreDynamicFxWealth": 1.3346759733279063,
+      "coreWealth": 1.2751999180069116
     },
     {
       "holdingMonth": "2020-05",
-      "coreDynamicFxWealth": 1.3759477100009887,
-      "coreWealth": 1.3015376701943322
+      "coreDynamicFxWealth": 1.3712198704230951,
+      "coreWealth": 1.297065508015108
     },
     {
       "holdingMonth": "2020-06",
-      "coreDynamicFxWealth": 1.3969924943656367,
-      "coreWealth": 1.3328556477366555
+      "coreDynamicFxWealth": 1.390345405009801,
+      "coreWealth": 1.3265137306364128
     },
     {
       "holdingMonth": "2020-07",
-      "coreDynamicFxWealth": 1.471768359413165,
-      "coreWealth": 1.4108285859780632
+      "coreDynamicFxWealth": 1.464352961587843,
+      "coreWealth": 1.4037202287685582
     },
     {
       "holdingMonth": "2020-08",
-      "coreDynamicFxWealth": 1.5273583838831726,
-      "coreWealth": 1.466039464908916
+      "coreDynamicFxWealth": 1.5123545042024689,
+      "coreWealth": 1.4516379465941878
     },
     {
       "holdingMonth": "2020-09",
-      "coreDynamicFxWealth": 1.463231723629262,
-      "coreWealth": 1.4187474745243724
+      "coreDynamicFxWealth": 1.4495527165998496,
+      "coreWealth": 1.4054843280496396
     },
     {
       "holdingMonth": "2020-10",
-      "coreDynamicFxWealth": 1.4160913043848222,
-      "coreWealth": 1.3939063225783284
+      "coreDynamicFxWealth": 1.4017307913241244,
+      "coreWealth": 1.3797707863393982
     },
     {
       "holdingMonth": "2020-11",
-      "coreDynamicFxWealth": 1.4934060942882827,
-      "coreWealth": 1.4869590158950265
+      "coreDynamicFxWealth": 1.4721338914157223,
+      "coreWealth": 1.4657786457530633
     },
     {
       "holdingMonth": "2020-12",
-      "coreDynamicFxWealth": 1.5442369498204103,
-      "coreWealth": 1.5628119975578227
+      "coreDynamicFxWealth": 1.5212865896494798,
+      "coreWealth": 1.539585576102512
     },
     {
       "holdingMonth": "2021-01",
-      "coreDynamicFxWealth": 1.5790689759336485,
-      "coreWealth": 1.5646019204896788
+      "coreDynamicFxWealth": 1.5512643695557242,
+      "coreWealth": 1.5370520533208765
     },
     {
       "holdingMonth": "2021-02",
-      "coreDynamicFxWealth": 1.6103725003634133,
-      "coreWealth": 1.586900322381011
+      "coreDynamicFxWealth": 1.5825101423755352,
+      "coreWealth": 1.5594440755416827
     },
     {
       "holdingMonth": "2021-03",
-      "coreDynamicFxWealth": 1.639805386303349,
-      "coreWealth": 1.6055662024725463
+      "coreDynamicFxWealth": 1.6118008723733128,
+      "coreWealth": 1.5781464236022722
     },
     {
       "holdingMonth": "2021-04",
-      "coreDynamicFxWealth": 1.6891201792444335,
-      "coreWealth": 1.668982254026604
+      "coreDynamicFxWealth": 1.6663856110533797,
+      "coreWealth": 1.6465187305129678
     },
     {
       "holdingMonth": "2021-05",
-      "coreDynamicFxWealth": 1.7244399874413296,
-      "coreWealth": 1.6977584372655945
+      "coreDynamicFxWealth": 1.702472142564142,
+      "coreWealth": 1.6761304918106104
     },
     {
       "holdingMonth": "2021-06",
-      "coreDynamicFxWealth": 1.7581295040725,
-      "coreWealth": 1.7139992520726983
+      "coreDynamicFxWealth": 1.7333622804933946,
+      "coreWealth": 1.6898537027305363
     },
     {
       "holdingMonth": "2021-07",
-      "coreDynamicFxWealth": 1.7890661040028726,
-      "coreWealth": 1.7332595104616433
+      "coreDynamicFxWealth": 1.766717928732565,
+      "coreWealth": 1.7116084450023805
     },
     {
       "holdingMonth": "2021-08",
-      "coreDynamicFxWealth": 1.8236858889787262,
-      "coreWealth": 1.7547249066389645
+      "coreDynamicFxWealth": 1.7975013136997133,
+      "coreWealth": 1.729530476671879
     },
     {
       "holdingMonth": "2021-09",
-      "coreDynamicFxWealth": 1.770970888601462,
-      "coreWealth": 1.685991690981337
+      "coreDynamicFxWealth": 1.758316344880737,
+      "coreWealth": 1.6739443695354488
     },
     {
       "holdingMonth": "2021-10",
-      "coreDynamicFxWealth": 1.8382104259819023,
-      "coreWealth": 1.7626153272454268
+      "coreDynamicFxWealth": 1.8213984520425612,
+      "coreWealth": 1.746494733798733
     },
     {
       "holdingMonth": "2021-11",
-      "coreDynamicFxWealth": 1.8254201828664773,
-      "coreWealth": 1.7335095995261727
+      "coreDynamicFxWealth": 1.8102104846493627,
+      "coreWealth": 1.7190657152562758
     },
     {
       "holdingMonth": "2021-12",
-      "coreDynamicFxWealth": 1.8731161180930027,
-      "coreWealth": 1.7799074652731806
+      "coreDynamicFxWealth": 1.8572844122627916,
+      "coreWealth": 1.7648635653659583
     },
     {
       "holdingMonth": "2022-01",
-      "coreDynamicFxWealth": 1.817204619268851,
-      "coreWealth": 1.714364513682053
+      "coreDynamicFxWealth": 1.818912073455035,
+      "coreWealth": 1.715975338811208
     },
     {
       "holdingMonth": "2022-02",
-      "coreDynamicFxWealth": 1.8140451519327554,
-      "coreWealth": 1.7190351677425793
+      "coreDynamicFxWealth": 1.8182456212093818,
+      "coreWealth": 1.723015638901112
     },
     {
       "holdingMonth": "2022-03",
-      "coreDynamicFxWealth": 1.86116408549711,
-      "coreWealth": 1.751781174317002
+      "coreDynamicFxWealth": 1.8712242262581624,
+      "coreWealth": 1.7612500681848346
     },
     {
       "holdingMonth": "2022-04",
-      "coreDynamicFxWealth": 1.8609111175059494,
-      "coreWealth": 1.7112671151773726
+      "coreDynamicFxWealth": 1.87660403704115,
+      "coreWealth": 1.725698098414073
     },
     {
       "holdingMonth": "2022-05",
-      "coreDynamicFxWealth": 1.8492862440064806,
-      "coreWealth": 1.7085145412853808
+      "coreDynamicFxWealth": 1.8659723856162236,
+      "coreWealth": 1.7239304973985001
     },
     {
       "holdingMonth": "2022-06",
-      "coreDynamicFxWealth": 1.8321207707019438,
-      "coreWealth": 1.6651662976071853
+      "coreDynamicFxWealth": 1.8382111272966146,
+      "coreWealth": 1.6707016622534674
     },
     {
       "holdingMonth": "2022-07",
-      "coreDynamicFxWealth": 1.8649391687869796,
-      "coreWealth": 1.6947779657077646
+      "coreDynamicFxWealth": 1.8768154848173382,
+      "coreWealth": 1.705570660214327
     },
     {
       "holdingMonth": "2022-08",
-      "coreDynamicFxWealth": 1.8374017220882695,
-      "coreWealth": 1.664479113654119
+      "coreDynamicFxWealth": 1.847891445744307,
+      "coreWealth": 1.6739816223998059
     },
     {
       "holdingMonth": "2022-09",
-      "coreDynamicFxWealth": 1.7890605140456173,
-      "coreWealth": 1.6109056238791037
+      "coreDynamicFxWealth": 1.7905770276838486,
+      "coreWealth": 1.6122711228822633
     },
     {
       "holdingMonth": "2022-10",
-      "coreDynamicFxWealth": 1.8100963436397566,
-      "coreWealth": 1.6315318537112677
+      "coreDynamicFxWealth": 1.823445294661729,
+      "coreWealth": 1.64356394188299
     },
     {
       "holdingMonth": "2022-11",
-      "coreDynamicFxWealth": 1.837327705241586,
-      "coreWealth": 1.6680998538094798
+      "coreDynamicFxWealth": 1.8491690464943722,
+      "coreWealth": 1.678850543278939
     },
     {
       "holdingMonth": "2022-12",
-      "coreDynamicFxWealth": 1.7925393412242812,
-      "coreWealth": 1.6359285755306956
+      "coreDynamicFxWealth": 1.801916304974392,
+      "coreWealth": 1.6444862917256722
     },
     {
       "holdingMonth": "2023-01",
-      "coreDynamicFxWealth": 1.8403077585265348,
-      "coreWealth": 1.7045526857508688
+      "coreDynamicFxWealth": 1.855772621529431,
+      "coreWealth": 1.718876743041953
     },
     {
       "holdingMonth": "2023-02",
-      "coreDynamicFxWealth": 1.8537125874200453,
-      "coreWealth": 1.6589235876306527
+      "coreDynamicFxWealth": 1.862532624899343,
+      "coreWealth": 1.6668168113793036
     },
     {
       "holdingMonth": "2023-03",
-      "coreDynamicFxWealth": 1.884334749560518,
-      "coreWealth": 1.7007534744362884
+      "coreDynamicFxWealth": 1.896998384291212,
+      "coreWealth": 1.7121833548077274
     },
     {
       "holdingMonth": "2023-04",
-      "coreDynamicFxWealth": 1.9303537716811658,
-      "coreWealth": 1.714530832633339
+      "coreDynamicFxWealth": 1.9430135122103915,
+      "coreWealth": 1.7257751526066634
     },
     {
       "holdingMonth": "2023-05",
-      "coreDynamicFxWealth": 1.9254735396876732,
-      "coreWealth": 1.7219265705580948
+      "coreDynamicFxWealth": 1.937288881524087,
+      "coreWealth": 1.7324928809378524
     },
     {
       "holdingMonth": "2023-06",
-      "coreDynamicFxWealth": 1.9667201793248839,
-      "coreWealth": 1.7582982045946767
+      "coreDynamicFxWealth": 1.977994934743478,
+      "coreWealth": 1.7683781246657502
     },
     {
       "holdingMonth": "2023-07",
-      "coreDynamicFxWealth": 1.970085616676635,
-      "coreWealth": 1.792493214740722
+      "coreDynamicFxWealth": 1.986590167684753,
+      "coreWealth": 1.807509971090787
     },
     {
       "holdingMonth": "2023-08",
-      "coreDynamicFxWealth": 1.9764860660530263,
-      "coreWealth": 1.7666704292832738
+      "coreDynamicFxWealth": 1.9922075238175423,
+      "coreWealth": 1.7807229617118325
     },
     {
       "holdingMonth": "2023-09",
-      "coreDynamicFxWealth": 1.949666738851483,
-      "coreWealth": 1.727995197938836
+      "coreDynamicFxWealth": 1.9577663195811494,
+      "coreWealth": 1.7351738794679852
     },
     {
       "holdingMonth": "2023-10",
-      "coreDynamicFxWealth": 1.9404018426708645,
-      "coreWealth": 1.7200291979119045
+      "coreDynamicFxWealth": 1.9438250467105307,
+      "coreWealth": 1.7230636265385766
     },
     {
       "holdingMonth": "2023-11",
-      "coreDynamicFxWealth": 1.965594067095686,
-      "coreWealth": 1.7822377230507327
+      "coreDynamicFxWealth": 1.9746248426464825,
+      "coreWealth": 1.7904260815345514
     },
     {
       "holdingMonth": "2023-12",
-      "coreDynamicFxWealth": 2.0407550251910047,
-      "coreWealth": 1.8585337859489073
+      "coreDynamicFxWealth": 2.0471753752913022,
+      "coreWealth": 1.8643808559949158
     },
     {
       "holdingMonth": "2024-01",
-      "coreDynamicFxWealth": 2.059507871369315,
-      "coreWealth": 1.8411673625693168
+      "coreDynamicFxWealth": 2.067177478266593,
+      "coreWealth": 1.8480238694559001
     },
     {
       "holdingMonth": "2024-02",
-      "coreDynamicFxWealth": 2.111541712860251,
-      "coreWealth": 1.883292174077692
+      "coreDynamicFxWealth": 2.126942276067275,
+      "coreWealth": 1.8970279956281466
     },
     {
       "holdingMonth": "2024-03",
-      "coreDynamicFxWealth": 2.1828812583799397,
-      "coreWealth": 1.9354970885083271
+      "coreDynamicFxWealth": 2.2039332644376866,
+      "coreWealth": 1.9541632877235258
     },
     {
       "holdingMonth": "2024-04",
-      "coreDynamicFxWealth": 2.1388554108327438,
-      "coreWealth": 1.8722260582320454
+      "coreDynamicFxWealth": 2.172837670646558,
+      "coreWealth": 1.9019720953034698
     },
     {
       "holdingMonth": "2024-05",
-      "coreDynamicFxWealth": 2.174460596390819,
-      "coreWealth": 1.9107311280343109
+      "coreDynamicFxWealth": 2.2086160292587866,
+      "coreWealth": 1.9407440189924845
     },
     {
       "holdingMonth": "2024-06",
-      "coreDynamicFxWealth": 2.2340608034205305,
-      "coreWealth": 1.9555210803400744
+      "coreDynamicFxWealth": 2.2651042694631234,
+      "coreWealth": 1.982694088415852
     },
     {
       "holdingMonth": "2024-07",
-      "coreDynamicFxWealth": 2.2392913262952985,
-      "coreWealth": 1.9741617567084628
+      "coreDynamicFxWealth": 2.2742159322549065,
+      "coreWealth": 2.0049513286788296
     },
     {
       "holdingMonth": "2024-08",
-      "coreDynamicFxWealth": 2.248192493435497,
-      "coreWealth": 2.008219623542715
+      "coreDynamicFxWealth": 2.2796373094935047,
+      "coreWealth": 2.0363080087013645
     },
     {
       "holdingMonth": "2024-09",
-      "coreDynamicFxWealth": 2.2912297225783904,
-      "coreWealth": 2.0607644630783097
+      "coreDynamicFxWealth": 2.326151193933685,
+      "coreWealth": 2.0921733290066147
     },
     {
       "holdingMonth": "2024-10",
-      "coreDynamicFxWealth": 2.323998269877298,
-      "coreWealth": 2.0418941530555554
+      "coreDynamicFxWealth": 2.3630059413485616,
+      "coreWealth": 2.076166784551835
     },
     {
       "holdingMonth": "2024-11",
-      "coreDynamicFxWealth": 2.3935232463152607,
-      "coreWealth": 2.092380887640058
+      "coreDynamicFxWealth": 2.426977453256992,
+      "coreWealth": 2.1216260363236175
     },
     {
       "holdingMonth": "2024-12",
-      "coreDynamicFxWealth": 2.4020159888068013,
-      "coreWealth": 2.04601082605707
+      "coreDynamicFxWealth": 2.43992981112129,
+      "coreWealth": 2.078305403309736
     },
     {
       "holdingMonth": "2025-01",
-      "coreDynamicFxWealth": 2.4442157052263025,
-      "coreWealth": 2.0829534808554575
+      "coreDynamicFxWealth": 2.4922087177855903,
+      "coreWealth": 2.1238529859005184
     },
     {
       "holdingMonth": "2025-02",
-      "coreDynamicFxWealth": 2.435915038634457,
-      "coreWealth": 2.079204083121865
+      "coreDynamicFxWealth": 2.485543084084529,
+      "coreWealth": 2.1215646881103725
     },
     {
       "holdingMonth": "2025-03",
-      "coreDynamicFxWealth": 2.4189467502570685,
-      "coreWealth": 2.0496616431998373
+      "coreDynamicFxWealth": 2.48567791709759,
+      "coreWealth": 2.1062053902105813
     },
     {
       "holdingMonth": "2025-04",
-      "coreDynamicFxWealth": 2.4160348359614523,
-      "coreWealth": 2.055971618219754
+      "coreDynamicFxWealth": 2.4786468814972813,
+      "coreWealth": 2.109252550540886
     },
     {
       "holdingMonth": "2025-05",
-      "coreDynamicFxWealth": 2.3983011212434615,
-      "coreWealth": 2.0868454885736636
+      "coreDynamicFxWealth": 2.468128869227362,
+      "coreWealth": 2.1476050485666662
     },
     {
       "holdingMonth": "2025-06",
-      "coreDynamicFxWealth": 2.4645461640153234,
-      "coreWealth": 2.1623669644878443
+      "coreDynamicFxWealth": 2.535439235435516,
+      "coreWealth": 2.224567802065324
     },
     {
       "holdingMonth": "2025-07",
-      "coreDynamicFxWealth": 2.5098650988691857,
-      "coreWealth": 2.168236323234106
+      "coreDynamicFxWealth": 2.5867959284943267,
+      "coreWealth": 2.234695759338831
     },
     {
       "holdingMonth": "2025-08",
-      "coreDynamicFxWealth": 2.56154473423174,
-      "coreWealth": 2.2190962814462294
+      "coreDynamicFxWealth": 2.6394585620395765,
+      "coreWealth": 2.2865939453562363
     },
     {
       "holdingMonth": "2025-09",
-      "coreDynamicFxWealth": 2.7430712785969114,
-      "coreWealth": 2.361018077984457
+      "coreDynamicFxWealth": 2.830648477127051,
+      "coreWealth": 2.4363975807200418
     },
     {
       "holdingMonth": "2025-10",
-      "coreDynamicFxWealth": 2.8740362450409336,
-      "coreWealth": 2.4560897607793395
+      "coreDynamicFxWealth": 2.959609385636237,
+      "coreWealth": 2.5292187321959405
     },
     {
       "holdingMonth": "2025-11",
-      "coreDynamicFxWealth": 2.9167080401858656,
-      "coreWealth": 2.460891704678842
+      "coreDynamicFxWealth": 3.0141792965269345,
+      "coreWealth": 2.5431303802231717
     },
     {
       "holdingMonth": "2025-12",
-      "coreDynamicFxWealth": 2.9430973821236575,
-      "coreWealth": 2.503824077858829
+      "coreDynamicFxWealth": 3.03388250315019,
+      "coreWealth": 2.5810590254070354
     },
     {
       "holdingMonth": "2026-01",
-      "coreDynamicFxWealth": 3.140104254429056,
-      "coreWealth": 2.6806468498994143
+      "coreDynamicFxWealth": 3.2377364346790922,
+      "coreWealth": 2.763993571928449
     },
     {
       "holdingMonth": "2026-02",
-      "coreDynamicFxWealth": 3.3050030101898167,
-      "coreWealth": 2.8186012311986577
+      "coreDynamicFxWealth": 3.397013003391569,
+      "coreWealth": 2.897069988812938
     },
     {
       "holdingMonth": "2026-03",
-      "coreDynamicFxWealth": 3.1654083762563205,
-      "coreWealth": 2.635068057986472
+      "coreDynamicFxWealth": 3.2833600199286113,
+      "coreWealth": 2.7332577926694444
     },
     {
       "holdingMonth": "2026-04",
-      "coreDynamicFxWealth": 3.382098324915848,
-      "coreWealth": 2.84360254215079
+      "coreDynamicFxWealth": 3.4794633381690887,
+      "coreWealth": 2.9254651530523694
     },
     {
       "holdingMonth": "2026-05",
-      "coreDynamicFxWealth": 3.5969145365451696,
-      "coreWealth": 3.003293068010474
+      "coreDynamicFxWealth": 3.6655909854687985,
+      "coreWealth": 3.0606354098682917
     },
     {
       "holdingMonth": "2026-06",
-      "coreDynamicFxWealth": 3.5745776277887495,
-      "coreWealth": 2.933172411236535
+      "coreDynamicFxWealth": 3.612681183945946,
+      "coreWealth": 2.9644388464151827
     },
     {
       "holdingMonth": "2026-07",
-      "coreDynamicFxWealth": 3.402839512976837,
-      "coreWealth": 2.8143852527100015
+      "coreDynamicFxWealth": 3.482869520007837,
+      "coreWealth": 2.8805756418551245
     },
     {
       "holdingMonth": "2026-08",
-      "coreDynamicFxWealth": 3.4912818261905545,
-      "coreWealth": 2.950682200929312
+      "coreDynamicFxWealth": 3.5663162666347596,
+      "coreWealth": 3.0140981034252134
     },
     {
       "holdingMonth": "2026-09",
-      "coreDynamicFxWealth": 3.4616574374160027,
-      "coreWealth": 2.936994081255077
+      "coreDynamicFxWealth": 3.539610535536234,
+      "coreWealth": 3.003132280061231
     },
     {
       "holdingMonth": "2026-10",
-      "coreDynamicFxWealth": 3.3657786951999924,
-      "coreWealth": 2.876341801882337
+      "coreDynamicFxWealth": 3.453700803016829,
+      "coreWealth": 2.951478659330459
     },
     {
       "holdingMonth": "2026-11",
-      "coreDynamicFxWealth": 3.2296173962169186,
-      "coreWealth": 2.767265670938002
+      "coreDynamicFxWealth": 3.3049414722356416,
+      "coreWealth": 2.8318063592578917
     }
   ],
   "performance": [
@@ -724,45 +724,45 @@ export const pdsCanonicalSummary: PdsCanonicalSummary = {
       "label": "PDS Core + Dynamic FX",
       "supportStart": "2017-05-01",
       "supportEnd": "2026-11-30",
-      "cumulativeReturn": 2.282225250018002,
-      "cagr": 0.132050647878178,
-      "annVol": 0.10940459929446902,
-      "sharpe": 1.1910131983118613,
-      "mdd": -0.15167450426045637,
-      "calmar": 0.8706186219103761
+      "cumulativeReturn": 2.3464395262242834,
+      "cagr": 0.13434191799244655,
+      "annVol": 0.10537016850649246,
+      "sharpe": 1.2517214853513035,
+      "mdd": -0.14543359031808156,
+      "calmar": 0.9237337653469454
     },
     {
       "label": "PDS Core",
       "supportStart": "2017-05-01",
       "supportEnd": "2026-11-30",
-      "cumulativeReturn": 1.8345491555046531,
-      "cagr": 0.11485898077218049,
-      "annVol": 0.10685750476942663,
-      "sharpe": 1.0732766879845126,
-      "mdd": -0.1342808415785316,
-      "calmar": 0.8553638733713729
+      "cumulativeReturn": 1.8900049845617506,
+      "cagr": 0.11711545495825626,
+      "annVol": 0.10244968834472909,
+      "sharpe": 1.1347131586333832,
+      "mdd": -0.12440421533121282,
+      "calmar": 0.9414106639911596
     },
     {
       "label": "PDS Adaptive + Dynamic FX",
       "supportStart": "2021-05-03",
       "supportEnd": "2026-11-30",
-      "cumulativeReturn": 0.9688015759665796,
-      "cagr": 0.129152773887387,
-      "annVol": 0.10740917672965913,
-      "sharpe": 1.1876260885343914,
-      "mdd": -0.1268695273124144,
-      "calmar": 1.0179968084010445
+      "cumulativeReturn": 1.0704105233007577,
+      "cagr": 0.1393873448089613,
+      "annVol": 0.10277770369667699,
+      "sharpe": 1.3244432950952243,
+      "mdd": -0.12730447953776092,
+      "calmar": 1.0949131194367467
     },
     {
       "label": "PDS Adaptive",
       "supportStart": "2021-05-03",
       "supportEnd": "2026-11-30",
-      "cumulativeReturn": 0.7073028272135407,
-      "cagr": 0.10066484808346088,
-      "annVol": 0.10572220857739484,
-      "sharpe": 0.9624911722335715,
-      "mdd": -0.10627331137478269,
-      "calmar": 0.9472260418089068
+      "cumulativeReturn": 0.7954159439295603,
+      "cagr": 0.11064120620709361,
+      "annVol": 0.10107651115876655,
+      "sharpe": 1.0914831490131005,
+      "mdd": -0.10510086375914074,
+      "calmar": 1.052714528214056
     }
   ]
 } as PdsCanonicalSummary;

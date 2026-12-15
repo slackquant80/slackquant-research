@@ -8,17 +8,22 @@
   const meta=S?.snapshot_meta;
   const shadow=meta?.snapshot_class==='SHADOW_ONLY'&&meta?.validation_status==='SHADOW_INPUT_ONLY';
   const validated=meta?.snapshot_class==='PUBLIC_SAFE'&&meta?.validation_status==='PASS_RAW_PARITY';
-  if(meta?.contract_id!=='ADAA_VIEW_SNAPSHOT_V2_0'||!(shadow||validated)){fail();return;}
+  const v3=meta?.contract_id==='ADAA_VIEW_SNAPSHOT_V3_0';
+  if((!v3&&meta?.contract_id!=='ADAA_VIEW_SNAPSHOT_V2_0')||!(shadow||validated)){fail();return;}
   const roster=meta.component_roster, line=meta.portfolio_version_lineage;
-  if(!roster||!line||roster.version_id!==line.version_id||roster.shared_view_sha256!==line.shared_view_sha256||!Array.isArray(roster.entries)||roster.entries.map(x=>x.id).join(',')!=='HAA,BAA,ADM,FAA,LAA,RAMA,F2R'){fail();return;}
+  if(!roster||!line||roster.version_id!==line.version_id||roster.shared_view_sha256!==line.shared_view_sha256||!Array.isArray(roster.entries)||roster.entries.map(x=>x.id).join(',')!==(v3?'HAA,BAA,ADM,FAA,LAA,RAMA,F2R,DF_USDU':'HAA,BAA,ADM,FAA,LAA,RAMA,F2R')||(v3&&(line.contract!=='SLACKQUANT_SHARED_CORE_LINEAGE_V3'||line.architecture!=='ADAA_INTEGRATED_USD_V3'||line.version_id!=='ADAA_INTEGRATED_USD_V3_0'))){fail();return;}
   const c=S.decision_clock,d=S.decision_monitor,p=S.performance,r=S.completed_returns,m=p.metrics.primary;
   const ready=c.decision_state==='TARGET_READY', pending=!ready&&c.preview_status==='NOT_ACTIVE'&&c.preview_pending_dependency==='UNRATE_LAA_INFORMATION_STATE', next=ready?'Target Ready':'Preview', field=ready?'Target_Ready':'Preview_Target', delta=ready?'Ready_Delta':'Preview_Delta';
-  const assets=['QQQ','SPY','IWM','EEM','EFA','EWY','VGK','AGG','TIP','DBC','IEF','TLT','LQD','VNQ','GLD','HYG','SHY','BIL'];
+  const assets=v3?['QQQ','SPY','IWM','EEM','EFA','EWY','VGK','AGG','TIP','IEF','TLT','LQD','VNQ','GLD','HYG','SHY','BIL','PDBC','USDU']:['QQQ','SPY','IWM','EEM','EFA','EWY','VGK','AGG','TIP','DBC','IEF','TLT','LQD','VNQ','GLD','HYG','SHY','BIL'];
+  if(v3&&(!Array.isArray(S.portfolio_state)||S.portfolio_state.length!==assets.length||new Set(S.portfolio_state.map(x=>x.Asset)).size!==assets.length||S.portfolio_state.some(x=>!assets.includes(x.Asset)))){fail();return;}
+  const title=$('#adaa-architecture-title'), established=$('#adaa-established-strategies');
+  if(title)title.textContent=(v3?'Eight':'Seven')+' Strategies, One Portfolio';
+  if(established)established.textContent='HAA · BAA · ADM · FAA · LAA'+(v3?' · DF':'');
   const kpi=(label,value,sub='')=>`<div class="kpi"><div class="kpi-label">${esc(label)}</div><div class="kpi-value">${esc(value)}</div><div class="kpi-sub">${esc(sub)}</div></div>`;
   const row=(label,value)=>`<div class="contract-row"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`;
   function table(rows,cols,format=(v)=>v){return '<div class="table-wrap"><table><thead><tr>'+cols.map(k=>`<th>${esc(k)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(z=>'<tr>'+cols.map(k=>`<td>${esc(format(z[k],k))}</td>`).join('')+'</tr>').join('')+'</tbody></table></div>';}
-  $('#component-version').textContent=(shadow?'Preview · ':'')+'Seven constituent strategies · Market through '+c.market_data_through;
-  $('#component-roster').innerHTML=table(roster.entries.map(x=>({'Strategy':x.id==='RAMA'?'TFAA · Threefold Asset Allocation':x.id==='F2R'?'MVAR · Multi-View Asset Rotation':x.id===x.name?x.id:x.id+' · '+x.name,'Research origin':x.origin,'Decision role':x.role})),['Strategy','Research origin','Decision role']);
+  $('#component-version').textContent=(shadow?'Preview · ':'')+(v3?'Eight':'Seven')+' constituent strategies · Market through '+c.market_data_through;
+  $('#component-roster').innerHTML=table(roster.entries.map(x=>({'Strategy':x.id==='RAMA'?'TFAA · Threefold Asset Allocation':x.id==='F2R'?'MVAR · Multi-View Asset Rotation':x.id==='DF_USDU'?'DF · Defense First':x.id===x.name?x.id:x.id+' · '+x.name,'Research origin':x.origin,'Decision role':x.role})),['Strategy','Research origin','Decision role']);
   const links=document.createElement('p');
   roster.entries.filter(x=>x.system_url).forEach(x=>{
     if(!['/systems/tfaa/','/systems/mvar/','/systems/rama/','/systems/f2r/'].includes(x.system_url))return;
@@ -41,6 +46,28 @@
   $('#footer-meta').textContent=`Signal ${c.official_signal_month} · Performance ${p.supportEnd} · Market ${c.market_data_through}`;
   $('#performance-asof').textContent='Completed USD performance · '+period;
   // Use the already-published shared Core ledger; do not copy or reconstruct model returns.
+  // The daily chart uses the admitted paired PDS ledger, not interpolated
+  // monthly CSV values. Keep monthly tables and their validation unchanged.
+  function dailyDisplay(d){
+    if(!d||d.contract!=='ADAA_DAILY_CHART_EVIDENCE_V1'||d.frequency!=='DAILY'||d.authority!=='DERIVED_COMPLETED_CHART_ONLY'||d.version_id!==line.version_id||d.shared_view_sha256!==line.shared_view_sha256||d.support_start!==p.supportStart||d.support_end!==p.supportEnd)throw Error('Daily lineage');
+    const a=d.primary,b=d.comparison,close=(x,y)=>Number.isFinite(x)&&Number.isFinite(y)&&Math.abs(x-y)<=1e-10*Math.max(1,Math.abs(y));
+    if(!Array.isArray(a)||a.length<2||!Array.isArray(b)||b.length<2||a[0].date!==p.supportStart||a.at(-1).date!==p.supportEnd||b[0].date!==d.comparison_start||b.at(-1).date!==p.supportEnd)throw Error('Daily support');
+    let peak=1,min=0;const monthEnds=new Map(),by=new Map();
+    for(let i=0;i<a.length;i++){
+      const z=a[i];
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(z.date)||!Number.isFinite(Date.parse(z.date))||(i&&z.date<=a[i-1].date)||!Number.isFinite(z.wealth)||z.wealth<=0)throw Error('Daily observation');
+      peak=Math.max(peak,z.wealth);const dd=z.wealth/peak-1;min=Math.min(min,dd);
+      if(!close(dd,z.drawdown))throw Error('Daily drawdown');
+      by.set(z.date,z);monthEnds.set(z.date.slice(0,7),z);
+    }
+    if(!p.path.every(z=>monthEnds.get(z.date.slice(0,7))?.date===z.date&&close(by.get(z.date)?.wealth,z.primary))||!close(a.at(-1).wealth,1+m.cumulativeReturn)||!close(min,m.mdd))throw Error('Daily ADAA parity');
+    const suffix=a.filter(z=>z.date>=b[0].date);
+    if(b.length!==suffix.length||!b.every((z,i)=>z.date===suffix[i].date&&close(z.CORE_USD,suffix[i].wealth)&&['SPY_AGG_60_40','BIL_CASH'].every(k=>Number.isFinite(z[k])&&z[k]>0)))throw Error('Daily reference parity');
+    const refs=new Map(b.map(z=>[z.date,z]));
+    return {dates:a.map(z=>z.date),series:[{label:'ADAA Core · USD',style:'line-unhedged',values:a.map(z=>z.wealth)},{label:'SPY/AGG 60/40',style:'line-6040',values:a.map(z=>refs.get(z.date)?.SPY_AGG_60_40??null)},{label:'BIL cash',style:'line-kr',values:a.map(z=>refs.get(z.date)?.BIL_CASH??null)}]};
+  }
+  let daily=null;
+  if(v3){try{daily=dailyDisplay(S.daily_chart);}catch(e){fail();return;}}
   let benchmarkState='idle', benchmarks=[], performanceKey='summary';
   function chart(){
     const host=$('#performance-chart');
@@ -104,18 +131,20 @@
         .finally(()=>{performance(performanceKey);if($('#tab-overview').classList.contains('active'))chart();});
     }
     const initial=p.path[0].primary;
-    const series=[{label:'ADAA Core · USD',style:'line-unhedged',values:p.path.map(z=>z.primary/initial)},...benchmarks];
-    const values=series.flatMap(s=>s.values), W=Math.max(320,host.clientWidth||800), H=Math.max(220,host.clientHeight-45||300);
+    const series=v3?daily.series:[{label:'ADAA Core · USD',style:'line-unhedged',values:p.path.map(z=>z.primary/initial)},...benchmarks];
+    const dates=v3?daily.dates:p.path.map(z=>z.date);
+    const values=series.flatMap(s=>s.values).filter(v=>typeof v==='number'&&Number.isFinite(v)), W=Math.max(320,host.clientWidth||800), H=Math.max(220,host.clientHeight-45||300);
     const lo=Math.min(...values),hi=Math.max(...values),rough=Math.max((hi-lo)/5,.000001),mag=10**Math.floor(Math.log10(rough));
     const step=([1,2,5,10].find(n=>n*mag>=rough)??10)*mag,lower=Math.floor(lo/step+1e-10),upper=Math.max(lower+1,Math.ceil(hi/step-1e-10));
     const axisLo=lower*step,axisHi=upper*step,span=axisHi-axisLo,decimals=Math.min(6,Math.max(1,Math.ceil(-Math.log10(step))));
-    const x=i=>48+(W-60)*i/Math.max(p.path.length-1,1),y=v=>15+(H-45)*(1-(v-axisLo)/span);
+    const times=dates.map(d=>Date.parse(d));
+    const x=i=>48+(W-60)*(v3?(times[i]-times[0])/Math.max(1,times.at(-1)-times[0]):i/Math.max(dates.length-1,1)),y=v=>15+(H-45)*(1-(v-axisLo)/span);
     const ticks=Array.from({length:upper-lower+1},(_,i)=>(lower+i)*step).map(v=>'<line class="chart-grid" x1="48" x2="'+(W-12)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="chart-label" x="41" text-anchor="end" y="'+(y(v)+4)+'">'+v.toFixed(decimals)+'x</text>').join('');
-    const count=W<520?4:7,indices=[...new Set(Array.from({length:count},(_,i)=>Math.round(i*(p.path.length-1)/(count-1))))];
-    const labels=indices.map(i=>'<text class="chart-label" x="'+x(i)+'" y="'+(H-5)+'" text-anchor="'+(i===0?'start':i===p.path.length-1?'end':'middle')+'">'+esc(p.path[i].date.slice(0,7))+'</text>').join('');
+    const count=W<520?4:7,indices=[...new Set(Array.from({length:count},(_,i)=>Math.round(i*(dates.length-1)/(count-1))))];
+    const labels=indices.map(i=>'<text class="chart-label" x="'+x(i)+'" y="'+(H-5)+'" text-anchor="'+(i===0?'start':i===dates.length-1?'end':'middle')+'">'+esc(dates[i].slice(0,7))+'</text>').join('');
     const legend=series.map(s=>'<span><i class="legend-dot '+s.style+'"></i>'+esc(s.label)+'</span>').join('');
-    const paths=series.map(s=>'<polyline class="chart-line '+s.style+'" points="'+s.values.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>').join('');
-    const notice=benchmarkState==='loading'?'Loading aligned market references…':benchmarkState==='unavailable'?'Aligned reference data unavailable; Core shown alone.':'USD comparison · all series rebased to 1.00 at '+p.path[0].date;
+    const paths=!v3?series.map(s=>'<polyline class="chart-line '+s.style+'" points="'+s.values.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>').join(''):series.map(s=>{let started=false;const d=s.values.flatMap((v,i)=>{if(typeof v!=='number'||!Number.isFinite(v)){started=false;return [];}const cmd=started?'L':'M';started=true;return [cmd+x(i).toFixed(2)+','+y(v).toFixed(2)];}).join(' ');return '<path fill="none" class="chart-line '+s.style+'" d="'+d+'"/>';}).join('');
+    const notice=v3?'USD · completed daily NAV · native series basis · current MTD excluded':benchmarkState==='loading'?'Loading aligned market references…':benchmarkState==='unavailable'?'Aligned reference data unavailable; Core shown alone.':'USD comparison · all series rebased to 1.00 at '+p.path[0].date;
     host.innerHTML='<div class="legend">'+legend+'</div><div class="note">'+esc(notice)+'</div><div class="chart-canvas"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="ADAA Core and aligned USD market references">'+ticks+paths+labels+'</svg></div>';
   }
   function performance(key){
@@ -133,7 +162,7 @@
       rows=spec.map(([label,k,i,fmt])=>({'Metric':label,'ADAA Core':fmt(m[k]),...Object.fromEntries(benchmarks.map(b=>[b.label,fmt(b.metrics[i])]))}));
       cols=['Metric','ADAA Core',...labels];
     }
-    const note=benchmarkState==='ready'?(key==='summary'?'USD statistics from the published series. Core includes the initial partial month; market references begin at their own initial market close. Cumulative chart is rebased to the first common month-end.':'USD returns over the same completed calendar months; current MTD excluded.'):'Aligned market references '+(benchmarkState==='unavailable'?'unavailable; Core shown alone.':'loading…');
+    const note=benchmarkState==='ready'?(key==='summary'?'USD statistics from the published series. Core includes the initial partial month; market references begin at their own initial market close. '+(v3?'The daily chart retains native series wealth.':'Cumulative chart is rebased to the first common month-end.')+'':'USD returns over the same completed calendar months; current MTD excluded.'):'Aligned market references '+(benchmarkState==='unavailable'?'unavailable; Core shown alone.':'loading…');
     const host=$('#performance-table');
     host.innerHTML='<p class="note">'+esc(note)+'</p>'+table(rows,cols);
     host.querySelectorAll('tbody tr').forEach(tr=>{
@@ -161,5 +190,5 @@
   $('#allocation-prev').addEventListener('click',()=>{page--;allocation();});$('#allocation-next').addEventListener('click',()=>{page++;allocation();});
   $('#allocation-download').addEventListener('click',()=>{const a=document.createElement('a');a.href='ADAA_Portfolio_Target_History.xlsx';a.download='ADAA_Portfolio_Target_History_'+c.market_data_through+'.xlsx';document.body.appendChild(a);a.click();a.remove();});
   window.addEventListener('resize',()=>{if($('#tab-overview').classList.contains('active'))chart();});
-  performance('summary');allocation();
+  performance('summary');allocation();if(v3&&$('#tab-overview').classList.contains('active'))requestAnimationFrame(chart);
 })();
