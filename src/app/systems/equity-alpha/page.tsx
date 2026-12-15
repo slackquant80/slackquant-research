@@ -103,7 +103,7 @@ export default function EquityAlphaSystemPage() {
               <div className="system-role-card">
                 <div className="kicker">01 · ML ETF Selection</div>
                 <h3>Cross-Sectional Return-Rank Prediction</h3>
-                <p>Ridge and Elastic Net learn future cross-sectional return ranks, while Chronos-2 forecasts returns. Their forecast-derived ranks are combined before ETF selection. A separate fixed-universe portfolio also uses conventional price signals. Entry and retention rules translate the rankings into holdings. Current regression refits use expanding histories with a 60-month exponential half-life; this policy applies prospectively, not to the historical study.</p>
+                <p>Ridge and Elastic Net predict future cross-sectional return ranks, while Chronos-2 forecasts returns. Their forecast-derived ranks are combined before ETF selection. A separate fixed-universe portfolio also uses conventional price signals. Entry and retention rules translate the rankings into holdings. Current regression refits use expanding histories with a 60-month exponential half-life; this policy applies prospectively, not to the historical study.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">02 · Regional Momentum Allocation</div>
@@ -252,7 +252,7 @@ export default function EquityAlphaSystemPage() {
               The working paper, <em>Global Equity Alpha: A Multi-Engine Approach to ETF
               Portfolio Construction</em>, evaluates Primary selection, Regional allocation,
               and Selective Alpha together under common ACWI-relative accounting.
-              The paper revised on 10 December 2026 reports a reconstructed research window ending 31 August 2026. Combining the engines reduced maximum relative drawdown from 11.6% for Primary alone to 8.1%, with little change in full-period information ratio. Its historical regression fits are unweighted; the operating results and portfolio states above follow a separately refreshed model history.
+              The paper revised on 15 December 2026 reports a reconstructed research window ending 31 August 2026. Combining the engines reduced maximum relative drawdown from 11.6% for Primary alone to 8.1%, with little change in full-period information ratio. Its historical regression fits are unweighted; the operating results and portfolio states above follow a separately refreshed model history.
             </p>
             <div className="repro-links documentation-artifacts">
               <Link className="artifact artifact-primary" href="/research/equity-alpha/">
@@ -265,7 +265,7 @@ export default function EquityAlphaSystemPage() {
                 <a className="artifact" href={item.links.ssrn} target="_blank" rel="noopener noreferrer">
                   <span className="artifact-kicker">SSRN 7622538</span>
                   <strong>Working Paper (SSRN)</strong>
-                  <small>Revised 10 December 2026 · 12 pages.</small>
+                  <small>Revised 15 December 2026 · 12 pages.</small>
                   <span className="artifact-action">Open SSRN ↗</span>
                 </a>
               ) : null}
