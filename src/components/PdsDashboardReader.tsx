@@ -185,7 +185,8 @@ svg.chart .pds-axis-tick{fill:var(--muted);font-size:10px}
 .sidebar .side-nav button:focus-visible{outline:2px solid #83bcff;outline-offset:-2px}
 @media(max-width:820px){
   .pds-reader-overview #overview{min-width:730px}
-  .sidebar .side-nav{scrollbar-width:thin;scrollbar-color:#6e88a5 transparent}
+  .sidebar .side-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible}
+  .sidebar .side-nav button{min-width:0;white-space:normal;justify-content:center;text-align:center;line-height:1.25;padding-inline:5px}
   .pds-reader-context{font-size:11px}
 }
 @media(max-width:520px){

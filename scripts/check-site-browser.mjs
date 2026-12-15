@@ -222,6 +222,12 @@ async function run(){
     }
     if(route==='/systems/')for(const name of ['pds','adaa','mvar','tfaa','equity-alpha'])need(s.links.some(x=>x.includes('/systems/'+name+'/')),'SYSTEM_LINK_MISSING_'+name);
     if(route==='/systems/'){
+      if(result.architectureState==='active'){
+        const copy=await c.eval('document.querySelector("#layer-portfolio-architecture .systems-layer-head p")?.innerText||""');
+        const expected=result.coreVersion==='V3'?'eight':'seven';
+        need(copy.includes('ADAA combines '+expected+' complementary allocation strategies into the USD Core'),'SYSTEMS_ADAA_VERSION_COPY_MISMATCH');
+        result.checks.push('SYSTEMS_ADAA_VERSION_COPY_PARITY');
+      }
       const cards=await c.eval('(()=>{return ["mvar","tfaa"].map(slug=>{const a=[...document.querySelectorAll(".system-card")].find(e=>[...e.querySelectorAll("a[href]")].some(x=>new URL(x.href).pathname==="/systems/"+slug+"/"));return a?{meta:a.querySelector(".card-meta")?.innerText||"",paper:[...a.querySelectorAll("a[href]")].filter(x=>x.href.includes("abstract_id=")).map(x=>({text:x.innerText,href:x.href,target:x.target})),links:[...a.querySelectorAll(".card-artifact-links a")].map(x=>x.innerText)}:null})})()');
       need(cards.every(x=>x&&/Completed through 20\d{2}-\d{2}-\d{2}/.test(x.meta)&&x.paper.length===1&&x.paper[0].text.trim()==='Working Paper (SSRN) ↗'&&x.paper[0].target==='_blank'&&['Open Dashboard ↗','View Research →','Working Paper (SSRN) ↗'].every(label=>x.links.includes(label))),'STRATEGY_CARD_PARITY_'+JSON.stringify(cards));
       need(cards[0].paper[0].href.includes('abstract_id=7770281')&&cards[1].paper[0].href.includes('abstract_id=7757240'),'MVAR_TFAA_CARD_PAPER_IDS');
@@ -397,6 +403,10 @@ async function run(){
         const integrated=design?.architectureState==='active';
         need(!!design?.architectureState,'ADAA_OPERATING_IDENTITY_UNKNOWN');
         need(hasComponents===integrated,'ADAA_COMPONENT_TAB_VERSION_MISMATCH');
+          if(mode.name==='mobile'){
+            const tabs=await c.eval(`(()=>{const d=document.querySelector("iframe").contentDocument,items=[...d.querySelectorAll("nav.tabs > button[data-tab]")];return {count:items.length,fit:items.every(b=>{const r=b.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.right<=d.documentElement.clientWidth+1})}})()`);
+            need(tabs.count===(integrated?4:3)&&tabs.fit,'ADAA_MOBILE_TAB_VISIBILITY '+JSON.stringify(tabs));result.checks.push('ADAA_MOBILE_TAB_VISIBILITY');
+          }
         const dates=await c.eval('(()=>{const f=document.querySelector("iframe"),s=f.contentWindow.ADAA_SNAPSHOT,c=s.decision_clock;return {market:c.market_data_through||s.decision_monitor.market_data_through,signal:c.official_signal_month,head:document.querySelector(".sq-publication-head").innerText}})()');
         need(dates.head.includes(dates.market)&&dates.head.includes(dates.signal),'ADAA_PUBLIC_CLOCK_PARITY');
         result.checks.push('ADAA_PUBLIC_CLOCK_PARITY');
@@ -470,6 +480,10 @@ async function run(){
           }
           need(presentationReady,'PDS_READER_PRESENTATION_NOT_READY');
           result.checks.push('PDS_READER_PRESENTATION_READY');
+          if(mode.name==='mobile'){
+            const tabs=await c.eval(`(()=>{const d=document.querySelector("iframe").contentDocument,items=[...d.querySelectorAll(".sidebar .side-nav button")];return {count:items.length,fit:items.every(b=>{const r=b.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.right<=d.documentElement.clientWidth+1})}})()`);
+            need(tabs.count===6&&tabs.fit,'PDS_MOBILE_TAB_VISIBILITY '+JSON.stringify(tabs));result.checks.push('PDS_MOBILE_TAB_VISIBILITY');
+          }
         }
         const pdsHead=await c.eval('document.querySelector(".sq-publication-head").innerText');
         need(pdsHead.includes(pdsReceipt.official_mark_through)&&pdsHead.includes(pdsReceipt.official_signal_period),'PDS_PUBLIC_CLOCK_PARITY');

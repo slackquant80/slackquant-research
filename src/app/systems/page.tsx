@@ -89,7 +89,7 @@ export default function SystemsPage() {
                   <div className="systems-layer-head">
                     <div className="kicker">{layer.kicker}</div>
                     <h2>{layer.title}</h2>
-                    <p>{version.integrated && layer.key === "portfolio-operating" ? "PDS monitors the integrated ADAA USD Core and applies portfolio-level Adaptive risk control and currency management." : version.integrated && layer.key === "portfolio-architecture" ? "ADAA combines seven complementary allocation strategies into the USD Core, including independent SlackQuant strategies MVAR and TFAA." : layer.description}</p>
+                    <p>{version.integrated && layer.key === "portfolio-operating" ? "PDS monitors the integrated ADAA USD Core and applies portfolio-level Adaptive risk control and currency management." : version.integrated && layer.key === "portfolio-architecture" ? `ADAA combines ${version.components.length === 8 ? "eight" : "seven"} complementary allocation strategies into the USD Core, including independent SlackQuant strategies MVAR and TFAA.` : layer.description}</p>
                   </div>
 
                   <div className="systems-family-stack">
