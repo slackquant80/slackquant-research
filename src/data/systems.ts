@@ -91,7 +91,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Monthly decision cycle",
     shortSummary:
-      "MVAR uses rank-based forecast combination to integrate supervised return forecasts and a time-series foundation model. The portfolio holds four equally weighted ETFs, complementing momentum-based allocation within ADAA.",
+      "MVAR uses rank-based forecast combination to integrate return forecasts from supervised models and a time-series foundation model. The portfolio holds four equally weighted ETFs, complementing momentum-based allocation within ADAA.",
     role: "Forecast-Ranked Multi-Asset Portfolio Strategy",
     methodsKey: "f2r-system",
     ssrnId: "7770281",
