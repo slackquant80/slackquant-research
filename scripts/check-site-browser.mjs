@@ -403,6 +403,10 @@ async function run(){
         const integrated=design?.architectureState==='active';
         need(!!design?.architectureState,'ADAA_OPERATING_IDENTITY_UNKNOWN');
         need(hasComponents===integrated,'ADAA_COMPONENT_TAB_VERSION_MISMATCH');
+          if(mode.name==='mobile'){
+            const tabs=await c.eval(`(()=>{const d=document.querySelector("iframe").contentDocument,items=[...d.querySelectorAll("nav.tabs > button[data-tab]")];return {count:items.length,fit:items.every(b=>{const r=b.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.right<=d.documentElement.clientWidth+1})}})()`);
+            need(tabs.count===(integrated?4:3)&&tabs.fit,'ADAA_MOBILE_TAB_VISIBILITY '+JSON.stringify(tabs));result.checks.push('ADAA_MOBILE_TAB_VISIBILITY');
+          }
         const dates=await c.eval('(()=>{const f=document.querySelector("iframe"),s=f.contentWindow.ADAA_SNAPSHOT,c=s.decision_clock;return {market:c.market_data_through||s.decision_monitor.market_data_through,signal:c.official_signal_month,head:document.querySelector(".sq-publication-head").innerText}})()');
         need(dates.head.includes(dates.market)&&dates.head.includes(dates.signal),'ADAA_PUBLIC_CLOCK_PARITY');
         result.checks.push('ADAA_PUBLIC_CLOCK_PARITY');
@@ -476,6 +480,10 @@ async function run(){
           }
           need(presentationReady,'PDS_READER_PRESENTATION_NOT_READY');
           result.checks.push('PDS_READER_PRESENTATION_READY');
+          if(mode.name==='mobile'){
+            const tabs=await c.eval(`(()=>{const d=document.querySelector("iframe").contentDocument,items=[...d.querySelectorAll(".sidebar .side-nav button")];return {count:items.length,fit:items.every(b=>{const r=b.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.right<=d.documentElement.clientWidth+1})}})()`);
+            need(tabs.count===6&&tabs.fit,'PDS_MOBILE_TAB_VISIBILITY '+JSON.stringify(tabs));result.checks.push('PDS_MOBILE_TAB_VISIBILITY');
+          }
         }
         const pdsHead=await c.eval('document.querySelector(".sq-publication-head").innerText');
         need(pdsHead.includes(pdsReceipt.official_mark_through)&&pdsHead.includes(pdsReceipt.official_signal_period),'PDS_PUBLIC_CLOCK_PARITY');
