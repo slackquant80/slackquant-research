@@ -245,7 +245,7 @@ def main() -> int:
         'aria-label="Published Equity Alpha component contribution comparison"',
     )
     equity_research = research.split('slug: "equity-alpha"', 1)[1].split('slug: "momentum-market-regularity"', 1)[0]
-    for required in ("7622538", "Revised 10 December 2026", 'investmentTrack: "strategy"', 'investmentTrackLabel: "Strategy Research"', 'title: "Global Equity Alpha"', 'subtitle: "A Multi-Engine Approach to ETF Portfolio Construction"', 'status: "Public Working Paper"'):
+    for required in ("7622538", "Revised 15 December 2026", 'investmentTrack: "strategy"', 'investmentTrackLabel: "Strategy Research"', 'title: "Global Equity Alpha"', 'subtitle: "A Multi-Engine Approach to ETF Portfolio Construction"', 'status: "Public Working Paper"'):
         if required not in equity_research:
             raise RuntimeError(f"Equity Alpha published paper binding missing: {required}")
     if "github:" in equity_research or "archivalRelease:" in equity_research:
@@ -259,7 +259,7 @@ def main() -> int:
         'href="/research/equity-alpha/"',
         "View Research",
         "SSRN 7622538",
-        "Revised 10 December 2026",
+        "Revised 15 December 2026",
         "Working Paper (SSRN)",
         "60-month exponential half-life",
     )
@@ -364,7 +364,7 @@ def main() -> int:
         "src/app/systems/equity-alpha/page.tsx",
         "Open Dashboard ↗",
         "Three distinct decision layers, one unified portfolio",
-        "Primary alpha engine",
+        "Cross-Sectional Return-Rank Prediction",
         "Regional Momentum Allocation",
         "Selective Alpha",
         "One ETF, one final target weight",
@@ -649,7 +649,7 @@ def main() -> int:
         "src/app/systems/f2r/page.tsx",
         "Multi-View Asset Rotation (MVAR)",
         "Conventional supervised models and Chronos-2 produce distinct forecasts",
-        "Heterogeneous forecasts, one common ranking process",
+        "Rank-Based Forecast Combination",
         "Public disclosure names the forecasting technologies and the decision architecture.",
         "Live operational evidence",
         "Live Completed Performance",
