@@ -133,6 +133,8 @@ function arrangeAdaaOverview(doc:Document) {
     .sq-adaa-calendar summary{cursor:pointer;color:#2457a6;font-size:12px}
     .sq-adaa-calendar details[open] .table-wrap{margin-top:9px;max-height:420px}
     @media(max-width:767px){
+      nav.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;overflow:visible}
+      nav.tabs>.tab{min-width:0;white-space:normal;text-align:center;line-height:1.25;padding:9px 5px}
       #portfolio-state table{table-layout:fixed;width:100%}
       #portfolio-state :is(th,td){white-space:normal;overflow-wrap:anywhere;padding:7px 3px;font-size:11px}
       #portfolio-state th:first-child{width:14%}
