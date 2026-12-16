@@ -271,7 +271,7 @@ export default function AdaaSystemPage() {
               {item.links.archivalRelease ? (
                 <a className="artifact" href={item.links.archivalRelease} target="_blank" rel="noopener noreferrer">
                   <span className="artifact-kicker">ARCHIVE</span><strong>{publicArtifactLabels.archive}</strong>
-                  <small>Archived source for the December 2026 research revision ({adaaPublication.version}).</small><span className="artifact-action">{publicArtifactLabels.openArchive} ↗</span>
+                  <small>Versioned research evidence, including the Defense First aggregate supplement ({adaaPublication.version}).</small><span className="artifact-action">{publicArtifactLabels.openArchive} ↗</span>
                 </a>
               ) : null}
             </div>
