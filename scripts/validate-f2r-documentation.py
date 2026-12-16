@@ -12,7 +12,7 @@ DOC_SHA256 = "971337d86361071ba88ce328dbf615e8a862ea199df5cca6b87c710666849cea"
 REVISED_DOC_REL = Path("public/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf")
 REVISED_DOC_SHA256 = "06a1d3dc7460b3d4b46529799c7d0995fb0f8d82e1ccaffd50356b8ca488c03f"
 CURRENT_DOC_REL = Path("public/resources/systems/f2r/MVAR_System_Documentation_v3.1.pdf")
-CURRENT_DOC_SHA256 = "6b687d792a70d90198588491935f1d0e825b86d4f13897bdad4bd3dae6e38e1d"
+CURRENT_DOC_SHA256 = "b1c68ba7299d95db66de9f214691e11eb0f5095f8f0fd110e2b149bd972450a4"
 PAGE_REL = Path("src/app/systems/f2r/page.tsx")
 METHODS_REL = Path("src/data/methods.ts")
 
