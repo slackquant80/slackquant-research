@@ -98,7 +98,7 @@ export default function AdaaPage() {
           <section className="prose-section" id="extension">
             <h2>Current Research Evidence · Seven-Strategy Extension</h2>
             <p>
-              The {adaaPublication.pages}-page December 2026 revision extends the original five-rule study to HAA, BAA, ADM, FAA, LAA, TFAA and MVAR. The comparison covers 110 monthly holding periods (May 2017–June 2026), net of 10 basis points per dollar bought or sold, with risk measured from daily portfolio values.
+              The {adaaPublication.pages}-page December 2026 revision extends the original five-rule study to HAA, BAA, ADM, FAA, LAA, TFAA and MVAR, and separately examines the addition of Defense First. The comparison covers 110 monthly holding periods (May 2017–June 2026), net of 10 basis points per dollar bought or sold, with risk measured from daily portfolio values.
             </p>
             <div className="metrics">
               <div className="metric"><div className="value">20.3%</div><div className="label">HAA–TFAA mean target distance</div></div>
@@ -114,6 +114,10 @@ export default function AdaaPage() {
             <div className="evidence-note">
               Source: December 2026 working-paper revision, Section 10 and Tables 4A–4C. The illustrative portfolio uses 25% LAA and equal tactical weights; it is not the current operational allocation. The original-study archive does not cover this extension.
             </div>
+            <h3 className="section-title">Defense First allocation sensitivity</h3>
+            <p className="body-copy">In a separate seven-strategy reference portfolio, adding a 15% Defense First allocation raises annualized return from 11.47% to 11.71%, lowers annualized volatility by 0.44 percentage points and reduces daily maximum drawdown depth from 13.43% to 12.44%. LAA and MVAR remain fixed at 25% and 10%; the other five allocations decline proportionately.</p>
+            <p className="body-copy">The 15% case loses less in 2022 (−6.82% versus −8.09%) but more in the fourth quarter of 2018 (−5.15% versus −4.26%). This is a historical allocation sensitivity, not the earlier equal-tactical-weight comparison or a guarantee of future downside protection.</p>
+            <div className="evidence-note">Source: December 2026 working-paper revision, Tables 4D and C2. The Defense First supplement reports aggregate results rather than redistributing its daily portfolio paths.</div>
             <p><a href={item.links.replication} target="_blank" rel="noopener noreferrer">Download extension evidence ↗</a> · <Link href="/research/tfaa/">Read TFAA</Link> · <Link href="/research/mvar/">Read MVAR</Link> · <Link href="/systems/adaa/">Current ADAA system</Link></p>
           </section>
 
