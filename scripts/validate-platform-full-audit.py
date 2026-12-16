@@ -170,6 +170,9 @@ def main() -> int:
     # ADAA current publication pointers share one source; historical archives remain explicitly labeled.
     adaa_pub = need("src/data/site.ts", "export const adaaPublication", "archivalRelease:", "replication:")
     adaa_pub = adaa_pub.split("export const adaaPublication", 1)[1]
+    if 'revisedLabel: "Revised 16 December 2026"' not in adaa_pub or "pages: 27," not in adaa_pub:
+        raise RuntimeError("ADAA SSRN venue revision metadata mismatch")
+    need("src/app/research/adaa/page.tsx", "Defense First allocation sensitivity", "11.47%", "11.71%", "12.44%", "Tables 4D and C2")
     adaa_links = dict(re.findall(r'(replication|archivalRelease):\s*"([^"]+)"', adaa_pub))
     if set(adaa_links) != {"replication", "archivalRelease"} or not adaa_links["archivalRelease"].startswith("https://doi.org/10.5281/zenodo."):
         raise RuntimeError("ADAA current archive pointer invalid")
