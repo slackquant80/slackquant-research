@@ -27,8 +27,8 @@ export const publicArtifactLabels = {
 
 // One maintained pointer for the current ADAA research archive (not the historical releases).
 export const adaaPublication = {
-  revisedLabel: "Revised 10 December 2026",
-  pages: 30,
+  revisedLabel: "Revised 16 December 2026",
+  pages: 27,
   version: "v1.4.0",
   replication: "https://github.com/slackquant80/adaa-decision-diversification/releases/tag/v1.4.0",
   archivalRelease: "https://doi.org/10.5281/zenodo.25268147",
