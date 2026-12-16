@@ -172,9 +172,21 @@ async function run(){
       result.checks.push('RENDERED_ARROW_PARITY');
       result.links=editorial.map(a=>({label:a.label,href:a.href}));
     }
+    if(!selftest&&['/research/adaa/','/systems/adaa/'].includes(route)){
+      const source=await readFile('src/data/site.ts','utf8');
+      const block=source.split('export const adaaPublication = {')[1]?.split('} as const;')[0]||'';
+      const field=k=>block.match(new RegExp(k+'\\s*:\\s*"([^"]+)"'))?.[1];
+      const archive=field('archivalRelease'),release=field('replication'),version=field('version');
+      need(archive&&release&&version&&release.endsWith('/releases/tag/'+version),'ADAA_PUBLICATION_SOURCE_IDENTITY');
+      need(s.links.includes(archive),'ADAA_CURRENT_ARCHIVE_HOSTED_MISSING');
+      if(route==='/research/adaa/')need(s.links.includes(release),'ADAA_CURRENT_COMPANION_HOSTED_MISSING');
+      need(!s.links.includes('https://doi.org/10.5281/zenodo.25055931'),'ADAA_SUPERSEDED_ARCHIVE_HOSTED');
+      console.log('ADAA_CURRENT_ARCHIVE_HOSTED_PASS',mode.name,route,version,archive);
+      result.checks.push('ADAA_CURRENT_ARCHIVE_HOSTED_PARITY');
+    }
     if(!selftest&&['/systems/pds/','/systems/mvar/'].includes(route)){
-      const path=route==='/systems/pds/'?'/resources/systems/pds/PDS_System_Documentation_v2.0.pdf':'/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf';
-      const expected=route==='/systems/pds/'?'1197ccc555af0c8aa595115002879803b2371248aa991815e120ba300aa3e53f':'06a1d3dc7460b3d4b46529799c7d0995fb0f8d82e1ccaffd50356b8ca488c03f';
+      const path=route==='/systems/pds/'?'/resources/systems/pds/PDS_System_Documentation_v3.0.pdf':'/resources/systems/f2r/MVAR_System_Documentation_v3.1.pdf';
+      const expected=route==='/systems/pds/'?'550e8d4a76cf57349f001e0f0d6981281930eed1f8cca745ba97cddb4a591dd3':'b1c68ba7299d95db66de9f214691e11eb0f5095f8f0fd110e2b149bd972450a4';
       need(s.links.some(x=>new URL(x).pathname===path),'CURRENT_SYSTEM_DOCUMENTATION_LINK_MISSING');
       const response=await fetch(base+path,{signal:AbortSignal.timeout(15000)});
       need(response.ok,'CURRENT_SYSTEM_DOCUMENTATION_HTTP_'+response.status);
@@ -292,7 +304,7 @@ async function run(){
     }
     if(route==='/research/mvar/'){
       need(s.h1.includes('Multi-View Asset Rotation')&&s.links.some(x=>x.includes('abstract_id=7770281'))&&s.links.some(x=>new URL(x).pathname==='/systems/mvar/')&&s.links.some(x=>new URL(x).pathname==='/systems/mvar/dashboard/'),'MVAR_RESEARCH_IDENTITY_AND_LINKS');
-      need(s.links.some(x=>new URL(x).pathname==='/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf'),'MVAR_CURRENT_DOCUMENTATION_LINK');
+      need(s.links.some(x=>new URL(x).pathname==='/resources/systems/f2r/MVAR_System_Documentation_v3.1.pdf'),'MVAR_CURRENT_DOCUMENTATION_LINK');
       result.checks.push('MVAR_RESEARCH_IDENTITY_AND_LINKS');
     }
     if(route==='/research/equity-alpha/')need(s.h1.includes('Global Equity Alpha')&&s.links.some(x=>x.includes('abstract_id=7622538')),'EQUITY_REVISED_PAPER_IDENTITY');
