@@ -201,7 +201,7 @@ export default function AdaaPage() {
           <section className="prose-section" id="repro">
             <h2>Reproducibility</h2>
             <p>
-              The public repository preserves versioned research materials. The current companion provides derived daily and annual performance evidence for the original five-strategy and broader seven-strategy studies, with selected currency-study summaries. It contains 104 daily portfolio paths and a 148-record performance index; some single-ETF and currency paths are not redistributed. It verifies portfolio arithmetic, not a full replay of trading decisions or raw market data. For the original five-strategy study, use its <a href="https://github.com/slackquant80/adaa-decision-diversification/releases/tag/v1.1.4" target="_blank" rel="noopener noreferrer">original replication package (v1.1.4)</a> and <a href="https://doi.org/10.5281/zenodo.22006841" target="_blank" rel="noopener noreferrer">original Zenodo archive</a>.
+              The public repository preserves versioned research materials. The current companion provides derived daily and annual performance evidence for the original five-strategy and broader seven-strategy studies, with selected currency-study summaries. It contains 104 daily portfolio paths and a 148-record performance index; some single-ETF and currency paths are not redistributed. The Defense First supplement adds aggregate allocation and cost sensitivities, stress comparisons and annual returns, without daily Defense First paths. It verifies portfolio arithmetic, not a full replay of trading decisions or raw market data. For the original five-strategy study, use its <a href="https://github.com/slackquant80/adaa-decision-diversification/releases/tag/v1.1.4" target="_blank" rel="noopener noreferrer">original replication package (v1.1.4)</a> and <a href="https://doi.org/10.5281/zenodo.22006841" target="_blank" rel="noopener noreferrer">original Zenodo archive</a>.
             </p>
             <div className="repro-links">
               {item.links.github ? (
@@ -224,7 +224,7 @@ export default function AdaaPage() {
                   <div className="type">Replication</div>
                   <h3>Research Evidence Companion</h3>
                   <p>
-                    Derived daily portfolio paths, annual returns, monthly evidence and verification scripts.
+                    Derived daily portfolio paths, annual returns, monthly evidence, Defense First aggregate sensitivity and verification scripts.
                   </p>
                   <a
                     href={item.links.replication}
@@ -240,7 +240,7 @@ export default function AdaaPage() {
                 <div className="artifact">
                   <div className="type">Archival record</div>
                   <h3>{publicArtifactLabels.archive}</h3>
-                  <p>Source snapshot for the December 2026 revision ({adaaPublication.version}), distinct from the downloadable evidence ZIP. Earlier archives remain historical references.</p>
+                  <p>Versioned research evidence archive ({adaaPublication.version}), including the Defense First aggregate supplement. Earlier archives remain historical references.</p>
                   <a
                     href={item.links.archivalRelease}
                     target="_blank"
