@@ -192,6 +192,12 @@ def main() -> int:
     need("src/app/research/mvar/page.tsx", "ResearchPaperHero", "16.85", "17.79", "14.30", "13.13", "25 bp", "10 bp", "Matched portfolio returns by calendar year", "MethodsUsed", "CitationBox", "independent out-of-sample")
     need("src/app/systems/f2r/page.tsx", "STRATEGY RESEARCH", "Multi-View Asset Rotation (MVAR)", "View Research →", "/research/second-opinion-portfolio/")
     need("src/data/systems.ts", 'relatedResearch: "/research/mvar/"', 'ssrnId: "7770281"')
+    mvar_doc = need("src/data/systems.ts", "systemDocumentation: mvarSystemDocumentation.href,").split("export const mvarSystemDocumentation = {", 1)[1].split("} as const;", 1)[0]
+    mvar_doc_href = re.search(r'href:\s*"([^"]+)"', mvar_doc).group(1)
+    mvar_doc_title = re.search(r'title:\s*"([^"]+)"', mvar_doc).group(1)
+    if not mvar_doc_href.endswith("/MVAR_System_Documentation_" + mvar_doc_title.split("(")[-1].rstrip(")") + ".pdf"):
+        raise RuntimeError("MVAR documentation title/version identity mismatch")
+    need("src/app/research/mvar/page.tsx", "href={mvarSystemDocumentation.href}", "MVAR {mvarSystemDocumentation.title}")
     # RAMA identity and frozen research versus operational model separation.
     rama = research.split('slug: "rama"', 1)[1].split('slug: "beyond-average-accuracy"', 1)[0]
     for token in ('investmentTrack: "strategy"', 'ssrnId: "7757240"', 'title: "Threefold Asset Allocation (TFAA)"'):
@@ -679,8 +685,8 @@ def main() -> int:
         "Previous System Documentation (v2.1) ↗",
         "/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf",
         "Previous System Documentation (v3.0) ↗",
-        "/resources/systems/f2r/MVAR_System_Documentation_v3.1.pdf",
-        "System Documentation (v3.1) ↗",
+        "href={mvarSystemDocumentation.href}",
+        "{mvarSystemDocumentation.title} ↗",
     )
     for forbidden in ("252-session", "C3_REX_SCORE_CHRONOS20", "C3_REX", "exact contribution weight"):
         if forbidden in f2r:
@@ -979,6 +985,10 @@ def main() -> int:
             raise RuntimeError("Current PDS v3.0 documentation link missing")
         if "/resources/systems/pds/PDS_System_Documentation_v2.0.pdf" not in built_pds or "Previous System Documentation (v2.0)" not in built_pds:
             raise RuntimeError("Historical PDS v2.0 documentation link missing")
+        for mvar_route in ("research/mvar", "systems/mvar", "systems/f2r"):
+            built_mvar = (ROOT / "out" / mvar_route / "index.html").read_text(encoding="utf-8-sig", errors="replace")
+            if f'href="{mvar_doc_href}"' not in built_mvar or mvar_doc_title not in built_mvar:
+                raise RuntimeError(f"Current MVAR documentation link missing: {mvar_route}")
         built_stress = (ROOT / "out/systems/scenario-stress-lab/index.html").read_text(encoding="utf-8-sig", errors="replace")
         if "/assets/systems/scenario-stress-lab/Multi_Asset_Scenario_Stress_Lab_Full_Manual_v1.3.pdf" not in built_stress or "Full Manual v1.3" not in built_stress:
             raise RuntimeError("Current Stress Lab Full Manual v1.3 link missing")

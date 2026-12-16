@@ -6,6 +6,7 @@ import { CitationBox } from "@/components/CitationBox";
 import { MethodsUsed } from "@/components/MethodsUsed";
 import { StrategyDecisionDiagram, AllocationFrameworkContext } from "@/components/InvestmentDecisionDiagrams";
 import { getResearch } from "@/data/research";
+import { mvarSystemDocumentation } from "@/data/systems";
 
 export const metadata: Metadata = {
   title: "Multi-View Asset Rotation (MVAR)",
@@ -91,7 +92,7 @@ export default function MvarResearchPage() {
           <div className="repro-links documentation-artifacts">
             <Link className="artifact" href="/systems/mvar/"><span className="artifact-kicker">RELATED SYSTEM</span><strong>Multi-View Asset Rotation (MVAR)</strong><small>Investment rules, standalone model performance and the strategy’s role in ADAA.</small><span className="artifact-action">View System →</span></Link>
             <a className="artifact artifact-primary" href="/systems/mvar/dashboard/" target="_blank" rel="noopener noreferrer" data-sq-dashboard-app="true"><span className="artifact-kicker">PUBLIC DASHBOARD</span><strong>MVAR Public Dashboard</strong><small>Target weights, preview and current-model performance.</small><span className="artifact-action">Open Dashboard ↗</span></a>
-            <a className="artifact" href="/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf" target="_blank" rel="noopener noreferrer"><span className="artifact-kicker">SYSTEM DOCUMENTATION</span><strong>MVAR System Documentation (v3.0)</strong><small>Operating conventions, portfolio states and model qualification.</small><span className="artifact-action">Open Documentation ↗</span></a>
+            <a className="artifact" href={mvarSystemDocumentation.href} target="_blank" rel="noopener noreferrer"><span className="artifact-kicker">SYSTEM DOCUMENTATION</span><strong>MVAR {mvarSystemDocumentation.title}</strong><small>Operating conventions, portfolio states and model qualification.</small><span className="artifact-action">Open Documentation ↗</span></a>
             <Link className="artifact" href="/research/second-opinion-portfolio/"><span className="artifact-kicker">RELATED RESEARCH</span><strong>A Second Opinion for the Portfolio</strong><small>Separate historical model-adoption study.</small><span className="artifact-action">View Research →</span></Link>
           </div>
         </section>

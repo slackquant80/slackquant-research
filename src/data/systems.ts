@@ -1,5 +1,10 @@
 import { adaaPublication } from "./site";
 
+export const mvarSystemDocumentation = {
+  href: "/resources/systems/f2r/MVAR_System_Documentation_v3.1.pdf",
+  title: "System Documentation (v3.1)",
+} as const;
+
 export type SystemGroupKey =
   | "portfolio-decision"
   | "portfolio-architecture"
@@ -99,7 +104,7 @@ export const systemItems: SystemItem[] = [
     links: {
       ssrn: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7770281",
       publicDashboard: "/systems/mvar/dashboard/",
-      systemDocumentation: "/resources/systems/f2r/MVAR_System_Documentation_v3.1.pdf",
+      systemDocumentation: mvarSystemDocumentation.href,
       deploymentRepository: "https://github.com/slackquant80/f2r-forecast-to-rank-allocation",
       relatedResearch: "/research/mvar/",
     },

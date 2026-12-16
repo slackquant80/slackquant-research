@@ -7,7 +7,7 @@ import { LivePerformanceChart } from "@/components/LivePerformanceChart";
 import { getMvarDailyChartPath } from "@/lib/completedDailyEvidence";
 import { LiveMonthlyReturnsChart } from "@/components/LiveMonthlyReturnsChart";
 import { getLiveSystemEvidence, getPublishedCoreVersion } from "@/lib/liveSystemEvidence";
-import { getSystem } from "@/data/systems";
+import { getSystem, mvarSystemDocumentation } from "@/data/systems";
 import { f2rPublishedEvidence } from "@/data/systemEvidence";
 
 const item = getSystem("f2r");
@@ -58,11 +58,11 @@ export default function F2rSystemPage() {
             {item.links.ssrn ? <a className="btn soft" href={item.links.ssrn} target="_blank" rel="noopener noreferrer">Working Paper (SSRN) ↗</a> : null}
             <a
               className="btn soft"
-              href="/resources/systems/f2r/MVAR_System_Documentation_v3.1.pdf"
+              href={mvarSystemDocumentation.href}
               target="_blank"
               rel="noopener noreferrer"
             >
-              System Documentation (v3.1) ↗
+              {mvarSystemDocumentation.title} ↗
             </a>
           </div>
         </div>
