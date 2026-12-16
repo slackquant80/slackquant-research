@@ -173,6 +173,11 @@ def main() -> int:
     adaa_links = dict(re.findall(r'(replication|archivalRelease):\s*"([^"]+)"', adaa_pub))
     if set(adaa_links) != {"replication", "archivalRelease"} or not adaa_links["archivalRelease"].startswith("https://doi.org/10.5281/zenodo."):
         raise RuntimeError("ADAA current archive pointer invalid")
+    version = re.search(r'version:\s*"([^"]+)"', adaa_pub)
+    if not version or not adaa_links["replication"].endswith("/releases/tag/" + version.group(1)):
+        raise RuntimeError("ADAA companion version and release URL disagree")
+    if version.group(1) == "v1.4.0" and adaa_links["archivalRelease"] != "https://doi.org/10.5281/zenodo.25268147":
+        raise RuntimeError("ADAA v1.4.0 Zenodo DOI mismatch")
     for rel in ("src/data/research.ts", "src/data/systems.ts"):
         block = need(rel).split('slug: "adaa"', 1)[1].split('slug: "', 1)[0]
         for token in ("replication: adaaPublication.replication", "archivalRelease: adaaPublication.archivalRelease"):
