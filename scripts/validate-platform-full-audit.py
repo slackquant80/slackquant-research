@@ -437,8 +437,14 @@ def main() -> int:
         'slug: "scenario-stress-lab"',
         'dateLabel: "Monthly decision cycle"',
         'dateLabel: "Validated baseline v1 · On-demand analysis"',
-        'fullManual: "/assets/systems/scenario-stress-lab/Multi_Asset_Scenario_Stress_Lab_Full_Manual.pdf"',
+        'fullManual: "/assets/systems/scenario-stress-lab/Multi_Asset_Scenario_Stress_Lab_Full_Manual_v1.3.pdf"',
     )
+    for rel, digest in [("/resources/systems/pds/PDS_System_Documentation_v3.0.pdf", "fabb60b23bf77595800f639b618fdb8464831a09c455eeb828a34b75e4f7cfc2"), ("/resources/systems/f2r/MVAR_System_Documentation_v3.1.pdf", "6b687d792a70d90198588491935f1d0e825b86d4f13897bdad4bd3dae6e38e1d"), ("/assets/systems/scenario-stress-lab/Multi_Asset_Scenario_Stress_Lab_Full_Manual_v1.3.pdf", "bd35ffe66227029324f481993bf6dd14d6ce9340f951ac3107ad0e979049300a")]:
+        current_doc = ROOT / ("public" + rel)
+        if not current_doc.is_file() or current_doc.read_bytes()[:5] != b"%PDF-" or hashlib.sha256(current_doc.read_bytes()).hexdigest() != digest:
+            raise RuntimeError(f"Current system documentation missing or mismatched: {rel}")
+        if rel not in systems_registry:
+            raise RuntimeError(f"Current system documentation registry pointer missing: {rel}")
     if "dashboardGuide" in systems_registry or "/systems/scenario-stress-lab/guide/" in systems_registry:
         raise RuntimeError("Stress Lab standalone Dashboard Guide must be absent from the public registry")
     if systems_registry.count('status: "Public live"') < 5:
@@ -667,7 +673,9 @@ def main() -> int:
         "/resources/systems/f2r/F2R_System_Documentation_v2.1.pdf",
         "Previous System Documentation (v2.1) ↗",
         "/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf",
-        "System Documentation (v3.0) ↗",
+        "Previous System Documentation (v3.0) ↗",
+        "/resources/systems/f2r/MVAR_System_Documentation_v3.1.pdf",
+        "System Documentation (v3.1) ↗",
     )
     for forbidden in ("252-session", "C3_REX_SCORE_CHRONOS20", "C3_REX", "exact contribution weight"):
         if forbidden in f2r:
@@ -957,13 +965,18 @@ def main() -> int:
         if not built_f2r_doc.is_file() or built_f2r_doc.read_bytes()[:5] != b"%PDF-":
             raise RuntimeError("built F2R System Documentation v2.1 PDF missing or invalid")
 
-        for rel, digest in [("/resources/systems/pds/PDS_System_Documentation_v2.0.pdf", "1197ccc555af0c8aa595115002879803b2371248aa991815e120ba300aa3e53f"), ("/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf", "06a1d3dc7460b3d4b46529799c7d0995fb0f8d82e1ccaffd50356b8ca488c03f")]:
+        for rel, digest in [("/resources/systems/pds/PDS_System_Documentation_v3.0.pdf", "fabb60b23bf77595800f639b618fdb8464831a09c455eeb828a34b75e4f7cfc2"), ("/resources/systems/f2r/MVAR_System_Documentation_v3.1.pdf", "6b687d792a70d90198588491935f1d0e825b86d4f13897bdad4bd3dae6e38e1d"), ("/assets/systems/scenario-stress-lab/Multi_Asset_Scenario_Stress_Lab_Full_Manual_v1.3.pdf", "bd35ffe66227029324f481993bf6dd14d6ce9340f951ac3107ad0e979049300a"), ("/resources/systems/pds/PDS_System_Documentation_v2.0.pdf", "1197ccc555af0c8aa595115002879803b2371248aa991815e120ba300aa3e53f"), ("/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf", "06a1d3dc7460b3d4b46529799c7d0995fb0f8d82e1ccaffd50356b8ca488c03f"), ("/assets/systems/scenario-stress-lab/Multi_Asset_Scenario_Stress_Lab_Full_Manual.pdf", "17a549cfc2e1df172f264828e0e1eb1268cb455c548813a4cc60dbb4d64d0fee")]:
             current_doc = ROOT / ("out" + rel)
             if not current_doc.is_file() or hashlib.sha256(current_doc.read_bytes()).hexdigest() != digest:
                 raise RuntimeError(f"Built current system documentation missing or mismatched: {rel}")
         built_pds = (ROOT / "out/systems/pds/index.html").read_text(encoding="utf-8-sig", errors="replace")
-        if "/resources/systems/pds/PDS_System_Documentation_v2.0.pdf" not in built_pds or "System Documentation (v2.0)" not in built_pds:
-            raise RuntimeError("Current PDS v2.0 documentation link missing")
+        if "/resources/systems/pds/PDS_System_Documentation_v3.0.pdf" not in built_pds or "System Documentation (v3.0)" not in built_pds:
+            raise RuntimeError("Current PDS v3.0 documentation link missing")
+        if "/resources/systems/pds/PDS_System_Documentation_v2.0.pdf" not in built_pds or "Previous System Documentation (v2.0)" not in built_pds:
+            raise RuntimeError("Historical PDS v2.0 documentation link missing")
+        built_stress = (ROOT / "out/systems/scenario-stress-lab/index.html").read_text(encoding="utf-8-sig", errors="replace")
+        if "/assets/systems/scenario-stress-lab/Multi_Asset_Scenario_Stress_Lab_Full_Manual_v1.3.pdf" not in built_stress or "Full Manual v1.3" not in built_stress:
+            raise RuntimeError("Current Stress Lab Full Manual v1.3 link missing")
         for token in ["Recent Completed Monthly Returns", "Core + Dynamic FX", "Adaptive + Dynamic FX"]:
             if token not in built_pds:
                 raise RuntimeError(f"built PDS recent-month chart missing token: {token}")

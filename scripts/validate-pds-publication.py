@@ -23,6 +23,8 @@ PDS_SYSTEM_DOCUMENTATION = APP / "public/resources/systems/pds/PDS_System_Docume
 PDS_SYSTEM_DOCUMENTATION_SHA256 = "635c0b34badba7078cc01c3c72568aeb034665675eae2c730eef31b8fc29f2e0"
 PDS_REVISED_DOCUMENTATION = APP / "public/resources/systems/pds/PDS_System_Documentation_v2.0.pdf"
 PDS_REVISED_DOCUMENTATION_SHA256 = "1197ccc555af0c8aa595115002879803b2371248aa991815e120ba300aa3e53f"
+PDS_CURRENT_DOCUMENTATION = APP / "public/resources/systems/pds/PDS_System_Documentation_v3.0.pdf"
+PDS_CURRENT_DOCUMENTATION_SHA256 = "fabb60b23bf77595800f639b618fdb8464831a09c455eeb828a34b75e4f7cfc2"
 
 
 def need(path: Path) -> str:
@@ -270,6 +272,8 @@ def main() -> int:
         raise RuntimeError("PDS System Documentation v1.5 PDF hash mismatch")
     if not PDS_REVISED_DOCUMENTATION.is_file() or PDS_REVISED_DOCUMENTATION.read_bytes()[:5] != b"%PDF-" or hashlib.sha256(PDS_REVISED_DOCUMENTATION.read_bytes()).hexdigest() != PDS_REVISED_DOCUMENTATION_SHA256:
         raise RuntimeError("PDS revised System Documentation v2.0 missing or hash mismatch")
+    if not PDS_CURRENT_DOCUMENTATION.is_file() or PDS_CURRENT_DOCUMENTATION.read_bytes()[:5] != b"%PDF-" or hashlib.sha256(PDS_CURRENT_DOCUMENTATION.read_bytes()).hexdigest() != PDS_CURRENT_DOCUMENTATION_SHA256:
+        raise RuntimeError("PDS current System Documentation v3.0 missing or hash mismatch")
     retired_doc = APP / "public/resources/systems/pds/PDS_System_Documentation_v1.4.pdf"
     if retired_doc.exists():
         raise RuntimeError("retired PDS System Documentation v1.4 remains publicly addressable")
@@ -307,7 +311,9 @@ def main() -> int:
         "/resources/systems/pds/PDS_System_Documentation_v1.5.pdf",
         "Previous System Documentation (v1.5) ↗",
         "/resources/systems/pds/PDS_System_Documentation_v2.0.pdf",
-        "System Documentation (v2.0) ↗",
+        "Previous System Documentation (v2.0) ↗",
+        "/resources/systems/pds/PDS_System_Documentation_v3.0.pdf",
+        "System Documentation (v3.0) ↗",
         'href="#system-documentation"',
         'id="system-documentation"',
     ]:

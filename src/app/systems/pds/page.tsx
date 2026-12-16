@@ -155,11 +155,11 @@ export default function PdsSystemPage() {
             </Link>
             <a
               className="btn soft"
-              href="/resources/systems/pds/PDS_System_Documentation_v2.0.pdf"
+              href="/resources/systems/pds/PDS_System_Documentation_v3.0.pdf"
               target="_blank"
               rel="noopener noreferrer"
             >
-              System Documentation (v2.0) ↗
+              System Documentation (v3.0) ↗
             </a>
           </div>
         </div>
@@ -386,7 +386,7 @@ export default function PdsSystemPage() {
               <div><strong>Risk and implementation.</strong><span> Adaptive adjusts exposure through a bounded hybrid controller combining reinforcement learning and volatility confirmation; Dynamic FX manages currency exposure on its own monthly decision clock. Transaction costs are modeled at 10 basis points per side for ETF trading; the currency overlay follows its separate cost convention.</span></div>
               <div><strong>Evidence and refresh.</strong><span> Historical reconstructions under a new portfolio definition are not a live track record before adoption. Each published release binds portfolio identity, effective target, market cutoff and completed history. See the dashboard for available dated results.</span></div>
             </div>
-            <p className="body-copy">Related documentation: <Link href="/systems/adaa/">ADAA architecture</Link> · <Link href="/research/adaa/">ADAA Foundation Research</Link> · <Link href="/systems/mvar/">MVAR</Link> · <Link href="/systems/tfaa/">TFAA</Link>. <a href="/resources/systems/pds/PDS_System_Documentation_v1.5.pdf" target="_blank" rel="noopener noreferrer">Previous System Documentation (v1.5) ↗</a> describes the previous architecture and is retained for historical reference.</p>
+            <p className="body-copy">Related documentation: <Link href="/systems/adaa/">ADAA architecture</Link> · <Link href="/research/adaa/">ADAA Foundation Research</Link> · <Link href="/systems/mvar/">MVAR</Link> · <Link href="/systems/tfaa/">TFAA</Link>. <a href="/resources/systems/pds/PDS_System_Documentation_v2.0.pdf" target="_blank" rel="noopener noreferrer">Previous System Documentation (v2.0) ↗</a> describes the seven-strategy architecture. <a href="/resources/systems/pds/PDS_System_Documentation_v1.5.pdf" target="_blank" rel="noopener noreferrer">Previous System Documentation (v1.5) ↗</a> describes the previous architecture and is retained for historical reference.</p>
           </section>
           <MethodsUsed researchSlug={item.methodsKey ?? item.slug} context="system" />
         </article>
