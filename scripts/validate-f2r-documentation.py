@@ -50,14 +50,21 @@ def main() -> int:
     if legacy_doc.exists():
         raise RuntimeError("legacy F2R System Documentation v1.0 remains publicly addressable")
 
+    registry = (ROOT / "src/data/systems.ts").read_text(encoding="utf-8-sig", errors="strict")
+    block = registry.split("export const mvarSystemDocumentation = {", 1)[1].split("} as const;", 1)[0]
+    expected_href = "/" + CURRENT_DOC_REL.relative_to("public").as_posix()
+    if f'href: "{expected_href}"' not in block or 'title: "System Documentation (v3.1)"' not in block:
+        raise RuntimeError("Current MVAR documentation registry does not match the verified PDF identity")
+    if "systemDocumentation: mvarSystemDocumentation.href," not in registry:
+        raise RuntimeError("MVAR system registry does not use the shared current document")
     page_text = page.read_text(encoding="utf-8-sig", errors="strict")
     for token in [
         "/resources/systems/f2r/F2R_System_Documentation_v2.1.pdf",
         "Previous System Documentation (v2.1) ↗",
         "/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf",
         "Previous System Documentation (v3.0) ↗",
-        "/resources/systems/f2r/MVAR_System_Documentation_v3.1.pdf",
-        "System Documentation (v3.1) ↗",
+        "href={mvarSystemDocumentation.href}",
+        "{mvarSystemDocumentation.title} ↗",
         "Multi-View Asset Rotation (MVAR)",
         "Chronos-2",
         "Pretrained time-series model",
