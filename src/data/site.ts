@@ -29,7 +29,7 @@ export const publicArtifactLabels = {
 export const adaaPublication = {
   revisedLabel: "Revised 10 December 2026",
   pages: 30,
-  version: "v1.3.0",
-  replication: "https://github.com/slackquant80/adaa-decision-diversification/releases/tag/v1.3.0",
-  archivalRelease: "https://doi.org/10.5281/zenodo.25055931",
+  version: "v1.4.0",
+  replication: "https://github.com/slackquant80/adaa-decision-diversification/releases/tag/v1.4.0",
+  archivalRelease: "https://doi.org/10.5281/zenodo.25268147",
 } as const;
