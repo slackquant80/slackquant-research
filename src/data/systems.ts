@@ -53,7 +53,7 @@ export const systemItems: SystemItem[] = [
     methodsKey: "pds-system",
     links: {
       publicDashboard: "/systems/pds/dashboard/",
-      systemDocumentation: "/resources/systems/pds/PDS_System_Documentation_v2.0.pdf",
+      systemDocumentation: "/resources/systems/pds/PDS_System_Documentation_v3.0.pdf",
     },
   },
   {
@@ -99,7 +99,7 @@ export const systemItems: SystemItem[] = [
     links: {
       ssrn: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7770281",
       publicDashboard: "/systems/mvar/dashboard/",
-      systemDocumentation: "/resources/systems/f2r/MVAR_System_Documentation_v3.0.pdf",
+      systemDocumentation: "/resources/systems/f2r/MVAR_System_Documentation_v3.1.pdf",
       deploymentRepository: "https://github.com/slackquant80/f2r-forecast-to-rank-allocation",
       relatedResearch: "/research/mvar/",
     },
@@ -167,7 +167,7 @@ export const systemItems: SystemItem[] = [
       whitePaper:
         "/assets/systems/scenario-stress-lab/Multi_Asset_Scenario_Stress_Lab_Technical_White_Paper.pdf",
       liveDashboard: "https://multi-asset-scenario-stress-lab.streamlit.app",
-      fullManual: "/assets/systems/scenario-stress-lab/Multi_Asset_Scenario_Stress_Lab_Full_Manual.pdf",
+      fullManual: "/assets/systems/scenario-stress-lab/Multi_Asset_Scenario_Stress_Lab_Full_Manual_v1.3.pdf",
     },
   },
 ];
