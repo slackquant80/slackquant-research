@@ -65,7 +65,7 @@ export default function SystemsPage() {
           <div className="eyebrow">Systems</div>
           <h1>Investment strategies and portfolio systems.</h1>
           <p className="hero-copy">
-            Multi-asset allocation, global equity and fixed income investing, balanced portfolios, portfolio risk and currency management, and scenario analysis.
+            Systematic multi-asset, equity and fixed income strategies, balanced portfolios, portfolio risk and currency management, and scenario analysis. The investment dashboards show model portfolios, not funded account performance.
           </p>
           <nav className="actions" aria-label="System categories">
             {systemLayerDefinitions.map(layer => <a className="btn soft" href={`#layer-${layer.key}`} key={layer.key}>{layer.title}</a>)}
