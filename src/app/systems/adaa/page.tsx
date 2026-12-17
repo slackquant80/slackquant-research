@@ -143,7 +143,7 @@ export default function AdaaSystemPage() {
                 {c.system_url && <Link className="btn soft" href={c.id === "RAMA" ? "/systems/tfaa/" : c.id === "F2R" ? "/systems/mvar/" : c.system_url}>View System</Link>}
               </div>)}
             </div>
-            <div className="boundary-note"><b>Monitoring:</b> {integrated ? "The ADAA dashboard reports aggregate holdings and completed USD returns." : "The current dashboard reports the previous portfolio definition."} The <Link href="/research/adaa/">ADAA foundation research</Link> presents the seven-strategy historical comparison. MVAR and TFAA have separate performance records; those results should not be interpreted as their contributions to ADAA.</div>
+            <div className="boundary-note"><b>Monitoring:</b> {integrated ? "The ADAA dashboard reports aggregate holdings and completed USD returns." : "The current dashboard reports the previous portfolio definition."} The <Link href="/research/adaa/">ADAA foundation research</Link> presents the seven-strategy historical comparison and separate Defense First allocation analysis. MVAR and TFAA have separate performance records; those results should not be interpreted as their contributions to ADAA.</div>
           </section>
 
           <section className="prose-section" id="empirical-evidence">
@@ -192,7 +192,7 @@ export default function AdaaSystemPage() {
               ) : null}
             </div>
 
-            <div className="evidence-note">For historical research results, including the seven-strategy extension and original-study exhibits, see the <Link href="/research/adaa/">ADAA Foundation Research page</Link>.</div>
+            <div className="evidence-note">For historical research results, including the seven-strategy extension, Defense First allocation sensitivity and original-study exhibits, see the <Link href="/research/adaa/">ADAA Foundation Research page</Link>.</div>
           </section>
 
           <section className="prose-section" id="operating-state">
@@ -245,7 +245,7 @@ export default function AdaaSystemPage() {
                 <div className="kicker">Published research record</div>
                 <h3>Diversify the Decisions, Not Just the Assets</h3>
                 <p>
-                  The Foundation Research paper examines decision diversification, robustness to strategy weights and the seven-strategy extension. Its research experiments are distinct from the model portfolio and performance history published on the dashboard.
+                  The Foundation Research paper examines decision diversification, weight robustness, the seven-strategy extension and Defense First allocation sensitivity. Its research experiments are distinct from the model portfolio and performance history published on the dashboard.
                 </p>
                 {item.links.relatedResearch ? (
                   <Link className="btn soft" href={item.links.relatedResearch}>View Research</Link>
