@@ -166,7 +166,10 @@ export const systemItems: SystemItem[] = [
     shortSummary: "AFI combines tactical aggregate-bond and Treasury-bill exposure with two independent bond ETF selection rules: momentum and risk ranking, and rate-conditioned ridge regression.",
     role: "Active Fixed Income Portfolio Strategy",
     methodsKey: "afi-system",
+    ssrnId: "7827381",
+    evidenceLabel: "Working Paper",
     links: {
+      ssrn: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7827381",
       relatedResearch: "/research/afi/",
       publicDashboard: "/systems/afi/dashboard/",
     },
