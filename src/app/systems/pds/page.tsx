@@ -378,7 +378,7 @@ export default function PdsSystemPage() {
           <section className="prose-section" id="system-documentation">
             <div className="kicker">System documentation</div>
             <h2>Integrated portfolio architecture and operating conventions</h2>
-            <p className="body-copy">The revised design uses ADAA as the sole USD Core allocation provider. Its constituent strategies include MVAR and TFAA; neither is a separate allocation on top of ADAA. Equity Alpha remains an independent investment strategy. PDS applies Adaptive risk control and the Dynamic FX overlay to the integrated Core.</p>
+            <p className="body-copy">The revised design uses ADAA as the sole USD Core allocation provider. Its constituent strategies include MVAR and TFAA; neither is a separate allocation on top of ADAA. Equity Alpha, Adaptive Fixed Income (AFI) and their Balanced Portfolio operate independently of this Core. PDS applies Adaptive risk control and the Dynamic FX overlay to the integrated multi-asset portfolio.</p>
             {!integrated ? <div className="boundary-note">The seven-strategy design is published. The operational dashboard and performance tables currently represent the previous portfolio definition, with market data through {state.markThrough}. They are not results of the revised integrated Core.</div> : null}
             <div className="system-operating-list">
               <div><strong>Portfolio views.</strong><span> Core and Adaptive are USD model portfolios. Core + Dynamic FX and Adaptive + Dynamic FX represent their currency-managed KRW implementations.</span></div>

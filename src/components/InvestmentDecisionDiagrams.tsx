@@ -19,7 +19,7 @@ export function StrategyDecisionDiagram({ kind, historical = false }: { kind: "m
       </div>
       <Down /><Node title="Monthly portfolio" output>One target allocation, with exposure determined by the canary.</Node>
     </> : <>
-      <div className="decision-columns"><Node title="Supervised forecasting">Ridge · Elastic Net · XGBoost</Node><Node title="Time-series foundation model">Chronos-2 · zero-shot inference</Node></div>
+      <div className="decision-columns"><Node title="Supervised machine learning">Ridge · Elastic Net · XGBoost</Node><Node title="Time-series foundation model">Chronos-2 · zero-shot inference</Node></div>
       <Down /><Node title="Cross-asset ranks">Convert forecasts into comparable relative rankings.</Node>
       <Down /><Node title="Rank consensus">Combine the forecasting views into a single ordering.</Node>
       <Down /><Node title="Monthly portfolio" output>{historical ? "Select the four highest-ranked assets with equal target weights in the study." : "Select the four highest-ranked ETFs, each with a 25% target weight."}</Node>

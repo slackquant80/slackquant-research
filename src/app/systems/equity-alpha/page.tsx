@@ -41,7 +41,7 @@ export default function EquityAlphaSystemPage() {
           <div className="paper-meta">
             <span>{item.status}</span>
             <span>ACWI benchmark</span>
-            <span>Daily-first accounting</span>
+            <span>Daily valuation</span>
             <span>Official + Preview</span>
           </div>
           <div className="actions">
@@ -61,6 +61,7 @@ export default function EquityAlphaSystemPage() {
                 View Research
               </Link>
             ) : null}
+            {item.links.ssrn ? <a className="btn soft" href={item.links.ssrn} target="_blank" rel="noopener noreferrer">Working Paper (SSRN) ↗</a> : null}
           </div>
         </div>
       </section>
@@ -83,7 +84,7 @@ export default function EquityAlphaSystemPage() {
             <div className="kicker">Global equity alpha</div>
             <h2>Three distinct decision layers, one unified portfolio</h2>
             <p className="lede">
-              Equity Alpha is a benchmark-aware global equity ETF strategy built from three decision layers: ML ETF Selection, Regional Momentum Allocation, and Selective Alpha. Their ETF-level targets are merged into one final portfolio before turnover, transaction costs, and performance are calculated.
+              Equity Alpha is a benchmark-aware global equity ETF strategy built from three decision layers: machine learning (ML) ETF selection, regional momentum allocation and Selective Alpha. Their ETF-level targets are merged into one final portfolio before turnover, transaction costs, and performance are calculated.
             </p>
             <p className="body-copy">
               The iShares MSCI ACWI ETF (ACWI) is the primary benchmark. The dashboard presents absolute and benchmark-relative performance, current holdings and proposed portfolio changes together.

@@ -49,8 +49,8 @@ export default function EquityAlphaResearchPage() {
             <h2>Strategy Overview</h2>
             <p className="lede">
               Global Equity Alpha is a systematic equity ETF strategy designed to seek
-              long-term excess returns relative to ACWI. It combines primary ETF
-              selection, benchmark-aware regional allocation, and selective alpha
+              long-term excess returns relative to ACWI. It combines machine learning-based primary ETF
+              selection, benchmark-aware regional allocation and selective alpha
               opportunities in one portfolio. The study tests what each engine adds
               rather than assuming that more models necessarily improve results.
             </p>

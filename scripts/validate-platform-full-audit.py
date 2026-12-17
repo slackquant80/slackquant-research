@@ -401,7 +401,7 @@ def main() -> int:
         "MethodsUsed",
         'researchSlug={item.methodsKey ?? item.slug}',
         "Unified Final Portfolio",
-        "Daily-first accounting",
+        "Daily valuation",
     ):
         if token not in equity_alpha:
             raise RuntimeError(f"Equity Alpha editorial/method contract missing: {token}")
@@ -1024,6 +1024,14 @@ def main() -> int:
     print("Methods whole-host first-party navigation=PASS")
     print("PDS current operational platform / four-portfolio summary / current dashboard=PASS")
     print("F2R v2.1 / Chronos-2 architecture-visible / recipe-protected=PASS")
+    need("src/app/systems/equity-alpha/page.tsx", "machine learning (ML) ETF selection", "Working Paper (SSRN)", "Cross-Sectional Return-Rank Prediction")
+    need("src/app/research/equity-alpha/page.tsx", "machine learning-based primary ETF")
+    need("src/app/research/mvar/page.tsx", "supervised machine learning", "Chronos-2 time-series foundation model")
+    need("src/app/systems/afi/page.tsx", "cross-sectional relative ETF returns", "Treasury yield variables")
+    need("src/app/research/afi/page.tsx", "seven price ranks and 77 interactions", "CitationBox")
+    need("src/app/research/adaa/page.tsx", "Current Research Evidence · Strategy Extensions", "Defense First allocation sensitivity")
+    need("src/app/systems/pds/page.tsx", "Equity Alpha, Adaptive Fixed Income (AFI) and their Balanced Portfolio operate independently")
+    need("src/app/about/page.tsx", "active fixed income strategies, balanced portfolios")
     print("System-page editorial positioning + portfolio architecture taxonomy=PASS")
     print("About research links / shared research-detail hero=PASS")
     if require_build:

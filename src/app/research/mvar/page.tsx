@@ -55,7 +55,7 @@ export default function MvarResearchPage() {
       </aside>
       <article>
         <section className="prose-section" id="overview"><h2>Overview</h2>
-          <p className="lede">MVAR uses rank-based forecast combination to select investments across asset classes. Each model predicts returns; the resulting cross-sectional ranks are combined using prescribed weights rather than averaging predicted return magnitudes.</p>
+          <p className="lede">MVAR combines return forecasts from supervised machine learning models and the Chronos-2 time-series foundation model. Each model's forecasts are converted to cross-asset ranks, which are aggregated rather than averaging predicted return magnitudes.</p>
           <p className="body-copy">The study evaluates standalone investment performance and compares MVAR with matched momentum rules. The historical model reconstruction is not a record of decisions issued at the time.</p>
           <div className="metrics">{[["114","Holding months"],["16.85%","Net CAGR"],["−21.97%","Daily maximum drawdown"],["0.767","Calmar ratio"]].map(([v,l]) => <div className="metric" key={l}><div className="value">{v}</div><div className="label">{l}</div></div>)}</div>
         </section>

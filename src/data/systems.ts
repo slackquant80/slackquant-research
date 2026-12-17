@@ -56,7 +56,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Operational dashboard",
     shortSummary:
-      "PDS integrates strategy allocations and manages portfolio risk and currency exposure. Adaptive combines reinforcement learning with volatility control; Dynamic FX adjusts currency exposure.",
+      "PDS manages the integrated portfolio through two distinct controls: Adaptive risk management combines reinforcement learning with volatility confirmation, while Dynamic FX adjusts USD/KRW hedge exposure.",
     role: "Portfolio Integration, Risk Control, and Monitoring",
     methodsKey: "pds-system",
     links: {
@@ -74,7 +74,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Monthly decision cycle",
     shortSummary:
-      "ADAA combines complementary allocation strategies across investment horizons, asset-selection rules and defensive signals to diversify the sources of portfolio risk and return.",
+      "ADAA combines allocation rules that differ in asset selection, decision timing and defensive exposure. Decision diversification seeks to reduce dependence on any single strategy.",
     role: "Decision-Diversified Portfolio Architecture",
     ssrnId: "7251518",
     evidenceLabel: "Public Working Paper",
@@ -99,8 +99,8 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Monthly decision cycle",
     shortSummary:
-      "MVAR uses rank-based forecast combination to integrate return forecasts from supervised models and a time-series foundation model. The portfolio holds four equally weighted ETFs, complementing momentum-based allocation within ADAA.",
-    role: "Forecast-Ranked Multi-Asset Portfolio Strategy",
+      "MVAR combines return forecasts from supervised machine learning models and the Chronos-2 time-series foundation model. Cross-asset rank aggregation selects four equally weighted ETFs, complementing momentum-based allocation within ADAA.",
+    role: "Machine Learning and Rank-Based Asset Rotation",
     methodsKey: "f2r-system",
     ssrnId: "7770281",
     evidenceLabel: "Working Paper",
@@ -122,7 +122,7 @@ export const systemItems: SystemItem[] = [
     prominence: "standard",
     status: "Public live",
     dateLabel: "Monthly decision cycle",
-    shortSummary: "TFAA separates three decisions: when to take risk, which assets to own and how much to allocate. TIP momentum controls exposure, relative momentum selects assets, and constrained minimum variance sizes offensive positions.",
+    shortSummary: "TFAA separates market exposure, asset selection and position sizing. TIP momentum determines the defensive switch, relative momentum ranks ETFs, and constrained minimum-variance optimization sizes offensive positions.",
     role: "Three-Stage Momentum and Risk Allocation",
     methodsKey: "rama-system",
     ssrnId: "7757240",
@@ -143,8 +143,8 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Monthly decision cycle",
     shortSummary:
-      "A global equity ETF portfolio combining cross-sectional return-rank prediction, regional momentum and selective theme, sector and style exposure. The consolidated portfolio is evaluated against ACWI.",
-    role: "Benchmark-Aware Global Equity ETF Portfolio",
+      "Equity Alpha combines machine learning-based cross-sectional return-rank prediction, regional momentum and selective theme, sector and style allocation in a global ETF portfolio benchmarked against ACWI.",
+    role: "Machine Learning and Benchmark-Aware Equity Selection",
     methodsKey: "equity-alpha-system",
     ssrnId: "7622538",
     evidenceLabel: "Public Working Paper",
@@ -163,7 +163,7 @@ export const systemItems: SystemItem[] = [
     prominence: "standard",
     status: "Public live",
     dateLabel: "Monthly decision cycle",
-    shortSummary: "AFI combines tactical bond allocation, rule-based ETF selection and machine learning forecasts of relative ETF returns using rate-conditioned ridge regression.",
+    shortSummary: "AFI combines tactical bond allocation, rule-based ETF selection and rate-conditioned machine learning. Pooled ridge regression predicts cross-sectional relative returns for bond ETF selection.",
     role: "Tactical and Machine Learning-Based Bond ETF Strategy",
     methodsKey: "afi-system",
     ssrnId: "7827381",
@@ -183,7 +183,7 @@ export const systemItems: SystemItem[] = [
     prominence: "standard",
     status: "Public live",
     dateLabel: "Monthly decision cycle",
-    shortSummary: "An unfunded model portfolio combining Equity Alpha (60%) and Adaptive Fixed Income (40%) into consolidated ETF weights, evaluated against ACWI / AGG under the same monthly execution and daily valuation conventions.",
+    shortSummary: "An unfunded model portfolio integrating Equity Alpha (60%) and Adaptive Fixed Income (40%). Consolidated ETF holdings are evaluated against ACWI 60% / AGG 40% under matched monthly execution and daily valuation conventions.",
     role: "Independent Balanced Portfolio Strategy",
     links: {
       publicDashboard: "/systems/balanced-6040/dashboard/",
@@ -204,7 +204,7 @@ export const systemItems: SystemItem[] = [
     status: "Public live",
     dateLabel: "Validated baseline v1 · On-demand analysis",
     shortSummary:
-      "Portfolio stress analysis using conditional scenarios and historical resampling, with attribution of dominant stress factors and comparison of alternative allocations.",
+      "Portfolio stress analysis compares conditional multi-asset scenarios with historical block resampling to identify joint stress patterns and evaluate alternative allocations on a common scenario set.",
     role: "Scenario-Based Portfolio Stress Decision Support",
     ssrnId: "7354238",
     evidenceLabel: "Technical White Paper",
@@ -244,33 +244,33 @@ export const systemGroupDefinitions: Array<{
     kicker: "Multi-asset family",
     title: "Multi-Asset Strategies",
     description:
-      "Cross-asset strategy engines that generate portfolio allocations under their own decision rules, timing conventions, and research processes.",
+      "Multi-asset ETF portfolios built from distinct forecasting, momentum and risk-based allocation rules.",
   },
   {
     key: "equity-alpha",
     kicker: "Equity alpha family",
     title: "Equity Alpha Strategies",
     description:
-      "Benchmark-aware equity strategies that select and allocate within the global equity ETF opportunity set, with explicit benchmark-relative portfolio evaluation.",
+      "Global equity ETF selection and allocation evaluated against a broad equity benchmark.",
   },
   {
     key: "fixed-income",
     kicker: "Fixed income family",
     title: "Fixed Income Strategies",
-    description: "Independent bond allocation strategies evaluated on their own return, risk and implementation characteristics.",
+    description: "Active bond ETF allocation combining tactical exposure and security selection.",
   },
   {
     key: "balanced-portfolio",
     kicker: "Balanced portfolio family",
     title: "Balanced Portfolios",
-    description: "Strategic combinations of independent investment strategies, evaluated at the consolidated portfolio level.",
+    description: "Integrated stock–bond allocations with explicit capital budgets and matched benchmark comparisons.",
   },
   {
     key: "risk-scenario",
     kicker: "Risk analysis",
     title: "Risk & Scenario Analysis",
     description:
-      "Decision-support systems for analyzing portfolio risk, stress structure, and scenario behavior without acting as portfolio strategies.",
+      "Scenario analysis and portfolio risk diagnostics, separate from investment allocation rules.",
   },
 ];
 
