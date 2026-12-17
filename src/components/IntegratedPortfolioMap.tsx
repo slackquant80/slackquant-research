@@ -16,7 +16,7 @@ function displayId(id: string) {
   return id === "RAMA" ? "TFAA" : id === "F2R" ? "MVAR" : id === "DF_USDU" ? "DF" : id;
 }
 
-export function IntegratedPortfolioMap({ components, compact = false }: { components?: CoreComponent[]; compact?: boolean }) {
+export function IntegratedPortfolioMap({ components, compact = false, showIndependent = false }: { components?: CoreComponent[]; compact?: boolean; showIndependent?: boolean }) {
   const active = components !== undefined;
   const roster = components ?? publishedDesignComponents;
   const groups = [
@@ -69,7 +69,19 @@ export function IntegratedPortfolioMap({ components, compact = false }: { compon
           </div>
         </div>
       </div>
-      <p className="allocation-map-note">{compact ? <>Equity Alpha is a separate equity strategy. The <Link href="/systems/scenario-stress-lab/">Stress Lab</Link> supports portfolio analysis.</> : "TFAA and MVAR also have standalone portfolios. Adaptive and Dynamic FX operate at the portfolio level."}</p>
+      <p className="allocation-map-note">TFAA and MVAR are also available as standalone portfolios. Adaptive and Dynamic FX operate at the portfolio level.</p>
+      {showIndependent && <div className="sq-independent-map" aria-label="Independent equity, fixed income and balanced portfolio architecture">
+        <div className="sq-independent-heading"><div className="kicker">Independent portfolio strategies</div><h3>Equity and fixed income</h3><p>Separate from the ADAA / PDS allocation chain.</p></div>
+        <div className="sq-independent-flow">
+          <div className="sq-independent-inputs">
+            <div className="sq-independent-node"><div className="kicker">Global equity</div><h4><Link href="/systems/equity-alpha/">Equity Alpha</Link></h4><p>ACWI-benchmarked equity ETF selection.</p><span>60% strategic budget</span></div>
+            <div className="sq-independent-node"><div className="kicker">Fixed income</div><h4><Link href="/systems/afi/">Adaptive Fixed Income (AFI)</Link></h4><p>Tactical allocation and bond ETF selection.</p><span>40% strategic budget</span></div>
+          </div>
+          <div className="sq-independent-arrow" aria-hidden="true">→</div>
+          <div className="sq-independent-node sq-independent-output"><div className="kicker">Consolidated portfolio</div><h4><Link href="/systems/balanced-6040/">Balanced Portfolio</Link></h4><div className="sq-independent-bar" role="img" aria-label="60 percent equity, 40 percent fixed income"><span>60%</span><span>40%</span></div><p>ACWI / AGG benchmark · monthly decisions</p></div>
+        </div>
+        <div className="sq-independent-risk"><Link href="/systems/scenario-stress-lab/">Multi-Asset Scenario Stress Lab →</Link><span>Cross-portfolio risk and scenario analysis · not an allocation sleeve</span></div>
+      </div>}
     </figure>
   );
 }

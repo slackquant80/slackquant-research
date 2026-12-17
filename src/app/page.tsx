@@ -66,12 +66,9 @@ export default function HomePage() {
         <div className="shell">
           <div className="kicker">Investment philosophy</div>
           <h2>Diversify the decisions, not just the assets.</h2>
-          <p className="hero-copy">ADAA combines complementary rules for asset selection, risk exposure and portfolio sizing. The objective is to reduce dependence on any single allocation rule.</p>
-          <IntegratedPortfolioMap compact components={version.integrated ? version.components : undefined} />
-          <div className="system-role-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))" }}>
-            <div className="system-role-card"><div className="kicker">Multi-asset investing</div><h3>ADAA</h3><p>{version.integrated ? `${version.components.length === 8 ? "Eight" : "Seven"} allocation strategies form the USD Core, with portfolio-level risk and currency controls in PDS.` : "Seven complementary strategies define the revised research architecture. The live dashboard still reports the previous portfolio definition."}</p><Link className="btn soft" href="/systems/adaa/">View System</Link></div>
-            <div className="system-role-card"><div className="kicker">Equity investing</div><h3>Equity Alpha</h3><p>A separate global equity strategy designed to generate benchmark-relative excess returns.</p><Link className="btn soft" href="/systems/equity-alpha/">View System</Link></div>
-          </div>
+          <p className="hero-copy">ADAA diversifies multi-asset allocation decisions. Equity Alpha and AFI offer independent equity and bond portfolios, and their fixed 60:40 combination provides a separate balanced allocation.</p>
+          <IntegratedPortfolioMap compact components={version.integrated ? version.components : undefined} showIndependent />
+
         </div>
       </section>
 
@@ -188,12 +185,15 @@ export default function HomePage() {
               {supportingSystems.length ? (
                 <div className="home-system-supporting" aria-label="Supporting SlackQuant systems">
                   {supportingSystems.map((system) => (
-                    <Link className={`home-system-mini ${system.systemGroup === "equity-alpha" ? "home-system-mini-equity-alpha" : ""}`} href={canonicalStrategyRoute(`/systems/${system.slug}/`)} key={system.slug}>
+                    <article className={`home-system-mini ${system.systemGroup === "equity-alpha" ? "home-system-mini-equity-alpha" : ""}`} key={system.slug}>
                       <div className="kicker">{system.category}</div>
                       <h3>{system.title}</h3>
                       <p>{system.role}</p>
-                      <span>{system.status.startsWith("Public live") ? "Public live" : system.status} &#8594;</span>
-                    </Link>
+                      <div className="home-system-mini-links">
+                        <Link href={canonicalStrategyRoute(`/systems/${system.slug}/`)}>View System →</Link>
+                        {(system.links.publicDashboard ?? system.links.liveDashboard) && <a href={system.links.publicDashboard ?? system.links.liveDashboard} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app={system.links.publicDashboard ? "true" : undefined}>Open Dashboard ↗</a>}
+                      </div>
+                    </article>
                   ))}
                 </div>
               ) : null}

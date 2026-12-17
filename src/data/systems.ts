@@ -38,6 +38,7 @@ export type SystemItem = {
     deploymentRepository?: string;
     replicationRepository?: string;
     relatedResearch?: string;
+    relatedSystems?: { href: string; label: string }[];
     researchDashboard?: string;
     replication?: string;
     archivalRelease?: string;
@@ -160,12 +161,15 @@ export const systemItems: SystemItem[] = [
     category: "Fixed Income Strategy",
     systemGroup: "fixed-income",
     prominence: "standard",
-    status: "Public model portfolio",
+    status: "Public live",
     dateLabel: "Monthly decision cycle",
     shortSummary: "AFI combines tactical aggregate-bond and Treasury-bill exposure with two independent bond ETF selection rules: momentum and risk ranking, and rate-conditioned ridge regression.",
     role: "Active Fixed Income Portfolio Strategy",
     methodsKey: "afi-system",
+    ssrnId: "7827381",
+    evidenceLabel: "Working Paper",
     links: {
+      ssrn: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7827381",
       relatedResearch: "/research/afi/",
       publicDashboard: "/systems/afi/dashboard/",
     },
@@ -177,12 +181,16 @@ export const systemItems: SystemItem[] = [
     category: "Balanced Portfolio",
     systemGroup: "balanced-portfolio",
     prominence: "standard",
-    status: "Unfunded model portfolio",
+    status: "Public live",
     dateLabel: "Monthly decision cycle",
-    shortSummary: "Fixed 60:40 strategic budgets combine independent global equity and active fixed income ETF targets into one portfolio, evaluated against ACWI / AGG.",
+    shortSummary: "An unfunded model portfolio combining Equity Alpha (60%) and Adaptive Fixed Income (40%) into consolidated ETF weights, evaluated against ACWI / AGG under the same monthly execution and daily valuation conventions.",
     role: "Independent Balanced Portfolio Strategy",
     links: {
       publicDashboard: "/systems/balanced-6040/dashboard/",
+      relatedSystems: [
+        { href: "/systems/equity-alpha/", label: "Equity Alpha" },
+        { href: "/systems/afi/", label: "AFI" },
+      ],
     },
   },
   {

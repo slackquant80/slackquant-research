@@ -421,10 +421,12 @@ def main() -> int:
     need(
         "src/app/systems/page.tsx",
         "System architecture",
-        "How the multi-asset systems fit together",
+        "How the investment systems fit together",
         "Multi-Asset Strategies",
         "Equity Alpha Strategies",
+        "showIndependent",
     )
+    need("src/components/IntegratedPortfolioMap.tsx", "sq-independent-map", "/systems/afi/", "/systems/balanced-6040/", "/systems/equity-alpha/")
     system_card = need(
         "src/components/SystemCard.tsx",
         'target="_blank"',

@@ -2403,3 +2403,36 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:64px;li
 .research-architecture-cards h3{font-size:clamp(20px,1.9vw,24px);line-height:1.2;overflow-wrap:anywhere}
 .research-architecture-cards .btn{align-self:flex-start;margin-top:auto}
 @media(max-width:600px){.decision-columns,.decision-branches{grid-template-columns:1fr}.decision-branch>.decision-node{flex:initial}}
+
+
+/* Platform architecture: separate independent portfolios from ADAA/PDS. */
+.sq-independent-map{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.sq-independent-heading{margin-bottom:16px}
+.sq-independent-heading .kicker{font-size:10px;margin-bottom:6px}
+.sq-independent-heading h3{font:500 clamp(21px,2.5vw,28px)/1.2 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.018em}
+.sq-independent-heading p,.sq-independent-node p{font-size:12px;line-height:1.5;color:var(--muted);margin:6px 0 0}
+.sq-independent-flow{display:grid;grid-template-columns:minmax(0,1.7fr) 30px minmax(0,1fr);gap:0;align-items:stretch}
+.sq-independent-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sq-independent-node{padding:16px;border:1px solid var(--line);background:var(--paper);min-width:0;border-top:2px solid #587b9e}
+.sq-independent-inputs .sq-independent-node:nth-child(2){border-top-color:#397c71}
+.sq-independent-node .kicker{font-size:10px;margin-bottom:8px}
+.sq-independent-node h4{font-size:16px;font-weight:650;line-height:1.35;margin:0;letter-spacing:-.015em}
+.sq-independent-node>span{display:block;margin-top:12px;font-size:11px;font-weight:650;color:#486174}
+.sq-independent-output{border-top-color:var(--accent);background:var(--soft)}
+.sq-independent-arrow{display:grid;place-items:center;color:#829ba6;font-size:19px}
+.sq-independent-bar{display:flex;margin-top:12px;height:24px;overflow:hidden;border-radius:3px;font-size:11px;font-weight:650;color:#fff}
+.sq-independent-bar span{display:grid;place-items:center;width:60%;background:#426f9b}
+.sq-independent-bar span+span{width:40%;background:#286e64}
+.sq-independent-risk{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding-top:14px;margin-top:15px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.sq-independent-risk a{font-weight:650;color:var(--ink)}
+.platform-home .home-system-supporting{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.platform-home .home-system-mini,.platform-home .home-system-mini:nth-child(n+4),.platform-home .home-system-mini:last-child{grid-column:auto}
+.platform-home .home-system-mini:last-child{grid-column:1/-1}
+@container(max-width:700px){.sq-independent-flow{grid-template-columns:1fr}.sq-independent-arrow{height:26px;transform:rotate(90deg)}}
+@media(max-width:800px){.platform-home .home-system-supporting{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sq-independent-inputs{grid-template-columns:1fr}.sq-independent-node{padding:12px}.platform-home .home-system-supporting{grid-template-columns:1fr}.platform-home .home-system-mini,.platform-home .home-system-mini:nth-child(n+4){grid-column:auto}}
+
+.platform-home .home-system-mini-links{display:flex;flex-wrap:wrap;align-items:center;gap:9px 18px;margin-top:auto;padding-top:13px;border-top:1px solid var(--line)}
+.platform-home .home-system-mini-links a{font-size:12px;font-weight:650;color:var(--accent);line-height:1.4}
+.platform-home .home-system-mini-links a:focus-visible,.sq-independent-map a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.platform-home .home-system-mini-links a:hover{text-decoration:underline;text-underline-offset:3px}
