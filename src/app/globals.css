@@ -2436,3 +2436,18 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:64px;li
 .platform-home .home-system-mini-links a{font-size:12px;font-weight:650;color:var(--accent);line-height:1.4}
 .platform-home .home-system-mini-links a:focus-visible,.sq-independent-map a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .platform-home .home-system-mini-links a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* AFI detail pages: reuse the house evidence-table layout, not native table defaults. */
+.afi-detail-layout .afi-compact-table{width:100%;min-width:560px}
+.afi-detail-layout .afi-paper-table{width:100%;min-width:580px}
+.afi-detail-layout .afi-paper-table th,.afi-detail-layout .afi-paper-table td{padding:12px 13px}
+.afi-detail-layout .afi-paper-table thead th,.afi-detail-layout .afi-compact-table thead th{white-space:normal;line-height:1.35}
+.afi-detail-layout .afi-primary-row{background:#edf3f2}
+.afi-detail-layout .afi-paper-figure{margin:28px 0 24px}
+.afi-detail-layout .afi-paper-figure .evidence-table-source{padding:0 2px}
+.afi-detail-layout .documentation-artifacts{margin-top:24px}
+.afi-detail-layout .selected-table-block+.live-performance-figure{margin-top:30px}
+.afi-detail-layout .method-grid{margin-top:18px}
+@media(max-width:620px){
+  .afi-detail-layout .afi-paper-table th,.afi-detail-layout .afi-paper-table td{padding:11px 12px}
+}
