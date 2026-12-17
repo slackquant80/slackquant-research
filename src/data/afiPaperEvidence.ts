@@ -1,5 +1,5 @@
 // Fixed published-paper evidence, not operational dashboard data.
-// AFI working paper (December 2026), Tables 6–10 and Section 7.
+// AFI working paper (December 2026), Tables 4–10 and Section 7.
 // Source: research-afi/release/hybrid/archive/2026-12-15/AFI_Series_ML_Editorial_Candidate.tex
 // All percentages are in percentage units. The original paper's values are retained.
 export const afiPaper = {
