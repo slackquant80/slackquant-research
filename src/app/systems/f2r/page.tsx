@@ -84,7 +84,7 @@ export default function F2rSystemPage() {
             <div className="kicker">System role</div>
             <h2>Forecast first, rank second, allocate last</h2>
             <p className="lede">
-              MVAR is a systematic multi-asset investment strategy that seeks additional return by separating forecasting from portfolio choice.
+              MVAR is a systematic multi-asset strategy that seeks additional return through machine learning-based forecasting and rank-based ETF selection.
               Conventional supervised models and Chronos-2 produce distinct forecasts, which are brought into a common
               cross-sectional ranking process before the portfolio is formed.
             </p>
@@ -108,7 +108,7 @@ export default function F2rSystemPage() {
               <div className="system-role-card">
                 <div className="kicker">01 · Forecast</div>
                 <h3>Combine distinct forecasting views</h3>
-                <p>Conventional supervised models and Chronos-2 process price history through different representations before their forecasts enter the common ranking process.</p>
+                <p>Ridge, Elastic Net and XGBoost learn from price-derived features; the Chronos-2 time-series foundation model uses pretrained forecasting. Their forecasts enter the same cross-asset ranking process.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">02 · Rank</div>
