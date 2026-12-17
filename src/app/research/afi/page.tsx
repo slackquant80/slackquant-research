@@ -34,15 +34,17 @@ function PaperPathFigure({kind}:{kind:"wealth"|"drawdown"}){
   </figure>;
 }
 function AnnualFigure(){
+  const src={src};
   return <figure className="live-performance-figure afi-paper-figure">
     <figcaption className="live-performance-head"><div><h3>Calendar-year returns</h3><p>AFI and AGG · net of 10 bp per side · partial years marked *</p></div><div className="live-performance-legend"><span><i className="live-series-swatch primary"/>AFI</span><span><i className="live-series-swatch benchmark"/>AGG</span></div></figcaption>
-    <div className="live-performance-scroll" role="region" aria-label="Annual return comparison" tabIndex={0}><a href="/assets/research/afi/annual-paper.svg" target="_blank" rel="noopener noreferrer" data-sq-fullsize-asset="true"><img className="live-performance-svg afi-paper-comparison" src="/assets/research/afi/annual-paper.svg" width={860} height={300} alt="Annual AFI and AGG returns, 2014 to 2026"/></a></div><div className="evidence-table-source">Chart of the fixed calendar-year results in Table 6; no subsequent market data.</div>
+    <div className="live-performance-scroll" role="region" aria-label="Annual return comparison" tabIndex={0}><a href={src} target="_blank" rel="noopener noreferrer" data-sq-fullsize-asset="true"><img className="live-performance-svg afi-paper-comparison" src="/assets/research/afi/annual-paper.svg" width={860} height={300} alt="Annual AFI and AGG returns, 2014 to 2026"/></a></div><div className="evidence-table-source">Chart of the fixed calendar-year results in Table 6; no subsequent market data.</div>
   </figure>;
 }
 function RiskFigure(){
+  const src={src};
   return <figure className="live-performance-figure afi-paper-figure">
     <figcaption className="live-performance-head"><div><h3>Matched allocation trade-offs</h3><p>Net CAGR versus daily drawdown depth · smaller drawdowns to the left</p></div></figcaption>
-    <div className="live-performance-scroll" role="region" aria-label="Matched allocation return and drawdown chart" tabIndex={0}><a href="/assets/research/afi/allocation-paper.svg" target="_blank" rel="noopener noreferrer" data-sq-fullsize-asset="true"><img className="live-performance-svg afi-paper-comparison" src="/assets/research/afi/allocation-paper.svg" width={860} height={300} alt="AFI and four allocation alternatives by CAGR and maximum drawdown"/></a></div><div className="evidence-table-source">Chart derived from Table 7; the historical comparison is not an independent model-selection test.</div>
+    <div className="live-performance-scroll" role="region" aria-label="Matched allocation return and drawdown chart" tabIndex={0}><a href={src} target="_blank" rel="noopener noreferrer" data-sq-fullsize-asset="true"><img className="live-performance-svg afi-paper-comparison" src="/assets/research/afi/allocation-paper.svg" width={860} height={300} alt="AFI and four allocation alternatives by CAGR and maximum drawdown"/></a></div><div className="evidence-table-source">Chart derived from Table 7; the historical comparison is not an independent model-selection test.</div>
   </figure>;
 }
 export default function AfiResearchPage(){
