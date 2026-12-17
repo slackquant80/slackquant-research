@@ -66,7 +66,7 @@ export default function HomePage() {
         <div className="shell">
           <div className="kicker">Investment philosophy</div>
           <h2>Diversify the decisions, not just the assets.</h2>
-          <p className="hero-copy">ADAA diversifies multi-asset allocation decisions. Equity Alpha and AFI offer independent equity and bond portfolios, and their fixed 60:40 combination provides a separate balanced allocation.</p>
+          <p className="hero-copy">ADAA combines distinct multi-asset allocation decisions. Equity Alpha and AFI pursue equity and bond selection independently; Balanced Portfolio integrates their allocations at strategic 60:40 weights.</p>
           <IntegratedPortfolioMap compact components={version.integrated ? version.components : undefined} showIndependent />
 
         </div>
