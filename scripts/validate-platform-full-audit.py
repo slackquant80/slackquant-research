@@ -1035,6 +1035,17 @@ def main() -> int:
         svg = need(f"public/assets/research/afi/{fig}-paper.svg", "Vector paths transcribed exactly from the archived paper figure PDF")
         if svg.count("<path ") != 4:
             raise RuntimeError("AFI original-paper figure missing portfolio paths: " + fig)
+    # Catch the specific defect missed by the old browser checks: a native
+    # unstyled table in a system or paper detail page.
+    for section, slugs in (
+        ("systems", ("pds", "adaa", "f2r", "rama", "equity-alpha", "afi", "balanced-6040", "scenario-stress-lab")),
+        ("research", ("adaa", "protection-patience", "price-macro-decision", "second-opinion-portfolio", "equity-alpha", "momentum-market-regularity", "rama", "mvar", "beyond-average-accuracy", "afi")),
+    ):
+        for slug in slugs:
+            rel = f"src/app/{section}/{slug}/page.tsx"
+            for tag in re.findall(r"<table\b[^>]*>", need(rel)):
+                if "className" not in tag:
+                    raise RuntimeError(f"{rel}: unstyled native detail table")
     print("AFI research evidence and shared table contract=PASS")
     need("src/app/research/adaa/page.tsx", "Current Research Evidence · Strategy Extensions", "Defense First allocation sensitivity")
     need("src/app/systems/pds/page.tsx", "Equity Alpha, Adaptive Fixed Income (AFI) and their Balanced Portfolio operate independently")
