@@ -54,7 +54,7 @@ export default function SystemsPage() {
     f2r: completedAndMarket(getLiveSystemEvidence("f2r").completedThrough, dates.mvar),
     rama: completedAndMarket(rama.completedThrough, rama.through),
     afi: completedAndMarket(afi.completedThrough, afi.through),
-    "balanced-6040": `Research through ${balanced.historical.dates.at(-1)} · Model valuation ${balanced.portfolio.through}`, 
+    "balanced-6040": `Historical evidence through ${balanced.historical.dates.at(-1)} · Model valuation through ${balanced.portfolio.through}`, 
     "equity-alpha": completedAndMarket(getEquityAlphaEvidence().supportEnd, dates.equity),
     "scenario-stress-lab": `Scenario data through ${getLiveStressEvidence().dataAsOf}`,
   };
