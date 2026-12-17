@@ -1028,7 +1028,14 @@ def main() -> int:
     need("src/app/research/equity-alpha/page.tsx", "machine learning-based primary ETF")
     need("src/app/research/mvar/page.tsx", "supervised machine learning", "Chronos-2 time-series foundation model")
     need("src/app/systems/afi/page.tsx", "cross-sectional relative ETF returns", "Treasury yield variables")
-    need("src/app/research/afi/page.tsx", "seven price ranks and 77 interactions", "CitationBox")
+    need("src/app/research/afi/page.tsx", "Seven price ranks and 77 price–yield interactions", "CitationBox", "PaperPathFigure", "paper-annual", "paper-allocations", "paper-costs", "paper-mixed", "paper-models")
+    need("src/app/systems/afi/page.tsx", 'className="evidence-table afi-compact-table"', 'aria-label="AFI completed model performance comparison"')
+    need("src/data/afiPaperEvidence.ts", "11 December 2026", "289.71", "−13.02", "−20.21", "0.78")
+    for fig in ("wealth", "drawdown"):
+        svg = need(f"public/assets/research/afi/{fig}-paper.svg", "Vector paths transcribed exactly from the archived paper figure PDF")
+        if svg.count("<path ") != 4:
+            raise RuntimeError("AFI original-paper figure missing portfolio paths: " + fig)
+    print("AFI research evidence and shared table contract=PASS")
     need("src/app/research/adaa/page.tsx", "Current Research Evidence · Strategy Extensions", "Defense First allocation sensitivity")
     need("src/app/systems/pds/page.tsx", "Equity Alpha, Adaptive Fixed Income (AFI) and their Balanced Portfolio operate independently")
     need("src/app/about/page.tsx", "active fixed income strategies, balanced portfolios")
