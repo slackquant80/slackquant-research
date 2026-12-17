@@ -18,7 +18,7 @@ export const researchItems: ResearchItem[] = [
     affiliation: "Graduate School of Computing, Yonsei University",
     featured: false,
     shortSummary:
-      "Autonomous Dynamic Asset Allocation (ADAA) is a portfolio design framework. Historical performance and risk guide strategy choice; ADAA adds a complementary check: whether the selected rules make genuinely different decisions and whether the portfolio depends too heavily on one historically best-performing rule or one precise set of weights.",
+      "Autonomous Dynamic Asset Allocation (ADAA) examines whether combining distinct investment decisions can reduce reliance on a single allocation rule or a narrowly optimized weight vector, alongside conventional return and risk evaluation.",
     researchQuestion:
       "Among strategies worth considering on their own performance and risk merits, does combining them diversify the decisions that generate portfolio outcomes, and how dependent are the results on the chosen weights?",
     findings: [
@@ -332,7 +332,7 @@ export const researchItems: ResearchItem[] = [
     authorLine: "Sungkyu Lee",
     affiliation: "Graduate School of Computing, Yonsei University",
     shortSummary:
-      "Global Equity Alpha seeks long-term excess return over ACWI through monthly allocation among global equity ETFs. Primary selection (75%), Regional allocation (20%) and Selective Alpha (5%) form one consolidated portfolio. The historical comparison evaluates their contribution to net return and benchmark-relative risk.",
+      "Global Equity Alpha seeks long-term excess return over ACWI through machine learning-based primary ETF selection (75%), regional allocation (20%) and selective alpha (5%). The study evaluates their contribution to net return and benchmark-relative risk.",
     researchQuestion:
       "Can a systematic global equity ETF strategy combine distinct selection and allocation decisions to pursue benchmark-relative excess returns while managing active risk, and what does each engine contribute to the integrated portfolio?",
     findings: [
@@ -442,7 +442,7 @@ export const researchItems: ResearchItem[] = [
     dateLabel: "Revised 10 December 2026",
     authorLine: "Sungkyu Lee",
     affiliation: "Graduate School of Computing, Yonsei University",
-    shortSummary: "The study examines market exposure, momentum-based asset selection and constrained minimum-variance sizing to manage portfolio risk.",
+    shortSummary: "TFAA separates market exposure, relative momentum selection and constrained minimum-variance position sizing. Matched comparisons test whether risk-based sizing improves the return–risk trade-off over equal weighting.",
     researchQuestion: "Can variance-based position sizing preserve the returns of momentum selection while reducing realized portfolio risk?",
     findings: [
       "Over 215 historical holding months, TFAA returned 10.59% per year net of 10 bp per traded dollar, versus 10.55% for the matched equal-weight rule.",
@@ -468,7 +468,7 @@ export const researchItems: ResearchItem[] = [
     dateLabel: "Revised 15 December 2026",
     authorLine: "Sungkyu Lee",
     affiliation: "Graduate School of Computing, Yonsei University",
-    shortSummary: "MVAR combines heterogeneous forecasts as cross-asset ranks and allocates equally to the four highest-ranked ETFs. The study compares forecast-ranked selection with matched momentum alternatives.",
+    shortSummary: "MVAR combines forecasts from supervised machine learning and Chronos-2 through cross-asset rank aggregation, selecting four equally weighted ETFs. The study compares this approach with matched momentum alternatives.",
     researchQuestion: "Can forecast-ranked asset selection improve upon or complement conventional momentum allocation after allowing for costs and risk?",
     findings: [
       "The historical model portfolio earned 16.85% annually net of 10 bp per traded dollar over 114 holding months, with 17.70% annualized volatility and a 21.97% daily maximum drawdown.",
@@ -573,7 +573,7 @@ export const researchItems: ResearchItem[] = [
     dateLabel: "December 2026",
     authorLine: "Sungkyu Lee",
     affiliation: "Graduate School of Computing, Yonsei University",
-    shortSummary: "A tactical bond allocation combines a fixed momentum-risk ranking with machine learning forecasts of relative ETF returns, using ridge regression conditioned on Treasury yields.",
+    shortSummary: "AFI combines tactical bond allocation with a fixed momentum–risk ranking and supervised machine learning. Rate-conditioned ridge regression predicts cross-sectional relative ETF returns for bond selection.",
     researchQuestion: "Can two complementary bond selection rules improve the historical return-risk trade-off of an active bond portfolio?",
     findings: [
       "In the July 2014–December 2026 paper sample, AFI earned 3.14% annualized net of 10 bp per side, with 3.79% volatility and 6.67% maximum drawdown.",
