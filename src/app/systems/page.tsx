@@ -77,13 +77,13 @@ export default function SystemsPage() {
         <div className="shell">
           <div className="research-stream-head systems-stream-head">
             <div className="kicker">System architecture</div>
-            <h2>How the multi-asset systems fit together</h2>
+            <h2>How the investment systems fit together</h2>
             <p>
-              ADAA integrates multi-asset allocation strategies into a USD Core portfolio. PDS applies portfolio-level risk and currency controls.
+              Two distinct portfolio paths: ADAA / PDS for multi-asset allocation and portfolio controls; Equity Alpha / AFI for independent strategies and their 60:40 combination.
             </p>
           </div>
 
-          <IntegratedPortfolioMap components={version.integrated ? version.components : undefined} />
+          <IntegratedPortfolioMap components={version.integrated ? version.components : undefined} showIndependent />
           <div className="systems-layer-stack">
             {systemLayerDefinitions.map((layer) => {
               const families = systemGroupDefinitions.filter((group) => layer.groupKeys.includes(group.key));
