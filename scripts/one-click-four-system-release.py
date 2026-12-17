@@ -1062,7 +1062,71 @@ def stress_source_aggregate(main, expected):
     raise Hold("STRESS_APPROVED_AGGREGATE_NOT_READY")
 
 
-def source_inputs(args):
+# Registered recurring artifact paths; first admission and source-owner
+# authorization remain separate. No CLI input can register a receiver.
+EXTENSION_PATHS = {
+    "AFI": "public/assets/systems/afi/index.html",
+    "Mixed": "public/data/systems/balanced-6040/model_state.json",
+}
+
+
+def _extension_selection(args, main, main_tree, receivers):
+    """Trusted in-process callbacks must run the existing owner receiver against
+    independently authenticated, current access/approval pins. No authority
+    derives from this coordinator or from user-supplied artifact metadata.
+    """
+    payloads, evidence, holds = {}, {}, []
+    if not receivers:
+        return payloads, evidence, holds
+    if getattr(args, "rama_only", False):
+        raise Hold("EXTENSION_WITH_RAMA_ONLY")
+    if not set(receivers) <= set(EXTENSION_PATHS):
+        raise Hold("UNREGISTERED_EXTENSION")
+    floor = getattr(args, "expected_market_close", "") or ""
+    for scope, receiver in sorted(receivers.items()):
+        path = EXTENSION_PATHS[scope]
+        try:
+            if path not in main_tree or not floor:
+                raise Hold("EXTENSION_FIRST_ADMISSION_OR_CLOCK")
+            p, raw, info, changed = receiver(scope, main, main_tree, floor)
+            if (p != path or type(raw) is not bytes or not raw
+                    or set(info) != {"blob", "sha256", "marketThrough", "approvalSha256"}
+                    or info["marketThrough"] != floor
+                    or not re.fullmatch(r"[a-f0-9]{64}", info["approvalSha256"])):
+                raise Hold("EXTENSION_SCOPE_OR_IDENTITY")
+            actual = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\x00" + raw).hexdigest()
+            if (info["blob"] != actual or info["sha256"] != hashlib.sha256(raw).hexdigest()
+                    or type(changed) is not bool or changed != (main_tree[path] != actual)):
+                raise Hold("EXTENSION_BYTE_OR_CHANGE_IDENTITY")
+            evidence[scope] = dict(info)
+            if changed:
+                payloads[path] = raw
+        except (Hold, KeyError, ValueError, TypeError, OSError, subprocess.TimeoutExpired):
+            # Do not expose private exception details in public provenance.
+            holds.append(scope)
+    return payloads, evidence, holds
+
+
+def _extension_delta(payloads):
+    return {p: hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\x00" + raw).hexdigest()
+            for p, raw in payloads.items()}
+
+
+def _extension_premerge(args, main, base_tree, delta, receivers):
+    expected = getattr(args, "_extension_expected", {})
+    actual = {p: v for p, v in delta.items() if p in EXTENSION_PATHS.values()}
+    if actual != expected:
+        raise Hold("EXTENSION_PREMERGE_TREE_SCOPE")
+    if receivers:
+        raw, evidence, holds = _extension_selection(args, main, base_tree, receivers)
+        if (evidence != args._extension_evidence or holds != args._extension_holds
+                or _extension_delta(raw) != expected):
+            raise Hold("EXTENSION_SOURCE_CHANGED_BEFORE_MERGE")
+    elif expected:
+        raise Hold("EXTENSION_RECEIVERS_REQUIRED")
+
+
+def source_inputs(args, *, extension_receivers=None):
     main,main_tree,updates,identity=_portfolio_source_inputs(args)
     if getattr(args,"include_stress",False):
         try:
@@ -1075,6 +1139,18 @@ def source_inputs(args):
             # Stress is independent: do not block other eligible portfolios.
             args._stress_hold=True
             print("STRESS_AGGREGATE_HOLD; OTHER_SYSTEMS_CONTINUE: "+str(exc)[:160],flush=True)
+    raw, ext, holds = _extension_selection(args, main, main_tree, extension_receivers)
+    args._extension_expected = _extension_delta(raw)
+    args._extension_payloads = raw
+    args._extension_evidence = ext
+    args._extension_holds = holds
+    if set(updates).intersection(EXTENSION_PATHS.values()):
+        raise Hold("EXTENSION_PATH_COLLISION")
+    updates.update(args._extension_expected)
+    if ext:
+        identity["extensions"] = ext
+    if holds:
+        print("EXTENSION_HOLD; OTHER_SYSTEMS_CONTINUE: " + ",".join(holds), flush=True)
     return main,main_tree,updates,identity
 
 
@@ -1092,9 +1168,12 @@ def _check_paired_core(main_tree, updates):
         raise Hold('PAIRED_CORE_ADMISSION_HOLD: '+str(exc)) from exc
 
 
-def stage(args):
-    main,main_tree,updates,identity=source_inputs(args)
-    if getattr(args,"independent_only",False) and not set(updates)<=(EQUITY_PATHS|{F2R_TARGET,F2R_EVIDENCE,RAMA_TARGET,STRESS_TARGET}):
+def stage(args, *, extension_receivers=None):
+    if extension_receivers:
+        main,main_tree,updates,identity=source_inputs(args, extension_receivers=extension_receivers)
+    else:
+        main,main_tree,updates,identity=source_inputs(args)
+    if getattr(args,"independent_only",False) and not set(updates)<=(EQUITY_PATHS|{F2R_TARGET,F2R_EVIDENCE,RAMA_TARGET,STRESS_TARGET}|set(getattr(args,"_extension_expected",{}))):
         raise Hold("INDEPENDENT_ONLY_PATH_SCOPE")
     if updates:
         _check_paired_core(main_tree, updates)
@@ -1113,7 +1192,7 @@ def stage(args):
             MARKER not in (combined.get("body") or "") or
             json.dumps(identity,sort_keys=True) not in (combined.get("body") or "")):
             raise Hold("EXISTING_COMBINED_REVIEW_BASE_OR_PROVENANCE_HOLD")
-        if "rama" in identity or "pair" in identity or STRESS_TARGET in updates or F2R_EVIDENCE in updates or getattr(args,"independent_only",False):
+        if "extensions" in identity or "rama" in identity or "pair" in identity or STRESS_TARGET in updates or F2R_EVIDENCE in updates or getattr(args,"independent_only",False):
             reviewed=tree(HOST,combined["head"]["sha"])
             actual={k:v for k,v in reviewed.items() if main_tree.get(k)!=v}
             if actual!=updates or set(main_tree)-set(reviewed):
@@ -1169,6 +1248,13 @@ def stage(args):
             "content":base64.b64encode(raw).decode("ascii"),"encoding":"base64"})
         if imported.get("sha")!=updates[STRESS_TARGET]:
             raise Hold("STRESS_AGGREGATE_IMPORT_PARITY")
+    for path, raw in getattr(args, "_extension_payloads", {}).items():
+        if updates.get(path) != _extension_delta({path: raw})[path]:
+            raise Hold("EXTENSION_IMPORT_IDENTITY")
+        imported=gh(f"repos/{HOST}/git/blobs","POST",{
+            "content":base64.b64encode(raw).decode("ascii"),"encoding":"base64"})
+        if imported.get("sha") != updates[path]:
+            raise Hold("EXTENSION_IMPORT_PARITY")
     base_commit=gh(f"repos/{HOST}/git/commits/{main}")
     elements=[{"path":x,"mode":"100644","type":"blob","sha":sha}
               for x,sha in sorted(updates.items())]
@@ -1362,7 +1448,7 @@ def wait_for_pages(commit,wait_seconds,*,clock=None,pause=None):
     raise Hold("PAGES_POSTDEPLOY_QA_NOT_YET_CERTIFIED")
 
 
-def publish(args,combined):
+def publish(args,combined, *, extension_receivers=None):
     head=combined["head"]["sha"]
     if args.approved_head!=head:
         raise Hold("NO_EXACT_HEAD_PUBLIC_RELEASE_APPROVAL")
@@ -1402,7 +1488,8 @@ def publish(args,combined):
     if set(base_tree) - set(proposed_tree):
         raise Hold('PAIRED_CORE_RELEASE_TREE_DELETIONS')
     delta={k:v for k,v in proposed_tree.items() if base_tree.get(k)!=v}
-    if getattr(args,"independent_only",False) and not set(delta)<=(EQUITY_PATHS|{F2R_TARGET,F2R_EVIDENCE,RAMA_TARGET,STRESS_TARGET}):
+    _extension_premerge(args, main, base_tree, delta, extension_receivers)
+    if getattr(args,"independent_only",False) and not set(delta)<=(EQUITY_PATHS|{F2R_TARGET,F2R_EVIDENCE,RAMA_TARGET,STRESS_TARGET}|set(getattr(args,"_extension_expected",{}))):
         raise Hold("INDEPENDENT_PREMERGE_PATH_SCOPE")
     _check_paired_core(base_tree,delta)
     try:
@@ -1433,7 +1520,7 @@ def assert_standing_operator_authority():
         raise Hold("STANDING_OPERATOR_PUBLICATION_AUTHORITY_NOT_ACTIVE")
     return True
 
-def main():
+def main(*, extension_receivers=None):
     p=argparse.ArgumentParser()
     p.add_argument("--pds-adaa-pr",type=int,default=75)
     p.add_argument("--f2r-pr",type=int,default=15)
@@ -1473,10 +1560,11 @@ def main():
         p.error("bad approved head SHA")
     if not 60<=a.wait_seconds<=3600: p.error("bad wait")
     try:
-        combined,identity,created=stage(a)
+        combined,identity,created=(stage(a, extension_receivers=extension_receivers)
+                                   if extension_receivers else stage(a))
         if combined is None:
             if a.replay_current_pages:
-                if getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False) or a.independent_only:
+                if getattr(a,"_extension_holds",[]) or getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False) or a.independent_only:
                     raise Hold("PAGES_REPLAY_SOURCE_NOT_FULLY_QUALIFIED")
                 assert_standing_operator_authority()
                 result=replay_current_pages(identity["platform_main"],a.wait_seconds)
@@ -1494,11 +1582,11 @@ def main():
                 print(json.dumps({"status":"INDEPENDENT_NO_CHANGE_EXISTING_DEPLOYMENT_CERTIFIED",
                       "provenance":identity,"existing_deployment":result,
                       "public_deployment":False,"actions_dispatched":False},sort_keys=True))
-                return 3 if (getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False)) else 0
+                return 3 if (getattr(a,"_extension_holds",[]) or getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False)) else 0
             print(json.dumps({"status":"NO_CHANGE_ALREADY_PUBLISHED",
                   "provenance":identity,"model_refreshed":False,
                   "actions_dispatched":False,"public_deployment":False},sort_keys=True))
-            return 3 if (getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False)) else 0
+            return 3 if (getattr(a,"_extension_holds",[]) or getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False)) else 0
         report={"status":"DRAFT_REVIEW_ONLY","pr":combined["number"],
                 "head":combined["head"]["sha"],"created":created,
                 "provenance":identity,"public_deployment":False}
@@ -1518,9 +1606,10 @@ def main():
                 response=input("Type PUBLISH to authorize public Pages merge after CI: ").strip()
                 if response!="PUBLISH": raise Hold("PUBLIC_RELEASE_NOT_AUTHORIZED")
                 a.approved_head=combined["head"]["sha"]
-            report=publish(a,combined)
+            report=(publish(a,combined,extension_receivers=extension_receivers)
+                    if extension_receivers else publish(a,combined))
         print(json.dumps(report,sort_keys=True))
-        return 0 if a.publish and not (getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False)) else 3
+        return 0 if a.publish and not (getattr(a,"_extension_holds",[]) or getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False)) else 3
     except Hold as e:
         print(json.dumps({"status":"HOLD","reason":str(e),
                           "public_deployment_certified":False},sort_keys=True))
