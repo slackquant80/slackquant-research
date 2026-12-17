@@ -33,12 +33,12 @@ function AnnualFigure(){
         {[-14,-10,-5,0,5,9].map(v=><g key={v}><line x1={48} x2={820} y1={y(v)} y2={y(v)} stroke={v===0?"#8b9397":"#e1e4e5"} strokeWidth={v===0?1.4:1}/><text x={40} y={y(v)+4} textAnchor="end" className="live-chart-axis">{v}%</text></g>)}
         {rows.map((row,i)=><g key={row[0]}>{[1,2].map(j=>{const v=number(row[j]);return <rect key={j} x={x(i)+(j===1?-9:10)} y={Math.min(y(0),y(v))} width={16} height={Math.abs(y(v)-y(0))} fill={j===1?"#21576c":"#929da4"}><title>{row[0]} · {j===1?"AFI":"AGG"}: {row[j]}%</title></rect>})}<text x={x(i)+8} y={278} textAnchor="middle" className="live-chart-axis">{row[0]}</text></g>)}
       </svg>
-    </div><figcaption className="evidence-table-source">Chart of the fixed calendar-year results in Table 6; no subsequent market data.</figcaption>
+    </div><div className="evidence-table-source">Chart of the fixed calendar-year results in Table 6; no subsequent market data.</div>
   </figure>;
 }
 function RiskFigure(){
   const entries=afiPaper.allocations, x=(v:number)=>85+(Math.abs(v)-6)/4*720,y=(v:number)=>248-(v-2)/1.8*212;
-  const offsets=[[12,-12],[12,16],[12,-9],[12,-10],[12,-12]];
+  const offsets=[[12,-12],[-12,16],[12,-9],[-12,-10],[-12,-12]];
   return <figure className="live-performance-figure afi-paper-figure">
     <figcaption className="live-performance-head"><div><h3>Matched allocation trade-offs</h3><p>Net CAGR versus daily drawdown depth · smaller drawdowns to the left</p></div></figcaption>
     <div className="live-performance-scroll" role="region" aria-label="Matched allocation return and drawdown chart" tabIndex={0}>
@@ -46,9 +46,9 @@ function RiskFigure(){
         {[6,7,8,9,10].map(v=><g key={v}><line x1={x(v)} x2={x(v)} y1={24} y2={248} stroke="#e1e4e5"/><text x={x(v)} y={268} textAnchor="middle" className="live-chart-axis">{v}%</text></g>)}
         {[2,2.5,3,3.5].map(v=><g key={v}><line x1={85} x2={805} y1={y(v)} y2={y(v)} stroke="#e1e4e5"/><text x={76} y={y(v)+4} textAnchor="end" className="live-chart-axis">{v.toFixed(1)}%</text></g>)}
         <text x={85} y={16} className="live-chart-axis">Net CAGR</text><text x={445} y={290} textAnchor="middle" className="live-chart-axis">Maximum drawdown depth</text>
-        {entries.map((r,i)=>{const xx=x(number(r[3])),yy=y(number(r[1]));return <g key={r[0]}><circle cx={xx} cy={yy} r={i===0?6:4.5} fill={i===0?"#21576c":"#839099"}><title>{r[0]}: {r[1]}% CAGR, {r[3]}% MDD</title></circle><text x={xx+(i===4?-12:offsets[i][0])} y={yy+offsets[i][1]} textAnchor={i===4?"end":"start"} fontSize={12} fill={i===0?"#21576c":"#48545c"} fontWeight={i===0?700:500}>{r[0]}</text></g>})}
+        {entries.map((r,i)=>{const xx=x(number(r[3])),yy=y(number(r[1]));return <g key={r[0]}><circle cx={xx} cy={yy} r={i===0?6:4.5} fill={i===0?"#21576c":"#839099"}><title>{r[0]}: {r[1]}% CAGR, {r[3]}% MDD</title></circle><text x={xx+offsets[i][0]} y={yy+offsets[i][1]} textAnchor={offsets[i][0]<0?"end":"start"} fontSize={12} fill={i===0?"#21576c":"#48545c"} fontWeight={i===0?700:500}>{r[0]}</text></g>})}
       </svg>
-    </div><figcaption className="evidence-table-source">Chart derived from Table 7; the historical comparison is not an independent model-selection test.</figcaption>
+    </div><div className="evidence-table-source">Chart derived from Table 7; the historical comparison is not an independent model-selection test.</div>
   </figure>;
 }
 export default function AfiResearchPage(){
@@ -82,7 +82,7 @@ export default function AfiResearchPage(){
         <section id="components" className="prose-section"><h2>Component Comparisons</h2>
           <RiskFigure/>
           <EvidenceTable id="paper-allocations" title="Matched allocation comparisons" headers={riskHeaders} rows={afiPaper.allocations} note="Common universe, initialization, execution and cost conventions. The rule-only portfolios use unbuffered MVC; buffered MVC and Ridge use rank retention." source="Table 7"/>
-          <p className="body-copy">Relative to buffered MVC, the mixed portfolio increases historical CAGR by 0.43 percentage points and reduces drawdown depth by 2.08 points using the rounded table values (2.09 points in the underlying paper calculation). The all-Ridge satellite has higher return, volatility and turnover. The mixed design offers the shallower drawdown among the matched single-satellite alternatives, not a uniquely optimal allocation.</p>
+          <p className="body-copy">Relative to buffered MVC, the mixed portfolio increases historical CAGR by 0.43 percentage points and reduces drawdown depth by about 2.1 percentage points. The all-Ridge satellite has higher return, volatility and turnover. The mixed design has a shallower drawdown than either matched single-satellite alternative, not a uniquely optimal allocation.</p>
           <h3>Forecast-model selection</h3>
           <div className="metrics">{[["0.121","Rate-conditioned rank IC"],["−0.040","Price-only rank IC"],["112","Scored months"]].map(([v,l])=><div className="metric" key={l}><div className="value">{v}</div><div className="label">{l}</div></div>)}</div>
           <EvidenceTable id="paper-models" title="Selected model comparisons" headers={["Specification","CAGR (%)"]} rows={[["Rate-conditioned Ridge","3.11"],["Price-only Ridge","1.59"],["Shallow rate-based tree boosting","1.46"]]} note="Common 40/60 core/satellite split, 10 bp per side. These are model-selection diagnostics, not the final 20/40/40 AFI portfolio." source="Section 7, Forecast-model selection"/>
