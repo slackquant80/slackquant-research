@@ -75,7 +75,7 @@ export function IntegratedPortfolioMap({ components, compact = false, showIndepe
         <div className="sq-independent-flow">
           <div className="sq-independent-inputs">
             <div className="sq-independent-node"><div className="kicker">Global equity</div><h4><Link href="/systems/equity-alpha/">Equity Alpha</Link></h4><p>ACWI-benchmarked equity ETF selection using machine learning and allocation rules.</p><span>60% strategic budget</span></div>
-            <div className="sq-independent-node"><div className="kicker">Fixed income</div><h4><Link href="/systems/afi/">Adaptive Fixed Income (AFI)</Link></h4><p>Tactical allocation, rule-based and machine learning-based bond ETF selection.</p><span>40% strategic budget</span></div>
+            <div className="sq-independent-node"><div className="kicker">Fixed income</div><h4><Link href="/systems/afi/">Adaptive Fixed Income (AFI)</Link></h4><p>Tactical bond allocation and rate-conditioned ETF selection.</p><span>40% strategic budget</span></div>
           </div>
           <div className="sq-independent-arrow" aria-hidden="true">→</div>
           <div className="sq-independent-node sq-independent-output"><div className="kicker">Consolidated portfolio</div><h4><Link href="/systems/balanced-6040/">Balanced Portfolio</Link></h4><div className="sq-independent-bar" role="img" aria-label="60 percent equity, 40 percent fixed income"><span>60%</span><span>40%</span></div><p>ACWI / AGG benchmark · monthly decisions</p></div>
