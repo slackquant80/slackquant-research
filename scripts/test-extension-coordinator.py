@@ -38,7 +38,8 @@ class Coordinator(unittest.TestCase):
                      _check_paired_core=lambda *a:None, open_pulls=lambda:self.existing,
                      pull=lambda *a:self.pr, tree=lambda repo,head:dict(self.prior if head==self.main else self.review),
                      gh=self.gh, _release_build_checks_satisfied=lambda b:True,
-                     check_f2r_evidence_transition=lambda *a:None, wait_for_pages=lambda *a:{'status':'MOCK_DEPLOYED'})
+                     check_f2r_evidence_transition=lambda *a:None, wait_for_pages=lambda *a:{'status':'MOCK_DEPLOYED'},
+                     verify_extension_hosted=lambda commit,evidence:{k:v['sha256'] for k,v in evidence.items()})
         for name, value in mocks.items():
             p=patch.object(m,name,value,create=True);p.start();self.addCleanup(p.stop)
 
@@ -112,7 +113,7 @@ class Coordinator(unittest.TestCase):
 
     def test_publish_revalidates(self):
         receivers={'AFI':self.receiver(b'a')};c,i,new=m.stage(self.args,extension_receivers=receivers)
-        self.assertEqual(m.publish(self.args,c,extension_receivers=receivers),{'status':'MOCK_DEPLOYED'})
+        self.assertEqual(m.publish(self.args,c,extension_receivers=receivers),{'status':'MOCK_DEPLOYED','extensions':{'AFI':hashlib.sha256(b'a').hexdigest()}})
         self.assertEqual(sum(x[1]=='PUT' and x[0].endswith('/merge') for x in self.calls),1)
 
     def test_publish_changed_source_rejected(self):
