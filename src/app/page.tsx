@@ -185,12 +185,15 @@ export default function HomePage() {
               {supportingSystems.length ? (
                 <div className="home-system-supporting" aria-label="Supporting SlackQuant systems">
                   {supportingSystems.map((system) => (
-                    <Link className={`home-system-mini ${system.systemGroup === "equity-alpha" ? "home-system-mini-equity-alpha" : ""}`} href={canonicalStrategyRoute(`/systems/${system.slug}/`)} key={system.slug}>
+                    <article className={`home-system-mini ${system.systemGroup === "equity-alpha" ? "home-system-mini-equity-alpha" : ""}`} key={system.slug}>
                       <div className="kicker">{system.category}</div>
                       <h3>{system.title}</h3>
                       <p>{system.role}</p>
-                      <span>{system.status.startsWith("Public live") ? "Public live" : system.status} &#8594;</span>
-                    </Link>
+                      <div className="home-system-mini-links">
+                        <Link href={canonicalStrategyRoute(`/systems/${system.slug}/`)}>View System →</Link>
+                        {(system.links.publicDashboard ?? system.links.liveDashboard) && <a href={system.links.publicDashboard ?? system.links.liveDashboard} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app={system.links.publicDashboard ? "true" : undefined}>Open Dashboard ↗</a>}
+                      </div>
+                    </article>
                   ))}
                 </div>
               ) : null}
