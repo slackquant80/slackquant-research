@@ -569,6 +569,7 @@ export const researchItems: ResearchItem[] = [
     investmentTrackLabel: "Strategy Research",
     status: "Submitted · under review",
     publicVersion: "SSRN submission",
+    ssrnId: "7827381",
     dateLabel: "December 2026",
     authorLine: "Sungkyu Lee",
     affiliation: "Graduate School of Computing, Yonsei University",
@@ -581,6 +582,7 @@ export const researchItems: ResearchItem[] = [
     ],
     tags: ["Fixed Income", "Asset Allocation", "Ridge Regression", "Momentum"],
     links: {
+      ssrn: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7827381",
       operationalDashboard: "/systems/afi/dashboard/",
     },
   },
