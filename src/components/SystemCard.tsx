@@ -43,6 +43,9 @@ export function SystemCard({ item }: { item: SystemItem }) {
           {item.links.relatedResearch ? (
             <Link href={item.links.relatedResearch}>View Research →</Link>
           ) : null}
+          {item.links.relatedSystems?.map(link => (
+            <Link key={link.href} href={link.href}>{link.label} →</Link>
+          ))}
           {item.links.ssrn ? (
             <a href={item.links.ssrn} target="_blank" rel="noopener noreferrer">
               {evidenceLinkLabel(item)}
