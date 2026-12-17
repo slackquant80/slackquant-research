@@ -250,6 +250,9 @@ async function run(){
       need(extensions[0].links.some(a=>a.text==="Working Paper (SSRN) ↗"&&a.href.includes("abstract_id=7827381")&&a.target==="_blank")&&extensions[0].links.some(a=>a.path==="/research/afi/"),"AFI_CARD_PAPER_RESEARCH_PARITY");
       need(["/systems/equity-alpha/","/systems/afi/"].every(p=>extensions[1].links.some(a=>a.path===p)),"BALANCED_CARD_COMPONENT_LINKS");
       result.checks.push("AFI_BALANCED_CARD_PARITY");
+      const mlCopy=await c.eval(`(()=>{const a=[...document.querySelectorAll(".system-card")].find(e=>[...e.querySelectorAll("a")].some(x=>new URL(x.href).pathname==="/systems/afi/"&&x.innerText.trim()==="View System →"));return a?.innerText.toLowerCase()||""})()`);
+      need(mlCopy.includes("machine learning")&&mlCopy.includes("ridge regression"),"AFI_ML_CARD_METHODOLOGY");
+
     }
     if(route==="/"||route==="/systems/"){
       const independent=await c.eval(`(()=>{const n=document.querySelector(".sq-independent-map");return n?{links:[...n.querySelectorAll("a")].map(a=>new URL(a.href).pathname),text:n.innerText,overflow:n.scrollWidth>n.clientWidth+2}:null})()`);
