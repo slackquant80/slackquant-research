@@ -96,7 +96,7 @@ export default function AdaaPage() {
           </section>
 
           <section className="prose-section" id="extension">
-            <h2>Current Research Evidence · Seven-Strategy Extension</h2>
+            <h2>Current Research Evidence · Strategy Extensions</h2>
             <p>
               The {adaaPublication.pages}-page December 2026 revision extends the original five-rule study to HAA, BAA, ADM, FAA, LAA, TFAA and MVAR, and separately examines the addition of Defense First. The comparison covers 110 monthly holding periods (May 2017–June 2026), net of 10 basis points per dollar bought or sold, with risk measured from daily portfolio values.
             </p>
@@ -260,7 +260,7 @@ export default function AdaaPage() {
           <section className="prose-section" id="dashboards">
             <h2>Research and Implementation</h2>
             <p>
-              The <Link href="/systems/adaa/">ADAA System</Link> describes the current portfolio and the roles of <Link href="/systems/tfaa/">TFAA</Link> and <Link href="/systems/mvar/">MVAR</Link>. The historical findings on this research page remain tied to the five-strategy study or the separate seven-strategy extension, as labeled.
+              The <Link href="/systems/adaa/">ADAA System</Link> describes the current portfolio and the roles of <Link href="/systems/tfaa/">TFAA</Link> and <Link href="/systems/mvar/">MVAR</Link>. The historical evidence remains tied to the original five-strategy study, the seven-strategy extension or the separate Defense First sensitivity, as labeled.
             </p>
 
             <div className="dual">
@@ -268,7 +268,7 @@ export default function AdaaPage() {
                 <div className="kicker">Public research evidence</div>
                 <h3>ADAA Research Evidence</h3>
                 <p>
-                  The current working paper and seven-strategy evidence are presented on this page. The original research dashboard is retained as a historical archive.
+                  This page presents the current working paper, seven-strategy extension and Defense First sensitivity. The original research dashboard is retained as a historical archive.
                 </p>
                 <ArtifactLink href="#extension" primary>View Current Research Evidence</ArtifactLink>
               </div>
