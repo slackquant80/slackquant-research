@@ -24,6 +24,16 @@ function EvidenceTable({id,title,headers,rows,note,source}:{id:string;title:stri
     </div><div className="evidence-table-source">Source: AFI working paper, {source}.</div>
   </div>;
 }
+function PaperPathFigure({kind}:{kind:"wealth"|"drawdown"}){
+  const wealth=kind==="wealth",title=wealth?"Growth of $100":"Daily drawdown from the running peak";
+  const src="/assets/research/afi/"+kind+"-paper.svg";
+  const series=[["AFI","#147D76"],["AGG","#B87939"],["BIL","#999B9D"],["Short EW","#805FA3"]];
+  return <figure className="live-performance-figure afi-paper-figure">
+    <figcaption className="live-performance-head"><div><h3>{title}</h3><p>Fixed working-paper sample · 10 bp per side · USD daily net NAV</p></div><div className="live-performance-legend">{series.map(([label,color])=><span key={label}><i className="live-series-swatch" style={{background:color}}/>{label}</span>)}</div></figcaption>
+    <div className="live-performance-scroll" role="region" aria-label={title+" chart"} tabIndex={0}><a href={src} target="_blank" rel="noopener noreferrer" className="afi-figure-link" aria-label={"Open full-size "+title+" figure"}><img className="live-performance-svg afi-paper-path" src={src} width={750} height={248} alt={wealth?"Daily growth of 100 dollars for AFI, AGG, BIL and Short EW through 11 December 2026":"Daily drawdowns of AFI, AGG, BIL and Short EW through 11 December 2026"}/></a></div>
+    <div className="evidence-table-source">Source: AFI working paper, Figure {wealth?"3":"4"}. Original plotted vector paths retained; axis text adapted to web.</div>
+  </figure>;
+}
 function AnnualFigure(){
   const rows=afiPaper.annual, x=(i:number)=>66+i*57, y=(v:number)=>24+(9-v)/23*230;
   return <figure className="live-performance-figure afi-paper-figure">
@@ -75,6 +85,7 @@ export default function AfiResearchPage(){
         <section id="evidence" className="prose-section"><h2>Selected Evidence</h2>
           <EvidenceTable id="paper-performance" title="Full-period risk and return" headers={riskHeaders} rows={afiPaper.performance} note="Common daily support, 1 July 2014–11 December 2026. 10 bp per dollar bought or sold. ¹Sharpe uses daily BIL-excess returns; undefined for BIL." source="Table 5"/>
           <p className="body-copy">AFI earned more and had a shallower maximum drawdown than AGG. Treasury bills and the short-duration equal-weight basket had lower drawdowns; AFI is an active bond allocation, not a cash substitute. Short EW rebalances BIL, SHY, VCSH and VTIP to equal monthly weights.</p>
+          <PaperPathFigure kind="wealth"/><PaperPathFigure kind="drawdown"/>
           <AnnualFigure/>
           <EvidenceTable id="paper-annual" title="Calendar-year net returns (%)" headers={["Year","AFI","AGG","BIL","Short EW"]} rows={afiPaper.annual} note="* 2014 starts on 1 July; 2026 ends on 11 December. All returns are USD net of 10 bp per side." source="Table 6"/>
           <p className="body-copy">In 2022 AFI lost 2.84% versus 13.02% for AGG; BIL gained 1.40%. AFI lagged the two lower-duration alternatives in 2024 and partial 2026, and narrowly lagged AGG in 2025. The advantage depends on the market environment and comparator.</p>
