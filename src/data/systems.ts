@@ -10,6 +10,8 @@ export type SystemGroupKey =
   | "portfolio-architecture"
   | "portfolio-strategy"
   | "equity-alpha"
+  | "fixed-income"
+  | "balanced-portfolio"
   | "risk-scenario";
 
 export type SystemItem = {
@@ -152,6 +154,38 @@ export const systemItems: SystemItem[] = [
     },
   },
   {
+    slug: "afi",
+    title: "Adaptive Fixed Income (AFI)",
+    subtitle: "Tactical Allocation and Rate-Conditioned Bond ETF Selection",
+    category: "Fixed Income Strategy",
+    systemGroup: "fixed-income",
+    prominence: "standard",
+    status: "Public model portfolio",
+    dateLabel: "Monthly decision cycle",
+    shortSummary: "AFI combines tactical aggregate-bond and Treasury-bill exposure with two independent bond ETF selection rules: momentum and risk ranking, and rate-conditioned ridge regression.",
+    role: "Active Fixed Income Portfolio Strategy",
+    methodsKey: "afi-system",
+    links: {
+      relatedResearch: "/research/afi/",
+      publicDashboard: "/systems/afi/dashboard/",
+    },
+  },
+  {
+    slug: "balanced-6040",
+    title: "Balanced Portfolio",
+    subtitle: "Equity Alpha / Adaptive Fixed Income 60:40",
+    category: "Balanced Portfolio",
+    systemGroup: "balanced-portfolio",
+    prominence: "standard",
+    status: "Unfunded model portfolio",
+    dateLabel: "Monthly decision cycle",
+    shortSummary: "Fixed 60:40 strategic budgets combine independent global equity and active fixed income ETF targets into one portfolio, evaluated against ACWI / AGG.",
+    role: "Independent Balanced Portfolio Strategy",
+    links: {
+      publicDashboard: "/systems/balanced-6040/dashboard/",
+    },
+  },
+  {
     slug: "scenario-stress-lab",
     title: "Multi-Asset Scenario Stress Lab",
     subtitle:
@@ -212,6 +246,18 @@ export const systemGroupDefinitions: Array<{
       "Benchmark-aware equity strategies that select and allocate within the global equity ETF opportunity set, with explicit benchmark-relative portfolio evaluation.",
   },
   {
+    key: "fixed-income",
+    kicker: "Fixed income family",
+    title: "Fixed Income Strategies",
+    description: "Independent bond allocation strategies evaluated on their own return, risk and implementation characteristics.",
+  },
+  {
+    key: "balanced-portfolio",
+    kicker: "Balanced portfolio family",
+    title: "Balanced Portfolios",
+    description: "Strategic combinations of independent investment strategies, evaluated at the consolidated portfolio level.",
+  },
+  {
     key: "risk-scenario",
     kicker: "Risk analysis",
     title: "Risk & Scenario Analysis",
@@ -248,8 +294,8 @@ export const systemLayerDefinitions: Array<{
     kicker: "Investment strategy layer",
     title: "Investment Strategies",
     description:
-      "Independent strategies generate ETF allocations across asset classes or seek excess returns within global equities.",
-    groupKeys: ["portfolio-strategy", "equity-alpha"],
+      "Independent strategies generate ETF allocations across asset classes, within global equities, within fixed income, or through strategic combinations of equity and bond portfolios.",
+    groupKeys: ["portfolio-strategy", "equity-alpha", "fixed-income", "balanced-portfolio"],
   },
   {
     key: "risk-analytics",

@@ -4,7 +4,8 @@ type Clock = { label: string; value: string };
 const relatedResources: Record<string, { href: string; label: string }> = {
   "/systems/adaa/": { href: "/research/adaa/", label: "Foundation research" },
   "/systems/tfaa/": { href: "/research/tfaa/", label: "Strategy research" },
-  "/systems/pds/": { href: "/resources/systems/pds/PDS_System_Documentation_v2.0.pdf", label: "System documentation (PDF)" },
+  "/systems/afi/": { href: "/research/afi/", label: "Strategy research" },
+  "/systems/pds/": { href: "/resources/systems/pds/PDS_System_Documentation_v3.0.pdf", label: "System documentation (PDF)" },
 };
 // The presentation shell does not mutate the independently approved iframe artifact.
 export function DashboardPublicationFrame({ title, href, status, clocks, performanceNote, children }: {

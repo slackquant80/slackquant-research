@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { normalizeStaticExportSegments } from "./normalize-static-export-segments.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const IS_WINDOWS = process.platform === "win32";
@@ -151,6 +152,13 @@ runPython("Platform source audit", "scripts/validate-platform-full-audit.py");
 
 runNpm("Typecheck", "typecheck");
 runNpm("Build static site", "build");
+// Normalize generated route-local RSC paths before auditing or uploading out/.
+// Correctly flattened builds are unchanged; original payloads are never replaced.
+try {
+  console.log("STATIC_EXPORT_SEGMENT_PATHS", JSON.stringify(normalizeStaticExportSegments(resolve(ROOT, "out"))));
+} catch (error) {
+  fail("Static export segment path normalization: " + error.message);
+}
 run("System cumulative daily chart exact source parity", process.execPath, ["scripts/system-daily-chart-contract.mjs"]);
 
 // External destinations are probed once on an editorial release, not on routine

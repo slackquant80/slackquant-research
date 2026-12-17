@@ -1,13 +1,23 @@
 import fs from "node:fs/promises";
 import {pathToFileURL} from "node:url";
 import path from "node:path";
-export const DAILY_SYSTEM_ROUTES=["/systems/equity-alpha/","/systems/tfaa/","/systems/mvar/","/systems/adaa/","/systems/pds/"];
+export const DAILY_SYSTEM_ROUTES=["/systems/equity-alpha/","/systems/tfaa/","/systems/mvar/","/systems/adaa/","/systems/pds/","/systems/afi/","/systems/balanced-6040/"];
 const requireOk=(ok,msg)=>{if(!ok)throw Error("SYSTEM_DAILY_CHART "+msg)};
 const parseAssignment=(s,marker,suffix)=>JSON.parse(s.split(marker)[1].split(suffix)[0]);
 export function dailySourceReader(read){
  const cache=new Map();
  const once=(key,fn)=>{if(!cache.has(key))cache.set(key,Promise.resolve().then(fn));return cache.get(key)};
  return async route=>{
+  if(route==="/systems/balanced-6040/"){
+   const d=JSON.parse(await once("balanced",()=>read("/data/systems/balanced-6040/model_state.json")));
+   requireOk(d.schema==="BALANCED_6040_PUBLIC_V2"&&d.releaseAuthorized===true&&d.funded===false,"BALANCED PUBLIC SCOPE");
+   return d.historical.dates.map((date,i)=>({date,primary:d.historical.books.EA_AFI["10"].nav[i],benchmark:d.historical.books.ACWI_AGG["10"].nav[i]}));
+  }
+  if(route==="/systems/afi/"){
+   const raw=await once("afi",()=>read("/assets/systems/afi/index.html"));
+   const d=JSON.parse(raw.match(/<script type="application\/json" id="afi-chart-data">([\s\S]*?)<\/script>/)[1]).completed;
+   return d.dates.map((date,i)=>({date,primary:d.nav[0][i]/100,benchmark:d.nav[1][i]/100}));
+  }
   if(route==="/systems/equity-alpha/"){
    const raw=await once("eq",()=>read("/dashboards/equity-alpha/data/dashboard_data.js"));
    const d=JSON.parse(raw.slice(raw.indexOf("=",raw.indexOf("window.EA_HISTORY_DATA"))+1).trim().replace(/;$/,""));
