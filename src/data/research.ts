@@ -570,7 +570,7 @@ export const researchItems: ResearchItem[] = [
     status: "Submitted · under review",
     publicVersion: "SSRN submission",
     ssrnId: "7827381",
-    dateLabel: "December 2026",
+    dateLabel: "Revised 17 December 2026",
     authorLine: "Sungkyu Lee",
     affiliation: "Graduate School of Computing, Yonsei University",
     shortSummary: "AFI combines tactical bond allocation with a fixed momentum–risk ranking and supervised machine learning. Rate-conditioned ridge regression predicts cross-sectional relative ETF returns for bond selection.",
