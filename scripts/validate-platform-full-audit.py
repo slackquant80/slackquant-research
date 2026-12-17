@@ -151,7 +151,7 @@ def main() -> int:
 
     expected_research_slugs = {
         "adaa", "protection-patience", "price-macro-decision", "beyond-average-accuracy",
-        "second-opinion-portfolio", "equity-alpha", "momentum-market-regularity", "rama", "mvar"
+        "second-opinion-portfolio", "equity-alpha", "momentum-market-regularity", "rama", "mvar", "afi"
     }
     research = need(
         "src/data/research.ts",
@@ -286,7 +286,7 @@ def main() -> int:
         raise RuntimeError("Equity Alpha research/system separation missing")
 
 
-    expected_system_slugs = {"pds", "adaa", "f2r", "rama", "equity-alpha", "scenario-stress-lab"}
+    expected_system_slugs = {"pds", "adaa", "f2r", "rama", "equity-alpha", "afi", "balanced-6040", "scenario-stress-lab"}
     systems = need(
         "src/data/systems.ts",
         *[f'slug: "{slug}"' for slug in sorted(expected_system_slugs)],
@@ -914,6 +914,12 @@ def main() -> int:
 
     if require_build:
         required_out = [
+            "out/research/afi/index.html",
+            "out/systems/afi/index.html",
+            "out/systems/afi/dashboard/index.html",
+            "out/systems/balanced-6040/index.html",
+            "out/systems/balanced-6040/dashboard/index.html",
+            "out/assets/systems/afi/index.html",
             "out/index.html",
             "out/research/index.html",
             "out/research/second-opinion-portfolio/index.html",
@@ -1003,7 +1009,7 @@ def main() -> int:
         audit_built_links(ROOT / "out", probe_external="--probe-external" in sys.argv[1:])
 
     print("PLATFORM_FULL_REAUDIT_PASS")
-    print(f"Research={len(expected_research_slugs)} Systems=6 Methods=26 / exact registry sets=PASS")
+    print(f"Research={len(expected_research_slugs)} Systems={len(expected_system_slugs)} Methods=26 / exact registry sets=PASS")
     print("External/new-tab source contract=PASS; rendered arrow scan is in browser QA")
 
     for stale in [

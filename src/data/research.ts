@@ -558,7 +558,32 @@ export const researchItems: ResearchItem[] = [
         "https://slackquant.shinyapps.io/ml_econ_forecasting/"
     }
   }
-
+,
+  {
+    slug: "afi",
+    title: "Adaptive Fixed Income (AFI)",
+    subtitle: "Tactical Allocation and Rate-Conditioned Bond ETF Selection",
+    stream: "investment",
+    streamLabel: "Investment Research Series",
+    investmentTrack: "strategy",
+    investmentTrackLabel: "Strategy Research",
+    status: "Submitted · under review",
+    publicVersion: "SSRN submission",
+    dateLabel: "December 2026",
+    authorLine: "Sungkyu Lee",
+    affiliation: "Graduate School of Computing, Yonsei University",
+    shortSummary: "A tactical bond allocation combines a fixed momentum-risk ranking with regularized relative-return forecasts conditional on Treasury yields.",
+    researchQuestion: "Can two complementary bond selection rules improve the historical return-risk trade-off of an active bond portfolio?",
+    findings: [
+      "In the July 2014–December 2026 paper sample, AFI earned 3.14% annualized net of 10 bp per side, with 3.79% volatility and 6.67% maximum drawdown.",
+      "The matched buffered MVC portfolio earned 2.71% with 8.75% drawdown. The forecast-only satellite earned more than AFI but experienced deeper drawdown.",
+      "Higher costs narrow the advantage over buffered MVC. Treasury bills had smaller drawdowns; incremental returns remain statistically uncertain."
+    ],
+    tags: ["Fixed Income", "Asset Allocation", "Ridge Regression", "Momentum"],
+    links: {
+      operationalDashboard: "/systems/afi/dashboard/",
+    },
+  },
 ];
 
 export function getResearch(slug: string) {

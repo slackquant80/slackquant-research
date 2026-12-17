@@ -185,4 +185,7 @@ else:
 print('SYSTEM_PLATFORM_DATA_PARITY_PASS ADAA=' + adaa_end +
       ' F2R=' + f2r_end + ' EquityAlpha=' + history[-1]['date'])
 
+import runpy
+runpy.run_path(str(ROOT/'scripts/validate-afi-public.py'))
+
 print('SYSTEM_PUBLICATION_BOUNDARY_PASS')

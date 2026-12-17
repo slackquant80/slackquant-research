@@ -9,6 +9,8 @@ import { pdsCanonicalSummary } from "@/data/pdsCanonicalSummary";
 import { getAdaaPublishedDates, getLiveSystemEvidence, getPublishedCoreVersion } from "@/lib/liveSystemEvidence";
 import { getEquityAlphaEvidence } from "@/lib/equityAlphaEvidence";
 import { getRamaEvidence } from "@/lib/ramaEvidence";
+import { getAfiEvidence } from "@/lib/afiEvidence";
+import { getBalancedEvidence } from "@/lib/balancedPublicEvidence";
 
 export const metadata: Metadata = {
   title: "Systems",
@@ -42,6 +44,8 @@ export default function SystemsPage() {
   const version = getPublishedCoreVersion();
   const dates = readPublishedMarketDates();
   const rama = getRamaEvidence();
+  const afi = getAfiEvidence();
+  const balanced = getBalancedEvidence();
   const completedAndMarket = (completed: string, market: string) =>
     `Completed through ${completed} · Market data through ${market}`;
   const dateLabels: Record<string, string> = {
@@ -49,6 +53,8 @@ export default function SystemsPage() {
     adaa: completedAndMarket(getLiveSystemEvidence("adaa").completedThrough, getAdaaPublishedDates().market),
     f2r: completedAndMarket(getLiveSystemEvidence("f2r").completedThrough, dates.mvar),
     rama: completedAndMarket(rama.completedThrough, rama.through),
+    afi: completedAndMarket(afi.completedThrough, afi.through),
+    "balanced-6040": `Research through ${balanced.historical.dates.at(-1)} · Model valuation ${balanced.portfolio.through}`, 
     "equity-alpha": completedAndMarket(getEquityAlphaEvidence().supportEnd, dates.equity),
     "scenario-stress-lab": `Scenario data through ${getLiveStressEvidence().dataAsOf}`,
   };
@@ -59,7 +65,7 @@ export default function SystemsPage() {
           <div className="eyebrow">Systems</div>
           <h1>Investment strategies and portfolio systems.</h1>
           <p className="hero-copy">
-            Multi-asset allocation, global equity investing, portfolio risk and currency management, and scenario analysis.
+            Multi-asset allocation, global equity and fixed income investing, balanced portfolios, portfolio risk and currency management, and scenario analysis.
           </p>
           <nav className="actions" aria-label="System categories">
             {systemLayerDefinitions.map(layer => <a className="btn soft" href={`#layer-${layer.key}`} key={layer.key}>{layer.title}</a>)}
@@ -127,7 +133,7 @@ export default function SystemsPage() {
           </div>
 
           <p className="systems-rollout-note">
-            {version.integrated ? "TFAA and MVAR are also available as standalone strategies." : "These roles are not performance rankings or a claim that every strategy is currently used in ADAA or PDS. Multi-Asset Strategies and Equity Alpha Strategies are peer investment domains; the Stress Lab supports analysis across portfolios."}
+            {version.integrated ? "TFAA and MVAR are also available as standalone strategies. Equity Alpha, AFI and Balanced Portfolio are independent portfolios, not ADAA or PDS constituents." : "These roles are not performance rankings or a claim that every strategy is currently used in ADAA or PDS. Multi-Asset Strategies, Equity Alpha Strategies, Fixed Income Strategies and Balanced Portfolios are peer investment domains; the Stress Lab supports analysis across portfolios."}
           </p>
         </div>
       </section>

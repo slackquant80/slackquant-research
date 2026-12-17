@@ -8,6 +8,16 @@ export type QuantitativeMethod = {
 };
 
 const systemMethodContext: Record<string, Record<string, string>> = {
+  "afi-system": {
+    QM001: "Separates the historical model-selection sample from prospective evaluation.",
+    QM002: "Explains the expanding estimation window with only matured return labels.",
+    QM007: "Explains month-end signals, next-close execution and daily portfolio drift.",
+    QM008: "Explains daily drawdown and recovery as measures of downside risk.",
+    QM009: "Explains consolidated bilateral transaction costs and turnover.",
+    QM010: "Explains the momentum components of the tactical core and MVC rank.",
+    QM019: "Explains ridge regularization and training-only scaling.",
+    QM027: "Explains relative ranking, Top-K entry and incumbent retention.",
+  },
   "adaa-system": {
     QM007: "Defines the monthly rebalance, drift, and execution-clock accounting needed to interpret ADAA's official decisions and realized portfolio path.",
     QM009: "Explains drift-aware turnover and transaction-cost accounting used when ADAA target changes are translated into net implementation results.",
@@ -310,6 +320,8 @@ export const quantitativeMethods: QuantitativeMethod[] = [
 ];
 
 const artifactMethodIds: Record<string, string[]> = {
+  "afi": ["QM001","QM002","QM007","QM008","QM009","QM010","QM019","QM027"],
+  "afi-system": ["QM001","QM002","QM007","QM008","QM009","QM010","QM019","QM027"],
   "momentum-market-regularity": ["QM010", "QM007", "QM008", "QM009", "QM013"],
   "rama": ["QM010", "QM027", "QM007", "QM008", "QM009", "QM012"],
   "rama-system": ["QM007", "QM008", "QM009", "QM010", "QM027"],

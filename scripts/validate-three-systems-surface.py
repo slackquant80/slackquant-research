@@ -121,7 +121,10 @@ def audit_static(require_build: bool) -> list[Check]:
             match = re.fullmatch(r"/research/([^/]+)/", related)
             target_slug = {"tfaa": "rama"}.get(match.group(1), match.group(1)) if match else ""
             target = research_blocks.get(target_slug, "")
-            if not target or not registry_field(block, "ssrnId") or registry_field(block, "ssrnId") != registry_field(target, "ssrnId") or registry_field(block, "ssrn") != registry_field(target, "ssrn"):
+            afi_pending = (slug == "afi" and target_slug == "afi" and target and
+                           registry_field(target, "status") == "Submitted · under review" and
+                           not any(registry_field(x, key) for x in (block,target) for key in ("ssrnId","ssrn")))
+            if not afi_pending and (not target or not registry_field(block, "ssrnId") or registry_field(block, "ssrnId") != registry_field(target, "ssrnId") or registry_field(block, "ssrn") != registry_field(target, "ssrn")):
                 link_errors.append(f"{slug}:primary research identity")
             if target and registry_field(target, "operationalDashboard") and registry_field(target, "operationalDashboard") != dashboard:
                 link_errors.append(f"{slug}:research dashboard path mismatch")
@@ -306,7 +309,7 @@ def audit_static(require_build: bool) -> list[Check]:
                 add(c, "Sitemap URL ↔ built route parity", not missing_routes, f"{len(urls)} sitemap routes resolve in out", ", ".join(missing_routes[:12]))
             except Exception as e: add(c, "Sitemap URL ↔ built route parity", False, str(e))
         if robots_file.is_file(): add(c, "Built robots → sitemap", f"Sitemap: {CANONICAL}/sitemap.xml" in text(robots_file), "root sitemap declared")
-        built_routes = ["/", "/systems/", "/systems/pds/", "/systems/adaa/", "/systems/adaa/dashboard/", "/systems/f2r/", "/systems/f2r/dashboard/", "/systems/mvar/", "/systems/mvar/dashboard/", "/research/tfaa/", "/research/mvar/", "/systems/tfaa/", "/systems/tfaa/dashboard/", "/systems/scenario-stress-lab/", "/systems/pds/dashboard/"] + list(hrefs.values())
+        built_routes = ["/research/afi/", "/systems/afi/", "/systems/afi/dashboard/", "/systems/balanced-6040/", "/systems/balanced-6040/dashboard/", "/", "/systems/", "/systems/pds/", "/systems/adaa/", "/systems/adaa/dashboard/", "/systems/f2r/", "/systems/f2r/dashboard/", "/systems/mvar/", "/systems/mvar/dashboard/", "/research/tfaa/", "/research/mvar/", "/systems/tfaa/", "/systems/tfaa/dashboard/", "/systems/scenario-stress-lab/", "/systems/pds/dashboard/"] + list(hrefs.values())
         bad_head=[]
         for r in built_routes:
             f=expected_out_file(r)
