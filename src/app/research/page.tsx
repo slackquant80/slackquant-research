@@ -42,7 +42,7 @@ export default function ResearchPage() {
                 Asset allocation, investment decisions and portfolio construction.
               </p>
               <p>
-                <Link href="/research/adaa/">Autonomous Dynamic Asset Allocation (ADAA)</Link> provides the framework for decision diversification. The strategy papers examine complementary allocation rules and their historical performance.
+                <Link href="/research/adaa/">Autonomous Dynamic Asset Allocation (ADAA)</Link> develops the principle of decision diversification. The strategy papers examine multi-asset allocation, global equity ETF selection and active fixed income, including strategies that operate independently of ADAA.
                 <Link href="/systems/adaa/"> Explore the ADAA portfolio</Link>.
               </p>
             </div>
