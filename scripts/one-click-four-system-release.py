@@ -1448,6 +1448,47 @@ def wait_for_pages(commit,wait_seconds,*,clock=None,pause=None):
     raise Hold("PAGES_POSTDEPLOY_QA_NOT_YET_CERTIFIED")
 
 
+def verify_extension_hosted(commit, evidence, *, read_live=None):
+    """Check only qualified extensions after the existing Pages QA, no dispatch.
+    The same routine certifies retained identical bytes on an unchanged release.
+    """
+    if not evidence:
+        return {}
+    if not set(evidence) <= set(EXTENSION_PATHS):
+        raise Hold("UNREGISTERED_HOSTED_EXTENSION")
+    from urllib.request import Request, urlopen
+    base = "https://research.slackquant.com/"
+    def request(path):
+        url = base + path.removeprefix("public/")
+        with urlopen(Request(url, headers={"Cache-Control": "no-cache"}), timeout=15) as response:
+            if response.geturl() != url:
+                raise Hold("EXTENSION_HOSTED_URL_CHANGED")
+            return response.read(32 * 1024 * 1024 + 1)
+    reader = read_live or request
+    result = {}
+    for scope, info in sorted(evidence.items()):
+        path = EXTENSION_PATHS[scope]
+        raw = pinned_public_file(HOST, path, commit)
+        if (hashlib.sha256(raw).hexdigest() != info["sha256"] or
+                _extension_delta({path: raw})[path] != info["blob"]):
+            raise Hold("EXTENSION_HOSTED_COMMIT_IDENTITY")
+        for attempt in range(4):
+            try:
+                actual = reader(path)
+            except (OSError, TimeoutError):
+                actual = None
+            if actual == raw:
+                result[scope] = {"sha256": info["sha256"], "marketThrough": info["marketThrough"]}
+                break
+            if attempt < 3:
+                time.sleep(3)
+        else:
+            raise Hold("EXTENSION_HOSTED_BYTE_PARITY_HOLD:" + scope)
+    if gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"] != commit:
+        raise Hold("EXTENSION_HOSTED_MAIN_CHANGED")
+    return result
+
+
 def publish(args,combined, *, extension_receivers=None):
     head=combined["head"]["sha"]
     if args.approved_head!=head:
@@ -1502,7 +1543,11 @@ def publish(args,combined, *, extension_receivers=None):
                "commit_title":"Publish approved four-system Pages release"})
     if not merged.get("merged"): raise Hold("GITHUB_REFUSED_APPROVED_MERGE")
     commit=merged["sha"]
-    return wait_for_pages(commit,args.wait_seconds)
+    result = wait_for_pages(commit,args.wait_seconds)
+    evidence = getattr(args, "_extension_evidence", {})
+    if evidence:
+        result["extensions"] = verify_extension_hosted(commit, evidence)
+    return result
 
 
 def assert_standing_operator_authority():
@@ -1577,12 +1622,16 @@ def main(*, extension_receivers=None):
                 if gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]!=commit:
                     raise Hold("INDEPENDENT_NO_CHANGE_MAIN_CHANGED")
                 result=certify_independent_no_change(commit)
+                if getattr(a, "_extension_evidence", {}):
+                    result["extensions"] = verify_extension_hosted(commit, a._extension_evidence)
                 if gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]!=commit:
                     raise Hold("INDEPENDENT_NO_CHANGE_MAIN_CHANGED")
                 print(json.dumps({"status":"INDEPENDENT_NO_CHANGE_EXISTING_DEPLOYMENT_CERTIFIED",
                       "provenance":identity,"existing_deployment":result,
                       "public_deployment":False,"actions_dispatched":False},sort_keys=True))
                 return 3 if (getattr(a,"_extension_holds",[]) or getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False)) else 0
+            if a.publish and getattr(a, "_extension_evidence", {}):
+                verify_extension_hosted(identity["platform_main"], a._extension_evidence)
             print(json.dumps({"status":"NO_CHANGE_ALREADY_PUBLISHED",
                   "provenance":identity,"model_refreshed":False,
                   "actions_dispatched":False,"public_deployment":False},sort_keys=True))
