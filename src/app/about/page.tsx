@@ -118,7 +118,7 @@ export default function AboutPage() {
           </div>
           <div>
             <p>
-              Portfolio systems cover multi-asset allocation, global equity strategies, risk and currency management, and scenario analysis. The system pages link to their research and current portfolio results.
+              Portfolio systems cover multi-asset allocation, global equity and active fixed income strategies, balanced portfolios, portfolio risk and currency management, and scenario analysis. System pages describe the investment methods, model portfolio evidence and related research.
             </p>
             <Link className="section-link strong-link" href="/systems/">
               Explore Systems &#8594;
