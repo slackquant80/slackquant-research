@@ -10,7 +10,7 @@ export function getAfiEvidence(){
   need(p.version==="AFI_DASHBOARD_V2"&&!p.preview&&p.forward===null,"completed authority");
   const {dates,nav,drawdown}=p.completed;
   need(dates.length>252&&dates.every((d,i)=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&(!i||d>dates[i-1]))&&nav.length===4&&drawdown.length===4,"support");
-  const clocks=raw.match(/<div class="clocks"><div><small>Completed performance<\/small><b>(\d{4}-\d{2}-\d{2})<\/b><\/div><div><small>Market data through<\/small><b>(\d{4}-\d{2}-\d{2})<\/b><\/div><div><small>Model signal<\/small><b>(\d{4}-\d{2}-\d{2})<\/b><\/div><div><small>Model execution<\/small><b>(\d{4}-\d{2}-\d{2})<\/b>/);
+  const clocks=raw.match(/<div class="clocks"><div><small>Completed performance<\/small><b>(\d{4}-\d{2}-\d{2})<\/b><\/div><div><small>Market data through<\/small><b>(\d{4}-\d{2}-\d{2})<\/b><\/div><div><small>Model signal<\/small><b>(\d{4}-\d{2}-\d{2})<\/b><\/div><div><small>Model execution<\/small><b>(\d{4}-\d{2}-\d{2})<\/b>/) ?? raw.match(/<div class="clocks"><div><small>Completed through<\/small><b>(\d{4}-\d{2}-\d{2})<\/b><\/div><div><small>Market data through<\/small><b>(\d{4}-\d{2}-\d{2})<\/b><\/div><div><small>Effective signal<\/small><b>(\d{4}-\d{2}-\d{2})<\/b><\/div><div><small>Effective execution<\/small><b>(\d{4}-\d{2}-\d{2})<\/b>/);
   need(clocks,"clocks");
   const [,completedThrough,through,signal,execution]=clocks;
   need(completedThrough===dates.at(-1)&&completedThrough<=through&&signal<execution&&execution<=through,"clock parity");
