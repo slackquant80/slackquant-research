@@ -83,7 +83,7 @@ export default function EquityAlphaSystemPage() {
               Equity Alpha is a benchmark-aware global equity ETF strategy built from three decision layers: machine learning (ML) ETF selection, regional momentum allocation and Selective Alpha. Their ETF-level targets are merged into one final portfolio before turnover, transaction costs, and performance are calculated.
             </p>
             <p className="body-copy">
-              The iShares MSCI ACWI ETF (ACWI) is the primary benchmark. The dashboard presents absolute and benchmark-relative performance, current holdings and proposed portfolio changes together.
+              The iShares MSCI ACWI ETF (ACWI) is the primary benchmark. Daily valuation supports both absolute and benchmark-relative performance, alongside current holdings and proposed portfolio changes.
             </p>
             <div className="metrics system-metrics">
               <div className="metric"><div className="value">ACWI</div><div className="label">Primary benchmark</div></div>
