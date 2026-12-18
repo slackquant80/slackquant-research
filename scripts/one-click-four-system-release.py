@@ -49,7 +49,7 @@ def _utf8_output(raw, operation):
         raise Hold(operation + "_UTF8_DECODE_HOLD") from exc
 
 
-def gh(path, method="GET", data=None):
+def _gh_once(path, method="GET", data=None):
     cmd=["gh","api","--method",method,path]
     if data is not None: cmd+=["--input","-"]
     stdin = (json.dumps(data, ensure_ascii=False).encode("utf-8")
@@ -70,6 +70,26 @@ def gh(path, method="GET", data=None):
         return json.loads(output)
     except ValueError as exc:
         raise Hold("GITHUB_API_INVALID_JSON_HOLD "+path) from exc
+
+def gh(path, method="GET", data=None):
+    """Bound transient read retries; never blindly replay a mutation."""
+    retries = 3 if method == "GET" and data is None else 0
+    for attempt in range(retries + 1):
+        try:
+            return _gh_once(path, method, data)
+        except Hold as exc:
+            msg = str(exc).lower()
+            transient = ("tls handshake timeout", "i/o timeout", "connection reset",
+                         "connection timed out", "temporary failure", "unexpected eof",
+                         "context deadline exceeded", "502 bad gateway",
+                         "503 service unavailable", "504 gateway timeout")
+            cause = getattr(exc, "__cause__", None)
+            if (attempt == retries or not
+                (any(t in msg for t in transient) or isinstance(cause, subprocess.TimeoutExpired))):
+                raise
+            print("GITHUB_READ_RETRY " + str(attempt + 1), flush=True)
+            time.sleep(2 * (2 ** attempt))
+
 
 def pull(repo,number): return gh(f"repos/{repo}/pulls/{number}")
 
@@ -1168,6 +1188,37 @@ def _check_paired_core(main_tree, updates):
         raise Hold('PAIRED_CORE_ADMISSION_HOLD: '+str(exc)) from exc
 
 
+def reuse_exact_staged_binding(actual, updates, identity, read_blob):
+    """One bound_at-only exception for an existing exact-provenance V3 PR.
+    The original staged bytes win; never replace a financial or source field.
+    Caller checks same base, exact provenance, tree inventory and paired gate.
+    """
+    if actual == updates:
+        return False
+    pair = identity.get("pair") or {}
+    if (not pair.get("source_review_sha256") or set(actual) != set(updates)
+            or {k for k in actual if actual[k] != updates[k]} != {PDS_BINDING}):
+        raise Hold("EXISTING_COMBINED_REVIEW_TREE_HOLD")
+    from datetime import datetime
+    old_raw, new_raw = read_blob(actual[PDS_BINDING]), read_blob(updates[PDS_BINDING])
+    try:
+        old, new = json.loads(old_raw), json.loads(new_raw)
+        line = old.get("portfolio_version_lineage", {})
+        if (line.get("contract") != "SLACKQUANT_SHARED_CORE_LINEAGE_V3"
+                or line.get("shared_view_sha256") != pair["shared_view_sha256"]
+                or line.get("market_through") != pair["market_through"]):
+            raise ValueError("lineage")
+        for receipt in (old, new):
+            if datetime.fromisoformat(receipt["bound_at"]).utcoffset() is None:
+                raise ValueError("timezone")
+        new["bound_at"] = old["bound_at"]
+        if new != old or (json.dumps(new, ensure_ascii=False, indent=2, sort_keys=True)+"\n").encode() != old_raw:
+            raise ValueError("bytes")
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise Hold("EXISTING_COMBINED_BINDING_NOT_TIMESTAMP_ONLY") from exc
+    return True
+
+
 def stage(args, *, extension_receivers=None):
     if extension_receivers:
         main,main_tree,updates,identity=source_inputs(args, extension_receivers=extension_receivers)
@@ -1195,8 +1246,13 @@ def stage(args, *, extension_receivers=None):
         if "extensions" in identity or "rama" in identity or "pair" in identity or STRESS_TARGET in updates or F2R_EVIDENCE in updates or getattr(args,"independent_only",False):
             reviewed=tree(HOST,combined["head"]["sha"])
             actual={k:v for k,v in reviewed.items() if main_tree.get(k)!=v}
-            if actual!=updates or set(main_tree)-set(reviewed):
-                raise Hold("RAMA_EXISTING_COMBINED_REVIEW_TREE_HOLD" if "rama" in identity else "F2R_EXISTING_COMBINED_REVIEW_TREE_HOLD")
+            if set(main_tree)-set(reviewed):
+                raise Hold("EXISTING_COMBINED_REVIEW_TREE_DELETIONS")
+            if actual!=updates:
+                if reuse_exact_staged_binding(actual, updates, identity,
+                                              lambda pin:pinned_git_blob_bytes(HOST,pin)):
+                    _check_paired_core(main_tree,actual)
+                    print("EXACT_STAGED_BINDING_REUSED_TIMESTAMP_ONLY",flush=True)
         return combined,identity,False
     if not args.stage:
         raise Hold("SOURCE_READY_NO_NEW_PR_REQUESTED")
@@ -1538,9 +1594,22 @@ def publish(args,combined, *, extension_receivers=None):
             lambda sha:pinned_git_blob_bytes(HOST,sha))
     except (KeyError,ValueError,TypeError,UnicodeError) as exc:
         raise Hold('F2R_PREMERGE_EVIDENCE_HOLD: '+str(exc)) from exc
-    merged=gh(f"repos/{HOST}/pulls/{combined['number']}/merge","PUT",
-              {"sha":head,"merge_method":"squash",
-               "commit_title":"Publish approved four-system Pages release"})
+    try:
+        merged=gh(f"repos/{HOST}/pulls/{combined['number']}/merge","PUT",
+                  {"sha":head,"merge_method":"squash",
+                   "commit_title":"Publish approved four-system Pages release"})
+    except Hold:
+        # A lost response is not permission to repeat a write. Reconcile the
+        # exact approved PR and the resulting main tree before ordinary QA.
+        observed=pull(HOST,combined["number"])
+        commit=observed.get("merge_commit_sha") or ""
+        if (observed.get("merged") is not True or observed.get("state")!="closed"
+                or observed["head"]["sha"]!=head or not HEX40.fullmatch(commit)
+                or gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]!=commit
+                or tree(HOST,commit)!=proposed_tree):
+            raise
+        merged={"merged":True,"sha":commit}
+        print("EXACT_APPROVED_MERGE_RECONCILED",flush=True)
     if not merged.get("merged"): raise Hold("GITHUB_REFUSED_APPROVED_MERGE")
     commit=merged["sha"]
     result = wait_for_pages(commit,args.wait_seconds)
