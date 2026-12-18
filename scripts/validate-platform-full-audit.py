@@ -209,7 +209,7 @@ def main() -> int:
     for token in ('investmentTrack: "strategy"', 'ssrnId: "7757240"', 'title: "Threefold Asset Allocation (TFAA)"'):
         if token not in rama: raise RuntimeError("RAMA research identity missing: " + token)
     need("src/app/research/rama/page.tsx", "ResearchPaperHero", "10.59%", "12.38%", "10 bp", "50 bp", "Net returns by complete holding year", "no independent out-of-sample test", "PeerRiskFigure", "Mature-period matched sizing controls", "MethodsUsed researchSlug={item.slug}")
-    need("src/app/systems/rama/page.tsx", "getSystem", "36 monthly returns", "10 bp", "data-sq-dashboard-app", "getRamaEvidence()", "Completed Model Performance", "LivePerformanceChart", "LiveMonthlyReturnsChart", "Recent Completed Monthly Returns", 'MethodsUsed researchSlug="rama-system"')
+    need("src/app/systems/rama/page.tsx", "getSystem", "6 of 10", "36 monthly returns", "25% limit per offensive ETF", "constrained minimum-variance optimization", "10 bp", "data-sq-dashboard-app", "getRamaEvidence()", "Completed Model Performance", "LivePerformanceChart", "LiveMonthlyReturnsChart", "Recent Completed Monthly Returns", 'MethodsUsed researchSlug="rama-system"')
     for rel in ("src/app/research/rama/page.tsx", "src/app/systems/rama/page.tsx"):
         need(rel, 'rama-detail-layout', 'repro-links documentation-artifacts', 'TFAA Public Dashboard', 'artifact-kicker', 'artifact-action')
     need("src/app/globals.css", ".rama-detail-layout .body-copy + .documentation-artifacts", ".rama-detail-layout .rama-universe-table")
@@ -1029,7 +1029,11 @@ def main() -> int:
     need("src/app/systems/equity-alpha/page.tsx", "machine learning (ML) ETF selection", "Working Paper (SSRN)", "Cross-Sectional Return-Rank Prediction")
     need("src/app/research/equity-alpha/page.tsx", "machine learning-based primary ETF")
     need("src/app/research/mvar/page.tsx", "supervised machine learning", "Chronos-2 time-series foundation model")
-    need("src/app/systems/afi/page.tsx", "cross-sectional relative ETF returns", "Treasury yield variables")
+    need("src/app/systems/afi/page.tsx", "supervised machine learning", "rate-conditioned machine learning", "pooled ridge regression", "cross-sectional relative ETF returns", "Treasury yield variables", "Forecast ranks guide selection, not position size")
+    need("src/app/systems/equity-alpha/page.tsx", "Ridge and Elastic Net", "Chronos-2 forecasts returns", "Historical results retain the original unweighted regression specification")
+    need("src/app/systems/f2r/page.tsx", "Ridge, Elastic Net and XGBoost", "Chronos-2 time-series foundation model", "Weighted rank aggregation")
+    need("src/app/systems/pds/page.tsx", "Proximal Policy Optimization (PPO)", "independent point-in-time volatility confirmation", "previous Core definition")
+    need("src/app/research/afi/page.tsx", "Supervised learning uses pooled ridge regression", "84 regression columns")
     need("src/app/research/afi/page.tsx", "Seven price ranks and 77 price–yield interactions", "CitationBox", "PaperPathFigure", "paper-annual", "paper-allocations", "paper-costs", "paper-mixed", "paper-models")
     need("src/app/systems/afi/page.tsx", 'className="evidence-table afi-compact-table"', 'aria-label="AFI completed model performance comparison"')
     need("src/data/afiPaperEvidence.ts", "11 December 2026", "289.71", "−13.02", "−20.21", "0.78")
