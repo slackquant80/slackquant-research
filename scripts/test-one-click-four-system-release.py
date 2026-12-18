@@ -15,6 +15,41 @@ mod=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 
 class ReleaseSafety(unittest.TestCase):
+    def test_transient_read_retries_without_retrying_mutations(self):
+        tls=mod.Hold("GITHUB_API_HOLD TLS handshake timeout")
+        with patch.object(mod,"_gh_once",side_effect=[tls,tls,{"ok":True}]) as request, patch.object(mod.time,"sleep") as sleep:
+            self.assertEqual(mod.gh("repos/example/pulls/273"),{"ok":True})
+            self.assertEqual(request.call_count,3)
+            self.assertEqual([c.args[0] for c in sleep.call_args_list],[2,4])
+        for method,error in (("PUT",tls),("POST",tls),("GET",mod.Hold("403 forbidden"))):
+            with patch.object(mod,"_gh_once",side_effect=error) as request, patch.object(mod.time,"sleep") as sleep:
+                with self.assertRaises(mod.Hold):mod.gh("repos/example",method)
+                self.assertEqual(request.call_count,1)
+                sleep.assert_not_called()
+        with patch.object(mod,"_gh_once",side_effect=tls) as request, patch.object(mod.time,"sleep"):
+            with self.assertRaises(mod.Hold):mod.gh("repos/example")
+            self.assertEqual(request.call_count,4)
+
+    def test_exact_staged_v3_binding_timestamp_only(self):
+        import copy
+        line={"contract":"SLACKQUANT_SHARED_CORE_LINEAGE_V3","shared_view_sha256":"a"*64,"market_through":"2026-12-17"}
+        old={"bound_at":"2026-12-18T09:12:27+09:00","portfolio_version_lineage":line,"bound_files_sha256":{"x":"b"*64}}
+        new=copy.deepcopy(old);new["bound_at"]="2026-12-18T09:38:37+09:00"
+        pair={"pair":{"shared_view_sha256":"a"*64,"market_through":"2026-12-17","source_review_sha256":"c"*64}}
+        actual={mod.PDS_BINDING:"old","financial":"same"}
+        updates={mod.PDS_BINDING:"new","financial":"same"}
+        raw=lambda d:(json.dumps(d,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode()
+        self.assertTrue(mod.reuse_exact_staged_binding(actual,updates,pair,{"old":raw(old),"new":raw(new)}.__getitem__))
+        self.assertFalse(mod.reuse_exact_staged_binding(actual,actual,pair,lambda _:self.fail("unneeded read")))
+        for field,value in (("bound_files_sha256",{"x":"d"*64}),("bound_at","2026-12-18"),("portfolio_version_lineage",{})):
+            changed=copy.deepcopy(new);changed[field]=value
+            with self.assertRaisesRegex(mod.Hold,"NOT_TIMESTAMP_ONLY"):
+                mod.reuse_exact_staged_binding(actual,updates,pair,{"old":raw(old),"new":raw(changed)}.__getitem__)
+        with self.assertRaisesRegex(mod.Hold,"TREE_HOLD"):
+            mod.reuse_exact_staged_binding(actual,{**updates,"financial":"changed"},pair,lambda _:self.fail("unneeded read"))
+        with self.assertRaisesRegex(mod.Hold,"TREE_HOLD"):
+            mod.reuse_exact_staged_binding(actual,updates,{},lambda _:self.fail("unneeded read"))
+
     def test_reviewed_same_cutoff_revision_projects_matching_evidence(self):
         import copy
         root=SOURCE.parent.parent
