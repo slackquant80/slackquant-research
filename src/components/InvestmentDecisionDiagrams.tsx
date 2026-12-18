@@ -15,14 +15,14 @@ export function StrategyDecisionDiagram({ kind, historical = false }: { kind: "m
       <Node title="When · TIP canary">Is the canary momentum positive?</Node><Down />
       <div className="decision-branches">
         <div className="decision-branch"><div className="decision-branch-label">Positive · Offensive</div><Node title="What · Relative momentum">Select the highest-ranked eligible ETFs.</Node><Down /><Node title="How much · Minimum variance">Estimate risk and allocate within position limits.</Node></div>
-        <div className="decision-branch decision-branch-defensive"><div className="decision-branch-label">Non-positive · Defensive</div><Node title="Defensive allocation">Hold IEF or BIL, whichever has stronger momentum; ties go to BIL.</Node></div>
+        <div className="decision-branch decision-branch-defensive"><div className="decision-branch-label">Non-positive · Defensive</div><Node title="Defensive allocation">{historical ? "Hold IEF or BIL, whichever has stronger momentum; ties go to BIL." : "Favor the Treasury allocation with stronger momentum."}</Node></div>
       </div>
       <Down /><Node title="Monthly portfolio" output>One target allocation, with exposure determined by the canary.</Node>
     </> : <>
       <div className="decision-columns"><Node title="Supervised machine learning">Ridge · Elastic Net · XGBoost</Node><Node title="Time-series foundation model">Chronos-2 · zero-shot inference</Node></div>
       <Down /><Node title="Cross-asset ranks">Convert forecasts into comparable relative rankings.</Node>
       <Down /><Node title="Rank consensus">Combine the forecasting views into a single ordering.</Node>
-      <Down /><Node title="Monthly portfolio" output>{historical ? "Select the four highest-ranked assets with equal target weights in the study." : "Select the four highest-ranked ETFs, each with a 25% target weight."}</Node>
+      <Down /><Node title="Monthly portfolio" output>{historical ? "Select the four highest-ranked assets with equal target weights in the study." : "Form an equally weighted portfolio of the four highest-ranked ETFs."}</Node>
     </>}
     <p className="decision-caption">{historical ? "This diagram describes the study design, not a later portfolio implementation." : "The strategy forms a target at the monthly decision point; market returns determine subsequent weight drift."}</p>
   </figure>;
