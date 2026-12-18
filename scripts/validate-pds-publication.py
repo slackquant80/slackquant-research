@@ -258,6 +258,8 @@ def expected_recent_common_months(data: dict[str, Any], limit: int = 12) -> list
 def main() -> int:
     systems = need(SYSTEMS)
     systems_page = need(SYSTEMS_PAGE)
+    presentation = need(APP / "src/lib/systemPresentation.ts")
+    require(systems_page, "assertSystemPresentationCoverage()", "Systems index shared presentation binding")
     pds = need(PDS_PAGE)
     route = need(PDS_DASHBOARD)
     summary_text = need(SUMMARY)
@@ -346,8 +348,8 @@ def main() -> int:
         "Completed through",
         "Market data through",
     ]:
-        require(systems_page, tok, "Systems index PDS canonical-state binding")
-    if "pdsPublicSnapshot" in systems_page or "pdsPublicSnapshot" in pds:
+        require(presentation, tok, "Systems index PDS canonical-state binding")
+    if "pdsPublicSnapshot" in presentation or "pdsPublicSnapshot" in systems_page or "pdsPublicSnapshot" in pds:
         raise RuntimeError("PDS platform pages still depend on the legacy delayed snapshot binding")
 
     require(summary_text, 'contract: "PDS_CANONICAL_PLATFORM_SUMMARY_V1"', "PDS canonical summary")

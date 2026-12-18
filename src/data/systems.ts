@@ -183,7 +183,7 @@ export const systemItems: SystemItem[] = [
     prominence: "standard",
     status: "Public live",
     dateLabel: "Monthly decision cycle",
-    shortSummary: "An unfunded model portfolio integrating Equity Alpha (60%) and Adaptive Fixed Income (40%). Consolidated ETF holdings are evaluated against ACWI 60% / AGG 40% under matched monthly execution and daily valuation conventions.",
+    shortSummary: "Combines Equity Alpha and Adaptive Fixed Income at strategic 60:40 weights, seeking active equity and bond selection benefits relative to a conventional ACWI / AGG balanced allocation.",
     role: "Independent Balanced Portfolio Strategy",
     links: {
       publicDashboard: "/systems/balanced-6040/dashboard/",

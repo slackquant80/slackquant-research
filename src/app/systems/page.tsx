@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
-import fs from "node:fs";
-import path from "node:path";
-import { getLiveStressEvidence } from "@/lib/liveStressEvidence";
 import { SystemCard } from "@/components/SystemCard";
 import { IntegratedPortfolioMap } from "@/components/IntegratedPortfolioMap";
 import { systemGroupDefinitions, systemItems, systemLayerDefinitions } from "@/data/systems";
-import { pdsCanonicalSummary } from "@/data/pdsCanonicalSummary";
-import { getAdaaPublishedDates, getLiveSystemEvidence, getPublishedCoreVersion } from "@/lib/liveSystemEvidence";
-import { getEquityAlphaEvidence } from "@/lib/equityAlphaEvidence";
-import { getRamaEvidence } from "@/lib/ramaEvidence";
-import { getAfiEvidence } from "@/lib/afiEvidence";
-import { getBalancedEvidence } from "@/lib/balancedPublicEvidence";
+import { getPublishedCoreVersion } from "@/lib/liveSystemEvidence";
+import { assertSystemPresentationCoverage } from "@/lib/systemPresentation";
 
 export const metadata: Metadata = {
   title: "Systems",
@@ -19,45 +12,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/systems/" },
 };
 
-// Presentation only: read published snapshot dates, not run timestamps.
-function readPublishedMarketDates() {
-  let mvar = "Unavailable", equity = "Unavailable";
-  try {
-    const state = JSON.parse(fs.readFileSync(path.join(process.cwd(), "public/data/systems/f2r/public_state.json"), "utf8"));
-    const dates = [state.completed_performance?.support_end,
-      state.live_state?.current_mtd?.available ? state.live_state.current_mtd.as_of_date : null,
-      state.live_state?.preview?.available ? state.live_state.preview.market_cutoff_date : null];
-    mvar = dates.filter((v): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)).sort().at(-1) ?? mvar;
-  } catch { /* Missing presentation metadata must not block a financial refresh. */ }
-  try {
-    const raw = fs.readFileSync(path.join(process.cwd(), "public/dashboards/equity-alpha/data/live_overlay.js"), "utf8");
-    const match = raw.match(/^\s*window\.EA_LIVE_OVERLAY\s*=\s*(\{[\s\S]*\})\s*;\s*$/);
-    const mark = match && JSON.parse(match[1]).meta?.marketDataThrough;
-    if (typeof mark === "string" && /^\d{4}-\d{2}-\d{2}$/.test(mark)) equity = mark;
-  } catch { /* Display the unavailable date explicitly. */ }
-  return {mvar, equity};
-}
-
 export default function SystemsPage() {
-  // Only a published-data cutoff is release-bound; descriptions and layouts remain static.
-  // Every system owns its own clock: a refresh never re-dates another system.
+  assertSystemPresentationCoverage();
   const version = getPublishedCoreVersion();
-  const dates = readPublishedMarketDates();
-  const rama = getRamaEvidence();
-  const afi = getAfiEvidence();
-  const balanced = getBalancedEvidence();
-  const completedAndMarket = (completed: string, market: string) =>
-    `Completed through ${completed} · Market data through ${market}`;
-  const dateLabels: Record<string, string> = {
-    pds: completedAndMarket(pdsCanonicalSummary.completedThrough, pdsCanonicalSummary.markThrough),
-    adaa: completedAndMarket(getLiveSystemEvidence("adaa").completedThrough, getAdaaPublishedDates().market),
-    f2r: completedAndMarket(getLiveSystemEvidence("f2r").completedThrough, dates.mvar),
-    rama: completedAndMarket(rama.completedThrough, rama.through),
-    afi: completedAndMarket(afi.completedThrough, afi.through),
-    "balanced-6040": `Historical evidence through ${balanced.historical.dates.at(-1)} · Model valuation through ${balanced.portfolio.through}`, 
-    "equity-alpha": completedAndMarket(getEquityAlphaEvidence().supportEnd, dates.equity),
-    "scenario-stress-lab": `Scenario data through ${getLiveStressEvidence().dataAsOf}`,
-  };
   return (
     <main className="platform-catalog">
       <section className="index-hero systems-index-hero">
@@ -65,7 +22,7 @@ export default function SystemsPage() {
           <div className="eyebrow">Systems</div>
           <h1>Investment strategies and portfolio systems.</h1>
           <p className="hero-copy">
-            Systematic multi-asset, equity and fixed income strategies, balanced portfolios, portfolio risk and currency management, and scenario analysis. The investment dashboards show model portfolios, not funded account performance.
+            Systematic multi-asset, equity and fixed income strategies, balanced portfolios, portfolio risk and currency management, and scenario analysis. Explore the model portfolios, their investment frameworks and related research.
           </p>
           <nav className="actions" aria-label="System categories">
             {systemLayerDefinitions.map(layer => <a className="btn soft" href={`#layer-${layer.key}`} key={layer.key}>{layer.title}</a>)}
@@ -117,9 +74,7 @@ export default function SystemsPage() {
                             {items.map((item) => (
                               <SystemCard
                                 key={item.slug}
-                                item={
-                                  dateLabels[item.slug] ? { ...item, dateLabel: dateLabels[item.slug] } : item
-                                }
+                                item={item}
                               />
                             ))}
                           </div>

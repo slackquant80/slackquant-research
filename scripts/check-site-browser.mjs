@@ -20,7 +20,27 @@ const researchDetailRoutes=[
 const ramaResearch='/research/tfaa/';
 const legacyAliases={'/research/rama/':'/research/tfaa/','/systems/rama/':'/systems/tfaa/','/systems/rama/dashboard/':'/systems/tfaa/dashboard/','/systems/f2r/':'/systems/mvar/','/systems/f2r/dashboard/':'/systems/mvar/dashboard/'};
 const quantumRoutes=['/quantum/','/quantum/quantum-states/','/quantum/gates-and-interference/','/quantum/tensor-products/','/quantum/entanglement/'];
-const routes=selftest?['/']:['/','/systems/','/research/',...researchDetailRoutes,ramaResearch,'/methods/','/about/',...quantumRoutes,'/systems/pds/','/systems/adaa/','/systems/mvar/','/systems/tfaa/','/systems/equity-alpha/','/systems/afi/','/systems/balanced-6040/','/systems/scenario-stress-lab/','/systems/afi/dashboard/','/systems/balanced-6040/dashboard/','/systems/tfaa/dashboard/','/systems/pds/dashboard/','/systems/adaa/dashboard/','/systems/mvar/dashboard/','/dashboards/equity-alpha/',...Object.keys(legacyAliases)];
+const registrySource=selftest?"":await readFile(path.resolve("src/data/systems.ts"),"utf8");
+const registeredSlugs=[...registrySource.matchAll(/^\s*slug:\s*"([^"]+)"\s*,?\s*$/gm)].map(x=>x[1]);
+const publicSlug=s=>({f2r:"mvar",rama:"tfaa"}[s]||s);
+const systemRoutes=registeredSlugs.map(s=>"/systems/"+publicSlug(s)+"/");
+const expectedOutput=selftest?{}:Object.fromEntries(await Promise.all([["research","src/data/research.ts",/^\s*slug:\s*"([^"]+)"\s*,?\s*$/gm],["systems","src/data/systems.ts",/^\s*slug:\s*"([^"]+)"\s*,?\s*$/gm],["methods","src/data/methods.ts",/^\s*id:\s*"QM\d{3}"/gm],["quantum","src/data/quantum.ts",/^\s*id:\s*"QL-\d{3}"/gm]].map(async ([key,file,pattern])=>[key,[...(await readFile(path.resolve(file),"utf8")).matchAll(pattern)].length])));
+function validateSystemMeta(rows,slugs){
+ const sorted=a=>[...a].sort().join("|");
+ if(rows.length!==slugs.length||sorted(rows.map(r=>r.slug))!==sorted(slugs))throw Error("SYSTEM_META_REGISTRY_COVERAGE");
+ for(const row of rows){
+  const roles=row.slug==="scenario-stress-lab"?["scenario"]:["completed","market"];
+  const labels={completed:"Completed through",market:"Market data through",scenario:"Scenario data through"};
+  if(row.status!=="Public live"||row.clocks.length!==roles.length||row.clocks.some((c,i)=>c.role!==roles[i]||!new RegExp("^"+labels[c.role]+" (?:20\\d{2}-\\d{2}-\\d{2}|Unavailable)$").test(c.text)))throw Error("SYSTEM_META_VOCABULARY_"+JSON.stringify(row));
+ }
+}
+const fixture={slug:"balanced-6040",status:"Public live",clocks:[{role:"completed",text:"Completed through 2026-11-30"},{role:"market",text:"Market data through 2026-12-17"}]};
+validateSystemMeta([fixture],["balanced-6040"]);
+for(const [rows,slugs] of [[[ {...fixture,clocks:[{role:"completed",text:"Historical evidence through 2026-11-30"},fixture.clocks[1]]}],["balanced-6040"]],[[fixture],["balanced-6040","new-system"]]]){
+ let rejected=false;try{validateSystemMeta(rows,slugs)}catch{rejected=true}if(!rejected)throw Error("SYSTEM_META_NEGATIVE_FIXTURE_NOT_REJECTED");
+}
+const metaExpression='(()=>[...document.querySelectorAll("[data-system-meta]")].map(e=>({slug:e.dataset.systemMeta,status:e.querySelector("[data-system-status]")?.innerText.trim(),clocks:[...e.querySelectorAll("[data-clock-role]")].map(n=>({role:n.dataset.clockRole,text:n.innerText.trim()}))})))()';
+const routes=selftest?['/']:['/','/systems/','/research/',...researchDetailRoutes,ramaResearch,'/methods/','/about/',...quantumRoutes,...systemRoutes,'/systems/afi/dashboard/','/systems/balanced-6040/dashboard/','/systems/tfaa/dashboard/','/systems/pds/dashboard/','/systems/adaa/dashboard/','/systems/mvar/dashboard/','/dashboards/equity-alpha/',...Object.keys(legacyAliases)];
 const viewports=[{name:'desktop',width:1440,height:900},{name:'mobile',width:390,height:844}];
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const dailyChartSource=dailySourceReader(async p=>{
@@ -196,6 +216,23 @@ async function run(){
       result.checks.push('CURRENT_SYSTEM_DOCUMENTATION_BYTES_PASS');
     }
     if(route==='/')need(s.links.some(x=>x.includes('/systems/')),'HOME_SYSTEMS_LINK_MISSING');
+    if(!selftest&&route==='/'){
+      const home=await c.eval(`(()=>({counts:Object.fromEntries([...document.querySelectorAll("[data-output-kind]")].map(e=>[e.dataset.outputKind,Number(e.innerText)])),research:[...document.querySelectorAll("[data-research-slug]")].map(e=>({slug:e.dataset.researchSlug,date:e.dataset.researchDate,path:new URL(e.href).pathname}))}))()`);
+      need(Object.keys(expectedOutput).every(k=>home.counts[k]===expectedOutput[k])&&Object.keys(home.counts).length===4,'PUBLIC_OUTPUT_COUNT_MISMATCH_'+JSON.stringify(home.counts));
+      need(home.research.length===expectedOutput.research&&new Set(home.research.map(r=>r.slug)).size===home.research.length&&home.research.every((r,i)=>r.path==="/research/"+publicSlug(r.slug)+"/"&&(!i||home.research[i-1].date>=r.date)),'HOME_RESEARCH_ORDER_OR_ROUTE');
+      result.checks.push("PUBLIC_OUTPUT_AND_RESEARCH_ORDER");
+    }
+    if(!selftest&&(route==='/systems/'||systemRoutes.includes(route))){
+      const rows=await c.eval(metaExpression);
+      if(route==='/systems/')validateSystemMeta(rows,registeredSlugs);
+      else{
+        const slug=registeredSlugs.find(s=>"/systems/"+publicSlug(s)+"/"===route);
+        validateSystemMeta(rows,[slug]);
+        const catalog=results.find(x=>x.route==='/systems/'&&x.viewport===mode.name)?.systemMeta;
+        need(catalog&&JSON.stringify(rows[0])===JSON.stringify(catalog.find(x=>x.slug===slug)),'SYSTEM_DETAIL_CARD_CLOCK_MISMATCH_'+slug);
+      }
+      result.systemMeta=rows;result.checks.push("SYSTEM_REGISTRY_CLOCK_VOCABULARY_PARITY");
+    }
     if(!selftest&&['/','/systems/','/systems/pds/','/systems/adaa/','/systems/mvar/','/systems/tfaa/','/systems/equity-alpha/','/systems/afi/','/systems/scenario-stress-lab/'].includes(route)){
       const ctas=await c.eval(`(()=>[...document.querySelectorAll('a.btn,a.artifact,a[data-sq-dashboard-app="true"],.card-artifact-links a')].filter(a=>a.getClientRects().length).map(a=>({label:(a.querySelector('.artifact-action')?.innerText||a.innerText).trim().replace(/[↗→]$/,'').trim(),path:new URL(a.href).pathname,dashboard:a.dataset.sqDashboardApp==='true'})))()`);
       const stale=ctas.filter(a=>['Related System','Explore ADAA','Explore Equity Alpha','View Related Research','Read Published Research','Read Research','Open Research Page','View Prior Research','View Repository','View System Architecture','Open Current Stress Lab Dashboard','Open PDS Dashboard','Open Full PDS Dashboard','Open Full ADAA Dashboard','Open Full MVAR Dashboard','Open Full TFAA Dashboard','Open Full Equity Alpha Dashboard'].includes(a.label));
@@ -214,7 +251,7 @@ async function run(){
         need(map.state==='active'?note.includes('is applied to the integrated Core'):note.includes('is operating under the previous portfolio definition')&&note.includes('separate transfer assessment'),'PDS_ADAPTIVE_PARENT_WORDING_MISMATCH');
         result.checks.push('PDS_ADAPTIVE_PARENT_WORDING_PARITY');
         const role=await c.eval('Array.from(document.querySelectorAll(".pds-role-grid p")).map(x=>x.innerText).find(x=>x.includes("PDS Adaptive"))||""');
-        need(role.includes('reinforcement learning (RL)')&&role.includes('Proximal Policy Optimization (PPO)')&&role.includes('volatility confirmation')&&role.includes('does not select securities'),'PDS_ADAPTIVE_METHOD_EXPLANATION_MISSING');
+        need(role.includes('reinforcement learning (RL)')&&s.bodyText.includes('Proximal Policy Optimization (PPO)')&&role.includes('volatility confirmation')&&role.includes('does not select securities'),'PDS_ADAPTIVE_METHOD_EXPLANATION_MISSING');
         result.checks.push('PDS_ADAPTIVE_METHOD_EXPLICIT');
       }
       const identity=await fetch(base+'/data/systems/pds/public_system_identity.json',{signal:AbortSignal.timeout(20000)}).then(r=>{need(r.ok,'PUBLIC_IDENTITY_HTTP');return r.json()});

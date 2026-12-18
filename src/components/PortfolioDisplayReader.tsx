@@ -232,8 +232,8 @@ function refineAdaaNarrative(doc:Document) {
   if(state&&clock.querySelector(".badge.preview")?.textContent?.trim()===state&&value(signal))clock.querySelector(".status-row")?.remove();
   copy("#kpi-primary .kpi-label","Official Signal","Effective Signal");
   copy("#kpi-primary .kpi-sub","Effective target","Signal month");
-  copy("#kpi-primary .kpi-label","Completed Through","Completed Performance Through");
-  copy("#kpi-primary .kpi-label","Market Through","Market Data Through");
+  copy("#kpi-primary .kpi-label","Completed Through","Completed through");
+  copy("#kpi-primary .kpi-label","Market Through","Market data through");
   copy("#kpi-primary .kpi-sub","Waiting for unemployment-rate information","Awaiting LAA unemployment data");
   const secondary=doc.getElementById("kpi-secondary"),stats=Array.from(secondary?.querySelectorAll(".kpi")??[]);
   if(stats.length===3&&stats.every(el=>el.querySelector(".kpi-label")?.textContent&&el.querySelector(".kpi-value")?.textContent)){
@@ -273,7 +273,7 @@ function refineAdaaNarrative(doc:Document) {
   copy("#tab-overview .framework-card li","The constituent strategies supply allocation decisions that are combined into a single ETF portfolio.","The strategy allocations are combined into a single long-only ETF target portfolio.");
   copy("#tab-overview .framework-card li","A slow-moving allocation overlay helps reduce sensitivity to short-lived market reversals.","Signals are reviewed at month-end. The new target takes effect at the next common ETF trading close; weights drift with market prices between rebalances.");
   copy("#tab-overview .framework-card li","ADAA constructs one integrated USD Core. Portfolio-level Adaptive risk control and investor-currency implementation are managed in PDS.","ADAA determines the USD Core allocation. PDS applies portfolio-level Adaptive risk control and a dynamic FX overlay for KRW investors; these controls are not included in ADAA's USD Core returns.");
-  copy("#tab-overview .framework-card .disclaimer","Research use. Backtested results are hypothetical, include the stated transaction-cost assumption and may differ from live implementation.","Research use. Backtested results include modelled transaction costs and do not represent actual account performance.");
+  copy("#tab-overview .framework-card .disclaimer","Research use. Backtested results are hypothetical, include the stated transaction-cost assumption and may differ from live implementation.","Historical model results include the stated transaction costs and may differ from future results.");
   copy("#tab-overview .performance-card > .note","Performance period. Historical USD Core returns are simulated using the current investment rules. They are not a live track record before adoption. Current MTD and prospective targets are excluded. Investor-currency results are available in PDS.","Performance period. Historical USD Core returns are simulated using the current rules, not actual account returns. Current MTD and prospective targets are excluded. Currency-managed results are available in PDS.");
   copy("#tab-components > article > p.note","Complementary allocation decisions are combined into a single USD Core. The allocation combines established investment rules with strategies developed by SlackQuant. The descriptions explain each strategy’s investment approach, not its weight or contribution to returns.","ADAA combines adaptations of published allocation rules with independently developed strategies, TFAA and MVAR, into one USD Core portfolio. The table describes each investment approach, not its allocation weight or contribution to returns.");
   copy("#component-roster td","Persistent, slow-moving allocation complement","Mostly stable strategic allocation");

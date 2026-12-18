@@ -12,7 +12,7 @@ export default function AdaaDashboardPage() {
   const dates = getAdaaPublishedDates();
   return <DashboardPublicationFrame title="ADAA" href="/systems/adaa/" status={version.integrated ? `Integrated ${version.components.length}-strategy model portfolio` : "Previous portfolio definition · revised design not yet adopted"} clocks={[
     {label:"Published portfolio",value:version.integrated ? "Integrated ADAA" : "Previous ADAA"},
-    {label:"Completed performance through",value:evidence.completedThrough},
+    {label:"Completed through",value:evidence.completedThrough},
     {label:"Market data through",value:dates.market},
     {label:"Effective signal",value:dates.signal},
     {label:"Execution close",value:dates.execution}

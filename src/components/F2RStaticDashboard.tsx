@@ -227,7 +227,7 @@ export function F2RStaticDashboard() {
       <div><small>CURRENT YTD</small><strong>{percent(currentYtd)}</strong><small>{currentYtd===null?"Current-year valuation unavailable":`Through ${valuationThrough}${mtd.available ? " · includes MTD" : " · completed valuation"}`}</small></div>
       <div className={!preview.available ? "f2r-pending" : ""}><small>PREVIEW SIGNAL</small><strong>{preview.available ? preview.signal_period : targetReady ? "Not open" : "Pending source"}</strong></div>
       <div><small>COMPLETED THROUGH</small><strong>{perf.as_of_date}</strong></div>
-      <div><small>PUBLISHED MARKET THROUGH</small><strong>{marketThrough}</strong></div>
+      <div><small>MARKET DATA THROUGH</small><strong>{marketThrough}</strong></div>
     </section>
     <nav className="f2r-tabs" aria-label="Dashboard sections">{tabs.map(t => <button type="button" key={t} aria-current={active === t ? "page" : undefined} onClick={() => setActive(t)}>{t}</button>)}</nav>
     {active === "Current Portfolio" && <section className="f2r-current-section">

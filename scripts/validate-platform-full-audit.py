@@ -214,7 +214,7 @@ def main() -> int:
     need("src/data/systems.ts", 'relatedResearch: "/research/tfaa/"')
     rama_registry = need("src/data/systems.ts").split('slug: "rama"',1)[1].split('slug: "equity-alpha"',1)[0]
     if 'status: "Public live"' not in rama_registry: raise RuntimeError("RAMA hosted service status mismatch")
-    need("src/app/systems/page.tsx", "const rama = getRamaEvidence()", "rama: completedAndMarket(rama.completedThrough, rama.through)")
+    need("src/lib/systemPresentation.ts", "rama: () =>", "getRamaEvidence()", "completedAndMarket(e.completedThrough,e.through)")
     need("src/components/SystemCard.tsx", 'item.evidenceLabel === "Working Paper"', 'Working Paper (SSRN)')
     # Momentum Foundation is public working-paper research, not peer-reviewed journal publication.
     momentum_page = need(
@@ -343,7 +343,7 @@ def main() -> int:
         "relatedFeaturedSystem.slug",
         'Explore Academic Research',
         'href="/research/#academic-research-heading"',
-        '{[...researchItems].reverse().map((item) => (',
+        '{sortResearch(researchItems).map((item) => (',
         '{researchItems.length}',
     ):
         if required not in home:
@@ -434,10 +434,9 @@ def main() -> int:
         "data-sq-dashboard-app",
         "item.links.ssrn",
         "evidenceLinkLabel",
-        '<span>{item.status}</span>',
-        '<span>{item.dateLabel}</span>',
+        '<SystemMeta slug={item.slug} variant="card" />',
     )
-    card_meta_block = system_card.split('<div className="card-meta">', 1)[1].split('</div>', 1)[0]
+    card_meta_block = need("src/components/SystemMeta.tsx", 'data-system-status="true"', 'data-clock-role={c.role}', 'getSystemPresentation(slug)')
     if "ssrnId" in card_meta_block or "evidenceLabel" in card_meta_block:
         raise RuntimeError("System cards must keep publication artifacts out of the status/date metadata row")
     if "item.links.whitePaper && !item.links.ssrn" not in system_card:
@@ -624,7 +623,7 @@ def main() -> int:
         "ADAPTIVE_DYNAMIC_COSTED",
     )
     systems_index = need(
-        "src/app/systems/page.tsx",
+        "src/lib/systemPresentation.ts",
         'import { pdsCanonicalSummary } from "@/data/pdsCanonicalSummary";',
         "pdsCanonicalSummary.markThrough",
         "pdsCanonicalSummary.completedThrough",
