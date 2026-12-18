@@ -49,7 +49,7 @@ def _utf8_output(raw, operation):
         raise Hold(operation + "_UTF8_DECODE_HOLD") from exc
 
 
-def gh(path, method="GET", data=None):
+def _gh_once(path, method="GET", data=None):
     cmd=["gh","api","--method",method,path]
     if data is not None: cmd+=["--input","-"]
     stdin = (json.dumps(data, ensure_ascii=False).encode("utf-8")
@@ -70,6 +70,27 @@ def gh(path, method="GET", data=None):
         return json.loads(output)
     except ValueError as exc:
         raise Hold("GITHUB_API_INVALID_JSON_HOLD "+path) from exc
+
+def gh(path, method="GET", data=None):
+    """Retry only transient read failures. Never blindly replay a mutation."""
+    retries = 3 if method == "GET" and data is None else 0
+    for attempt in range(retries + 1):
+        try:
+            return _gh_once(path, method, data)
+        except Hold as exc:
+            msg = str(exc).lower()
+            transient = ("tls handshake timeout", "i/o timeout", "connection reset",
+                         "connection timed out", "temporary failure", "unexpected eof",
+                         "context deadline exceeded", "502 bad gateway",
+                         "503 service unavailable", "504 gateway timeout")
+            # A subprocess timeout is safe to retry for a GET, not for a write.
+            cause = getattr(exc, "__cause__", None)
+            if (attempt == retries or not
+                (any(t in msg for t in transient) or isinstance(cause, subprocess.TimeoutExpired))):
+                raise
+            print("GITHUB_READ_RETRY " + str(attempt + 1), flush=True)
+            time.sleep(2 * (2 ** attempt))
+
 
 def pull(repo,number): return gh(f"repos/{repo}/pulls/{number}")
 
