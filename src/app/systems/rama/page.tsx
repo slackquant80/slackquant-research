@@ -73,7 +73,7 @@ export default function RamaSystemPage() {
               <div className="system-role-card"><div className="kicker">02 · Selection</div><h3>Relative momentum</h3><p>Ranks assets across markets and selects relative leaders using a consistent momentum framework.</p></div>
               <div className="system-role-card"><div className="kicker">03 · Sizing</div><h3>Risk-based allocation</h3><p>Uses constrained minimum-variance optimization to size selected positions while accounting for volatility and cross-asset dependence.</p></div>
             </div>
-            <p className="body-copy">Covariance shrinkage limits sensitivity to noisy correlation estimates. Position limits moderate concentration in individual ETFs, not aggregate equity exposure. The defensive allocation holds one Treasury ETF. The working paper documents the precise estimation and selection rules.</p>
+            <p className="body-copy">Covariance is estimated from 36 monthly returns with diagonal shrinkage to limit sensitivity to noisy correlation estimates. Position limits moderate concentration in individual ETFs, not aggregate equity exposure. The defensive allocation holds one Treasury ETF. The working paper documents the precise estimation and selection rules.</p>
             <div className="evidence-note"><strong>Risk considerations.</strong> TIP momentum determines market exposure rather than forecasting inflation. Minimum variance reduces estimated risk within the selected assets but does not guarantee smaller future drawdowns.</div>
           </section>
           <section className="prose-section" id="universe">
