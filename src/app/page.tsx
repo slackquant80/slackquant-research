@@ -1,3 +1,4 @@
+import { sortResearch, researchDateKey, canonicalRepository } from "@/lib/researchPresentation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { researchItems } from "@/data/research";
@@ -33,7 +34,7 @@ export default function HomePage() {
       ...researchItems.map((item) => item.links.github),
       ...systemItems.map((item) => item.links.deploymentRepository),
       ...systemItems.map((item) => item.links.replicationRepository),
-    ].filter((href): href is string => Boolean(href)),
+    ].map(canonicalRepository).filter((href): href is string => Boolean(href)),
   ).size;
 
   return (
@@ -271,24 +272,24 @@ export default function HomePage() {
           </div>
           <div className="output-metrics" aria-label="Current SlackQuant public output">
             <div className="output-metric">
-              <div className="output-value">{researchItems.length}</div>
+              <div className="output-value" data-output-kind="research">{researchItems.length}</div>
               <div className="output-label">Research Papers</div>
             </div>
             <div className="output-metric">
-              <div className="output-value">{systemItems.length}</div>
+              <div className="output-value" data-output-kind="systems">{systemItems.length}</div>
               <div className="output-label">Public Systems</div>
             </div>
             <div className="output-metric">
-              <div className="output-value">{quantitativeMethods.length}</div>
+              <div className="output-value" data-output-kind="methods">{quantitativeMethods.length}</div>
               <div className="output-label">Methods Articles</div>
             </div>
             <div className="output-metric">
-              <div className="output-value">{quantumLabs.length}</div>
+              <div className="output-value" data-output-kind="quantum">{quantumLabs.length}</div>
               <div className="output-label">Quantum Experiments</div>
             </div>
           </div>
           <p className="output-note">
-            Research and system records link to {publicRepositoryCount} public repositories.
+            Research and system records link to {publicRepositoryCount} public repositories. Research counts include working papers hosted here; publication status appears below.
           </p>
         </div>
       </section>
@@ -300,8 +301,8 @@ export default function HomePage() {
             <Link className="section-link" href="/research/">Browse research by category &#8594;</Link>
           </div>
           <div className="release-list">
-            {[...researchItems].reverse().map((item) => (
-              <Link className="release release-link" href={canonicalStrategyRoute(`/research/${item.slug}/`)} key={item.slug}>
+            {sortResearch(researchItems).map((item) => (
+              <Link className="release release-link" data-research-slug={item.slug} data-research-date={researchDateKey(item.dateLabel)} href={canonicalStrategyRoute(`/research/${item.slug}/`)} key={item.slug}>
                 <div className="date">{item.dateLabel}</div>
                 <div>
                   <strong>{item.title}</strong>

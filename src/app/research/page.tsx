@@ -1,3 +1,4 @@
+import { sortResearch } from "@/lib/researchPresentation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ResearchCard } from "@/components/ResearchCard";
@@ -11,8 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default function ResearchPage() {
-  const investmentResearch = researchItems.filter((item) => item.stream === "investment").reverse();
-  const academicResearch = researchItems.filter((item) => item.stream === "academic");
+  const investmentResearch = sortResearch(researchItems.filter((item) => item.stream === "investment"));
+  const academicResearch = sortResearch(researchItems.filter((item) => item.stream === "academic"));
 
   return (
     <main className="platform-catalog">
