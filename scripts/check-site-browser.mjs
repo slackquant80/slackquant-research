@@ -644,6 +644,19 @@ async function run(){
         }
       }
     }
+    // Common dashboard shells must agree with the same rendered registry entry.
+    // Standalone source-owned readers retain their existing native checks.
+    if(!selftest&&route.endsWith('/dashboard/')){
+      const catalog=results.find(x=>x.route==='/systems/'&&x.viewport===mode.name)?.systemMeta;
+      const slug=registeredSlugs.find(s=>'/systems/'+publicSlug(s)+'/dashboard/'===route);
+      const isShared=await c.eval('!!document.querySelector(".sq-publication-frame")');
+      if(isShared){
+        const display=await c.eval('(()=>[...document.querySelectorAll(".sq-publication-clocks > div")].map(e=>({role:e.dataset.evidenceClock||null,text:(e.querySelector("small")?.innerText.trim()||"")+" "+(e.querySelector("strong")?.innerText.trim()||"")})))()');
+        const expected=catalog?.find(x=>x.slug===slug)?.clocks;
+        need(expected&&JSON.stringify(display.slice(0,expected.length))===JSON.stringify(expected)&&display.filter(x=>x.role!==null).length===expected.length,'DASHBOARD_REGISTRY_CLOCK_PARITY_'+slug+' '+JSON.stringify(display));
+        result.checks.push("DASHBOARD_REGISTRY_CLOCK_PARITY");
+      }
+    }
     if(route==='/systems/balanced-6040/dashboard/'){
       const facts=await c.eval(`(async()=>{const x=await fetch('/data/systems/balanced-6040/model_state.json').then(r=>r.json());let ok=x.schema==='BALANCED_6040_PUBLIC_V2'&&x.releaseAuthorized===true&&x.funded===false;const g=document.querySelector('[aria-label="Transaction cost per side"]');const m=document.querySelector('#performance .metric .value');for(const k of ['25','50','10']){const b=[...g.querySelectorAll('button')].find(z=>z.textContent.trim()===k+' bp');b.click();let expected=(100*x.historical.books.EA_AFI[k].metrics.cagr).toFixed(2)+'%';for(let i=0;i<40&&m.textContent.trim()!==expected;i++)await new Promise(r=>setTimeout(r,100));ok&&=m.textContent.trim()===expected&&b.getAttribute('aria-pressed')==='true';}const weights=document.querySelectorAll('#portfolio tbody tr').length,provenance=document.querySelectorAll('#shadow tbody tr').length;const rows=[...document.querySelectorAll('#portfolio tbody tr')];const ordered=[...x.portfolio.positions].sort((a,b)=>b.drift-a.drift||a.ticker.localeCompare(b.ticker));const fmt=v=>(100*v).toFixed(2)+'%';ok&&=rows.every((r,i)=>r.cells[0].textContent.trim()===ordered[i].ticker&&r.cells[2].textContent.trim()===fmt(ordered[i].target)&&r.cells[3].textContent.trim()===fmt(ordered[i].drift));const overview=document.querySelector('#snapshot');ok&&=!!overview&&overview.innerText.includes(x.portfolio.signal)&&overview.innerText.includes(x.portfolio.execution)&&overview.innerText.includes(x.shadow.dates[0])&&overview.innerText.includes(x.shadow.dates.at(-1))&&overview.querySelectorAll('.bd-panel').length===3;ok&&=weights===x.portfolio.positions.length&&provenance===x.shadow.dates.length&&document.documentElement.scrollWidth<=innerWidth+2;return {ok,weights,provenance};})()`);
       need(facts.ok,'BALANCED_PUBLIC_HYDRATION_PARITY '+JSON.stringify(facts));result.checks.push('BALANCED_PUBLIC_HYDRATION_PARITY');
