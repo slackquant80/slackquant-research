@@ -601,7 +601,7 @@ function refineTfaaPresentation(doc:Document,through:string,ready:boolean){
 function polishTfaa(doc:Document,w:ChartWindow,through:string,completedThrough:string,ready:boolean) {
   const kpis=doc.getElementById("kpis");
   if(!kpis||!w.chart||!w.drawCharts)return false;
-  const normalize=(label:string)=>label==="Calendar YTD"?"Current YTD":label==="MTD"?"Current MTD":label;
+  const normalize=(label:string)=>label==="Calendar YTD"?"Current YTD":label==="MTD"?"Current MTD":label==="Completed calendar through"?"Completed through":label;
   for(const kpi of Array.from(kpis.querySelectorAll(".kpi"))){
     const smalls=kpi.querySelectorAll("small");if(!smalls.length)continue;
     const label=smalls[0].textContent??"",updated=normalize(label);

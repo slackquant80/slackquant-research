@@ -41,7 +41,7 @@ export function BalancedDashboard({e}:{e:BalancedEvidence}) {
         <h1>Balanced Portfolio</h1><p className="bd-subtitle">Equity Alpha / Adaptive Fixed Income 60:40</p>
         <p className="bd-description">Global equity and active fixed income, combined at the ETF level. Monthly decisions, daily valuation.</p>
       </div>
-      <div className="bd-hero-meta"><span className="bd-model-label">Model portfolio</span><span>USD · Benchmark ACWI / AGG 60:40</span><span>Market data through <strong>{p.through}</strong></span></div>
+      <div className="bd-hero-meta"><span className="bd-model-label">Model portfolio</span><span>USD · Benchmark ACWI / AGG 60:40</span></div>
     </header>
     <nav className="bd-nav" aria-label="Dashboard sections">{[["snapshot","Overview"],["performance","Performance"],["portfolio","Portfolio"],["annual","Annual returns"],["shadow","Monitoring"]].map(([id,l])=><a key={id} href={"#"+id}>{l}</a>)}</nav>
     <section id="snapshot" className="bd-overview">
@@ -60,7 +60,7 @@ export function BalancedDashboard({e}:{e:BalancedEvidence}) {
         </div>
         <p>{z.dates[0]} → {z.dates.at(-1)} · Separate model record, not MTD or YTD.</p>
       </div>
-      <div className="bd-panel bd-state"><div className="bd-panel-label">Effective portfolio</div><dl><div><dt>Signal</dt><dd>{p.signal}</dd></div><div><dt>Execution</dt><dd>{p.execution}</dd></div><div><dt>ETF positions</dt><dd>{p.positions.length}</dd></div></dl></div>
+      <div className="bd-panel bd-state"><div className="bd-panel-label">Effective portfolio</div><dl><div><dt>Effective signal</dt><dd>{p.signal}</dd></div><div><dt>Effective execution</dt><dd>{p.execution}</dd></div><div><dt>ETF positions</dt><dd>{p.positions.length}</dd></div></dl></div>
     </section>
     <section id="performance" className="prose-section bd-section">
       <div className="bd-section-head"><div><div className="bd-eyebrow">Historical evidence</div><h2>Performance & risk</h2></div><div className="bd-cost"><span>Transaction cost / side</span><div className="actions" role="group" aria-label="Transaction cost per side">{costKeys.map(k=><button key={k} className={`btn ${c===k?"primary":"soft"}`} aria-pressed={c===k} onClick={()=>setCost(k)}>{k} bp</button>)}</div></div></div>

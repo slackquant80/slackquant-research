@@ -201,6 +201,9 @@ def main() -> int:
     if not mvar_doc_href.endswith("/MVAR_System_Documentation_" + mvar_doc_title.split("(")[-1].rstrip(")") + ".pdf"):
         raise RuntimeError("MVAR documentation title/version identity mismatch")
     need("src/app/research/mvar/page.tsx", "href={mvarSystemDocumentation.href}", "MVAR {mvarSystemDocumentation.title}")
+    mvar_dashboard = need("src/components/F2RStaticDashboard.tsx", "mvarSystemDocumentation")
+    if mvar_dashboard.count("href={mvarSystemDocumentation.href}") != 2 or re.search(r'href="/resources/systems/f2r/MVAR_System_Documentation_[^"]+\.pdf"', mvar_dashboard):
+        raise RuntimeError("MVAR dashboard documentation links must use the current registry binding")
     # RAMA identity and frozen research versus operational model separation.
     rama = research.split('slug: "rama"', 1)[1].split('slug: "beyond-average-accuracy"', 1)[0]
     for token in ('investmentTrack: "strategy"', 'ssrnId: "7757240"', 'title: "Threefold Asset Allocation (TFAA)"'):
