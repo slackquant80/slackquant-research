@@ -21,6 +21,8 @@ for a,b in zip(d["nav"],d["drawdown"]):
         need(math.isfinite(v) and v>0 and math.isfinite(dd),"finite")
         peak=max(peak,v);need(abs(dd-(v/peak-1))<1e-10,"daily drawdown")
 c=re.search(r'<div class="clocks"><div><small>Completed performance</small><b>([^<]+)</b></div><div><small>Market data through</small><b>([^<]+)</b></div><div><small>Model signal</small><b>([^<]+)</b></div><div><small>Model execution</small><b>([^<]+)</b>',s)
+if c is None:
+    c=re.search(r'<div class="clocks"><div><small>Completed through</small><b>([^<]+)</b></div><div><small>Market data through</small><b>([^<]+)</b></div><div><small>Effective signal</small><b>([^<]+)</b></div><div><small>Effective execution</small><b>([^<]+)</b>',s)
 need(c is not None,"clock fields");completed,mark,signal,execution=c.groups()
 need(all(dt.date.fromisoformat(x).isoformat()==x for x in c.groups()) and completed==dates[-1] and completed<=mark and signal<execution<=mark,"clocks")
 assets="AGG TLT HYG LQD TIP BIL IEF SHY MBB EMB VCSH VTIP BNDX".split()
