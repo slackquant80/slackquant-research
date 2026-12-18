@@ -1,3 +1,4 @@
+import { SystemMeta } from "@/components/SystemMeta";
 import Link from "next/link";
 import { canonicalStrategyRoute, type SystemItem } from "@/data/systems";
 
@@ -12,7 +13,7 @@ export function SystemCard({ item }: { item: SystemItem }) {
   const dashboardIsFirstPartyApp = Boolean(item.links.publicDashboard);
 
   return (
-    <article className={`system-card ${item.prominence === "flagship" ? "system-card-flagship" : ""} ${item.systemGroup === "equity-alpha" ? "system-card-equity-alpha" : ""}`}>
+    <article data-system-slug={item.slug} className={`system-card ${item.prominence === "flagship" ? "system-card-flagship" : ""} ${item.systemGroup === "equity-alpha" ? "system-card-equity-alpha" : ""}`}>
       <div className="card-kicker-row">
         <div className="kicker">SlackQuant Systems</div>
         <span className="track-chip">{item.category}</span>
@@ -20,10 +21,7 @@ export function SystemCard({ item }: { item: SystemItem }) {
       <h2>{item.title}</h2>
       <p className="card-subtitle">{item.subtitle}</p>
       <p>{item.shortSummary}</p>
-      <div className="card-meta">
-        <span>{item.status}</span>
-        <span>{item.dateLabel}</span>
-      </div>
+      <SystemMeta slug={item.slug} variant="card" />
       <div className="card-action-row">
         <Link className="section-link strong-link" href={canonicalStrategyRoute(`/systems/${item.slug}/`)}>
           View System →

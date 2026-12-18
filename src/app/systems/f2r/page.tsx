@@ -1,3 +1,4 @@
+import { SystemMeta } from "@/components/SystemMeta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -40,12 +41,7 @@ export default function F2rSystemPage() {
           </div>
           <h1 className="paper-title">{item.title}</h1>
           <div className="paper-subtitle">{item.subtitle}</div>
-          <div className="paper-meta">
-            <span>{item.status}</span>
-            <span>Monthly decision cycle</span>
-            <span>Completed through {liveEvidence.completedThrough}</span>
-            <span>Conventional ML + Chronos-2 · rank-based portfolio formation</span>
-          </div>
+          <SystemMeta slug="f2r"><span>Monthly decision cycle</span></SystemMeta>
           <div className="actions">
             {dashboardHref ? (
               <a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app={dashboardIsFirstPartyApp ? "true" : undefined}>
@@ -118,10 +114,10 @@ export default function F2rSystemPage() {
               <div className="system-role-card">
                 <div className="kicker">03 · Allocate</div>
                 <h3>Translate ranks into the portfolio target</h3>
-                <p>The four highest-ranked ETFs receive equal 25% target weights. Signals use completed month-end data, with the new target effective at the next trading-day close and 10 basis points charged per dollar bought or sold.</p>
+                <p>Translates the combined forecast rankings into a focused, equally weighted ETF portfolio through a consistent monthly investment process.</p>
               </div>
             </div>
-            <p className="body-copy">Rank combination emphasizes relative opportunities rather than the size of a predicted return. The trade-off is that information about forecast magnitudes is discarded. Distinct model architectures may yield complementary rankings, but their shared price inputs can also lead to correlated errors.</p>
+            <p className="body-copy">The four highest-ranked ETFs receive equal 25% target weights. Signals use completed month-end data, with the new target effective at the next trading-day close and 10 basis points charged per dollar bought or sold. Rank combination emphasizes relative opportunities rather than the size of a predicted return. The trade-off is that information about forecast magnitudes is discarded. Distinct model architectures may yield complementary rankings, but their shared price inputs can also lead to correlated errors.</p>
             <div className="evidence-note">
               <strong>Public disclosure names the forecasting technologies and the decision architecture.</strong> Exact feature horizons,
               the exact estimation settings and forecast-combination weights are not disclosed.

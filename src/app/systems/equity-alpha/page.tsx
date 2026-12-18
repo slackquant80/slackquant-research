@@ -1,3 +1,4 @@
+import { SystemMeta } from "@/components/SystemMeta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -38,12 +39,7 @@ export default function EquityAlphaSystemPage() {
           </div>
           <h1 className="paper-title">Equity Alpha</h1>
           <div className="paper-subtitle">Benchmark-Aware Global Equity ETF Portfolio</div>
-          <div className="paper-meta">
-            <span>{item.status}</span>
-            <span>ACWI benchmark</span>
-            <span>Daily valuation</span>
-            <span>Official + Preview</span>
-          </div>
+          <SystemMeta slug="equity-alpha"><span>ACWI benchmark</span></SystemMeta>
           <div className="actions">
             {item.links.publicDashboard ? (
               <a
@@ -104,17 +100,17 @@ export default function EquityAlphaSystemPage() {
               <div className="system-role-card">
                 <div className="kicker">01 · ML ETF Selection</div>
                 <h3>Cross-Sectional Return-Rank Prediction</h3>
-                <p>Ridge and Elastic Net predict future cross-sectional return ranks, while Chronos-2 forecasts returns. Their forecast-derived ranks are combined before ETF selection. A separate fixed-universe portfolio also uses conventional price signals. Entry and retention rules translate the rankings into holdings. Current regression refits use expanding histories with a 60-month exponential half-life; this policy applies prospectively, not to the historical study.</p>
+                <p>Ridge and Elastic Net predict cross-sectional return ranks, while Chronos-2 forecasts returns. Their rankings inform ETF selection; a separate fixed-universe portfolio uses conventional price signals. Holding rules support portfolio continuity.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">02 · Regional Momentum Allocation</div>
                 <h3>Regional allocation</h3>
-                <p>Short- and medium-horizon momentum allocate among SPY, QQQ, VEA and EEM. The two trend-based allocations are combined at 35% and 65%. Concentration controls moderate regional and U.S. growth exposure.</p>
+                <p>Combines short- and medium-horizon momentum to adapt regional equity exposure, with concentration controls moderating regional and U.S. growth risk.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">03 · Selective Alpha</div>
                 <h3>Theme, sector and style</h3>
-                <p>A smaller sleeve combines portfolios selected by longer-horizon momentum and forecast rankings across themes, sectors, styles and factors. Its regression refits use the same recency policy from the December 2026 signal.</p>
+                <p>A smaller sleeve seeks complementary opportunities across themes, sectors, styles and factors using longer-horizon momentum and forecast rankings.</p>
               </div>
               <div className="system-role-card equity-decision-output">
                 <div className="kicker">04 · Unified Final Portfolio</div>
@@ -122,6 +118,7 @@ export default function EquityAlphaSystemPage() {
                 <p>Overlapping ETF selections are consolidated into final weights. Turnover, transaction costs and performance are calculated on the combined portfolio.</p>
               </div>
             </div>
+            <p className="body-copy">Current regression refits use expanding histories with a 60-month exponential half-life. This policy applies prospectively, with Selective Alpha adopting it from the December 2026 signal. Historical results retain the original unweighted regression specification.</p>
           </section>
 
           <section className="prose-section" id="clocks">

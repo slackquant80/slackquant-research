@@ -1,3 +1,4 @@
+import { SystemMeta } from "@/components/SystemMeta";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getSystem } from "@/data/systems";
@@ -52,13 +53,7 @@ export default function ScenarioStressLabPage() {
           </div>
           <h1 className="paper-title">{item.title}</h1>
           <div className="paper-subtitle">{item.subtitle}</div>
-          <div className="paper-meta">
-            <span>{item.status}</span>
-            <span>{item.role}</span>
-            <span>20-day joint scenario horizon</span>
-            <span>{item.evidenceLabel ?? "SSRN"} · SSRN {item.ssrnId}</span>
-            <span>Scenario data through {liveEvidence.dataAsOf}</span>
-          </div>
+          <SystemMeta slug="scenario-stress-lab"><span>20-day joint scenario horizon</span><span>{item.evidenceLabel ?? "SSRN"} · SSRN {item.ssrnId}</span></SystemMeta>
           <div className="actions">
             {item.links.liveDashboard ? (
               <a className="btn primary" href={item.links.liveDashboard} target="_blank" rel="noopener noreferrer">
@@ -174,18 +169,18 @@ export default function ScenarioStressLabPage() {
             <div className="system-role-grid">
               <div className="system-role-card">
                 <div className="kicker">Core model</div>
-                <h3>B1 EWMA-t</h3>
-                <p>Uses eligible history through the forecast origin to estimate a mean and exponentially weighted covariance matrix, then generates heavy-tailed multivariate Student-t innovations.</p>
+                <h3>Conditional stress model</h3>
+                <p>The B1 EWMA-t model uses eligible history to estimate the mean and exponentially weighted covariance, generating heavy-tailed multivariate Student-t scenarios.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">Historical comparator</div>
-                <h3>B0 block bootstrap</h3>
-                <p>Resamples contiguous 20-day historical blocks without conditioning on the current state. It remains visible as the transparent reference.</p>
+                <h3>Historical resampling</h3>
+                <p>The B0 block bootstrap resamples contiguous 20-day historical blocks without conditioning on the current state, providing a transparent comparison.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">Research comparator</div>
-                <h3>Flow F1</h3>
-                <p>Kept as a research comparator only. Public warnings, model switching, blending, and confidence signals do not depend on Flow.</p>
+                <h3>Flow-based research model</h3>
+                <p>Flow F1 remains a research comparator; it does not determine the public scenario model or warning signals.</p>
               </div>
             </div>
           </section>

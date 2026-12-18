@@ -1,3 +1,4 @@
+import { SystemMeta } from "@/components/SystemMeta";
 // PDS_CANONICAL_PLATFORM_PAGE_V1
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -138,11 +139,7 @@ export default function PdsSystemPage() {
           </div>
           <h1 className="paper-title">{item.title}</h1>
           <div className="paper-subtitle">{item.subtitle}</div>
-          <div className="paper-meta">
-            <span>{integrated ? "Public model portfolio" : item.status}</span>
-            <span>Core allocation · {providerLabel}</span>
-            <span>{canonicalWording.pds.adaptiveRiskMeta}</span>
-          </div>
+          <SystemMeta slug="pds"><span>Core allocation · {providerLabel}</span><span>{canonicalWording.pds.adaptiveRiskMeta}</span></SystemMeta>
           <div className="actions">
             <Link
               className="btn primary"
@@ -229,7 +226,7 @@ export default function PdsSystemPage() {
               <div className="system-role-card">
                 <div className="kicker">Adaptive risk control</div>
                 <h3>PDS Adaptive</h3>
-                <p>PDS Adaptive combines a frozen reinforcement learning (RL) policy, trained using Proximal Policy Optimization (PPO), with independent point-in-time volatility confirmation. The hybrid rule can reduce Core exposure and hold the residual in BIL. It does not select securities or generate a separate return forecast.</p>
+                <p>PDS Adaptive combines reinforcement learning (RL) with independent volatility confirmation to adjust portfolio risk while preserving the underlying investment decisions. It does not select securities or generate a separate return forecast.</p>
               </div>
               <div className="system-role-card">
                 <div className="kicker">{canonicalWording.pds.fxImplementationKicker}</div>
@@ -237,6 +234,7 @@ export default function PdsSystemPage() {
                 <p>Applies a monthly USD/KRW hedge decision and cost schedule while keeping the underlying USD portfolio decision separate.</p>
               </div>
             </div>
+            <p className="body-copy">The frozen RL policy was trained using Proximal Policy Optimization (PPO). The hybrid rule can reduce Core exposure, holding residual capital in BIL; volatility confirmation uses point-in-time information.</p>
             <div className="evidence-note">
               {integrated ? "The frozen controller was trained under the previous Core definition and is applied to the integrated Core without automatic retraining. Historical prior-parent results are therefore not a current-Core Adaptive track record." : "The frozen controller is operating under the previous portfolio definition. Applying it to the revised integrated Core requires a separate transfer assessment; the earlier Adaptive results do not establish a track record for the revised portfolio."}
             </div>

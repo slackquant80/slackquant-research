@@ -1,3 +1,4 @@
+import { SystemMeta } from "@/components/SystemMeta";
 import { adaaPublication, publicArtifactLabels } from "@/data/site";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -47,11 +48,7 @@ export default function AdaaSystemPage() {
           </div>
           <h1 className="paper-title">{item.title}</h1>
           <div className="paper-subtitle">{item.subtitle}</div>
-          <div className="paper-meta">
-            <span>{integrated ? "Public model portfolio" : item.status}</span>
-            <span>Monthly decision cycle</span>
-            <span>{integrated ? "Effective · Current MTD · Preview / Ready" : "Official · Current MTD · Preview"}</span>
-          </div>
+          <SystemMeta slug="adaa"><span>Monthly decision cycle</span></SystemMeta>
           <div className="actions">
             {dashboardHref ? (
               <a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app={dashboardIsFirstPartyApp ? "true" : undefined}>

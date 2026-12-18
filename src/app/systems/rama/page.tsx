@@ -1,3 +1,4 @@
+import { SystemMeta } from "@/components/SystemMeta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -42,7 +43,7 @@ export default function RamaSystemPage() {
           <h1 className="paper-title">{item.title}</h1>
           <div className="paper-subtitle">{item.subtitle}</div>
           <p className="body-copy">Market exposure, momentum selection and risk-based position sizing form three distinct investment decisions.</p>
-          <div className="paper-meta"><span>{item.status}</span><span>Latest finalized signal {evidence.latestSignal}</span><span>{evidence.targetReady ? "Target ready · not executed" : "Effective target"}</span><span>Completed through {evidence.completedThrough}</span><span>Global10 · USD</span></div>
+          <SystemMeta slug="rama"><span>Latest finalized signal {evidence.latestSignal}</span><span>{evidence.targetReady ? "Target ready · not executed" : "Effective target"}</span></SystemMeta>
           <div className="actions">
             {dashboardHref ? <a className="btn primary" href={dashboardHref} target="_blank" rel="noopener noreferrer" data-sq-dashboard-app="true">Open Dashboard ↗</a> : null}
             {item.links.relatedResearch ? <Link className="btn soft" href={item.links.relatedResearch}>View Research</Link> : null}
@@ -68,11 +69,11 @@ export default function RamaSystemPage() {
             <div className="kicker">Strategy architecture</div><h2>Three decisions, one monthly allocation</h2>
             <StrategyDecisionDiagram kind="momentum" />
             <div className="f2r-process-grid">
-              <div className="system-role-card"><div className="kicker">01 · Exposure</div><h3>TIP canary</h3><p>Calculate the average of 1-, 3-, 6- and 12-month returns. Positive TIP momentum permits offensive investment; otherwise hold the stronger of IEF and BIL, with ties to BIL.</p></div>
-              <div className="system-role-card"><div className="kicker">02 · Selection</div><h3>Relative momentum</h3><p>Rank the ten eligible ETFs using the same horizons and retain the six highest scores, regardless of sign. Exact ties are resolved alphabetically by ticker.</p></div>
-              <div className="system-role-card"><div className="kicker">03 · Sizing</div><h3>Minimum variance</h3><p>Use 36 monthly returns and 50% diagonal covariance shrinkage. Minimize estimated variance with weights summing to one, no shorting, and a 25% offensive cap. Before sufficient covariance history is available, offensive positions are equally weighted.</p></div>
+              <div className="system-role-card"><div className="kicker">01 · Exposure</div><h3>Market risk participation</h3><p>Uses TIP momentum as a canary signal to determine when to favor return-seeking assets or defensive Treasury exposure.</p></div>
+              <div className="system-role-card"><div className="kicker">02 · Selection</div><h3>Relative momentum</h3><p>Ranks assets across markets and selects relative leaders using a consistent momentum framework.</p></div>
+              <div className="system-role-card"><div className="kicker">03 · Sizing</div><h3>Risk-based allocation</h3><p>Uses constrained minimum-variance optimization to size selected positions while accounting for volatility and cross-asset dependence.</p></div>
             </div>
-            <p className="body-copy">Shrinkage halves the estimated off-diagonal covariances while retaining the individual variances. This limits sensitivity to noisy correlation estimates. The cap requires at least four nonzero offensive holdings, but does not cap aggregate equity exposure. The defensive branch holds one ETF.</p>
+            <p className="body-copy">Covariance shrinkage limits sensitivity to noisy correlation estimates. Position limits moderate concentration in individual ETFs, not aggregate equity exposure. The defensive allocation holds one Treasury ETF. The working paper documents the precise estimation and selection rules.</p>
             <div className="evidence-note"><strong>Risk considerations.</strong> TIP momentum determines market exposure rather than forecasting inflation. Minimum variance reduces estimated risk within the selected assets but does not guarantee smaller future drawdowns.</div>
           </section>
           <section className="prose-section" id="universe">
