@@ -33,5 +33,5 @@ for route in ("research/afi","systems/afi","systems/afi/dashboard"):
 sys=read("src/data/systems.ts");res=read("src/data/research.ts")
 need('slug: "afi"' in sys and 'slug: "afi"' in res and 'publicDashboard: "/systems/afi/dashboard/"' in sys and 'operationalDashboard: "/systems/afi/dashboard/"' in res and 'relatedResearch: "/research/afi/"' in sys,"paired registry")
 need('/assets/systems/afi/index.html' in read("src/app/systems/afi/dashboard/page.tsx"),"wrapper")
-need('afi: completedAndMarket(afi.completedThrough, afi.through)' in read("src/app/systems/page.tsx"),"catalog clock")
+need('afi: () => {const e=getAfiEvidence();return completedAndMarket(e.completedThrough,e.through);}' in read("src/lib/systemPresentation.ts") and 'assertSystemPresentationCoverage()' in read("src/app/systems/page.tsx"),"catalog clock")
 print("AFI_PUBLIC_BOUNDARY_PASS",n,len(h),completed,mark)
