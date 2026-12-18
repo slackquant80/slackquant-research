@@ -234,7 +234,7 @@ export default function PdsSystemPage() {
                 <p>Applies a monthly USD/KRW hedge decision and cost schedule while keeping the underlying USD portfolio decision separate.</p>
               </div>
             </div>
-            <p className="body-copy">The frozen RL policy was trained using Proximal Policy Optimization (PPO). The hybrid rule can reduce Core exposure, holding residual capital in BIL; volatility confirmation uses point-in-time information.</p>
+            <p className="body-copy">The frozen RL policy was trained using Proximal Policy Optimization (PPO). The hybrid rule uses independent point-in-time volatility confirmation to reduce Core exposure, holding residual capital in BIL.</p>
             <div className="evidence-note">
               {integrated ? "The frozen controller was trained under the previous Core definition and is applied to the integrated Core without automatic retraining. Historical prior-parent results are therefore not a current-Core Adaptive track record." : "The frozen controller is operating under the previous portfolio definition. Applying it to the revised integrated Core requires a separate transfer assessment; the earlier Adaptive results do not establish a track record for the revised portfolio."}
             </div>

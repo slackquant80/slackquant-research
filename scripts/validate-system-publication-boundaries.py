@@ -123,6 +123,9 @@ need('"/systems/mvar/dashboard/"' in systems and
      '"/dashboards/equity-alpha/"' in systems,
      'SlackQuant: canonical dashboard links missing')
 index = txt('src/app/systems/page.tsx')
+need('assertSystemPresentationCoverage()' in index and 'item={item}' in index,
+     'SlackQuant systems index: registry-wide presentation not bound')
+index = txt('src/lib/systemPresentation.ts')
 need('getLiveSystemEvidence("adaa").completedThrough' in index and
      'getLiveSystemEvidence("f2r").completedThrough' in index and
      'getEquityAlphaEvidence().supportEnd' in index and
