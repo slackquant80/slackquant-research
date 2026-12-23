@@ -35,16 +35,21 @@ export default function RootLayout({
         {children}
         <SiteFooter />
         <ExternalLinkPolicy />
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
-          strategy="afterInteractive"
-        />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${gaMeasurementId}');
+            // Local builds, preview hosts and alternate domains must not send
+            // measurements to the production research property.
+            if (window.location.protocol === 'https:' &&
+                window.location.hostname === 'research.slackquant.com') {
+              window.dataLayer = window.dataLayer || [];
+              window.gtag = function(){window.dataLayer.push(arguments);};
+              window.gtag('js', new Date());
+              window.gtag('config', '${gaMeasurementId}');
+              const tag = document.createElement('script');
+              tag.async = true;
+              tag.src = 'https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}';
+              document.head.appendChild(tag);
+            }
           `}
         </Script>
       </body>
