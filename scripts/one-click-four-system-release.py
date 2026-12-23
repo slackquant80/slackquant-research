@@ -71,6 +71,23 @@ def _gh_once(path, method="GET", data=None):
     except ValueError as exc:
         raise Hold("GITHUB_API_INVALID_JSON_HOLD "+path) from exc
 
+def _transient_read_failure(exc):
+    """Recognize only bounded network/read failures, including Windows gh."""
+    phrases = ("tls handshake timeout", "i/o timeout", "connection reset",
+               "connection timed out", "temporary failure", "unexpected eof",
+               "context deadline exceeded", "502 bad gateway",
+               "503 service unavailable", "504 gateway timeout",
+               "connected party did not properly respond",
+               "connected host has failed to respond")
+    while exc is not None:
+        if isinstance(exc, (subprocess.TimeoutExpired, TimeoutError, ConnectionError)):
+            return True
+        if any(p in str(exc).lower() for p in phrases):
+            return True
+        exc = getattr(exc, "__cause__", None)
+    return False
+
+
 def gh(path, method="GET", data=None):
     """Bound transient read retries; never blindly replay a mutation."""
     retries = 3 if method == "GET" and data is None else 0
@@ -78,14 +95,7 @@ def gh(path, method="GET", data=None):
         try:
             return _gh_once(path, method, data)
         except Hold as exc:
-            msg = str(exc).lower()
-            transient = ("tls handshake timeout", "i/o timeout", "connection reset",
-                         "connection timed out", "temporary failure", "unexpected eof",
-                         "context deadline exceeded", "502 bad gateway",
-                         "503 service unavailable", "504 gateway timeout")
-            cause = getattr(exc, "__cause__", None)
-            if (attempt == retries or not
-                (any(t in msg for t in transient) or isinstance(cause, subprocess.TimeoutExpired))):
+            if attempt == retries or not _transient_read_failure(exc):
                 raise
             print("GITHUB_READ_RETRY " + str(attempt + 1), flush=True)
             time.sleep(2 * (2 ** attempt))
@@ -1090,6 +1100,24 @@ EXTENSION_PATHS = {
 }
 
 
+def _extension_read(receiver, scope, main, main_tree, floor):
+    """One retry of the owner read/projection only; never retry a changed identity.
+
+    Native receiver Status and projection are read-only. They can return an
+    opaque HOLD for a transient subprocess/network failure. The same approval
+    reader and subsequent exact-byte/clock/premerge checks remain authoritative.
+    """
+    for attempt in range(2):
+        try:
+            return receiver(scope, main, main_tree, floor)
+        except (Hold, ValueError, OSError, subprocess.TimeoutExpired) as exc:
+            opaque_read_hold = str(exc) in ("SOURCE_STATUS_HOLD", "AFI_PROJECTION_HOLD")
+            if attempt or not (opaque_read_hold or _transient_read_failure(exc)):
+                raise
+            print("EXTENSION_READ_RETRY " + scope, flush=True)
+            time.sleep(2)
+
+
 def _extension_selection(args, main, main_tree, receivers):
     """Trusted in-process callbacks must run the existing owner receiver against
     independently authenticated, current access/approval pins. No authority
@@ -1108,7 +1136,7 @@ def _extension_selection(args, main, main_tree, receivers):
         try:
             if path not in main_tree or not floor:
                 raise Hold("EXTENSION_FIRST_ADMISSION_OR_CLOCK")
-            p, raw, info, changed = receiver(scope, main, main_tree, floor)
+            p, raw, info, changed = _extension_read(receiver, scope, main, main_tree, floor)
             if (p != path or type(raw) is not bytes or not raw
                     or set(info) != {"blob", "sha256", "marketThrough", "approvalSha256"}
                     or info["marketThrough"] != floor
@@ -1121,8 +1149,11 @@ def _extension_selection(args, main, main_tree, receivers):
             evidence[scope] = dict(info)
             if changed:
                 payloads[path] = raw
-        except (Hold, KeyError, ValueError, TypeError, OSError, subprocess.TimeoutExpired):
-            # Do not expose private exception details in public provenance.
+        except (Hold, KeyError, ValueError, TypeError, OSError, subprocess.TimeoutExpired) as exc:
+            # Record a safe reason class without leaking private paths or data.
+            reason = str(exc)
+            code = reason if re.fullmatch(r"[A-Z][A-Z_0-9]{2,100}", reason) else type(exc).__name__
+            print("EXTENSION_READ_OR_VALIDATION_HOLD " + scope + " " + code, flush=True)
             holds.append(scope)
     return payloads, evidence, holds
 
