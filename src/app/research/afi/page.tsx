@@ -70,7 +70,7 @@ export default function AfiResearchPage(){
           <EvidenceTable id="target-example" title="Consolidated target example · 30 November 2026" headers={["ETF","Core (pp)","MVC (pp)","Ridge (pp)","Total (%)"]} rows={afiPaper.target} note="Executed on 1 December 2026. Contributions are percentages of total portfolio capital; rounding may affect displayed sums." source="Table 4"/>
         </section>
         <section id="evidence" className="prose-section"><h2>Selected Evidence</h2>
-          <EvidenceTable id="paper-performance" title="Full-period risk and return" headers={riskHeaders} rows={afiPaper.performance} note="Common daily support, 1 July 2014–11 December 2026. 10 bp per dollar bought or sold. ¹Sharpe uses daily BIL-excess returns; undefined for BIL." source="Table 5"/>
+          <EvidenceTable id="paper-performance" title="Full-period risk and return" headers={riskHeaders} rows={afiPaper.performance} note="Common daily evaluation period: 1 July 2014–11 December 2026. 10 bp per dollar bought or sold. ¹Sharpe uses daily BIL-excess returns; undefined for BIL." source="Table 5"/>
           <p className="body-copy">AFI earned more and had a shallower maximum drawdown than AGG. Treasury bills and the short-duration equal-weight basket had lower drawdowns; AFI is an active bond allocation, not a cash substitute. Short EW rebalances BIL, SHY, VCSH and VTIP to equal monthly weights.</p>
           <PaperPathFigure kind="wealth"/><PaperPathFigure kind="drawdown"/>
           <AnnualFigure/>
@@ -88,7 +88,7 @@ export default function AfiResearchPage(){
           <EvidenceTable id="paper-subperiod" title="Subperiod returns and allocation characteristics" headers={["Portfolio","ML-period CAGR (%)","Recent CAGR (%)","ACWI corr.","Effective N"]} rows={afiPaper.subperiod} note="ML period: August 2017–11 December 2026; recent: October 2024–11 December 2026. Effective N measures weight concentration, not independent risk sources. Correlation uses full-sample daily returns." source="Table 8"/>
         </section>
         <section id="application" className="prose-section"><h2>Portfolio Application</h2>
-          <EvidenceTable id="paper-mixed" title="Matched 60:40 stock–bond portfolios" headers={["Bond allocation (40%)","CAGR (%)","Vol. (%)","Daily MDD (%)","Sharpe¹"]} rows={afiPaper.mixed} note="ACWI supplies the other 60% in every portfolio. Common daily support and monthly rebalancing, consolidated costs of 10 bp per side, BIL-excess Sharpe." source="Table 9"/>
+          <EvidenceTable id="paper-mixed" title="Matched 60:40 stock–bond portfolios" headers={["Bond allocation (40%)","CAGR (%)","Vol. (%)","Daily MDD (%)","Sharpe¹"]} rows={afiPaper.mixed} note="ACWI supplies the other 60% in every portfolio. Common daily evaluation period, monthly rebalancing, consolidated costs of 10 bp per side, and BIL-excess Sharpe." source="Table 9"/>
           <p className="body-copy">AFI improves historical return and slightly lowers drawdown relative to the AGG mix. BIL and buffered MVC mixes have shallower drawdowns, however. This comparison uses ACWI, not the separate Equity Alpha strategy; it must not be interpreted as performance of the <Link href="/systems/balanced-6040/">Balanced Portfolio</Link>.</p>
         </section>
         <section id="limits" className="prose-section"><h2>Robustness and Limitations</h2>
