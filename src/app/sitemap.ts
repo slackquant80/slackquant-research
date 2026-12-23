@@ -4,6 +4,7 @@ import type { MetadataRoute } from "next";
 import { researchItems } from "@/data/research";
 import { canonicalStrategyRoute, getFirstPartyDashboardPaths, systemItems } from "@/data/systems";
 import { quantumLabs } from "@/data/quantum";
+import { researchDateKey } from "@/lib/researchPresentation";
 
 export const dynamic = "force-static";
 
@@ -46,5 +47,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...collectMethodArticleRoutes(),
   ];
 
-  return [...new Set(routes.map(canonicalStrategyRoute))].map((route) => ({ url: `${siteUrl}${route}` }));
+  // Use the explicitly dated, substantive paper revision already published
+  // on the research page. Month-only labels are not precise dates.
+  // Do not stamp a daily deployment date onto unchanged editorial pages.
+  const datedResearch = new Map<string, string>();
+  for (const item of researchItems) {
+    if (!/^Revised \d{1,2} [A-Za-z]+ \d{4}$/.test(item.dateLabel)) continue;
+    const date = researchDateKey(item.dateLabel);
+    datedResearch.set(canonicalStrategyRoute(`/research/${item.slug}/`), date);
+  }
+
+  return [...new Set(routes.map(canonicalStrategyRoute))].map((route) => {
+    const lastModified = datedResearch.get(route);
+    return {
+      url: `${siteUrl}${route}`,
+      ...(lastModified ? { lastModified } : {}),
+    };
+  });
 }
