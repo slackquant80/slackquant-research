@@ -11,7 +11,7 @@ import { IntegratedPortfolioMap } from "@/components/IntegratedPortfolioMap";
 import { getPublishedCoreVersion } from "@/lib/liveSystemEvidence";
 
 export const metadata: Metadata = {
-  title: "SlackQuant Research",
+  title: { absolute: "SlackQuant Research | Systematic Investing and Quantitative Research" },
   description:
     site.description,
   alternates: { canonical: "/" },
