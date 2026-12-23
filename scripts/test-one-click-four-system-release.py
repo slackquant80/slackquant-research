@@ -30,6 +30,54 @@ class ReleaseSafety(unittest.TestCase):
             with self.assertRaises(mod.Hold):mod.gh("repos/example")
             self.assertEqual(request.call_count,4)
 
+    def test_windows_read_retry_and_no_mutation_replay(self):
+        e=mod.Hold("GITHUB_API_HOLD connected party did not properly respond")
+        with patch.object(mod,"_gh_once",side_effect=[e,{"ok":True}]) as request, patch.object(mod.time,"sleep"):
+            self.assertEqual(mod.gh("repos/example"),{"ok":True})
+            self.assertEqual(request.call_count,2)
+        for method in ("POST","PUT","PATCH","DELETE"):
+            with patch.object(mod,"_gh_once",side_effect=e) as request, patch.object(mod.time,"sleep") as sleep:
+                with self.assertRaises(mod.Hold):mod.gh("repos/example",method)
+                self.assertEqual(request.call_count,1)
+                sleep.assert_not_called()
+
+    def test_extension_retry_is_read_only_and_preserves_exact_premerge(self):
+        floor="2026-12-22"
+        path=mod.EXTENSION_PATHS["AFI"]
+        raw=b"approved bytes"
+        pin=hashlib.sha1(b"blob "+str(len(raw)).encode()+bytes([0])+raw).hexdigest()
+        info={"blob":pin,"sha256":hashlib.sha256(raw).hexdigest(),
+              "marketThrough":floor,"approvalSha256":"a"*64}
+        args=SimpleNamespace(expected_market_close=floor,_extension_expected={path:pin},
+                             _extension_evidence={"AFI":info},_extension_holds=[])
+        good=(path,raw,info,True)
+        from unittest.mock import Mock
+        for error in (ValueError("SOURCE_STATUS_HOLD"),ValueError("AFI_PROJECTION_HOLD"),
+                      mod.Hold("GITHUB_API_HOLD connected host has failed to respond")):
+            cb=Mock(side_effect=[error,good])
+            with patch.object(mod.time,"sleep") as sleep:
+                mod._extension_premerge(args,"main",{path:"prior"},{path:pin},{"AFI":cb})
+                self.assertEqual(cb.call_count,2)
+                sleep.assert_called_once_with(2)
+        for error in (ValueError("OPERATOR_APPROVED_MANIFEST_CHANGED"),
+                      ValueError("AFI_POINTER_CHANGED")):
+            cb=Mock(side_effect=error)
+            with patch.object(mod.time,"sleep") as sleep:
+                with self.assertRaisesRegex(mod.Hold,"EXTENSION_SOURCE_CHANGED_BEFORE_MERGE"):
+                    mod._extension_premerge(args,"main",{path:"prior"},{path:pin},{"AFI":cb})
+                self.assertEqual(cb.call_count,1)
+                sleep.assert_not_called()
+        changed=dict(info,approvalSha256="b"*64)
+        cb=Mock(return_value=(path,raw,changed,True))
+        with self.assertRaisesRegex(mod.Hold,"EXTENSION_SOURCE_CHANGED_BEFORE_MERGE"):
+            mod._extension_premerge(args,"main",{path:"prior"},{path:pin},{"AFI":cb})
+        self.assertEqual(cb.call_count,1)
+        cb=Mock(side_effect=ValueError("SOURCE_STATUS_HOLD"))
+        with patch.object(mod.time,"sleep"):
+            with self.assertRaisesRegex(mod.Hold,"EXTENSION_SOURCE_CHANGED_BEFORE_MERGE"):
+                mod._extension_premerge(args,"main",{path:"prior"},{path:pin},{"AFI":cb})
+        self.assertEqual(cb.call_count,2)
+
     def test_exact_staged_v3_binding_timestamp_only(self):
         import copy
         line={"contract":"SLACKQUANT_SHARED_CORE_LINEAGE_V3","shared_view_sha256":"a"*64,"market_through":"2026-12-17"}
