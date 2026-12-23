@@ -9,14 +9,14 @@ import { getResearch } from "@/data/research";
 
 const metrics = [
   ["98.2%", "20-year periods in which the trend rule reduces maximum drawdown vs. equity"],
-  ["60.3%", "Protected 20-year periods ending below equity"],
+  ["60.3%", "Protected 20-year periods ending with less terminal wealth than equity"],
   ["44.4%", "Median benchmark-relative drawdown depth among protected 20-year periods"],
   ["195 mo", "Median longest benchmark-relative underwater spell among protected 20-year periods"],
 ] as const;
 
 export const metadata: Metadata = {
   title: "When Protection Works but the Portfolio Still Lags",
-  description: "Long-horizon evidence on downside protection, benchmark-relative drawdowns, and the persistence cost of defensive equity allocation.",
+  description: "Long-horizon evidence on downside protection, benchmark-relative drawdowns, and persistent equity exposure.",
   alternates: { canonical: "/research/protection-patience/" },
 };
 
@@ -57,8 +57,10 @@ export default function ProtectionPatiencePage() {
             <p className="body-copy">
               The long-history analysis compares equity buy-and-hold, a
               monthly rebalanced 50/50 equity-cash allocation, and a fixed
-              12-month defensive trend rule. Rolling 5-, 10-, 15-, and
-              20-year holding periods are used to study both drawdown
+              12-month defensive trend rule. Each month, the rule holds equity if
+              its compounded return over the preceding 12 completed months
+              exceeds the return on cash over the same period; otherwise it
+              holds cash. Rolling 5-, 10-, 15-, and 20-year holding periods are used to study both drawdown
               protection in the strategy&apos;s own wealth path and the
               benchmark-relative path experienced while obtaining it.
             </p>
@@ -138,24 +140,25 @@ export default function ProtectionPatiencePage() {
                 <p>
                   June 2005–May 2025: the trend rule reduces maximum drawdown
                   by 27.1 percentage points, yet ends at 70.4% of equity&apos;s
-                  terminal wealth and spends 195 months below a prior
-                  benchmark-relative high-water mark.
+                  terminal wealth. Its longest spell below a prior
+                  benchmark-relative high-water mark lasts 195 months.
                 </p>
               </div>
               <div className="tradeoff-card">
                 <div className="kicker">Concentrated defensive gains</div>
                 <div className="tradeoff-value">36.2%</div>
                 <p>
-                  The 20 largest months of qualifying defensive outperformance
-                  account for 36.2% of total positive monthly active log
-                  returns after the signal becomes available; the fixed 50/50
-                  allocation accounts for 19.6%.
+                  The 20 largest qualifying months account for 36.2% of the
+                  trend rule&apos;s total positive monthly active log returns.
+                  The corresponding share for the monthly rebalanced 50/50
+                  allocation is 19.6%.
                 </p>
               </div>
             </div>
             <p className="body-copy">
-              The trend rule records 112 qualifying months under the paper&apos;s
-              fixed criterion, with a median gap of two months. These counts
+              The trend rule records 112 qualifying months: months when equity
+              falls and the rule outperforms equity by at least two percentage
+              points. The median gap between these months is two months. These counts
               are descriptive because adjacent crisis months can belong to the
               same market episode.
             </p>
@@ -166,7 +169,7 @@ export default function ProtectionPatiencePage() {
             <div className="method-grid">
               <div className="method-card">
                 <div className="num">01 · PROTECTION</div>
-                <h3>Own-path drawdown</h3>
+                <h3>Absolute drawdown</h3>
                 <p>
                   Measure whether the defensive allocation reduces maximum
                   drawdown relative to equity within the same holding period.
@@ -280,7 +283,7 @@ export default function ProtectionPatiencePage() {
                 </p>
               </div>
               <div className="scope-item">
-                <strong>Empirical, not optimization, evidence</strong>
+                <strong>Fixed rules, not optimized weights</strong>
                 <p>
                   The timing rule and blend weights are fixed design choices.
                   The analysis characterizes historical trade-offs rather than
@@ -295,9 +298,9 @@ export default function ProtectionPatiencePage() {
           <section className="prose-section" id="repro">
             <h2>Reproducibility</h2>
             <p>
-              The public replication repository reproduces the long-history
-              analysis, fixed blends, trading-cost sensitivity, independent
-              reconstruction, and all five working-paper figures. Raw
+              The public replication repository provides code and reference results
+              for the long-history analysis, fixed blends, trading-cost sensitivity,
+              independent reconstruction, and the five working-paper figures. Raw
               third-party source files are not redistributed.
             </p>
 
@@ -325,8 +328,9 @@ export default function ProtectionPatiencePage() {
                   <div className="type">Replication</div>
                   <h3>Replication Package</h3>
                   <p>
-                    Latest tagged public package: v1.1.1. The repository is
-                    synchronized to the final public SSRN paper.
+                    The tagged replication package contains the empirical analysis.
+                    The repository documents the current SSRN revision and
+                    the original release binding.
                   </p>
                   <a
                     href={item.links.replication}

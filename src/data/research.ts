@@ -84,8 +84,8 @@ export const researchItems: ResearchItem[] = [
       "Long-Horizon Evidence on Downside Protection, Benchmark-Relative Drawdowns, and Persistent Equity Exposure",
     stream: "investment",
     streamLabel: "Investment Research Series",
-    investmentTrack: "empirical",
-    investmentTrackLabel: "Empirical Research",
+    investmentTrack: "foundation",
+    investmentTrackLabel: "Foundation Research",
     status: "Public Working Paper",
     ssrnId: "7291898",
     dateLabel: "August 2026",
@@ -132,9 +132,9 @@ export const researchItems: ResearchItem[] = [
       },
       {
         id: "representative-protected-path",
-        title: "A Protected Portfolio Can Still Lag for Most of a 20-Year Window",
+        title: "A Protected Portfolio Can Remain Below Its Relative High-Water Mark for Years",
         description:
-          "The June 2005–May 2025 illustrative path combines materially lower maximum drawdown with a 195-month benchmark-relative underwater spell and lower terminal wealth than equity.",
+          "The June 2005–May 2025 illustrative path combines materially lower maximum drawdown with a longest benchmark-relative underwater spell of 195 months and lower terminal wealth than equity.",
         imageUrl:
           "/assets/t19/Figure_3_Representative_Protected_But_Lagging_Path_v1.0.png",
         alt:
