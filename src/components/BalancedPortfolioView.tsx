@@ -8,7 +8,7 @@ const name = labels.EA_AFI;
 const bm = labels.ACWI_AGG;
 const pct = (v:number) => `${(100*v).toFixed(2)}%`;
 const fmt = (v:number) => v.toFixed(2);
-const provenanceLabels = {ANCHOR:"Anchor",DIRECT_APPEND:"Daily valuation",RECOVERED_MARK:"Reconstructed valuation"} as const;
+const provenanceLabels = {ANCHOR:"Anchor",DIRECT_APPEND:"Daily valuation",RECOVERED_MARK:"Reconstructed valuation",REVALUED_EVENT:"Corrected valuation"} as const;
 function Stats({e,c}:{e:BalancedEvidence;c:Cost}) {
   const m=e.historical.books.EA_AFI[c].metrics;
   return <div className="metrics system-metrics">{[[pct(m.cagr),"CAGR"],[pct(m.vol),"Annualized volatility"],[pct(m.mdd),"Maximum drawdown"],[fmt(m.sharpe),"BIL-excess Sharpe"]].map(([value,label])=><div className="metric" key={label}><div className="value">{value}</div><div className="label">{label}</div></div>)}</div>;
