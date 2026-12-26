@@ -51,6 +51,7 @@ export function parseBalancedEvidence(raw: unknown, mode: "review" | "public"): 
     keys(p,["date","kind","source_observed_through"]);need(p.date===z.dates[i]&&date(p.source_observed_through),"provenance clock");
     if(!i){need(p.kind==="ANCHOR"&&p.source_observed_through===p.date,"anchor provenance");return;}
     if(p.kind==="DIRECT_APPEND"){need(endpoint===null&&p.source_observed_through===p.date,"direct provenance");direct++;trailing++;}
+    // A corrected recorded event can cross a month boundary; it is not a missing monthly trade or a new live execution witness.
     else if(p.kind==="REVALUED_EVENT"){need(endpoint===null&&p.date<=p.source_observed_through&&z.dates.includes(p.source_observed_through),"revaluation provenance");recovered++;trailing=0;}
     else{
       const observed=p.source_observed_through;
