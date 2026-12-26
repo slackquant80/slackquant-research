@@ -10,7 +10,7 @@ export type BalancedEvidence = {
   releaseAuthorized: boolean; funded: false;
   historical: { dates: string[]; books: Record<Book, Record<Cost, Series>> };
   portfolio: { signal: string; execution: string; through: string; positions: { ticker: string; target: number; drift: number }[] };
-  shadow: { provenance: {date: string; kind: "ANCHOR" | "DIRECT_APPEND" | "RECOVERED_MARK"; source_observed_through: string}[]; dates: string[]; books: Record<Cost, { portfolio: number[]; benchmark: number[] }>; direct: number; recovered: number; trailingDirect: number };
+  shadow: { provenance: {date: string; kind: "ANCHOR" | "DIRECT_APPEND" | "RECOVERED_MARK" | "REVALUED_EVENT"; source_observed_through: string}[]; dates: string[]; books: Record<Cost, { portfolio: number[]; benchmark: number[] }>; direct: number; recovered: number; trailingDirect: number };
 };
 function need(ok: unknown, reason: string): asserts ok { if (!ok) throw new Error("Balanced evidence: " + reason); }
 function keys(x: object, allowed: readonly string[]) { need(x && typeof x === "object" && Object.keys(x).sort().join("|") === [...allowed].sort().join("|"), "field scope"); }
@@ -51,6 +51,7 @@ export function parseBalancedEvidence(raw: unknown, mode: "review" | "public"): 
     keys(p,["date","kind","source_observed_through"]);need(p.date===z.dates[i]&&date(p.source_observed_through),"provenance clock");
     if(!i){need(p.kind==="ANCHOR"&&p.source_observed_through===p.date,"anchor provenance");return;}
     if(p.kind==="DIRECT_APPEND"){need(endpoint===null&&p.source_observed_through===p.date,"direct provenance");direct++;trailing++;}
+    else if(p.kind==="REVALUED_EVENT"){need(endpoint===null&&p.date<=p.source_observed_through&&z.dates.includes(p.source_observed_through),"revaluation provenance");recovered++;trailing=0;}
     else{
       const observed=p.source_observed_through;
       need(p.kind==="RECOVERED_MARK"&&p.date<=observed&&z.dates.includes(observed)&&p.date.slice(0,7)===observed.slice(0,7)&&p.date.slice(0,7)===z.dates[i-1].slice(0,7),"recovery provenance");
