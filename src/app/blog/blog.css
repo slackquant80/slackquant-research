@@ -3,7 +3,8 @@
 .blog-list-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px}
 .blog-list-head h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0;font-family:inherit;font-weight:650}
 .blog-list-head a,.blog-back{font-size:14px;color:var(--accent)}
-.blog-list-row{display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;gap:26px;padding:26px 0;border-bottom:1px solid var(--line)}
+.blog-list-row{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:26px;padding:26px 0;border-bottom:1px solid var(--line)}
+.blog-list-row.has-image{grid-template-columns:minmax(0,1fr) 190px}
 .blog-list-row h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1.18;letter-spacing:-.02em;margin:7px 0 9px}
 .blog-list-row h2 a:hover,.blog-back:hover{text-decoration:underline;color:var(--accent)}
 .blog-list-row p{margin:0;font-size:15px;color:#555b60;line-height:1.6}
@@ -29,4 +30,4 @@
 .blog-table tbody th{font-weight:500}
 .blog-sources{border-top:1px solid var(--line);padding-top:5px;margin-top:35px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--muted);font-size:14px;line-height:1.65}
 .blog-sources h2{font-family:inherit;font-size:15px;font-weight:650;letter-spacing:0;margin:16px 0 10px}
-@media(max-width:700px){.blog-index{padding-top:38px;padding-bottom:50px}.blog-article{padding-top:28px;padding-bottom:50px}.blog-list-row{grid-template-columns:1fr;gap:13px;padding:23px 0}.blog-list-row img{max-width:280px}.blog-prose{font-size:18px;line-height:1.72}.blog-back{margin-bottom:22px}.blog-table th,.blog-table td{padding:9px 7px;font-size:13px}}
+@media(max-width:700px){.blog-index{padding-top:38px;padding-bottom:50px}.blog-article{padding-top:28px;padding-bottom:50px}.blog-list-row,.blog-list-row.has-image{grid-template-columns:1fr;gap:13px;padding:23px 0}.blog-list-row img{max-width:280px}.blog-prose{font-size:18px;line-height:1.72}.blog-back{margin-bottom:22px}.blog-table th,.blog-table td{padding:9px 7px;font-size:13px}}

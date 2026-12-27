@@ -3,7 +3,7 @@ import path from "node:path";
 import registry from "@/data/blog-posts.json";
 import {render} from "./blog-markdown.mjs";
 
-export type BlogPost={slug:string;title:string;description:string;category:string;published:string;updated?:string;image:string;imageAlt:string};
+export type BlogPost={slug:string;title:string;description:string;category:string;published:string;updated?:string;image?:string;imageAlt?:string};
 export const BLOG_TITLE="SlackQuant Research Notes";
 export const BLOG_DESCRIPTION="Notes on systematic investing, portfolio construction and financial machine learning.";
 export const BLOG_URL=(process.env.NEXT_PUBLIC_SITE_URL??"https://research.slackquant.com").replace(/\/$/,"");

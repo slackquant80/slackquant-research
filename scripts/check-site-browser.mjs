@@ -44,7 +44,19 @@ for(const [rows,slugs] of [[[ {...fixture,clocks:[{role:"completed",text:"Histor
  let rejected=false;try{validateSystemMeta(rows,slugs)}catch{rejected=true}if(!rejected)throw Error("SYSTEM_META_NEGATIVE_FIXTURE_NOT_REJECTED");
 }
 const metaExpression='(()=>[...document.querySelectorAll("[data-system-meta]")].map(e=>({slug:e.dataset.systemMeta,status:e.querySelector("[data-system-status]")?.innerText.trim(),clocks:[...e.querySelectorAll("[data-clock-role]")].map(n=>({role:n.dataset.clockRole,text:n.innerText.trim()}))})))()';
-const blogRoutes=selftest?[]:['/blog/',...JSON.parse(await readFile(path.resolve('src/data/blog-posts.json'),'utf8')).map(p=>'/blog/'+p.slug+'/')];
+const blogPosts=selftest?[]:JSON.parse(await readFile(path.resolve('src/data/blog-posts.json'),'utf8'));
+const articleRoute=p=>'/blog/'+p.slug+'/';
+const allBlogArticles=blogPosts.map(articleRoute);
+const recentBlogArticles=blogPosts.slice().sort((a,b)=>(b.updated??b.published).localeCompare(a.updated??a.published)||a.slug.localeCompare(b.slug)).slice(0,3).map(articleRoute);
+let changedBlogArticles=[];
+if(!selftest&&process.env.GITHUB_EVENT_PATH){
+  try {
+    const event=JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH,"utf8"));
+    const touched=new Set((event.commits??[]).flatMap(c=>[...(c.added??[]),...(c.modified??[])]));
+    changedBlogArticles=blogPosts.filter(p=>touched.has("src/content/blog/"+p.slug+".md")).map(articleRoute);
+  }catch(error){console.log("BLOG_EVENT_PATH_UNAVAILABLE",String(error.message||error))}
+}
+const blogRoutes=selftest?[]:['/blog/',...new Set(capture||argv.includes('--all-blog')?allBlogArticles:[...recentBlogArticles,...changedBlogArticles])];
 const routes=selftest?['/']:['/','/systems/','/research/',...blogRoutes,...researchDetailRoutes,ramaResearch,'/methods/','/about/',...quantumRoutes,...systemRoutes,...registeredDashboardRoutes,...Object.keys(legacyAliases)];
 const viewports=[{name:'desktop',width:1440,height:900},{name:'mobile',width:390,height:844}];
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
@@ -334,10 +346,10 @@ async function run(){
       result.checks.push('SEVEN_LINK_PLATFORM_NAV');
     }
     if(!selftest&&blogRoutes.includes(route)){
-      if(route==='/blog/')need(blogRoutes.slice(1).every(r=>s.links.some(x=>new URL(x).pathname===r)),'BLOG_INDEX_ROUTE_PARITY');
+      if(route==='/blog/')need(allBlogArticles.every(r=>s.links.some(x=>new URL(x).pathname===r)),'BLOG_INDEX_ROUTE_PARITY');
       else{
         const article=await c.eval(`(()=>{const a=document.querySelector('.blog-prose');return {present:!!a,figures:[...(a?.querySelectorAll('figure img')??[])].map(i=>({alt:i.alt,loaded:i.complete&&i.naturalWidth>0,width:i.getBoundingClientRect().width,inside:i.getBoundingClientRect().right<=innerWidth+1})),source:!!a?.querySelector('.blog-sources'),canonical:document.querySelector('link[rel="canonical"]')?.href}})()`);
-        need(article.present&&article.source&&article.figures.length>0&&article.figures.every(i=>i.alt&&i.loaded&&i.width>0&&i.inside)&&article.canonical===base+route,'BLOG_ARTICLE_VISUAL_CONTRACT_'+JSON.stringify(article));
+        need(article.present&&article.source&&article.figures.every(i=>i.alt&&i.loaded&&i.width>0&&i.inside)&&article.canonical===base+route,'BLOG_ARTICLE_VISUAL_CONTRACT_'+JSON.stringify(article));
       }
       result.checks.push('BLOG_SURFACE');
     }
