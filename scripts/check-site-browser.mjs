@@ -346,7 +346,10 @@ async function run(){
       result.checks.push('SEVEN_LINK_PLATFORM_NAV');
     }
     if(!selftest&&blogRoutes.includes(route)){
-      if(route==='/blog/')need(allBlogArticles.every(r=>s.links.some(x=>new URL(x).pathname===r)),'BLOG_INDEX_ROUTE_PARITY');
+      if(route==='/blog/'){
+        const articleLinks=await c.eval(`(()=>[...document.querySelectorAll('.blog-list-row h2 a[href]')].filter(a=>a.getClientRects().length).map(a=>new URL(a.href).pathname))()`);
+        need(articleLinks.length===allBlogArticles.length&&new Set(articleLinks).size===articleLinks.length&&allBlogArticles.every(r=>articleLinks.includes(r)),'BLOG_INDEX_ROUTE_PARITY');
+      }
       else{
         const article=await c.eval(`(()=>{const a=document.querySelector('.blog-prose');return {present:!!a,figures:[...(a?.querySelectorAll('figure img')??[])].map(i=>({alt:i.alt,loaded:i.complete&&i.naturalWidth>0,width:i.getBoundingClientRect().width,inside:i.getBoundingClientRect().right<=innerWidth+1})),source:!!a?.querySelector('.blog-sources'),canonical:document.querySelector('link[rel="canonical"]')?.href}})()`);
         need(article.present&&article.source&&article.figures.every(i=>i.alt&&i.loaded&&i.width>0&&i.inside)&&article.canonical===base+route,'BLOG_ARTICLE_VISUAL_CONTRACT_'+JSON.stringify(article));
