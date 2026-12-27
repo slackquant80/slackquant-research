@@ -336,8 +336,8 @@ async function run(){
     if(!selftest&&blogRoutes.includes(route)){
       if(route==='/blog/')need(blogRoutes.slice(1).every(r=>s.links.some(x=>new URL(x).pathname===r)),'BLOG_INDEX_ROUTE_PARITY');
       else{
-        const article=await c.eval(`(()=>{const a=document.querySelector('.blog-prose');return {present:!!a,figures:[...(a?.querySelectorAll('figure img')??[])].map(i=>({alt:i.alt,width:i.getBoundingClientRect().width,inside:i.getBoundingClientRect().right<=innerWidth+1})),source:!!a?.querySelector('.blog-sources'),canonical:document.querySelector('link[rel="canonical"]')?.href}})()`);
-        need(article.present&&article.source&&article.figures.length>0&&article.figures.every(i=>i.alt&&i.width>0&&i.inside)&&article.canonical===base+route,'BLOG_ARTICLE_VISUAL_CONTRACT_'+JSON.stringify(article));
+        const article=await c.eval(`(()=>{const a=document.querySelector('.blog-prose');return {present:!!a,figures:[...(a?.querySelectorAll('figure img')??[])].map(i=>({alt:i.alt,loaded:i.complete&&i.naturalWidth>0,width:i.getBoundingClientRect().width,inside:i.getBoundingClientRect().right<=innerWidth+1})),source:!!a?.querySelector('.blog-sources'),canonical:document.querySelector('link[rel="canonical"]')?.href}})()`);
+        need(article.present&&article.source&&article.figures.length>0&&article.figures.every(i=>i.alt&&i.loaded&&i.width>0&&i.inside)&&article.canonical===base+route,'BLOG_ARTICLE_VISUAL_CONTRACT_'+JSON.stringify(article));
       }
       result.checks.push('BLOG_SURFACE');
     }
