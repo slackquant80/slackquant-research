@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     template: `%s — ${site.name}`,
   },
   description: site.description,
+  alternates: { types: { "application/rss+xml": "/blog/feed.xml" } },
   verification: {
     other: {
       "naver-site-verification": "020357b85fccf2b9789761b19856fbe92abc4290",

@@ -141,6 +141,7 @@ function assertCanonicalReleaseContract() {
 console.log("SLACKQUANT_CANONICAL_RELEASE_GATE_V2");
 assertCanonicalReleaseContract();
 
+run("Blog approved-source contract", process.execPath, ["scripts/validate-blog.mjs"]);
 runPowerShell("Normalize rendered Methods shell", "scripts/normalize-methods-navigation.ps1", ["-PlatformRoot", "."]);
 
 runPython("System publication boundary audit", "scripts/validate-system-publication-boundaries.py");
@@ -167,8 +168,9 @@ const linkAuditMode = process.env.SLACKQUANT_LINK_AUDIT_MODE || "off";
 const changedPaths = linkAuditMode === "editorial-change"
   ? capture("git", ["diff", "--name-only", "HEAD^", "HEAD"]).split(/\r?\n/).filter(Boolean)
   : [];
-const editorialChange = changedPaths.some(p => /^(src\/(app|components)\/|public\/methods\/|public\/resources\/|src\/data\/(research|methods|systems)\.ts$)/.test(p));
+const editorialChange = changedPaths.some(p => /^(src\/(app|components)\/|public\/methods\/|public\/resources\/|src\/data\/(research|methods|systems)\.ts$|src\/data\/blog-posts\.json$|src\/content\/blog\/)/.test(p));
 const probeExternal = linkAuditMode === "explicit" || (linkAuditMode === "editorial-change" && (editorialChange || changedPaths.length === 0));
+run("Blog built-output contract", process.execPath, ["scripts/validate-blog.mjs", "--require-build"]);
 runPython("Platform built-output audit", "scripts/validate-platform-full-audit.py", ["--require-build", ...(probeExternal ? ["--probe-external"] : [])]);
 runPython("Methods UI built-output audit", "scripts/validate-methods-ui-integrity.py", ["--require-build"]);
 runPython("F2R documentation built-output audit", "scripts/validate-f2r-documentation.py", ["--require-build"]);

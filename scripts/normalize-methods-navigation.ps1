@@ -12,6 +12,7 @@ if (-not (Test-Path $methodsRoot)) {
 }
 
 $research = '<a href="https://research.slackquant.com/research/" target="_self">Research</a>'
+$blog     = '<a href="https://research.slackquant.com/blog/" target="_self">Blog</a>'
 $systems  = '<a href="https://research.slackquant.com/systems/" target="_self">Systems</a>'
 $methods  = '<a href="https://research.slackquant.com/methods/" target="_self">Methods</a>'
 $quantum  = '<a href="https://research.slackquant.com/quantum/" target="_self">Quantum Lab</a>'
@@ -160,6 +161,15 @@ Get-ChildItem $methodsRoot -Recurse -File -Filter *.html | ForEach-Object {
     $nav = $next.Substring($navRange.Start, $navRange.End - $navRange.Start)
   }
 
+  if ((Count-Token $nav $blog) -eq 0) {
+    if ($CheckOnly) { throw "Blog missing from Methods platform header: $path" }
+    if ((Count-Token $nav $research) -ne 1) { throw "Expected one Research anchor: $path" }
+    $absolute = $navRange.Start + $nav.IndexOf($research) + $research.Length
+    $next = $next.Insert($absolute, "`r`n      " + $blog)
+    $navRange = Find-PlatformNavRange -Text $next -Path $path
+    $nav = $next.Substring($navRange.Start, $navRange.End - $navRange.Start)
+  }
+
   # The extra peer destination must wrap on narrow screens. Match the
   # source-owned Quarto header without rewriting scientific content or CSS.
   $plainNav = '<nav class="sq-platform-nav-links" aria-label="Primary">'
@@ -175,6 +185,7 @@ Get-ChildItem $methodsRoot -Recurse -File -Filter *.html | ForEach-Object {
 
   foreach ($pair in @(
     @{Name="Research"; Token=$research},
+    @{Name="Blog"; Token=$blog},
     @{Name="Systems"; Token=$systems},
     @{Name="Methods"; Token=$methods},
     @{Name="Quantum Lab"; Token=$quantum},
@@ -191,6 +202,7 @@ Get-ChildItem $methodsRoot -Recurse -File -Filter *.html | ForEach-Object {
 
   $positions = @(
     $nav.IndexOf($research),
+    $nav.IndexOf($blog),
     $nav.IndexOf($systems),
     $nav.IndexOf($methods),
     $nav.IndexOf($quantum),
@@ -199,7 +211,7 @@ Get-ChildItem $methodsRoot -Recurse -File -Filter *.html | ForEach-Object {
   )
   for ($i = 1; $i -lt $positions.Count; $i++) {
     if ($positions[$i] -le $positions[$i - 1]) {
-      throw "Methods navigation order must be Research -> Systems -> Methods -> Quantum Lab -> About -> GitHub: $path"
+      throw "Methods navigation order must be Research -> Blog -> Systems -> Methods -> Quantum Lab -> About -> GitHub: $path"
     }
   }
 

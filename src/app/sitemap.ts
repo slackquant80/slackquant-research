@@ -5,6 +5,7 @@ import { researchItems } from "@/data/research";
 import { canonicalStrategyRoute, getFirstPartyDashboardPaths, systemItems } from "@/data/systems";
 import { quantumLabs } from "@/data/quantum";
 import { researchDateKey } from "@/lib/researchPresentation";
+import {blogPosts,blogPath} from "@/lib/blog";
 
 export const dynamic = "force-static";
 
@@ -37,6 +38,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/about/",
     "/research/",
+    "/blog/",
+    ...blogPosts.map(p=>blogPath(p.slug)),
     "/systems/",
     ...getFirstPartyDashboardPaths(),
     "/methods/",
@@ -57,6 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     datedResearch.set(canonicalStrategyRoute(`/research/${item.slug}/`), date);
   }
 
+  for(const p of blogPosts)datedResearch.set(blogPath(p.slug),p.updated??p.published);
   return [...new Set(routes.map(canonicalStrategyRoute))].map((route) => {
     const lastModified = datedResearch.get(route);
     return {
