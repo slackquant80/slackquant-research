@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -160,6 +160,14 @@ try {
 } catch (error) {
   fail("Static export segment path normalization: " + error.message);
 }
+// The platform owns canonical URL metadata; preserve source-owned dashboard intake bytes.
+const equityDashboardOutput=resolve(ROOT,"out/dashboards/equity-alpha/index.html");
+const equityHtml=readFileSync(equityDashboardOutput,"utf8");
+const equityCanonical='<link rel="canonical" href="https://research.slackquant.com/dashboards/equity-alpha/">';
+const canonicalTags=[...equityHtml.matchAll(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi)].map(m=>m[0]);
+if(canonicalTags.length===0){if(equityHtml.split("</head>").length!==2)fail("Equity dashboard head contract");writeFileSync(equityDashboardOutput,equityHtml.replace("</head>",equityCanonical+"\n</head>"),"utf8");}
+else if(canonicalTags.length!==1||canonicalTags[0]!==equityCanonical)fail("Conflicting Equity dashboard canonical metadata");
+console.log("EQUITY_DASHBOARD_CANONICAL_PASS");
 run("System cumulative daily chart exact source parity", process.execPath, ["scripts/system-daily-chart-contract.mjs"]);
 
 // External destinations are probed once on an editorial release, not on routine

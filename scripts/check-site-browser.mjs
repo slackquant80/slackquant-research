@@ -47,6 +47,7 @@ const metaExpression='(()=>[...document.querySelectorAll("[data-system-meta]")].
 const blogPosts=selftest?[]:JSON.parse(await readFile(path.resolve('src/data/blog-posts.json'),'utf8'));
 const articleRoute=p=>'/blog/'+p.slug+'/';
 const allBlogArticles=blogPosts.map(articleRoute);
+for(const p of blogPosts)for(const alias of p.previousSlugs??[])legacyAliases['/blog/'+alias+'/']=articleRoute(p);
 const recentBlogArticles=blogPosts.slice().sort((a,b)=>(b.updated??b.published).localeCompare(a.updated??a.published)||a.slug.localeCompare(b.slug)).slice(0,3).map(articleRoute);
 let changedBlogArticles=[];
 if(!selftest&&process.env.GITHUB_EVENT_PATH){
@@ -345,14 +346,15 @@ async function run(){
       need(nav.slice(0,6).map(a=>a.path).join('|')==='/research/|/blog/|/systems/|/methods/|/quantum/|/about/'&&nav.every(a=>a.visible&&a.inside),'PLATFORM_NAV_ORDER_OR_OVERFLOW_'+JSON.stringify(nav));
       result.checks.push('SEVEN_LINK_PLATFORM_NAV');
     }
-    if(!selftest&&blogRoutes.includes(route)){
+    if(!selftest&&route==='/dashboards/equity-alpha/')need(await c.eval('document.querySelector("link[rel=canonical]")?.href')==='https://research.slackquant.com/dashboards/equity-alpha/','EQUITY_DASHBOARD_CANONICAL');
+    if(!selftest&&(blogRoutes.includes(route)||route.startsWith('/blog/')&&legacyAliases[route])){
       if(route==='/blog/'){
         const articleLinks=await c.eval(`(()=>[...document.querySelectorAll('.blog-list-row h2 a[href]')].filter(a=>a.getClientRects().length).map(a=>new URL(a.href).pathname))()`);
         need(articleLinks.length===allBlogArticles.length&&new Set(articleLinks).size===articleLinks.length&&allBlogArticles.every(r=>articleLinks.includes(r)),'BLOG_INDEX_ROUTE_PARITY');
       }
       else{
         const article=await c.eval(`(()=>{const a=document.querySelector('.blog-prose');return {present:!!a,figures:[...(a?.querySelectorAll('figure img')??[])].map(i=>({alt:i.alt,loaded:i.complete&&i.naturalWidth>0,width:i.getBoundingClientRect().width,inside:i.getBoundingClientRect().right<=innerWidth+1})),source:!!a?.querySelector('.blog-sources'),canonical:document.querySelector('link[rel="canonical"]')?.href}})()`);
-        need(article.present&&article.source&&article.figures.every(i=>i.alt&&i.loaded&&i.width>0&&i.inside)&&article.canonical===base+route,'BLOG_ARTICLE_VISUAL_CONTRACT_'+JSON.stringify(article));
+        need(article.present&&article.source&&article.figures.every(i=>i.alt&&i.loaded&&i.width>0&&i.inside)&&article.canonical==='https://research.slackquant.com'+(legacyAliases[route]??route),'BLOG_ARTICLE_VISUAL_CONTRACT_'+JSON.stringify(article));
       }
       result.checks.push('BLOG_SURFACE');
     }
