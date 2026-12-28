@@ -310,6 +310,8 @@ def audit_static(require_build: bool) -> list[Check]:
             except Exception as e: add(c, "Sitemap URL ↔ built route parity", False, str(e))
         if robots_file.is_file(): add(c, "Built robots → sitemap", f"Sitemap: {CANONICAL}/sitemap.xml" in text(robots_file), "root sitemap declared")
         built_routes = ["/research/afi/", "/systems/afi/", "/systems/afi/dashboard/", "/systems/balanced-6040/", "/systems/balanced-6040/dashboard/", "/", "/systems/", "/systems/pds/", "/systems/adaa/", "/systems/adaa/dashboard/", "/systems/f2r/", "/systems/f2r/dashboard/", "/systems/mvar/", "/systems/mvar/dashboard/", "/research/tfaa/", "/research/mvar/", "/systems/tfaa/", "/systems/tfaa/dashboard/", "/systems/scenario-stress-lab/", "/systems/pds/dashboard/"] + list(hrefs.values())
+        eq_head=HeadParser(); eq_head.feed(text(expected_out_file("/dashboards/equity-alpha/")))
+        add(c, "Equity dashboard canonical identity", eq_head.canonical == [CANONICAL+"/dashboards/equity-alpha/"], "canonical URL matches dashboard registry")
         bad_head=[]
         for r in built_routes:
             f=expected_out_file(r)
