@@ -28,6 +28,7 @@ export function SiteHeader() {
         </Link>
         <nav className="nav-links" aria-label="Primary">
           <Link href="/research/" onClick={scrollCurrentPageToTop}>Research</Link>
+          <Link href="/blog/" onClick={scrollCurrentPageToTop}>Blog</Link>
           <Link href="/systems/" onClick={scrollCurrentPageToTop}>Systems</Link>
           <a href={methodsRootHref} onClick={scrollCurrentPageToTop}>Methods</a>
           <Link href="/quantum/" onClick={scrollCurrentPageToTop}>Quantum Lab</Link>

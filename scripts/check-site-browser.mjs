@@ -44,7 +44,20 @@ for(const [rows,slugs] of [[[ {...fixture,clocks:[{role:"completed",text:"Histor
  let rejected=false;try{validateSystemMeta(rows,slugs)}catch{rejected=true}if(!rejected)throw Error("SYSTEM_META_NEGATIVE_FIXTURE_NOT_REJECTED");
 }
 const metaExpression='(()=>[...document.querySelectorAll("[data-system-meta]")].map(e=>({slug:e.dataset.systemMeta,status:e.querySelector("[data-system-status]")?.innerText.trim(),clocks:[...e.querySelectorAll("[data-clock-role]")].map(n=>({role:n.dataset.clockRole,text:n.innerText.trim()}))})))()';
-const routes=selftest?['/']:['/','/systems/','/research/',...researchDetailRoutes,ramaResearch,'/methods/','/about/',...quantumRoutes,...systemRoutes,...registeredDashboardRoutes,...Object.keys(legacyAliases)];
+const blogPosts=selftest?[]:JSON.parse(await readFile(path.resolve('src/data/blog-posts.json'),'utf8'));
+const articleRoute=p=>'/blog/'+p.slug+'/';
+const allBlogArticles=blogPosts.map(articleRoute);
+const recentBlogArticles=blogPosts.slice().sort((a,b)=>(b.updated??b.published).localeCompare(a.updated??a.published)||a.slug.localeCompare(b.slug)).slice(0,3).map(articleRoute);
+let changedBlogArticles=[];
+if(!selftest&&process.env.GITHUB_EVENT_PATH){
+  try {
+    const event=JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH,"utf8"));
+    const touched=new Set((event.commits??[]).flatMap(c=>[...(c.added??[]),...(c.modified??[])]));
+    changedBlogArticles=blogPosts.filter(p=>touched.has("src/content/blog/"+p.slug+".md")).map(articleRoute);
+  }catch(error){console.log("BLOG_EVENT_PATH_UNAVAILABLE",String(error.message||error))}
+}
+const blogRoutes=selftest?[]:['/blog/',...new Set(capture||argv.includes('--all-blog')?allBlogArticles:[...recentBlogArticles,...changedBlogArticles])];
+const routes=selftest?['/']:['/','/systems/','/research/',...blogRoutes,...researchDetailRoutes,ramaResearch,'/methods/','/about/',...quantumRoutes,...systemRoutes,...registeredDashboardRoutes,...Object.keys(legacyAliases)];
 const viewports=[{name:'desktop',width:1440,height:900},{name:'mobile',width:390,height:844}];
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const dailyChartSource=dailySourceReader(async p=>{
@@ -328,9 +341,20 @@ async function run(){
     }
     if(!selftest&&!route.includes('/dashboard/')&&!route.startsWith('/dashboards/')){
       const nav=await c.eval('(()=>{const n=document.querySelector(".nav-links,.sq-platform-nav-links");if(!n)return null;return [...n.querySelectorAll("a[href]")].map(a=>({path:new URL(a.href).pathname,visible:!!a.getClientRects().length,inside:a.getBoundingClientRect().left>=-1&&a.getBoundingClientRect().right<=innerWidth+1}))})()');
-      need(nav&&nav.length===6,'PLATFORM_NAV_COUNT_'+JSON.stringify(nav));
-      need(nav.slice(0,5).map(a=>a.path).join('|')==='/research/|/systems/|/methods/|/quantum/|/about/'&&nav.every(a=>a.visible&&a.inside),'PLATFORM_NAV_ORDER_OR_OVERFLOW_'+JSON.stringify(nav));
-      result.checks.push('SIX_LINK_PLATFORM_NAV');
+      need(nav&&nav.length===7,'PLATFORM_NAV_COUNT_'+JSON.stringify(nav));
+      need(nav.slice(0,6).map(a=>a.path).join('|')==='/research/|/blog/|/systems/|/methods/|/quantum/|/about/'&&nav.every(a=>a.visible&&a.inside),'PLATFORM_NAV_ORDER_OR_OVERFLOW_'+JSON.stringify(nav));
+      result.checks.push('SEVEN_LINK_PLATFORM_NAV');
+    }
+    if(!selftest&&blogRoutes.includes(route)){
+      if(route==='/blog/'){
+        const articleLinks=await c.eval(`(()=>[...document.querySelectorAll('.blog-list-row h2 a[href]')].filter(a=>a.getClientRects().length).map(a=>new URL(a.href).pathname))()`);
+        need(articleLinks.length===allBlogArticles.length&&new Set(articleLinks).size===articleLinks.length&&allBlogArticles.every(r=>articleLinks.includes(r)),'BLOG_INDEX_ROUTE_PARITY');
+      }
+      else{
+        const article=await c.eval(`(()=>{const a=document.querySelector('.blog-prose');return {present:!!a,figures:[...(a?.querySelectorAll('figure img')??[])].map(i=>({alt:i.alt,loaded:i.complete&&i.naturalWidth>0,width:i.getBoundingClientRect().width,inside:i.getBoundingClientRect().right<=innerWidth+1})),source:!!a?.querySelector('.blog-sources'),canonical:document.querySelector('link[rel="canonical"]')?.href}})()`);
+        need(article.present&&article.source&&article.figures.every(i=>i.alt&&i.loaded&&i.width>0&&i.inside)&&article.canonical===base+route,'BLOG_ARTICLE_VISUAL_CONTRACT_'+JSON.stringify(article));
+      }
+      result.checks.push('BLOG_SURFACE');
     }
     if(route===ramaResearch){
       const structure=await c.eval('(()=>[".detail-layout","#overview","#question","#design","#findings","#evidence","#interpretation","#methods","#citation"].every(s=>document.querySelector(s)))()');

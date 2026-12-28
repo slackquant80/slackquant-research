@@ -9,6 +9,9 @@ import { canonicalStrategyRoute, getRelatedSystem, systemItems } from "@/data/sy
 import { methodsRootHref } from "@/lib/methodsHref";
 import { IntegratedPortfolioMap } from "@/components/IntegratedPortfolioMap";
 import { getPublishedCoreVersion } from "@/lib/liveSystemEvidence";
+import {blogPosts} from "@/lib/blog";
+import {BlogList} from "@/components/BlogList";
+import "./blog/blog.css";
 
 export const metadata: Metadata = {
   title: { absolute: "SlackQuant Research | Systematic Investing and Quantitative Research" },
@@ -133,6 +136,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {blogPosts.length ? <section className="section" aria-label="Latest research notes"><div className="shell"><div className="section-head"><div className="section-title">Latest research notes</div><Link className="section-link" href="/blog/">Visit the blog →</Link></div><BlogList posts={blogPosts.slice(0,3)}/></div></section> : null}
 
       <section className="section home-systems-section">
         <div className="shell">

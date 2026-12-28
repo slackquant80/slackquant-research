@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "century-of-stock-returns",
+    "title": "Nearly a century of stock returns without staying fully invested",
+    "description": "Nearly identical compound growth over a long history, with very different drawdowns.",
+    "category": "Momentum",
+    "image": "/research/momentum/figure-7-absolute-riskoff.svg",
+    "imageAlt": "Compounded wealth and monthly drawdowns for absolute momentum, buy-and-hold and an exposure-matched static allocation.",
+    "published": "2026-12-28"
+  },
+  {
+    "slug": "forecast-leaderboards",
+    "title": "Do better forecasts make better portfolios?",
+    "description": "A comparison of forecast error and the portfolios those forecasts actually produce.",
+    "category": "Financial machine learning",
+    "image": "/assets/f2r-model-adoption/Figure_1_Forecast_Error_vs_Portfolio_Sharpe.png",
+    "imageAlt": "Scatter plot comparing five models by forecast RMSE and standalone portfolio Sharpe ratio.",
+    "published": "2026-12-28"
+  }
+]
