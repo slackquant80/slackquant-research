@@ -3,39 +3,39 @@
   "system": "SCENARIO_STRESS_LAB",
   "sourceAuthority": "Stress Lab current public deployment artifact",
   "canonicalVersion": "0.1.73",
-  "dataAsOf": "2026-12-24",
+  "dataAsOf": "2026-12-28",
   "horizonTradingDays": 20,
   "scenarioCount": 5000,
   "currentModel": "B1 EWMA-t",
   "historicalComparator": "B0 block bootstrap",
   "portfolioLabel": "Equal-weight 8 assets",
   "dominantFamily": {
-    "key": "EQUITY_SELLOFF_BOND_HEDGE",
-    "label": "Equity selloff with bond hedge",
-    "currentShare": 0.516,
-    "historicalShare": 0.724
+    "key": "BROAD_CROSS_ASSET_SELLOFF",
+    "label": "Broad cross-asset selloff",
+    "currentShare": 0.5,
+    "historicalShare": 0.288
   },
   "familyShares": [
     {
       "key": "BROAD_CROSS_ASSET_SELLOFF",
       "label": "Broad cross-asset selloff",
-      "current": 0.468,
-      "historical": 0.248,
-      "gap": 0.22000000000000003
+      "current": 0.5,
+      "historical": 0.288,
+      "gap": 0.21200000000000002
     },
     {
       "key": "CREDIT_REIT_LED_STRESS",
       "label": "Credit / REIT-led stress",
       "current": 0.0,
-      "historical": 0.028,
-      "gap": -0.028
+      "historical": 0.04,
+      "gap": -0.04
     },
     {
       "key": "COMMODITY_UP_DURATION_DOWN",
       "label": "Commodity-up / duration-down",
-      "current": 0.012,
+      "current": 0.008,
       "historical": 0.0,
-      "gap": 0.012
+      "gap": 0.008
     },
     {
       "key": "EQUITY_BOND_JOINT_SELLOFF",
@@ -47,9 +47,9 @@
     {
       "key": "EQUITY_SELLOFF_BOND_HEDGE",
       "label": "Equity selloff with bond hedge",
-      "current": 0.516,
-      "historical": 0.724,
-      "gap": -0.20799999999999996
+      "current": 0.488,
+      "historical": 0.672,
+      "gap": -0.18400000000000005
     },
     {
       "key": "OTHER_TAIL",
@@ -61,18 +61,18 @@
   ],
   "distributionMetrics": {
     "current": {
-      "median_return": 0.006008819827850398,
-      "q05_return": -0.04379010711350962,
-      "es05": -0.05692587826514283,
-      "q05_mdd": -0.055945029541821595,
-      "share_le_minus5": 0.0312
+      "median_return": 0.005397392761076647,
+      "q05_return": -0.0436366108806423,
+      "es05": -0.0566327714647404,
+      "q05_mdd": -0.055589962729493965,
+      "share_le_minus5": 0.0332
     },
     "historical": {
-      "median_return": 0.007374386315392001,
-      "q05_return": -0.04246180136685995,
-      "es05": -0.07059112478799702,
-      "q05_mdd": -0.07201923723690448,
-      "share_le_minus5": 0.0354
+      "median_return": 0.007834376602209203,
+      "q05_return": -0.04177229333202463,
+      "es05": -0.06862125333746887,
+      "q05_mdd": -0.06693715870409633,
+      "share_le_minus5": 0.0316
     }
   },
   "boundary": "Current conditional scenario evidence from the reviewed public Stress Lab snapshot. Stress-family shares are generated-scenario frequencies, not calibrated event probabilities. These outputs support stress analysis, not market timing, crash prediction, portfolio optimization, or an automated trading signal."
