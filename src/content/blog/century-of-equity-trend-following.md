@@ -6,9 +6,9 @@ The two annualized returns are remarkably close. Look at the drawdowns, though, 
 
 ![Compounded wealth and monthly drawdowns for absolute momentum, buy-and-hold and an exposure-matched static allocation.](/research/momentum/figure-7-absolute-riskoff.svg)
 
-*July 1927–September 2026. Sungkyu Lee, Momentum as a Market Regularity, Figure 7, [replication v1.0.3](https://github.com/slackquant80/momentum-market-regularity-replication/tree/v1.0.3), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Web version crops the original title and footer; plotted paths are retained.*
+*July 1927–September 2026. Adapted from Sungkyu Lee, Momentum as a Market Regularity, Figure 7 (cropped), [replication v1.0.3](https://github.com/slackquant80/momentum-market-regularity-replication/tree/v1.0.3), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
-The maximum drawdown measured at month-end was 83.7% for buy-and-hold and 44.5% for the trend rule. Neither is a small loss. But there is a considerable difference between recovering from a 44% drawdown and recovering from one of more than 80%.
+The maximum drawdown measured at month-end was 83.7% for buy-and-hold and 44.5% for the trend rule. Neither is a small loss. But there is a considerable difference between recovering from a 44.5% drawdown and recovering from one of more than 80%.
 
 The rule is simple. At the end of each month, it checks the compounded market return over the preceding twelve months. If it is positive, the portfolio holds equities the following month; if not, it holds bills. The equity series is the Kenneth French Data Library's CRSP value-weighted research market, not a historical ETF or the S&P 500. The backtest uses actual historical monthly bill returns and an illustrative charge of 10 basis points per unit of one-way turnover.
 
@@ -24,7 +24,7 @@ I included a third portfolio for that reason: a monthly rebalanced stock-and-bil
 | Trend rule | 10.22% | −44.50% |
 | Exposure-matched static | 8.85% | −73.00% |
 
-The portfolios had the same average monthly target weight in equities, yet their return paths were quite different. This is a retrospective comparison: we know the appropriate static weight only after observing the trend strategy's history. It helps isolate the role of timing, but does not establish a statistically reliable timing premium.
+The trend rule and the static mix had the same average monthly target weight in equities, yet their return paths were quite different. This is a retrospective comparison: we know the appropriate static weight only after observing the trend strategy's history. It helps isolate the role of timing, but does not establish a statistically reliable timing premium.
 
 ## The trouble with a fast recovery
 
@@ -38,4 +38,4 @@ These results come from monthly historical data, with illustrative trading costs
 
 The wealth curves tell only part of the story. The drawdown curves show what an investor would have had to endure to earn those returns.
 
-Source: [Momentum as a Market Regularity](https://research.slackquant.com/research/momentum-market-regularity/) · [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7707479) · [Code and figures, v1.0.3](https://github.com/slackquant80/momentum-market-regularity-replication/tree/v1.0.3). Original September 2026 provider vintage required for exact raw-data replay; not redistributed.
+Source: [Momentum as a Market Regularity](https://research.slackquant.com/research/momentum-market-regularity/) · [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7707479) · [Code and figures, v1.0.3](https://github.com/slackquant80/momentum-market-regularity-replication/tree/v1.0.3). An exact rerun requires the original September 2026 data vintage, which is not included.
