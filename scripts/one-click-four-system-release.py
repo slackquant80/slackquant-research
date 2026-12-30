@@ -243,27 +243,30 @@ def pinned_git_blob_bytes(repo, sha):
     return raw
 
 
-def assert_common_market_clock(pds_tree, eq_tree, f2r_bytes):
+def assert_common_market_clock(pds_tree, eq_tree, f2r_bytes, *, require_equity=True):
     """Fail before PR creation when source-owned approved snapshots have stale clocks."""
     pds_path="public/data/systems/pds/PDS_PUBLIC_BINDING_RECEIPT.json"
     pds_mark_path="public/assets/systems/pds/PDS_PUBLIC_DASHBOARD_RECEIPT.json"
     equity_path=EQUITY+"data/live_overlay.js"
     if (pds_path not in pds_tree or pds_mark_path not in pds_tree
-        or equity_path not in eq_tree):
+        or (require_equity and equity_path not in eq_tree)):
         raise Hold("REQUIRED_DATED_PUBLIC_RECEIPT_MISSING")
     try:
         pds=json.loads(pinned_git_blob_bytes(HOST,pds_tree[pds_path]))
         pds_mark=json.loads(pinned_git_blob_bytes(HOST,pds_tree[pds_mark_path]))
         f2r=json.loads(f2r_bytes)
-        ea=pinned_git_blob_bytes(HOST,eq_tree[equity_path]).decode("utf-8-sig").strip()
-        match=re.fullmatch(r"window\.EA_LIVE_OVERLAY\s*=\s*(\{.*\})\s*;",ea,re.S)
-        if not match: raise Hold("EQUITY_PUBLIC_OVERLAY_INVALID")
-        equity=json.loads(match.group(1))
+        equity_clocks={}
+        if require_equity:
+            ea=pinned_git_blob_bytes(HOST,eq_tree[equity_path]).decode("utf-8-sig").strip()
+            match=re.fullmatch(r"window\.EA_LIVE_OVERLAY\s*=\s*(\{.*\})\s*;",ea,re.S)
+            if not match: raise Hold("EQUITY_PUBLIC_OVERLAY_INVALID")
+            equity=json.loads(match.group(1))
+            if equity.get("meta",{}).get("benchmark")!="ACWI":
+                raise Hold("EQUITY_PUBLIC_BENCHMARK_INVALID")
+            equity_clocks={"EQUITY":equity["meta"]["marketDataThrough"]}
         if (pds.get("status")!="PDS_SLACKQUANT_PUBLIC_BINDING_PASS"
             or pds_mark.get("status")!="PASS"):
             raise Hold("PDS_SOURCE_RECEIPTS_NOT_PASS")
-        if equity.get("meta",{}).get("benchmark")!="ACWI":
-            raise Hold("EQUITY_PUBLIC_BENCHMARK_INVALID")
         mtd=f2r["live_state"]["current_mtd"]
         preview=f2r["live_state"]["preview"]
         if mtd.get("available") is preview.get("available") is False:
@@ -277,8 +280,7 @@ def assert_common_market_clock(pds_tree, eq_tree, f2r_bytes):
         # dashboard receipt official_mark_through is the MARKET CLOCK (11-10).
         clocks={"PDS":pds_mark["official_mark_through"],
                 "PDS_PUBLIC_AS_OF":pds["public_as_of_date"],
-                **f2r_clocks,
-                "EQUITY":equity["meta"]["marketDataThrough"]}
+                **f2r_clocks,**equity_clocks}
         for name, value in clocks.items():
             if not isinstance(value,str) or not re.fullmatch(
                     r"20\d{2}-\d{2}-\d{2}",value):
@@ -286,7 +288,7 @@ def assert_common_market_clock(pds_tree, eq_tree, f2r_bytes):
         floor=clocks["PDS"]
         if clocks["PDS_PUBLIC_AS_OF"] < floor:
             raise Hold("PDS_PUBLICATION_DATE_PRECEDES_SOURCE_MARK")
-        for name in (*f2r_clocks,"EQUITY"):
+        for name in (*f2r_clocks,*(("EQUITY",) if require_equity else ())):
             if clocks[name]<floor:
                 raise Hold("PUBLIC_SOURCE_STALE_"+name+"_BELOW_PDS_"+floor)
     except (KeyError,ValueError,UnicodeError,TypeError) as exc:
@@ -860,18 +862,24 @@ def reviewed_pair_overlay(args, main, main_tree):
 def choose_current_inputs(args):
     main=gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]
     main_tree=tree(HOST,main)
-    for path in (PDS_MARK,PDS_BINDING,ADAA_SNAPSHOT,EQUITY_OVERLAY,F2R_TARGET):
+    group=getattr(args,"release_group","")
+    core=group in ("core","full")
+    needed_paths=(PDS_MARK,PDS_BINDING,ADAA_SNAPSHOT,F2R_TARGET)+(() if core else (EQUITY_OVERLAY,))
+    for path in needed_paths:
         if path not in main_tree:
             raise Hold("CURRENT_PUBLIC_SNAPSHOT_INCOMPLETE: "+path)
     independent=getattr(args,"independent_only",False)
     expected=getattr(args,"expected_market_close","") or ""
     pair=None
+    if core and not getattr(args,"paired_head_file",None):
+        raise Hold("SCOPED_CORE_PAIRED_HEAD_REQUIRED")
     if getattr(args,"paired_head_file",None):
         try:
             pair=reviewed_pair_overlay(args,main,main_tree)
             independent=False
             args.independent_only=False
         except (Hold,OSError,ValueError,KeyError,TypeError,subprocess.TimeoutExpired) as exc:
+            if core: raise Hold("SCOPED_CORE_PAIR_HOLD: "+str(exc)[:160]) from exc
             args._pair_hold=True
             independent=True
             args.independent_only=True
@@ -884,9 +892,8 @@ def choose_current_inputs(args):
     # If owner Windows has validated a NEW common US close, do not quietly
     # report NO_CHANGE while the public bot review is still being staged.
     deadline=time.monotonic()+(args.wait_seconds if args.stage else 0)
-    published_eq_clock=_market_clock_from_blob(EQUITY_OVERLAY,main_tree[EQUITY_OVERLAY])
     while True:
-        reviews=open_pulls()
+        reviews=[] if core else open_pulls()
         if pair is not None:
             pds,rp=pair[0],[pair[1]]
             adaa,ra={},[]
@@ -906,11 +913,16 @@ def choose_current_inputs(args):
             ADAA_SNAPSHOT,adaa.get(ADAA_SNAPSHOT,pds.get(ADAA_SNAPSHOT,main_tree[ADAA_SNAPSHOT])))
         if adaa_close<desired_floor:
             raise Hold("ADAA_SOURCE_STALE_BELOW_PDS_MARK_"+desired_floor)
-        eq, equity_reviews=reviewed_overlay("equity",main_tree,reviews)
-        desired_eq=_market_clock_from_blob(
-            EQUITY_OVERLAY,eq.get(EQUITY_OVERLAY,main_tree[EQUITY_OVERLAY]))
-        needed=(expected and (desired_eq<expected or (not independent and desired_floor<expected)))
-        waiting=(needed or desired_floor>desired_eq)
+        if core:
+            # Do not read or wait for any independent Equity review.
+            eq,equity_reviews={},[]
+            waiting=bool(expected and desired_floor<expected)
+        else:
+            eq, equity_reviews=reviewed_overlay("equity",main_tree,reviews)
+            desired_eq=_market_clock_from_blob(
+                EQUITY_OVERLAY,eq.get(EQUITY_OVERLAY,main_tree[EQUITY_OVERLAY]))
+            needed=(expected and (desired_eq<expected or (not independent and desired_floor<expected)))
+            waiting=(needed or desired_floor>desired_eq)
         if not waiting:
             break
         if time.monotonic()>=deadline:
@@ -942,9 +954,9 @@ def choose_current_inputs(args):
         raw=validated_f2r_bytes(raw,main)
     else:
         raw=pinned_public_file(HOST,F2R_TARGET,main)
-    clocks=assert_common_market_clock(merged_pds,merged_eq,raw)
+    clocks=assert_common_market_clock(merged_pds,merged_eq,raw,require_equity=False) if core else assert_common_market_clock(merged_pds,merged_eq,raw)
     if expected:
-        required_keys=(() if independent else ("PDS",)) + (("F2R_COMPLETED",) if "F2R_COMPLETED" in clocks else ("F2R_MTD","F2R_PREVIEW")) + ("EQUITY",)
+        required_keys=(() if independent else ("PDS",)) + (("F2R_COMPLETED",) if "F2R_COMPLETED" in clocks else ("F2R_MTD","F2R_PREVIEW")) + (() if core else ("EQUITY",))
         for key in required_keys:
             if clocks[key]<expected:
                 raise Hold("CANDIDATE_BELOW_OPERATOR_REQUIRED_CLOSE_"+key+
@@ -1011,8 +1023,56 @@ def validated_rama_bytes(args, main, minimum):
         raise Hold("RAMA_EXACT_RECEIVER_HOLD "+type(exc).__name__+": "+str(exc)[:160]) from exc
 
 
+def scoped_equity(args, main_tree):
+    """Retain incumbent Equity on a source HOLD. Never promote an older clock."""
+    floor=args.expected_market_close
+    if getattr(args,"retain_equity",False):
+        args._equity_hold=True
+        print("EQUITY_SOURCE_HOLD; RETAIN_PUBLIC_BYTES",flush=True)
+        return {},[]
+    deadline=time.monotonic()+(args.wait_seconds if args.stage else 0)
+    while True:
+        try:
+            delta,reviews=reviewed_overlay("equity",main_tree,open_pulls())
+            clock=_market_clock_from_blob(EQUITY_OVERLAY,delta.get(EQUITY_OVERLAY,main_tree[EQUITY_OVERLAY]))
+            if clock==floor:
+                return delta,reviews
+            if clock>floor:
+                raise Hold("EQUITY_SCOPED_FUTURE_CLOCK")
+            if time.monotonic()>=deadline:
+                raise Hold("EQUITY_SCOPED_SOURCE_NOT_READY")
+        except (Hold,KeyError,ValueError,TypeError,OSError,subprocess.TimeoutExpired) as exc:
+            args._equity_hold=True
+            print("EQUITY_SOURCE_HOLD; RETAIN_PUBLIC_BYTES: "+str(exc)[:160],flush=True)
+            return {},[]
+        time.sleep(min(15.0,max(0,deadline-time.monotonic())))
+
+
+def group_paths(args, delta):
+    """Scope is explicit; the existing source gates remain authoritative."""
+    group=getattr(args,"release_group","")
+    if not group:return
+    def core_path(p):
+        return (p in (F2R_TARGET,F2R_EVIDENCE,RAMA_TARGET)
+                or p.startswith(("public/data/systems/pds/","public/assets/systems/pds/",
+                                 "src/app/systems/pds/","src/data/pds",
+                                 "public/assets/systems/adaa/"))
+                or p=="public/data/systems/adaa/live_evidence.json")
+    allowed=lambda p: ((group in ("core","full") and core_path(p))
+                       or (group in ("extended","full") and (p in EQUITY_PATHS or p in EXTENSION_PATHS.values()))
+                       or (group in ("stress","extended","full") and getattr(args,"include_stress",False) and p==STRESS_TARGET))
+    if not all(allowed(p) for p in delta):
+        raise Hold("OPERATION_GROUP_PATH_SCOPE")
+
+
 def _portfolio_source_inputs(args):
-    """Existing four-system selection plus an optional separately approved RAMA overlay."""
+    """Retain legacy route; new operator groups use the same source gates."""
+    group=getattr(args,"release_group","")
+    if group in ("extended","stress"):
+        main=gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]
+        main_tree=tree(HOST,main)
+        eq,reviews=scoped_equity(args,main_tree) if group=="extended" else ({},[])
+        return main,main_tree,eq,{"platform_main":main,"operation_group":group,"equity":reviews}
     if not rama_options(args): return choose_current_inputs(args)
     # Validate RAMA before incumbent source promotion to avoid a known early HOLD.
     main=gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]
@@ -1132,6 +1192,11 @@ def _extension_selection(args, main, main_tree, receivers):
         raise Hold("UNREGISTERED_EXTENSION")
     floor = getattr(args, "expected_market_close", "") or ""
     for scope, receiver in sorted(receivers.items()):
+        if getattr(args,"release_group","") in ("extended","full") and scope=="Mixed":
+            if not getattr(args,"_equity_public_ready",False) or "AFI" not in evidence:
+                print("MIXED_PUBLIC_DEPENDENCY_HOLD; RETAIN_PUBLIC_BYTES",flush=True)
+                holds.append(scope)
+                continue
         path = EXTENSION_PATHS[scope]
         try:
             if path not in main_tree or not floor:
@@ -1190,6 +1255,16 @@ def source_inputs(args, *, extension_receivers=None):
             # Stress is independent: do not block other eligible portfolios.
             args._stress_hold=True
             print("STRESS_AGGREGATE_HOLD; OTHER_SYSTEMS_CONTINUE: "+str(exc)[:160],flush=True)
+    group=getattr(args,"release_group","")
+    if group=="full":
+        eq,reviews=scoped_equity(args,main_tree)
+        if set(updates)&set(eq):raise Hold("SCOPED_EQUITY_PATH_COLLISION")
+        updates.update(eq);identity["equity"]=reviews
+    if group:
+        identity["operation_group"]=group
+        if group in ("extended","full"):
+            args._equity_public_ready=(not getattr(args,"_equity_hold",False) and
+                _market_clock_from_blob(EQUITY_OVERLAY,updates.get(EQUITY_OVERLAY,main_tree[EQUITY_OVERLAY]))==args.expected_market_close)
     raw, ext, holds = _extension_selection(args, main, main_tree, extension_receivers)
     args._extension_expected = _extension_delta(raw)
     args._extension_payloads = raw
@@ -1198,6 +1273,7 @@ def source_inputs(args, *, extension_receivers=None):
     if set(updates).intersection(EXTENSION_PATHS.values()):
         raise Hold("EXTENSION_PATH_COLLISION")
     updates.update(args._extension_expected)
+    group_paths(args,updates)
     if ext:
         identity["extensions"] = ext
     if holds:
@@ -1257,6 +1333,7 @@ def stage(args, *, extension_receivers=None):
         main,main_tree,updates,identity=source_inputs(args)
     if getattr(args,"independent_only",False) and not set(updates)<=(EQUITY_PATHS|{F2R_TARGET,F2R_EVIDENCE,RAMA_TARGET,STRESS_TARGET}|set(getattr(args,"_extension_expected",{}))):
         raise Hold("INDEPENDENT_ONLY_PATH_SCOPE")
+    if getattr(args,"release_group",""):args._scoped_delta=dict(updates)
     if updates:
         _check_paired_core(main_tree, updates)
     if not updates:
@@ -1274,7 +1351,7 @@ def stage(args, *, extension_receivers=None):
             MARKER not in (combined.get("body") or "") or
             json.dumps(identity,sort_keys=True) not in (combined.get("body") or "")):
             raise Hold("EXISTING_COMBINED_REVIEW_BASE_OR_PROVENANCE_HOLD")
-        if "extensions" in identity or "rama" in identity or "pair" in identity or STRESS_TARGET in updates or F2R_EVIDENCE in updates or getattr(args,"independent_only",False):
+        if "extensions" in identity or "rama" in identity or "pair" in identity or STRESS_TARGET in updates or F2R_EVIDENCE in updates or getattr(args,"independent_only",False) or getattr(args,"release_group",""):
             reviewed=tree(HOST,combined["head"]["sha"])
             actual={k:v for k,v in reviewed.items() if main_tree.get(k)!=v}
             if set(main_tree)-set(reviewed):
@@ -1283,6 +1360,7 @@ def stage(args, *, extension_receivers=None):
                 if reuse_exact_staged_binding(actual, updates, identity,
                                               lambda pin:pinned_git_blob_bytes(HOST,pin)):
                     _check_paired_core(main_tree,actual)
+                    if getattr(args,"release_group",""):args._scoped_delta=dict(actual)
                     print("EXACT_STAGED_BINDING_REUSED_TIMESTAMP_ONLY",flush=True)
         return combined,identity,False
     if not args.stage:
@@ -1426,7 +1504,7 @@ def certify_independent_no_change(commit):
     """
     ignored={"scripts/one-click-four-system-release.py",
              "scripts/test-one-click-four-system-release.py",
-             "scripts/paired_transport_assembly.py"}
+             "scripts/paired_transport_assembly.py","scripts/test-one-click-recurring-release.py"}
     workflow=".github/workflows/deploy-pages.yml"
     current_tree=tree(HOST,commit)
     candidate=commit
@@ -1616,6 +1694,8 @@ def publish(args,combined, *, extension_receivers=None):
     if set(base_tree) - set(proposed_tree):
         raise Hold('PAIRED_CORE_RELEASE_TREE_DELETIONS')
     delta={k:v for k,v in proposed_tree.items() if base_tree.get(k)!=v}
+    group_paths(args,delta)
+    if getattr(args,"release_group","") and delta!=args._scoped_delta:raise Hold("OPERATION_GROUP_PREMERGE_DELTA")
     _extension_premerge(args, main, base_tree, delta, extension_receivers)
     if getattr(args,"independent_only",False) and not set(delta)<=(EQUITY_PATHS|{F2R_TARGET,F2R_EVIDENCE,RAMA_TARGET,STRESS_TARGET}|set(getattr(args,"_extension_expected",{}))):
         raise Hold("INDEPENDENT_PREMERGE_PATH_SCOPE")
@@ -1683,6 +1763,8 @@ def main(*, extension_receivers=None):
     p.add_argument("--rama-only",action="store_true")
     p.add_argument("--independent-only",action="store_true",help="Update only eligible independent strategies; preserve incumbent ADAA/PDS")
     p.add_argument("--include-stress",action="store_true",help="Include reviewed Stress aggregate in the same Pages release")
+    p.add_argument("--release-group",choices=("core","extended","stress","full"),default="")
+    p.add_argument("--retain-equity",action="store_true",help="Explicit local EA HOLD: retain its existing public bytes")
     p.add_argument("--paired-head-file",type=Path)
     p.add_argument("--paired-head-sha256",default="")
     p.add_argument("--df15-transport-sha256",default="")
@@ -1691,6 +1773,20 @@ def main(*, extension_receivers=None):
     p.add_argument("--expected-market-close",default="",
                    help="Source-owned PDS validated completed US market close")
     a=p.parse_args()
+    if a.release_group:
+        if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}",a.expected_market_close) or not a.stage or not a.publish or not a.standing_operator_consent or a.replay_current_pages or a.rama_only:
+            p.error("grouped release requires explicit close and ordinary approved publication")
+        if a.release_group in ("core","full") and (not a.paired_head_file or not a.rama_operator_consent):
+            p.error("core group requires reviewed pair and TFAA")
+        if a.release_group in ("extended","stress") and (a.paired_head_file or rama_options(a) or a.independent_only):
+            p.error("independent group cannot carry core sources")
+        if a.release_group in ("core","stress") and extension_receivers:
+            p.error("extensions outside group")
+        if a.release_group in ("extended","full") and set(extension_receivers or {})!=set(EXTENSION_PATHS):
+            p.error("extended group requires both existing owner receivers")
+        if (a.release_group=="core" and a.include_stress) or (a.release_group=="stress" and not a.include_stress):
+            p.error("Stress scope mismatch")
+    if a.retain_equity and a.release_group not in ("extended","full"):p.error("retain equity only in requested Equity scope")
     if a.include_stress and a.rama_only: p.error("Stress cannot be included in TFAA-only release")
     if bool(a.paired_head_file)!=bool(a.paired_head_sha256): p.error("paired head file and hash must be supplied together")
     if a.paired_head_file and (a.rama_only or not a.expected_market_close or not re.fullmatch(r"[a-f0-9]{64}",a.paired_head_sha256)): p.error("invalid paired release arguments")
@@ -1709,7 +1805,7 @@ def main(*, extension_receivers=None):
                                    if extension_receivers else stage(a))
         if combined is None:
             if a.replay_current_pages:
-                if getattr(a,"_extension_holds",[]) or getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False) or a.independent_only:
+                if getattr(a,"_extension_holds",[]) or getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False) or getattr(a,"_equity_hold",False) or a.independent_only:
                     raise Hold("PAGES_REPLAY_SOURCE_NOT_FULLY_QUALIFIED")
                 assert_standing_operator_authority()
                 result=replay_current_pages(identity["platform_main"],a.wait_seconds)
@@ -1717,7 +1813,7 @@ def main(*, extension_receivers=None):
                     "provenance":identity,"deployment":result,
                     "public_deployment":True,"actions_dispatched":True},sort_keys=True))
                 return 0
-            if a.independent_only and a.publish:
+            if (a.independent_only or a.release_group) and a.publish:
                 commit=identity["platform_main"]
                 if gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]!=commit:
                     raise Hold("INDEPENDENT_NO_CHANGE_MAIN_CHANGED")
@@ -1727,15 +1823,16 @@ def main(*, extension_receivers=None):
                 if gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]!=commit:
                     raise Hold("INDEPENDENT_NO_CHANGE_MAIN_CHANGED")
                 print(json.dumps({"status":"INDEPENDENT_NO_CHANGE_EXISTING_DEPLOYMENT_CERTIFIED",
+                      "retained_due_to_hold":(["EquityAlpha"] if getattr(a,"_equity_hold",False) else [])+getattr(a,"_extension_holds",[])+(["Stress"] if getattr(a,"_stress_hold",False) else []),
                       "provenance":identity,"existing_deployment":result,
                       "public_deployment":False,"actions_dispatched":False},sort_keys=True))
-                return 3 if (getattr(a,"_extension_holds",[]) or getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False)) else 0
+                return 3 if (getattr(a,"_extension_holds",[]) or getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False) or getattr(a,"_equity_hold",False)) else 0
             if a.publish and getattr(a, "_extension_evidence", {}):
                 verify_extension_hosted(identity["platform_main"], a._extension_evidence)
             print(json.dumps({"status":"NO_CHANGE_ALREADY_PUBLISHED",
                   "provenance":identity,"model_refreshed":False,
                   "actions_dispatched":False,"public_deployment":False},sort_keys=True))
-            return 3 if (getattr(a,"_extension_holds",[]) or getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False)) else 0
+            return 3 if (getattr(a,"_extension_holds",[]) or getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False) or getattr(a,"_equity_hold",False)) else 0
         report={"status":"DRAFT_REVIEW_ONLY","pr":combined["number"],
                 "head":combined["head"]["sha"],"created":created,
                 "provenance":identity,"public_deployment":False}
@@ -1757,8 +1854,11 @@ def main(*, extension_receivers=None):
                 a.approved_head=combined["head"]["sha"]
             report=(publish(a,combined,extension_receivers=extension_receivers)
                     if extension_receivers else publish(a,combined))
+        if a.release_group:
+            report["operation_group"]=a.release_group
+            report["retained_due_to_hold"]=(["EquityAlpha"] if getattr(a,"_equity_hold",False) else [])+getattr(a,"_extension_holds",[])+(["Stress"] if getattr(a,"_stress_hold",False) else [])
         print(json.dumps(report,sort_keys=True))
-        return 0 if a.publish and not (getattr(a,"_extension_holds",[]) or getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False)) else 3
+        return 0 if a.publish and not (getattr(a,"_extension_holds",[]) or getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False) or getattr(a,"_equity_hold",False)) else 3
     except Hold as e:
         print(json.dumps({"status":"HOLD","reason":str(e),
                           "public_deployment_certified":False},sort_keys=True))
