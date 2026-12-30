@@ -249,21 +249,24 @@ def assert_common_market_clock(pds_tree, eq_tree, f2r_bytes, *, require_equity=T
     pds_mark_path="public/assets/systems/pds/PDS_PUBLIC_DASHBOARD_RECEIPT.json"
     equity_path=EQUITY+"data/live_overlay.js"
     if (pds_path not in pds_tree or pds_mark_path not in pds_tree
-        or equity_path not in eq_tree):
+        or (require_equity and equity_path not in eq_tree)):
         raise Hold("REQUIRED_DATED_PUBLIC_RECEIPT_MISSING")
     try:
         pds=json.loads(pinned_git_blob_bytes(HOST,pds_tree[pds_path]))
         pds_mark=json.loads(pinned_git_blob_bytes(HOST,pds_tree[pds_mark_path]))
         f2r=json.loads(f2r_bytes)
-        ea=pinned_git_blob_bytes(HOST,eq_tree[equity_path]).decode("utf-8-sig").strip()
-        match=re.fullmatch(r"window\.EA_LIVE_OVERLAY\s*=\s*(\{.*\})\s*;",ea,re.S)
-        if not match: raise Hold("EQUITY_PUBLIC_OVERLAY_INVALID")
-        equity=json.loads(match.group(1))
+        equity_clocks={}
+        if require_equity:
+            ea=pinned_git_blob_bytes(HOST,eq_tree[equity_path]).decode("utf-8-sig").strip()
+            match=re.fullmatch(r"window\.EA_LIVE_OVERLAY\s*=\s*(\{.*\})\s*;",ea,re.S)
+            if not match: raise Hold("EQUITY_PUBLIC_OVERLAY_INVALID")
+            equity=json.loads(match.group(1))
+            if equity.get("meta",{}).get("benchmark")!="ACWI":
+                raise Hold("EQUITY_PUBLIC_BENCHMARK_INVALID")
+            equity_clocks={"EQUITY":equity["meta"]["marketDataThrough"]}
         if (pds.get("status")!="PDS_SLACKQUANT_PUBLIC_BINDING_PASS"
             or pds_mark.get("status")!="PASS"):
             raise Hold("PDS_SOURCE_RECEIPTS_NOT_PASS")
-        if equity.get("meta",{}).get("benchmark")!="ACWI":
-            raise Hold("EQUITY_PUBLIC_BENCHMARK_INVALID")
         mtd=f2r["live_state"]["current_mtd"]
         preview=f2r["live_state"]["preview"]
         if mtd.get("available") is preview.get("available") is False:
@@ -277,8 +280,7 @@ def assert_common_market_clock(pds_tree, eq_tree, f2r_bytes, *, require_equity=T
         # dashboard receipt official_mark_through is the MARKET CLOCK (11-10).
         clocks={"PDS":pds_mark["official_mark_through"],
                 "PDS_PUBLIC_AS_OF":pds["public_as_of_date"],
-                **f2r_clocks,
-                "EQUITY":equity["meta"]["marketDataThrough"]}
+                **f2r_clocks,**equity_clocks}
         for name, value in clocks.items():
             if not isinstance(value,str) or not re.fullmatch(
                     r"20\d{2}-\d{2}-\d{2}",value):
@@ -1818,6 +1820,7 @@ def main(*, extension_receivers=None):
                 if gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]!=commit:
                     raise Hold("INDEPENDENT_NO_CHANGE_MAIN_CHANGED")
                 print(json.dumps({"status":"INDEPENDENT_NO_CHANGE_EXISTING_DEPLOYMENT_CERTIFIED",
+                      "retained_due_to_hold":(["EquityAlpha"] if getattr(a,"_equity_hold",False) else [])+getattr(a,"_extension_holds",[])+(["Stress"] if getattr(a,"_stress_hold",False) else []),
                       "provenance":identity,"existing_deployment":result,
                       "public_deployment":False,"actions_dispatched":False},sort_keys=True))
                 return 3 if (getattr(a,"_extension_holds",[]) or getattr(a,"_stress_hold",False) or getattr(a,"_pair_hold",False) or getattr(a,"_equity_hold",False)) else 0
