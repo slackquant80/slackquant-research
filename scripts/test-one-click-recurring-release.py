@@ -255,6 +255,26 @@ class SequentialMarketRelease(unittest.TestCase):
             self.assertEqual("Mixed" in proof,eq_ready and afi_ready)
             self.assertEqual("Mixed" in held,not(eq_ready and afi_ready))
 
+    def test_full_retains_unavailable_equity_and_mixed_but_keeps_core_and_afi(self):
+        import hashlib
+        args=SimpleNamespace(release_group="full",retain_equity=True,expected_market_close=self.clocks[1])
+        base={**self.blobs[0],**{p:"b"*40 for p in m.EXTENSION_PATHS.values()}}
+        core={m.PDS_MARK:self.blobs[1][m.PDS_MARK],m.RAMA_TARGET:"c"*40}
+        raw=b"qualified AFI"
+        blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\x00"+raw).hexdigest()
+        afi=(m.EXTENSION_PATHS["AFI"],raw,dict(blob=blob,sha256=hashlib.sha256(raw).hexdigest(),
+            marketThrough=self.clocks[1],approvalSha256="a"*64),True)
+        with patch.object(m,"_portfolio_source_inputs",return_value=(self.shas[0],base,dict(core),{})),\
+             patch.object(m,"_extension_read",return_value=afi) as reader,\
+             patch.object(m,"open_pulls",side_effect=AssertionError("known local Equity HOLD must not poll")):
+            _,_,delta,identity=m.source_inputs(args,extension_receivers={"AFI":object(),"Mixed":object()})
+        self.assertEqual(delta,{**core,m.EXTENSION_PATHS["AFI"]:blob})
+        self.assertTrue(args._equity_hold)
+        self.assertEqual(args._extension_holds,["Mixed"])
+        self.assertEqual(reader.call_count,1)
+        self.assertNotIn(m.EQUITY_OVERLAY,delta)
+        self.assertEqual(identity["operation_group"],"full")
+
     def _new_source_review(self, old_number, new_number, paths, created):
         previous=self.prs[old_number]
         head="b"*36+f"{new_number:04x}"
