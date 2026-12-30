@@ -96,7 +96,7 @@ class SequentialMarketRelease(unittest.TestCase):
                           for i,k in enumerate(self.source_main)}
 
     def run_at(self, i, pr_eras, source_epoch=None, expected=None, stage=True,
-               extra_prs=()):
+               extra_prs=(), group='', retain_equity=False):
         source_epoch=i if source_epoch is None else source_epoch
         now=self.shas[i]
         pr_list=[self.prs[n] for e in pr_eras for n in
@@ -137,9 +137,14 @@ class SequentialMarketRelease(unittest.TestCase):
              patch.object(m,"pinned_git_blob_bytes",
                           side_effect=lambda repo,sha:self.contents[sha]),\
              patch.object(m,"latest_merged_f2r_source",return_value=15+source_epoch),\
-             patch.object(m,"validated_f2r_bytes",side_effect=lambda raw,main:raw):
+             patch.object(m,"validated_f2r_bytes",side_effect=lambda raw,main:raw),\
+             patch.object(m,"reviewed_pair_overlay",return_value=(
+                 {p:self.blobs[source_epoch][p] for p in (m.PDS_MARK,m.PDS_BINDING,m.ADAA_SNAPSHOT) if self.blobs[source_epoch][p]!=current[p]},
+                 {"reuse":source_epoch==i})):
             return m.choose_current_inputs(SimpleNamespace(
-                stage=stage,wait_seconds=60,expected_market_close=expected or ""))
+                stage=stage,wait_seconds=60,expected_market_close=expected or "",
+                release_group=group,retain_equity=retain_equity,
+                paired_head_file=Path("retained") if group in ("core","full") else None))
 
     def test_nov10_published_then_nov11_then_nochange_then_nov12(self):
         # Start at Nov 10 published; incoming reviewed Nov 11 candidates
@@ -169,6 +174,86 @@ class SequentialMarketRelease(unittest.TestCase):
         main3,current3,none2,identityNoop2=self.run_at(2,(1,2))
         self.assertEqual(none2,{})
         self.assertIsNone(identityNoop2["f2r"]["review"])
+
+    def test_daily_core_does_not_select_or_read_equity_review(self):
+        # Actual selector, synthetic source-owned pair and prior Equity bytes.
+        with patch.object(m,"_review_public_snapshot",side_effect=AssertionError("independent review must not run")):
+            _,_,changes,identity=self.run_at(0,(1,),source_epoch=1,
+                expected=self.clocks[1],group="core",stage=False)
+        self.assertEqual(set(changes),{m.PDS_MARK,m.PDS_BINDING,m.ADAA_SNAPSHOT,m.F2R_TARGET})
+        self.assertEqual(identity["equity"],[])
+        self.assertNotIn(m.EQUITY_OVERLAY,changes)
+
+    def test_core_retains_own_clock_gate(self):
+        with self.assertRaisesRegex(m.Hold,"CURRENT_SOURCE_OWNED_REVIEW_NOT_READY"):
+            self.run_at(0,(),source_epoch=0,expected=self.clocks[1],group="core",stage=False)
+
+    def test_core_requires_real_pair_not_legacy_fallback(self):
+        args=SimpleNamespace(release_group="core",expected_market_close=self.clocks[1])
+        with patch.object(m,"gh",return_value={"object":{"sha":self.shas[0]}}),\
+             patch.object(m,"tree",return_value=self.blobs[0]):
+            with self.assertRaisesRegex(m.Hold,"SCOPED_CORE_PAIRED_HEAD_REQUIRED"):
+                m.choose_current_inputs(args)
+
+    def test_equity_scope_selects_its_own_clock_not_pds(self):
+        args=SimpleNamespace(release_group="extended",expected_market_close=self.clocks[1],
+                             stage=False,wait_seconds=60)
+        with patch.object(m,"gh",return_value={"object":{"sha":self.shas[0]}}),\
+             patch.object(m,"tree",return_value=self.blobs[0]),\
+             patch.object(m,"open_pulls",return_value=[]),\
+             patch.object(m,"reviewed_overlay",return_value=({m.EQUITY_OVERLAY:self.blobs[1][m.EQUITY_OVERLAY]},[{"pr":103}])) as rev,\
+             patch.object(m,"_market_clock_from_blob",return_value=self.clocks[1]),\
+             patch.object(m,"ready_f2r_source",side_effect=AssertionError("no MVAR selection")):
+            _,_,changes,_=m._portfolio_source_inputs(args)
+        rev.assert_called_once_with("equity",self.blobs[0],[])
+        self.assertEqual(changes,{m.EQUITY_OVERLAY:self.blobs[1][m.EQUITY_OVERLAY]})
+
+    def test_equity_hold_and_stress_only_do_not_select_other_sources(self):
+        for group in ("extended","stress"):
+            args=SimpleNamespace(release_group=group,retain_equity=True,expected_market_close=self.clocks[1])
+            with patch.object(m,"gh",return_value={"object":{"sha":self.shas[0]}}),\
+                 patch.object(m,"tree",return_value=self.blobs[0]),\
+                 patch.object(m,"reviewed_overlay",side_effect=AssertionError("no source scan")):
+                _,_,changes,_=m._portfolio_source_inputs(args)
+            self.assertEqual(changes,{})
+            self.assertEqual(getattr(args,"_equity_hold",False),group=="extended")
+
+    def test_stale_equity_is_retained_not_false_ready(self):
+        args=SimpleNamespace(expected_market_close=self.clocks[1],stage=False,wait_seconds=60)
+        with patch.object(m,"open_pulls",return_value=[]),\
+             patch.object(m,"reviewed_overlay",return_value=({},[])),\
+             patch.object(m,"_market_clock_from_blob",return_value=self.clocks[0]):
+            self.assertEqual(m.scoped_equity(args,self.blobs[0]),({},[]))
+        self.assertTrue(args._equity_hold)
+
+    def test_group_path_boundaries(self):
+        for group,allowed,denied in (
+            ("core",m.PDS_MARK,m.EQUITY_OVERLAY),
+            ("extended",m.EQUITY_OVERLAY,m.F2R_TARGET),
+            ("stress",m.STRESS_TARGET,m.ADAA_SNAPSHOT)):
+            args=SimpleNamespace(release_group=group,include_stress=group=="stress")
+            m.group_paths(args,{allowed:"a"*40})
+            with self.assertRaisesRegex(m.Hold,"OPERATION_GROUP_PATH_SCOPE"):
+                m.group_paths(args,{denied:"b"*40})
+
+    def test_mixed_requires_selected_public_parents(self):
+        paths=m.EXTENSION_PATHS
+        def bind(scope,main,tree,floor):
+            import hashlib
+            raw=scope.encode()
+            blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\x00"+raw).hexdigest()
+            return paths[scope],raw,dict(blob=blob,sha256=hashlib.sha256(raw).hexdigest(),marketThrough=floor,approvalSha256="a"*64),True
+        current={p:"b"*40 for p in paths.values()}
+        for eq_ready,afi_ready in ((False,True),(True,False),(True,True)):
+            args=SimpleNamespace(release_group="extended",expected_market_close=self.clocks[1],_equity_public_ready=eq_ready)
+            def afi(*a):
+                if not afi_ready:raise ValueError("AFI_HOLD")
+                return bind(*a)
+            # Stub retry to avoid real waits, preserve exact byte admission checks.
+            with patch.object(m,"_extension_read",side_effect=lambda cb,scope,main,tree,floor:cb(scope,main,tree,floor)):
+                raw,proof,held=m._extension_selection(args,self.shas[0],current,{"AFI":afi,"Mixed":bind})
+            self.assertEqual("Mixed" in proof,eq_ready and afi_ready)
+            self.assertEqual("Mixed" in held,not(eq_ready and afi_ready))
 
     def _new_source_review(self, old_number, new_number, paths, created):
         previous=self.prs[old_number]
