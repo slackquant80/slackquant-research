@@ -42,7 +42,7 @@ export default async function QuantumArticle({ params }: Props) {
             <span>{lab.id}</span>
           </div>
           <div className="q-overline">FOUNDATIONS / VERIFIED IDEAL SIMULATION</div>
-          <h1>{lab.title}</h1>
+          <h1 className="paper-title">{lab.title}</h1>
           <p className="q-article-subtitle">{lab.subtitle}</p>
           <div className="q-hero-tagrow">
             <span>NumPy mathematics</span>
