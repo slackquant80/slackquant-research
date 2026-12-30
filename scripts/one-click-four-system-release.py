@@ -862,11 +862,12 @@ def reviewed_pair_overlay(args, main, main_tree):
 def choose_current_inputs(args):
     main=gh(f"repos/{HOST}/git/ref/heads/main")["object"]["sha"]
     main_tree=tree(HOST,main)
-    for path in (PDS_MARK,PDS_BINDING,ADAA_SNAPSHOT,EQUITY_OVERLAY,F2R_TARGET):
-        if path not in main_tree:
-            raise Hold("CURRENT_PUBLIC_SNAPSHOT_INCOMPLETE: "+path)
     group=getattr(args,"release_group","")
     core=group in ("core","full")
+    needed_paths=(PDS_MARK,PDS_BINDING,ADAA_SNAPSHOT,F2R_TARGET)+(() if core else (EQUITY_OVERLAY,))
+    for path in needed_paths:
+        if path not in main_tree:
+            raise Hold("CURRENT_PUBLIC_SNAPSHOT_INCOMPLETE: "+path)
     independent=getattr(args,"independent_only",False)
     expected=getattr(args,"expected_market_close","") or ""
     pair=None
@@ -892,7 +893,7 @@ def choose_current_inputs(args):
     # report NO_CHANGE while the public bot review is still being staged.
     deadline=time.monotonic()+(args.wait_seconds if args.stage else 0)
     while True:
-        reviews=open_pulls()
+        reviews=[] if core else open_pulls()
         if pair is not None:
             pds,rp=pair[0],[pair[1]]
             adaa,ra={},[]
@@ -1773,7 +1774,7 @@ def main(*, extension_receivers=None):
                    help="Source-owned PDS validated completed US market close")
     a=p.parse_args()
     if a.release_group:
-        if not a.expected_market_close or not a.stage or not a.publish or not a.standing_operator_consent or a.replay_current_pages or a.rama_only:
+        if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}",a.expected_market_close) or not a.stage or not a.publish or not a.standing_operator_consent or a.replay_current_pages or a.rama_only:
             p.error("grouped release requires explicit close and ordinary approved publication")
         if a.release_group in ("core","full") and (not a.paired_head_file or not a.rama_operator_consent):
             p.error("core group requires reviewed pair and TFAA")
@@ -1781,7 +1782,9 @@ def main(*, extension_receivers=None):
             p.error("independent group cannot carry core sources")
         if a.release_group in ("core","stress") and extension_receivers:
             p.error("extensions outside group")
-        if a.release_group=="core" and a.include_stress or a.release_group=="stress" and not a.include_stress:
+        if a.release_group in ("extended","full") and set(extension_receivers or {})!=set(EXTENSION_PATHS):
+            p.error("extended group requires both existing owner receivers")
+        if (a.release_group=="core" and a.include_stress) or (a.release_group=="stress" and not a.include_stress):
             p.error("Stress scope mismatch")
     if a.retain_equity and a.release_group not in ("extended","full"):p.error("retain equity only in requested Equity scope")
     if a.include_stress and a.rama_only: p.error("Stress cannot be included in TFAA-only release")
